@@ -92,5 +92,36 @@
         "thm:kinetic-total-comparison"
       ]
     }
+  ],
+  "design_input": {
+    "file": "chat.txt",
+    "sha256": "cbb83258dae432253395dadec2d8b6a260e946da411da1386727d9b6c58782b1",
+    "scope": "两族现有工具链专项审计与 GAlgebraPlus 的工程建议。"
+  },
+  "collections": [
+    {
+      "file": "G_Framework_Plus.txt",
+      "sha256": "c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b",
+      "locations": [
+        {"member": "20260515_gframework_tph_lhts_trajectory_parameter_homotopy_probability_fractal_d_structure_formal_system.tex", "first": 190870, "last": 191096, "anchor": "subsec:tph-enumeration", "use": "轨迹函数的参数格与有限分布律", "labels": ["def:plus-chart", "thm:plus-replay"]},
+        {"member": "gframework_chinese_whitebox_llm_semantic_normal_form_index_hub_covariant_tunnel_repair_formal_system.tex", "first": 315654, "last": 315711, "anchor": "具体算子反向审计闭合", "use": "三值剪枝、三重门禁与 H0 至 H4 的执行证据", "labels": ["thm:plus-replay", "prop:plus-extension"]}
+      ]
+    },
+    {
+      "file": "G_Framework_Sample.txt",
+      "sha256": "6bf23b93c55671924136ed82abf0215820421c080ba44ee661f89e8f61c757aa",
+      "locations": [
+        {"member": "G_Framework_Unified_Synthesis_ZH.tex", "first": 1293, "last": 1331, "anchor": "pc:eq-exact", "use": "固定任务身份、观察及合法动作", "labels": ["def:plus-chart", "prop:plus-moments"]},
+        {"member": "G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex", "first": 2605, "last": 2632, "anchor": "hgov:thm:atomsound", "use": "按拓扑序核验父证书和开放前提", "labels": ["thm:plus-replay", "prop:plus-period"]},
+        {"member": "G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex", "first": 7795, "last": 7808, "anchor": "exp:joint:derived-fields", "use": "保留旧任务的执行提升", "labels": ["prop:plus-extension"]}
+      ]
+    },
+    {
+      "file": "G_Framework.txt",
+      "sha256": "05c4c6ae3b8a15b2593461f4ab9991a6ea2067565b99f303d5dc8a5c8c334c3f",
+      "locations": [
+        {"member": "20260514_gframework_lhts_delayed_credit_lattice_homotopy_twist_scoring_formal_system.tex", "first": 183583, "last": 183674, "anchor": "def:lhts-score-tensor", "use": "分量偏微下降、折扣信用与损伤记分", "labels": ["def:plus-chart", "thm:plus-replay"]}
+      ]
+    }
   ]
 }

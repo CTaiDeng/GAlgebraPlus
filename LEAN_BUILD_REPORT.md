@@ -1,68 +1,41 @@
-# GAlgebra Lean 编译与核验报告
+# GAlgebraPlus 纯 Lean 构建与核验报告
 
-核验日期为 **2026-11-28（北京时间）**。核验对象为以 Git 提交 `173b973`（`v3.1.0`）为基线的工作树，归档列出 51 项 Lean 工程、文稿、映射及验收脚本输入的 SHA-256。配套正式稿共 173 页。[核验对象与输入集合摘要](LEAN_BUILD_EVIDENCE.txt#L3)
+核验日期为 **2026-11-30（北京时间）**。本次以提交 `5e99711` 上的工作树为输入，使用固定工具链 Lean 4.36.0，Lake 无第三方依赖。正式稿共 177 页。独立副本核对 71 项输入的 SHA-256。[完整输入清单](LEAN_BUILD_EVIDENCE.txt#L2413)
 
 ## 编译摘要
 
-| 检查 | 结果 | 实测范围 |
-| --- | --- | --- |
-| 清洁构建 | 通过 | 48 个 Lake 作业，21.578 秒，构建警告 0 条。 |
-| 内核复核 | 通过 | `leanchecker` 分别复核 `GAlgebra` 和 `Audit`。 |
-| 类型与公理依赖 | 通过 | `Audit.lean` 对映射中的 434 个不同声明逐项执行 `#check` 和 `#print axioms`。 |
-| TeX–Lean 映射 | 通过 | 6 项公开引文、170 条 TeX–Lean 映射、源码索引中的 410 个 Lean 定理。主线对有限零点核验的依赖为 0。 |
+| 检查 | 实测结果 |
+| --- | --- |
+| 清洁构建 | 91 个 Lake 作业，39.691 秒，编译警告 0 条。[核验输出](LEAN_BUILD_EVIDENCE.txt#L19) |
+| 内核重放 | 已分别重放数学库 `GAlgebra`、统一入口 `GAlgebraPlus` 和审计入口 `Audit`，并逐个重放命令行的三个支持模块。[核验输出](LEAN_BUILD_EVIDENCE.txt#L80) |
+| 声明与公理 | 479 个不同声明逐一执行 `#check` 及 `#print axioms`。[核验输出](LEAN_BUILD_EVIDENCE.txt#L89) |
+| 证书回放 | 八份固定原输入的裁决及完整 SHA-256 标识逐一相符，另核验父证书、未见区间、外部提议、零预算和篡改拒绝。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2311) |
+| 导出的 Lean 证明 | 九份文件各自从原输入重建图册，内核核验 `taskAccepts`、`taskHit` 和 `EndpointSpec`。将权 56 改为 55 后内核拒绝。[九份证明](LEAN_BUILD_EVIDENCE.txt#L2332) · [负对照](LEAN_BUILD_EVIDENCE.txt#L2352) |
+| 来源与映射 | 6 项公开引文，177 项 TeX–Lean 映射，数学源码中 436 个公开定理。主线对有限零点核验的依赖为零。三份汇编与设计输入逐一核对摘要和实际定位。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2406) |
+| 十四项结果 | 7 项双向等价、6 项充分回读、1 项精确读数。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2486) |
 
-## 核验报告
+## 证明覆盖范围
 
-### 工具链与输入
+定理 11.7 将原始类型化任务的可判定验收与同一合法图册中的行等式、列权符号和标量门禁逐项对照。在给定覆盖原假设、域和量词的母体提升及正向回读时，由同一见证推出原命题。[正式稿](GAlgebraPlus/parts/plus_engine.texinc) · [Lean 对照定理](GAlgebraPlus/lean/GAlgebra/PlusTheory.lean)
 
-- 固定工具链为 `leanprover/lean4:v4.36.0`。实测平台为 `x86_64-w64-windows-gnu`，Lean 提交为 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`，Lake 版本为 `5.0.0-src+611c117`。[版本输出](LEAN_BUILD_EVIDENCE.txt#L12)
-- 主库导入闭包有 21 个项目模块，审计入口有 23 个，均计入入口自身。直接导入的官方基础模块为 `Init`，Lake 外部包数为 0。`Audit` 另导入 `GAlgebra.ZetaWindow` 核验附录。[主线依赖检查](LEAN_BUILD_EVIDENCE.txt#L1999)
-- 独立副本中的 27 项 Lean 输入逐项与仓库字节一致。正式稿入口、TeX 分节、映射脚本、十四项验收脚本、索引和文献表共 24 项亦已登记。[Lean 输入 SHA-256](LEAN_BUILD_EVIDENCE.txt#L2124) · [映射输入 SHA-256](LEAN_BUILD_EVIDENCE.txt#L2153)
+有理原子输入可在零轮搜索中认证两种局部化平方和对任意有理值测试非负。秩一第零截断的上侧余量为 $-11/135$，该截断对任意权向量都无法通过。实际全秩纤维的矩识别和全域见证依其定理前提取用。高斯极向算例在 $1\le X\le2$ 上的整段下界为 56，对应 Bernstein 权 $(56,80,96)$。实际周期中心的投影、逆界和共同窗随任务登记。[任务与适用域](GAlgebraPlus/README.md#纯-lean-求解与理论对照) · [十四项登记](GAlgebraPlus/README.md#整体证明义务完成进度表)
 
-### 实测命令
+继承的秩一声明、有限算术抽样另行运行。高度 192 的有限窗口抽样得到 `some (74, 84)`，变号检查得到 `some [true]`。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2303)
 
-将 `g_algebra_rh_ns/lean/` 的受版本管理文件复制到 `out/` 下的新目录。Lean 与 Lake 命令在独立副本中运行，映射脚本从仓库根目录运行。各次调用的耗时单独计量。
+## 公理依赖
 
-| 命令 | 退出码 | 耗时（秒） |
-| --- | ---: | ---: |
-| `lean --version` | 0 | 0.119 |
-| `lake --version` | 0 | 0.121 |
-| `lake build` | 0 | 21.578 |
-| `lake env leanchecker GAlgebra` | 0 | 14.192 |
-| `lake env leanchecker Audit` | 0 | 4.281 |
-| `lake env lean Audit.lean` | 0 | 2.017 |
-| `python -B g_algebra_rh_ns/check_mapping.py` | 0 | 0.260 |
-| `python -B audit/check_obligations.py --receipt out/trivial_fiber_20261128/verification/obligations.json` | 0 | 0.190 |
-| `lake env lean ../RankOneDependencies.lean` | 0 | 61.971 |
-| `lake env lean ../RankOneSample.lean` | 0 | 1.559 |
-| `lake env lean ../FiniteWindowSample.lean` | 0 | 20.285 |
-
-本次在独立副本中复核高度 192 及其后首个变号区间，输出 `some (74, 84)` 和 `some [true]`，分别对应零点计数、弦数和变号检查。归档收录了可重跑的 Lean 输入。[抽样命令与输出](LEAN_BUILD_EVIDENCE.txt#L2119)
-
-### 公理依赖
-
-下表按每个声明的完整传递公理集合计数。同一声明在多条映射中出现时只计一次。[完整声明类型及传递公理输出](LEAN_BUILD_EVIDENCE.txt#L53)
+同一声明只计一次。表中列出独立审计给出的完整传递集合。
 
 | 传递公理集合 | 声明数 |
 | --- | ---: |
-| 空集 | 113 |
+| 空集 | 118 |
 | `Quot.sound` | 5 |
 | `propext` | 38 |
 | `Classical.choice`、`Quot.sound` | 1 |
-| `Quot.sound`、`propext` | 48 |
-| `Classical.choice`、`Quot.sound`、`propext` | 229 |
-| **合计** | **434** |
+| `Quot.sound`、`propext` | 51 |
+| `Classical.choice`、`Quot.sound`、`propext` | 266 |
+| **合计** | **479** |
 
-### 证明覆盖范围
+11 月 28 日的原始核验日志按原字节保存，历史研究文章的行号指向当日记录。[上次构建报告](audit/baselines/2026-11-28/LEAN_BUILD_REPORT.md) · [当日日志](audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt)
 
-十四项法空间结果均已按其陈述证毕，包括七项双向等价、六项充分回读和一项精确读数。以带外力爆破为例，Lean 声明接收同一母体解的合法性、周期性、非零性及回读映射。正文证明该回读覆盖每个正黏性，这一蕴含按充分回读结项。覆盖原量词的母体见证经保留原假设和定义域的正向回读，在 $D_\sigma(\pi_\sigma)$ 处证毕原命题。[流体回读声明](g_algebra_rh_ns/lean/GAlgebra/Targets.lean#L44) · [正文定理](g_algebra_rh_ns/parts/flow_periodic.texinc#L4950) · [逐项进度与覆盖域](g_algebra_rh_ns/README.md#整体证明义务完成进度表)
-
-正文对固定算术近似证明局部一致收敛，用 Cauchy 系数公式得到实际 $\xi$ 的系数实现。Lean 证明每个截断的矩等式，并无须预设收敛就能证明两侧极限谓词等价。对于实际输入，极限唯一性给出自对偶平方，常数项下界允许级数除法。$-(D^2)'/D^2$ 的各阶系数加倍，对任意实多项式 $q$ 即得 $\mathcal L_{\mathbf1}(q)=2\mathcal L(q)$。给定全秩见证、其平凡分量的完备函数标识及经典正向回读，依次取 $q=tp^2,p^2$，约去 $2$ 并回读。整个证明使用现有主库和 `Init`。[正式稿定理 7.40](g_algebra_rh_ns/parts/grand_riemann.texinc#L231) · [算术输入、系数与回读](g_algebra_rh_ns/lean/GAlgebra/TrivialFiber.lean)
-
-递归读取 `GAlgebra.grh_trivial_xi_readback` 的类型和证明项，确认其依赖实际算术近似、常数项非零、乘法求导、矩恒等式、原有约因子与回读定理。另用七个精确有理等式核验两个截断的归一化、导数符号和 $tp^2,p^2$ 两项测试。[证明项依赖与数值复核](LEAN_BUILD_EVIDENCE.txt#L2003)
-
-十四项验收脚本核对定理 7.40 和定理 7.12 给出的经典回读。定理 7.35 属于经典纤维的独立 G-PDE 判据。Lean 核验有序复合、加权正交分解和有限带符号 Gram 差。实际热解及窗口算子的迹范数估计由正文证明。三维环面上两项全局延拓的拼接论证也见正文。[谱型声明与正文分工](g_algebra_rh_ns/proof-index.md#L129) · [两项条件延拓](g_algebra_rh_ns/parts/kinetic_limit.texinc#L596) · [验收脚本](audit/check_obligations.py) · [十四项逐项审计](src/markdown/1795704572379_GAlgebra%20十四项义务的证据链审计.md)
-
-附录 B.8、B.9 分别给出高度 $0<\Im\rho\le1270$ 内的 $871$ 个临界线单零点及 $99<p/q\le715716$ 的半径下界。[TeX–Lean 证明索引](g_algebra_rh_ns/proof-index.md) · [有限窗口命题](g_algebra_rh_ns/parts/zeta_window.texinc#L284) · [窗口的斜率范围](g_algebra_rh_ns/parts/zeta_window.texinc#L315)
-
-本报告按仓库级维护文档的 Apache License 2.0 许可条款提供。[仓库许可范围](README.md#许可)
+本报告适用仓库级维护文档的 Apache License 2.0 许可。[许可范围](README.md#许可)

@@ -143,11 +143,11 @@ b_r(z)=\frac{r(z-b)}{r^2-\overline b z}.
 所以所有非平凡零点的 \(|\gamma_\rho|>6\)。
 \end{proof}
 
-\input{g_algebra_rh_ns/parts/spectral_moments.texinc}
-\input{g_algebra_rh_ns/parts/grand_riemann.texinc}
-\input{g_algebra_rh_ns/parts/prime_poisson.texinc}
+\input{GAlgebraPlus/parts/spectral_moments.texinc}
+\input{GAlgebraPlus/parts/grand_riemann.texinc}
+\input{GAlgebraPlus/parts/prime_poisson.texinc}
 
-\input{g_algebra_rh_ns/parts/flow_core.texinc}
-\input{g_algebra_rh_ns/parts/g_pde_chain.texinc}
-\input{g_algebra_rh_ns/parts/flow_periodic.texinc}
-\input{g_algebra_rh_ns/parts/kinetic_limit.texinc}
+\input{GAlgebraPlus/parts/flow_core.texinc}
+\input{GAlgebraPlus/parts/g_pde_chain.texinc}
+\input{GAlgebraPlus/parts/flow_periodic.texinc}
+\input{GAlgebraPlus/parts/kinetic_limit.texinc}

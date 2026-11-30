@@ -1,0 +1,13 @@
+name = "GAlgebraPlus"
+version = "1.0.0"
+srcDir = "lean"
+defaultTargets = ["GAlgebra", "gplus"]
+
+[[lean_lib]]
+name = "GAlgebra"
+roots = ["GAlgebra", "GAlgebraPlus", "Audit", "PlusCLI"]
+globs = ["GAlgebra", "GAlgebraPlus", "Audit", "PlusCLI"]
+
+[[lean_exe]]
+name = "gplus"
+root = "PlusCLI"

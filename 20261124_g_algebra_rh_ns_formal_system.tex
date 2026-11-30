@@ -61,7 +61,7 @@
 \large 经典黎曼猜想与带外力 Navier--Stokes 爆破的回读\\
 （G 法空间与 Lean 形式系统）}
 \author{高政 （GaoZheng）}
-\date{2026-11-28}
+\date{2026-11-30}
 \maketitle
 \begin{abstract}
 本文沿任务商保结构上卷至 G 母体，分型下卷求取见证，以纤维丛协变和多复合反身闭合内核。
@@ -74,7 +74,7 @@
 则对每个正黏性，均存在零初值、动能有界且在光滑紧支外力下有限时间爆破的解。
 加性数论和全秩自守谱采用各自的等价读数，动理学和宏观流体按精确通量、
 共同尺度下的误差条件及有限端点条件验收相应回读。
-附录给出有限核验、G 文献定位与 Lean 证明映射。
+两族的证明轨迹使用分量延迟信用、正交投影和独立端点回放；新增的谱型矩阵与周期半径证书分别覆盖给定次数及整段参数。附录给出有限核验、G 文献定位与 Lean 证明映射。
 \end{abstract}
 
 \section*{前言}
@@ -98,19 +98,20 @@ Lean 工程固定为官方 Lean~4.36.0，直接基础模块为 \lean{Init}，版
 \clearpage
 \tableofcontents
 \clearpage
-\input{g_algebra_rh_ns/parts/proof_guide.texinc}
-\input{g_algebra_rh_ns/parts/law.texinc}
-\input{g_algebra_rh_ns/parts/chains.texinc}
-\input{g_algebra_rh_ns/parts/coverage.texinc}
-\input{g_algebra_rh_ns/parts/repair.texinc}
-\input{g_algebra_rh_ns/parts/targets.texinc}
+\input{GAlgebraPlus/parts/proof_guide.texinc}
+\input{GAlgebraPlus/parts/law.texinc}
+\input{GAlgebraPlus/parts/chains.texinc}
+\input{GAlgebraPlus/parts/coverage.texinc}
+\input{GAlgebraPlus/parts/repair.texinc}
+\input{GAlgebraPlus/parts/targets.texinc}
+\input{GAlgebraPlus/parts/plus_engine.texinc}
 \appendix
-\input{g_algebra_rh_ns/parts/internal_basis.texinc}
+\input{GAlgebraPlus/parts/internal_basis.texinc}
 \section{有限算术核验}
 \label{sec:finite-zeta-verification}
 有理包围、轮廓计数及变号证书的结论按各自给定的有限域读取。
-\input{g_algebra_rh_ns/parts/arithmetic_enclosures.texinc}
-\input{g_algebra_rh_ns/parts/zeta_window.texinc}
-\input{g_algebra_rh_ns/parts/mapping.texinc}
+\input{GAlgebraPlus/parts/arithmetic_enclosures.texinc}
+\input{GAlgebraPlus/parts/zeta_window.texinc}
+\input{GAlgebraPlus/parts/mapping.texinc}
 \end{CJK*}
 \end{document}

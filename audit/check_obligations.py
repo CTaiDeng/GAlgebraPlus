@@ -4,7 +4,6 @@ from hashlib import sha256
 import json
 from pathlib import Path
 import re
-import sys
 
 parser = ArgumentParser(description="Check the fourteen recorded conclusions against their manuscript locations and the published audit.")
 parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -13,8 +12,7 @@ args = parser.parse_args()
 if not __debug__:
     parser.error("Run without -O so all verification checks are active.")
 root = args.root.resolve()
-project = root / "g_algebra_rh_ns"
-sys.path.insert(0, str(project))
+project = root / "GAlgebraPlus"
 import check_mapping as checker
 
 eq, impl, exact = "双向等价", "充分回读", "精确读数"
@@ -85,11 +83,12 @@ assert set(blocks) == set(need)
 evidence = read(root / "LEAN_BUILD_EVIDENCE.txt")
 checksums = re.findall(r"^([a-f0-9]{64})  ([^\r\n]+)$", evidence, re.M)
 lean = project / "lean"
-expected = [*lean.glob("*.lean"), *(lean / "GAlgebra").glob("*.lean"),
-            *(lean / name for name in (".gitignore", "lean-toolchain", "lakefile.toml", "lake-manifest.json")),
-            *(project / name for name in ("proof-map.json", "proof-index.md", "sources.json", "check_mapping.py")),
+expected = [*lean.rglob("*.lean"),
+            *(project / name for name in (".gitignore", "lean-toolchain", "lakefile.toml", "lake-manifest.json")),
+            *(project / name for name in ("proof-map.json", "proof-index.md", "sources.json")),
             *(project / "parts").glob("*.texinc"), root / "20261124_g_algebra_rh_ns_formal_system.tex",
-            root / "audit/check_obligations.py"]
+            root / "audit/check_obligations.py", root / "audit/check_mapping.py",
+            *(project / "examples").glob("*.json"), *(project / "examples").glob("*.lean")]
 names = {p.relative_to(root).as_posix() for p in expected}
 assert len(checksums) == len(names) and {p for _, p in checksums} == names, "Audit input manifest differs from the project"
 for h, relative in checksums:

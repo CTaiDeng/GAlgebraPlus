@@ -43,6 +43,36 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.OrthogonalSplitting
 #check GAlgebra.OrthogonalSplitting.quotient_orthogonal
 #check GAlgebra.Pairing
+#check GAlgebra.Plus.EndpointSpec
+#check GAlgebra.Plus.Readback
+#check GAlgebra.Plus.Task
+#check GAlgebra.Plus.Task.chart
+#check GAlgebra.Plus.accepts_iff
+#check GAlgebra.Plus.atomic_readback
+#check GAlgebra.Plus.bernstein_lower
+#check GAlgebra.Plus.checkedHit
+#check GAlgebra.Plus.checked_readback
+#check GAlgebra.Plus.curl_bernstein_identity
+#check GAlgebra.Plus.curl_certified
+#check GAlgebra.Plus.curl_interval
+#check GAlgebra.Plus.curl_old_span
+#check GAlgebra.Plus.kinetic_interval
+#check GAlgebra.Plus.momentChart
+#check GAlgebra.Plus.orthogonal_energy
+#check GAlgebra.Plus.packetChart
+#check GAlgebra.Plus.periodChart
+#check GAlgebra.Plus.prime_support_iff
+#check GAlgebra.Plus.restart_crosses
+#check GAlgebra.Plus.reverseReplay
+#check GAlgebra.Plus.search
+#check GAlgebra.Plus.signed_enclosure
+#check GAlgebra.Plus.taskAccepts
+#check GAlgebra.Plus.taskHit
+#check GAlgebra.Plus.task_accepts_iff
+#check GAlgebra.Plus.xi_zero_cutoff
+#check GAlgebra.PlusChart
+#check GAlgebra.PlusChart.accepts
+#check GAlgebra.PlusFamily
 #check GAlgebra.PrimeOffsetsAdmissible
 #check GAlgebra.QuadraticTailLaw
 #check GAlgebra.QuadraticTailLaw.Legal
@@ -326,6 +356,21 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.periodic_unit_shape_budget
 #check GAlgebra.periodic_weighted_block_bound
 #check GAlgebra.periodic_weighted_phase_gate
+#check GAlgebra.plusCredit
+#check GAlgebra.plusDot
+#check GAlgebra.plusHit
+#check GAlgebra.plusModel
+#check GAlgebra.plusSign
+#check GAlgebra.plus_all_degrees
+#check GAlgebra.plus_conservative
+#check GAlgebra.plus_contraction_bound
+#check GAlgebra.plus_credit_descent
+#check GAlgebra.plus_endpoint_rows
+#check GAlgebra.plus_gram_nonnegative
+#check GAlgebra.plus_pair_majorant
+#check GAlgebra.plus_separator
+#check GAlgebra.plus_two_family_hits
+#check GAlgebra.plus_xi_stage_zero
 #check GAlgebra.poloidal_harmonic_product_coefficients
 #check GAlgebra.positive_two_direction_certificate
 #check GAlgebra.pressure_inner_weight_ratio
@@ -478,6 +523,36 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.OrthogonalSplitting
 #print axioms GAlgebra.OrthogonalSplitting.quotient_orthogonal
 #print axioms GAlgebra.Pairing
+#print axioms GAlgebra.Plus.EndpointSpec
+#print axioms GAlgebra.Plus.Readback
+#print axioms GAlgebra.Plus.Task
+#print axioms GAlgebra.Plus.Task.chart
+#print axioms GAlgebra.Plus.accepts_iff
+#print axioms GAlgebra.Plus.atomic_readback
+#print axioms GAlgebra.Plus.bernstein_lower
+#print axioms GAlgebra.Plus.checkedHit
+#print axioms GAlgebra.Plus.checked_readback
+#print axioms GAlgebra.Plus.curl_bernstein_identity
+#print axioms GAlgebra.Plus.curl_certified
+#print axioms GAlgebra.Plus.curl_interval
+#print axioms GAlgebra.Plus.curl_old_span
+#print axioms GAlgebra.Plus.kinetic_interval
+#print axioms GAlgebra.Plus.momentChart
+#print axioms GAlgebra.Plus.orthogonal_energy
+#print axioms GAlgebra.Plus.packetChart
+#print axioms GAlgebra.Plus.periodChart
+#print axioms GAlgebra.Plus.prime_support_iff
+#print axioms GAlgebra.Plus.restart_crosses
+#print axioms GAlgebra.Plus.reverseReplay
+#print axioms GAlgebra.Plus.search
+#print axioms GAlgebra.Plus.signed_enclosure
+#print axioms GAlgebra.Plus.taskAccepts
+#print axioms GAlgebra.Plus.taskHit
+#print axioms GAlgebra.Plus.task_accepts_iff
+#print axioms GAlgebra.Plus.xi_zero_cutoff
+#print axioms GAlgebra.PlusChart
+#print axioms GAlgebra.PlusChart.accepts
+#print axioms GAlgebra.PlusFamily
 #print axioms GAlgebra.PrimeOffsetsAdmissible
 #print axioms GAlgebra.QuadraticTailLaw
 #print axioms GAlgebra.QuadraticTailLaw.Legal
@@ -761,6 +836,21 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.periodic_unit_shape_budget
 #print axioms GAlgebra.periodic_weighted_block_bound
 #print axioms GAlgebra.periodic_weighted_phase_gate
+#print axioms GAlgebra.plusCredit
+#print axioms GAlgebra.plusDot
+#print axioms GAlgebra.plusHit
+#print axioms GAlgebra.plusModel
+#print axioms GAlgebra.plusSign
+#print axioms GAlgebra.plus_all_degrees
+#print axioms GAlgebra.plus_conservative
+#print axioms GAlgebra.plus_contraction_bound
+#print axioms GAlgebra.plus_credit_descent
+#print axioms GAlgebra.plus_endpoint_rows
+#print axioms GAlgebra.plus_gram_nonnegative
+#print axioms GAlgebra.plus_pair_majorant
+#print axioms GAlgebra.plus_separator
+#print axioms GAlgebra.plus_two_family_hits
+#print axioms GAlgebra.plus_xi_stage_zero
 #print axioms GAlgebra.poloidal_harmonic_product_coefficients
 #print axioms GAlgebra.positive_two_direction_certificate
 #print axioms GAlgebra.pressure_inner_weight_ratio

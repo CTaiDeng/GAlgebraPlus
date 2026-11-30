@@ -7,10 +7,15 @@
 
 ## 文稿与形式核验
 
-- 根目录的 `20261124_g_algebra_rh_ns_formal_system.tex` 是正式稿入口。TeX 分节、Lean 工程和证明索引位于 `g_algebra_rh_ns/`。
+- 根目录的 `20261124_g_algebra_rh_ns_formal_system.tex` 是正式稿入口。TeX 分节、Lean 工程和证明索引位于 `GAlgebraPlus/`。
 - 数论与动力学/PDE 的全局证明沿「固定实际输入、合法域和原量词 → 沿任务商保结构上卷到 G 母体 → 分型下卷求解 → 纤维丛协变与多复合反身统一闭合 → 回读投影域」推进。统一估计覆盖整个合法复合族。禁止用暴力递推或逐阶试探推进全局证明。
 - 按实际假设、量词和回读方向登记结论。有限证书保留其已证覆盖域。涉及证明或映射的改动应同步相关 TeX 标签、Lean 声明、`proof-map.json` 和 `proof-index.md`。
-- 从仓库根目录运行 `python -B .\g_algebra_rh_ns\check_mapping.py` 核验映射。涉及 Lean 构建或公理审计时，按专项说明使用固定工具链和独立复核目录。[复核步骤](g_algebra_rh_ns/README.md#复核)
+- 从仓库根目录运行 `python -B .\audit\check_mapping.py` 核验映射。涉及 Lean 构建或公理审计时，按专项说明使用固定工具链和独立复核目录。[复核步骤](GAlgebraPlus/README.md#复核)
+
+## Plus 求解与回放
+
+- 在 `GAlgebraPlus/` 运行 `lake build` 与 `lake exe gplus`。两族的输入、算子搜索、证书反向回放和理论对照均写在同一 Lean 包内。[求解与理论对照](GAlgebraPlus/README.md#纯-lean-求解与理论对照)
+- 端点的结论按固定输入、图册、解析前提和量词登记。扩张后的实例重新执行原测试，旧空间的不可达证据与新端点分别保存在证书中。[两族回归](GAlgebraPlus/lean/CheckPlus.lean)
 
 ## 法空间回读的验收标准
 
@@ -23,9 +28,9 @@ $$
 
 汇报十四项义务的完成情况，以进度表“已证结果类型”一栏为准。双向等价以两个方向均已证明结项。在所列母体前提 \(M_\sigma\) 下推得 \(P_\sigma\)，即证毕充分回读定理 \(M_\sigma\Rightarrow P_\sigma\)，按该蕴含结项。精确读数按适用域内的等式结项。逐项注明所用母体前提、实际取得的见证及其覆盖域。
 
-原命题的验收止于 \(D_\sigma(\pi_\sigma)\)。存在性按这份推导所得的存在性结论验收。原命题明确要求显式构造时，构造随同一回读交付。[README 验收标准](g_algebra_rh_ns/README.md#验收标准)
+原命题的验收止于 \(D_\sigma(\pi_\sigma)\)。存在性按这份推导所得的存在性结论验收。原命题明确要求显式构造时，构造随同一回读交付。[README 验收标准](GAlgebraPlus/README.md#验收标准)
 
-经典黎曼猜想按有理数域上全秩大黎曼猜想的秩一平凡特例登记。正文以局部一致收敛给出导子 \(1\)、零虚平移的实际算术系数极限。Lean 从该输入证明 \(\mathcal L_{\mathbf1}(q)=2\mathcal L(q)\)，覆盖每个实多项式。给定全秩矩见证，在 \(q=tp^2,p^2\) 特化并约去 \(2\)，所得 \(\pi_\zeta\) 经 \(D_\zeta\) 完成同一次回读。[正文推导](g_algebra_rh_ns/parts/grand_riemann.texinc#L231) · [秩一系数与回读](g_algebra_rh_ns/lean/GAlgebra/TrivialFiber.lean)
+经典黎曼猜想按有理数域上全秩大黎曼猜想的秩一平凡特例登记。正文以局部一致收敛给出导子 \(1\)、零虚平移的实际算术系数极限。Lean 从该输入证明 \(\mathcal L_{\mathbf1}(q)=2\mathcal L(q)\)，覆盖每个实多项式。给定全秩矩见证，在 \(q=tp^2,p^2\) 特化并约去 \(2\)，所得 \(\pi_\zeta\) 经 \(D_\zeta\) 完成同一次回读。[正文推导](GAlgebraPlus/parts/grand_riemann.texinc#L231) · [秩一系数与回读](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean)
 
 ## `src/markdown/` 写作约束
 
@@ -47,7 +52,7 @@ $$
 ### 论证与文献依据
 
 - 行文保持克制、准确，明确区分原文结论、本文推论与评价、待经验检验的判断。说明性类比标明其用途。形式结论须保留原假设、定义域、量词和推导方向。
-- 引述仓库中的证明时，核对原文并优先用稳定的 TeX 标签、Lean 声明全名或对应索引条目准确定位。文献依据列出实际用于论证的材料及可核对的定位。[TeX 与 Lean 声明索引](g_algebra_rh_ns/proof-index.md)
+- 引述仓库中的证明时，核对原文并优先用稳定的 TeX 标签、Lean 声明全名或对应索引条目准确定位。文献依据列出实际用于论证的材料及可核对的定位。[TeX 与 Lean 声明索引](GAlgebraPlus/proof-index.md)
 - 写到证明进度时，条件回读须同时给出母体前提和推出的结论，有限证书注明已证覆盖域，开放义务注明待证内容。原命题按本仓库的回读验收标准登记结项。[法空间回读的验收标准](#法空间回读的验收标准)
 
 ### 许可与交付检查

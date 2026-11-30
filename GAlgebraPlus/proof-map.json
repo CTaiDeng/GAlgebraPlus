@@ -1566,5 +1566,40 @@
       "GAlgebra.kinetic_power_gate"
     ],
     "note": "核验模四读数迫使三坐标同时为偶及尺度指数门禁。六轴方向、加权 Gaussian 尾和稳定性输入见正文。"
+  },
+  {
+    "label": "def:plus-chart",
+    "lean": ["GAlgebra.PlusChart", "GAlgebra.plusDot", "GAlgebra.plusSign", "GAlgebra.PlusChart.accepts", "GAlgebra.plus_endpoint_rows", "GAlgebra.PlusFamily", "GAlgebra.plusModel", "GAlgebra.plusHit", "GAlgebra.plus_two_family_hits"],
+    "note": "核验有理端点、分型有限图真实调用与零预算剪枝。两条算例分别覆盖一张有限矩图和给定极向多项式。"
+  },
+  {
+    "label": "thm:plus-replay",
+    "lean": ["GAlgebra.plusCredit", "GAlgebra.plus_credit_descent", "GAlgebra.lhts_partial_credit", "GAlgebra.plus_contraction_bound", "GAlgebra.Plus.orthogonal_energy", "GAlgebra.Plus.search", "GAlgebra.Plus.reverseReplay"],
+    "note": "核验任意有限行族的正交能量恒等式、分量信用、统一几何界和独立反向正规方程。极限与原量词覆盖依正文前提。"
+  },
+  {
+    "label": "prop:plus-extension",
+    "lean": ["GAlgebra.plus_separator", "GAlgebra.plus_conservative", "GAlgebra.Plus.curl_old_span"],
+    "note": "分离读数排除旧见证，保留旧执行给出可达域包含。严格扩张另需真实新端点。"
+  },
+  {
+    "label": "prop:plus-moments",
+    "lean": ["GAlgebra.plus_gram_nonnegative", "GAlgebra.plus_all_degrees", "GAlgebra.plus_xi_stage_zero", "GAlgebra.Plus.momentChart", "GAlgebra.Plus.atomic_readback", "GAlgebra.Plus.xi_zero_cutoff"],
+    "note": "从同点合并后的输入认证任意有理值测试的两种平方和。真实零截断的上侧负门禁排除全部权向量。实多项式与谱纤维的解析识别见正文。"
+  },
+  {
+    "label": "prop:plus-window",
+    "lean": ["GAlgebra.plus_pair_majorant", "GAlgebra.Plus.packetChart", "GAlgebra.Plus.signed_enclosure"],
+    "note": "核验差分配对的有理标量界。正文求和给出全窗口充分估计；实际可和上端由各纤维提供。"
+  },
+  {
+    "label": "prop:plus-period",
+    "lean": ["GAlgebra.plus_endpoint_rows", "GAlgebra.plus_two_family_hits", "GAlgebra.cubic_poloidal_residual_polynomial", "GAlgebra.Plus.periodChart", "GAlgebra.Plus.bernstein_lower", "GAlgebra.Plus.curl_bernstein_identity", "GAlgebra.Plus.curl_interval", "GAlgebra.Plus.curl_certified"],
+    "note": "核验有理 Bernstein 平均的整区间下界、极向算例原多项式及权值篡改的否决。周期中心的实际投影、逆界及共同窗为解析前提。"
+  },
+  {
+    "label": "thm:plus-lean-correspondence",
+    "lean": ["GAlgebra.Plus.Task", "GAlgebra.Plus.Task.chart", "GAlgebra.Plus.EndpointSpec", "GAlgebra.Plus.accepts_iff", "GAlgebra.Plus.taskAccepts", "GAlgebra.Plus.task_accepts_iff", "GAlgebra.Plus.taskHit", "GAlgebra.Plus.checkedHit", "GAlgebra.Plus.Readback", "GAlgebra.Plus.checked_readback", "GAlgebra.Plus.prime_support_iff", "GAlgebra.Plus.kinetic_interval", "GAlgebra.Plus.restart_crosses"],
+    "note": "原始类型化输入的计算验收与同一合法图册的行等式、列权和侧门禁双向等价。获得覆盖原量词的母体提升与正向读出后，原命题按同一推导验收。"
   }
 ]

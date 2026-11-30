@@ -1,0 +1,4 @@
+{
+  "family": "continuation", "equation": "periodic-NS",
+  "restart": ["1/2", 1, "3/4"], "norm_cap": 4, "norm_polynomial": [1, 0, 1]
+}

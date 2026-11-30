@@ -1,4 +1,4 @@
-# G 代数的直接上卷、分型内核与法空间回读
+# GAlgebraPlus
 
 正文见 [正式稿](../20261124_g_algebra_rh_ns_formal_system.pdf)。
 [证明指引](parts/proof_guide.texinc) 给出各内核的原量词、母体前提与回读。
@@ -26,7 +26,7 @@ $$
 
 ## 整体证明义务完成进度表
 
-核对日期 **2026-11-28**。本表对应 **173 页正式稿**和 **170 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-11-30**。本表对应 **177 页正式稿**和 **177 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量和 Maxwell 平衡子域的联合极限均按已证的适用域登记。
 
@@ -63,14 +63,55 @@ $$
 附录的有限路径映射给出终点测度、所有加法测试的配对、门禁保持、商上二次推前和代价最小性的完整 Lean 推导。
 配套索引按实际声明类型标明 Lean 核验的结论及正文承担的实复分析、Hilbert 完备和连续 PDE 论证。[证明索引](proof-index.md)
 
-在本页目录运行 `python -B check_mapping.py`，可检查六项公开引文的版本、顺序和正文定位，以及 TeX 主文引用、Lean 的传递导入和逐条映射。
+在仓库根目录运行 `python -B audit/check_mapping.py`，可检查六项公开引文的版本、顺序和正文定位，以及 TeX 主文引用、Lean 的传递导入和逐条映射。
 在仓库根目录运行 `python -B audit/check_obligations.py`，可核对本页十四行与[判定文章汇总表](../src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md#35-汇总)的结项类型和已证范围，并复核定理前提、正文定位及归档输入的 SHA-256。[十四项验收脚本](../audit/check_obligations.py)
-将 `lean/` 源码复制到工作区 `out/` 下的干净目录。主线复核运行以下命令。
+以下命令在本页所在的 Lake 包根目录运行。独立复核可将 `lean/`、`examples/`、`lean-toolchain`、`lakefile.toml` 与 `lake-manifest.json` 复制到 `out/` 下的新目录再执行。
 
 ```powershell
 lake build
 lake env leanchecker GAlgebra
 lake env leanchecker Audit
-lake env lean Audit.lean
+lake env lean lean/Audit.lean
 ```
 统一审计入口核对实际映射的声明和公理。算术主线及附录的有限零点核验由同一构建复核，算术主线的 Lean 导入闭包独立保持。[构建与核验记录](../LEAN_BUILD_REPORT.md)
+
+## 纯 Lean 求解与理论对照
+
+在此目录运行下列命令。求解、正向重算、按正规方程逆序核验和内核证书共用 Lean 定义。数学代码可直接 `import GAlgebraPlus`。原有 `GAlgebra` 声明继续使用原来的全名。[类型化输入](lean/GAlgebra/PlusInputs.lean) · [搜索与回放](lean/GAlgebra/PlusSearch.lean) · [对照定理](lean/GAlgebra/PlusTheory.lean)
+
+例如，下式从给定的极向输入及三个权推出存在一张满足数学端点条件的图册。配套 Lean 示例还直接表达了全次数原子读数、秩一截断否决、素数纤维及联合尺度余量。[两族直接表达与推导](examples/Correspondence.lean)
+
+```lean
+import GAlgebraPlus
+open GAlgebra GAlgebra.Plus
+
+example : ∃ c, (Task.poloidal 1 2).chart = .ok c ∧ EndpointSpec c.endpoint [56,80,96] :=
+  (task_accepts_iff (.poloidal 1 2) [56,80,96]).mp curl_certified.1
+```
+
+~~~powershell
+lake build
+lake env lean examples/Correspondence.lean
+$hit = lake exe gplus solve examples/curl.json | ConvertFrom-Json
+lake exe gplus verify examples/curl.json $hit.certificate
+lake exe gplus export examples/curl.json $hit.certificate ../out/plus/curl
+lake env lean ../out/plus/curl/Proof.lean
+lake env lean --run lean/CheckPlus.lean examples ../out/plus-test
+~~~
+
+`Task.chart` 核对输入合法域，再计算目标、列、符号与独立门禁。`task_accepts_iff` 证明从原输入计算出的布尔验收与数学命题 `EndpointSpec` 双向等价。`orthogonal_energy` 对任意有限行族证明一步正交投影的能量恒等式。`checked_readback` 将经过反向复验的端点与同一输入的母体提升、正向回读复合。开放的解析前提随证书的 `normal.premises` 保存。[正式稿中的推导](parts/plus_engine.texinc) · [声明与覆盖范围](proof-index.md)
+
+| 原输入 | Lean 中的对照及其覆盖域 |
+| --- | --- |
+| [谱型矩](examples/moments.json)及[秩一截断](examples/xi.json) | 有限矩生成两张局部化矩阵并作精确消元。完整有限原子测度选择 `degree: "all"` 时，`atomic_readback` 从验收推出对任意有理值测试的两种平方和非负。实多项式的插值论证在正文。实际零截断的两项矩为 $2/15,19/135$，`xi_zero_cutoff` 用负门禁排除该截断的任意权向量。 |
+| [Möbius 带符号窗口](examples/packets.json) | 由整数幂比较构造二进有理包围，按实际符号求和。`signed_enclosure` 证明逐项上下端对有限和的传递。每份证书列出尺度与指数。 |
+| [加性素数纤维](examples/prime.json) | 对偶数和、双素数窗、整数偏移元组与相邻平方窗调用原有 `trialPrime`。`prime_support_iff` 对照有限支撑的正性和素数存在性。 |
+| [周期半径](examples/period.json)及[极向旋度](examples/curl.json) | 从同一中心、逆界及尾界构造六次半径多项式。`bernstein_lower` 证明任意次数有理 Bernstein 平均的区间下界。极向实例的权为 $(56,80,96)$，`curl_interval` 对每个有理 $1\leq X\leq2$ 给出原旋度因子的下界 $56$。 |
+| [动理学联合尺度](examples/kinetic.json) | 对两项实际误差上端在同一闭区间检验幂指数。`kinetic_interval` 将右端的正余量传到整个区间。共同窗和中心化尾由原任务提供。 |
+| [有限端点延拓](examples/restart.json) | 从范数上界多项式与指定寿命核验整段时间窗。`restart_crosses` 把寿命门禁还原为越过原端点的严格不等式。实际局部存在、唯一性与可重启性依原定理取用。 |
+
+`solve` 的 `--rounds` 给出轮数，`--order` 给出单轮词长，`--basic` 只用原图册。`--prior ID` 先复验同型父证书，再在新输入上独立求解。`--proposal FILE` 接收一个 JSON 算子名称列表，使用同样的严格下降检查。两种访问过程按当前压力与延迟信用排序，记录增益、混合权、端点、每个分量的差商和信用。旧列空间的正交余项可排除旧域，完整图册成功后才登记可复用的扩张规则。
+
+`accepted` 表示列等式、符号及门禁全部通过。`excluded` 的范围见 `decision_scope`，其中 `old-column-span` 指旧列张成的空间。`undecided` 表示当前预算或图册未得证书。默认的 SHA-256 对象库位于仓库的 `out/plus/certificates/`，可用 `--store DIRECTORY` 指定目录。导出的 `Proof.lean` 内含原始类型化输入与见证，内核重新构造图册，同时核验端点、分型路径命中及数学对照。历史格式相同的证书可直接通过 `verify` 复算。
+
+理论来源的逐条索引给出 `chat.txt` 与三份汇编的登记、使用的原稿行段和正式稿标签。[来源登记](sources.json) · [原稿定位](proof-index.md#plus-内化构造的原稿定位)

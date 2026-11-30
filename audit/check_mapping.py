@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
+import tomllib
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / "GAlgebraPlus"
 PARTS = HERE / "parts"
 MANUSCRIPT = HERE.parent / "20261124_g_algebra_rh_ns_formal_system.tex"
 LEAN = HERE / "lean"
@@ -60,10 +62,10 @@ def read_lean_declarations() -> dict[str, tuple[str, str, int]]:
         for module in re.findall(r"^import (\S+)", source, re.M):
             if module != "Init" and not module.startswith("GAlgebra."):
                 raise ValueError(f"Unexpected proof import {module}")
-    lakefile = (LEAN / "lakefile.toml").read_text(encoding="utf-8")
+    lakefile = (HERE / "lakefile.toml").read_text(encoding="utf-8")
     if re.search(r"^\s*(?:\[\[?\s*require\b|require\s*=)", lakefile, re.M):
         raise ValueError("Unexpected Lake dependency")
-    manifest = LEAN / "lake-manifest.json"
+    manifest = HERE / "lake-manifest.json"
     if manifest.exists() and read_json(manifest)["packages"]:
         raise ValueError("Unexpected package in the Lake manifest")
     return declarations
@@ -113,6 +115,27 @@ def manuscript_locations(mapping: list[dict]) -> dict[str, tuple[str, int]]:
     return actual
 
 
+def verify_collections(source_map: dict, labels: set[str], directory: Path | None) -> None:
+    collections = source_map["collections"]
+    if [c["file"] for c in collections] != ["G_Framework_Plus.txt", "G_Framework_Sample.txt", "G_Framework.txt"]:
+        raise ValueError("Unexpected source collection order")
+    for item in collections:
+        lines = None
+        if directory is not None:
+            raw = (directory / item["file"]).read_bytes()
+            if hashlib.sha256(raw).hexdigest() != item["sha256"]:
+                raise ValueError(f"Source collection digest mismatch: {item['file']}")
+            lines = raw.decode("utf-8-sig").splitlines()
+        for loc in item["locations"]:
+            first, last = loc["first"], loc["last"]
+            if not (0 < first <= last and loc["labels"] and set(loc["labels"]) <= labels):
+                raise ValueError(f"Unmapped source locator: {loc}")
+            if lines is not None:
+                member = next((s for s in reversed(lines[:first]) if re.fullmatch(r"[\w.-]+\.tex", s)), None)
+                if member != loc["member"] or last > len(lines) or loc["anchor"] not in "\n".join(lines[first-1:last]):
+                    raise ValueError(f"Source section mismatch: {loc}")
+
+
 def lean_import_closure(roots: set[str]) -> set[str]:
     pending = list(roots)
     seen = set()
@@ -127,22 +150,15 @@ def lean_import_closure(roots: set[str]) -> set[str]:
 
 
 def check_build_entries() -> None:
-    lakefile = (LEAN / "lakefile.toml").read_text(encoding="utf-8")
-    package, *sections = re.split(r"(?m)^\[\[lean_lib\]\][ \t]*$", lakefile)
-    defaults = re.search(r"(?m)^defaultTargets\s*=\s*(\[[^\n]+\])$", package)
-    libraries = {}
-    for section in sections:
-        name = re.search(r'(?m)^name\s*=\s*"([^"]+)"$', section)
-        if name is None or name[1] in libraries:
-            raise ValueError("Missing or repeated Lean library name")
-        libraries[name[1]] = section
-    if defaults is None or json.loads(defaults[1]) != ["GAlgebra"]:
-        raise ValueError("The default Lake target must be the main library")
-    if set(libraries) != {"GAlgebra"}:
-        raise ValueError("Expected a single audited Lean library")
-    main_globs = re.search(r"(?m)^globs\s*=\s*(\[[^\n]+\])$", libraries["GAlgebra"])
-    if main_globs is None or json.loads(main_globs[1]) != ["GAlgebra", "Audit"]:
-        raise ValueError("Lake must build the proof library and its audit")
+    package = tomllib.loads((HERE / "lakefile.toml").read_text(encoding="utf-8"))
+    libs = package.get("lean_lib", [])
+    entries = ["GAlgebra", "GAlgebraPlus", "Audit", "PlusCLI"]
+    if (package["name"] != "GAlgebraPlus" or package["srcDir"] != "lean"
+            or package["defaultTargets"] != ["GAlgebra", "gplus"]
+            or len(libs) != 1 or libs[0]["name"] != "GAlgebra"
+            or libs[0]["roots"] != entries or libs[0]["globs"] != entries
+            or package.get("lean_exe") != [{"name": "gplus", "root": "PlusCLI"}]):
+        raise ValueError("Lake must build the unified Lean library, audit and executable")
 
 
 def check_proof_dependencies(
@@ -171,7 +187,7 @@ def check_proof_dependencies(
             raise ValueError(f"{name} depends on finite zeta verification: "
                              f"{sorted(links | finite_inputs | finite_reads)}")
 
-    main_modules = lean_import_closure({"GAlgebra"})
+    main_modules = lean_import_closure({"GAlgebraPlus"})
     if FINITE_ZETA_MODULE in main_modules:
         raise ValueError("The proof library imports finite zeta verification")
     audited_modules = main_modules | lean_import_closure({FINITE_ZETA_MODULE})
@@ -355,17 +371,29 @@ def make_index(
                                if label in item["labels"]) or "文稿推导"
         scope = "有限核验。" if label in finite_labels else ""
         lines.append(f"| {link} | {sources} | {lean_links(declarations, row['lean'])} | {scope}{row['note']} |")
+    lines.extend(["", "## Plus 内化构造的原稿定位", "",
+                  "| 汇编及原文件 | 汇编行与原稿锚点 | 实际用途与正文 |", "| --- | --- | --- |"])
+    for item in source_map["collections"]:
+        for loc in item["locations"]:
+            uses = "、".join(manuscript_link(*locations[k], k) for k in loc["labels"])
+            lines.append(f"| {item['file']}<br>{loc['member']} | {loc['first']}–{loc['last']} "
+                         f"· {loc['anchor']} | {loc['use']} · {uses} |")
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", action="store_true", help="Regenerate the appendix and audit")
+    parser.add_argument("--source-dir", type=Path, help="Also verify collection bytes, original members and section anchors")
+    parser.add_argument("--design-file", type=Path, help="Also verify the design conversation against the recorded input")
     args = parser.parse_args()
     mapping = read_json(HERE / "proof-map.json")
     source_map = read_json(HERE / "sources.json")
     locations = manuscript_locations(mapping)
     verify_public_sources(source_map, set(locations))
+    verify_collections(source_map, set(locations), args.source_dir)
+    if args.design_file and hashlib.sha256(args.design_file.read_bytes()).hexdigest() != source_map["design_input"]["sha256"]:
+        raise ValueError("Design input digest mismatch")
     declarations = read_lean_declarations()
     finite_labels = check_proof_dependencies(mapping, declarations)
     mapping.sort(key=lambda row: row["label"] in finite_labels)

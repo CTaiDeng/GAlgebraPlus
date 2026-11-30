@@ -252,4 +252,4 @@ T_{ij;k,l}+\beta(b_{kl},b_{ij})-T_{ij;l,k}.
 联合极限的各层证书及误差条件见定理~\ref{thm:kinetic-joint-budget}。
 \end{definition}
 
-\input{g_algebra_rh_ns/parts/analysis.texinc}
+\input{GAlgebraPlus/parts/analysis.texinc}

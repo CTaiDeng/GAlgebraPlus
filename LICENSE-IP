@@ -11,9 +11,9 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 - 20261124_g_algebra_rh_ns_formal_system.tex
 - 20261124_g_algebra_rh_ns_formal_system.pdf
-- g_algebra_rh_ns/parts/ 及其子目录中的 TeX 分节源文件
-- g_algebra_rh_ns/README.md、g_algebra_rh_ns/proof-index.md、
-  g_algebra_rh_ns/proof-map.json 和 g_algebra_rh_ns/sources.json 中的原创说明
+- GAlgebraPlus/parts/ 及其子目录中的 TeX 分节源文件
+- GAlgebraPlus/README.md、GAlgebraPlus/proof-index.md、
+  GAlgebraPlus/proof-map.json 和 GAlgebraPlus/sources.json 中的原创说明
 
 引用内容、第三方材料和已有独立许可声明的材料遵循各自的权利与许可声明。
 程序代码、可执行脚本及仓库维护材料的许可范围见根目录 README.md。
@@ -30,10 +30,10 @@ the relevant rights.
 
 - 20261124_g_algebra_rh_ns_formal_system.tex
 - 20261124_g_algebra_rh_ns_formal_system.pdf
-- TeX section sources in g_algebra_rh_ns/parts/ and its subdirectories
-- Original explanatory material in g_algebra_rh_ns/README.md,
-  g_algebra_rh_ns/proof-index.md, g_algebra_rh_ns/proof-map.json, and
-  g_algebra_rh_ns/sources.json
+- TeX section sources in GAlgebraPlus/parts/ and its subdirectories
+- Original explanatory material in GAlgebraPlus/README.md,
+  GAlgebraPlus/proof-index.md, GAlgebraPlus/proof-map.json, and
+  GAlgebraPlus/sources.json
 
 Quotations, third-party materials, and separately licensed materials retain
 their own rights and license terms. See the root README.md for the licenses

@@ -1,57 +1,93 @@
-GAlgebra Lean 构建与核验记录
-核验日期 2026-11-28（北京时间）
-Git 基线 v3.1.0，提交 173b973188af7306d07423385679491c3bae0fc6
-核验对象为该基线上的工作树。文末 51 项 SHA-256 登记本次构建、文稿、映射及十四项验收脚本的实际字节。
-输入集合 SHA-256 23e1fab754e2014bdaf11ce4fca6c383b7c0734bbb5a435fdd187fc70922fc84
-集合摘要按仓库相对路径升序，将全部 51 行“摘要、两个空格、路径、LF”以 UTF-8 编码后计算。
-配套正式稿 PDF 173 页，SHA-256 3d06e61d280cc012b77630212cff572b8bd4a4f81f0979069d2fba2df36b9f5e（单独列示）。
-证明边界　导子 1、零虚平移的两个算术矩序列在每个截断和每个测试上精确加倍。Lean 证明两侧极限谓词等价，并从正文以局部一致收敛及 Cauchy 公式给出的算术系数实现推出自对偶平方、预解式全部系数和任意多项式矩加倍。给定全秩矩见证和经典回读，两项矩等式参与同一次归一化及回读。定理 7.35 的独立窗口判据和带外力爆破的合法完整周期前提按正文登记。
-独立副本包含 27 项 Lean 工程输入。直接导入的官方基础模块只有 Init，Lake 外部包数为 0。映射及十四项验收在仓库根目录运行。
-构建段列出 Lake 作业状态。构建中回显的 Audit 声明在独立 Audit.lean 命令下完整收录一次。内核命令成功时可以无输出。
+GAlgebraPlus 纯 Lean 工程的独立核验
+核验日期 2026-11-30（北京时间）
+Git 基线 GAlgebraPlus，提交 5e99711a29610e07d82196fdb78261bc5a3feb5c
+核验对象为该基线上的工作树，归档 71 项输入。
+输入集合 SHA-256 da22e84ca95f7418bacf006dc5e57f108cba909d72629c0b35bdd520840df01f
+摘要按仓库相对路径升序对全部“SHA-256、两个空格、路径、LF”的 UTF-8 字节计算。
+配套正式稿 PDF 177 页，SHA-256 00fbfc593f369ba8e0226c9766ff0a425aa4132b6001dcebea0ffddb067ce82f（单独列示）。
+独立副本的 37 项 Lean 源码及构建输入、八份 JSON 实例及一份直接 Lean 表达示例与工作树逐字节相同。
+映射共 177 行，包含 479 个不同声明。每个声明的公理输出在下文归档一次。
 
 $ lean --version
-Exit code 0, 0.119 s
+Exit code 0, 0.442 s
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 $ lake --version
-Exit code 0, 0.121 s
+Exit code 0, 0.418 s
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 
 $ lake build
-Exit code 0, 21.578 s
-✔ [2/48] Built GAlgebra.Core (4.2s)
-✔ [4/48] Built GAlgebra.SpectralMoments (4.3s)
-✔ [6/48] Built GAlgebra.IntervalSequence (1.0s)
-✔ [8/48] Built GAlgebra.Repair (2.3s)
-✔ [10/48] Built GAlgebra.Chain (2.3s)
-✔ [12/48] Built GAlgebra.Operators (1.7s)
-✔ [14/48] Built GAlgebra.Coverage (2.1s)
-✔ [16/48] Built GAlgebra.Law (4.4s)
-✔ [18/48] Built GAlgebra.Proof (4.4s)
-✔ [20/48] Built GAlgebra.Paths (4.5s)
-✔ [22/48] Built GAlgebra.ArithmeticEnclosures (2.7s)
-✔ [24/48] Built GAlgebra.HomotopyAlgebra (2.6s)
-✔ [26/48] Built GAlgebra.Targets (2.6s)
-✔ [28/48] Built GAlgebra.FiniteGeometry (2.3s)
-✔ [30/48] Built GAlgebra.KineticLimit (2.7s)
-✔ [32/48] Built GAlgebra.AnalyticCertificates (2.1s)
-✔ [34/48] Built GAlgebra.GrandRiemann (2.3s)
-✔ [36/48] Built GAlgebra.TrivialFiber (3.7s)
-✔ [38/48] Built GAlgebra.ZetaWindow (8.6s)
-✔ [40/48] Built GAlgebra.PrimePoisson (7.6s)
-✔ [42/48] Built GAlgebra.FlowGluing (7.6s)
-✔ [44/48] Built GAlgebra (982ms)
-ℹ [46/48] Built Audit (1.9s)
-Build completed successfully (48 jobs).
+Exit code 0, 39.691 s
+✔ [2/91] Built PlusCLI.Digest (1.9s)
+✔ [4/91] Built PlusCLI.Digest:c.o (858ms)
+✔ [5/91] Built GAlgebra.Core (6.4s)
+✔ [7/91] Built GAlgebra.SpectralMoments (6.4s)
+✔ [9/91] Built GAlgebra.SpectralMoments:c.o (429ms)
+✔ [10/91] Built GAlgebra.Repair (2.8s)
+✔ [12/91] Built GAlgebra.Law (2.8s)
+✔ [14/91] Built GAlgebra.Proof (2.8s)
+✔ [16/91] Built GAlgebra.Operators (1.4s)
+✔ [18/91] Built GAlgebra.Chain (4.2s)
+✔ [20/91] Built GAlgebra.IntervalSequence (4.2s)
+✔ [22/91] Built GAlgebra.Core:c.o (4.2s)
+✔ [23/91] Built GAlgebra.Repair:c.o (1.4s)
+✔ [24/91] Built GAlgebra.Paths (4.3s)
+✔ [26/91] Built GAlgebra.Paths:c.o (1.8s)
+✔ [27/91] Built GAlgebra.HomotopyAlgebra (2.7s)
+✔ [29/91] Built GAlgebra.Targets (2.7s)
+✔ [31/91] Built GAlgebra.KineticLimit (2.8s)
+✔ [33/91] Built GAlgebra.Operators:c.o (2.7s)
+✔ [34/91] Built GAlgebra.Targets:c.o (179ms)
+✔ [35/91] Built GAlgebra.KineticLimit:c.o (199ms)
+✔ [36/91] Built GAlgebra.Coverage (3.0s)
+✔ [38/91] Built GAlgebra.ArithmeticEnclosures (3.1s)
+✔ [40/91] Built GAlgebra.Chain:c.o (3.0s)
+✔ [41/91] Built GAlgebra.IntervalSequence:c.o (3.0s)
+✔ [42/91] Built GAlgebra.FiniteGeometry (1.8s)
+✔ [44/91] Built GAlgebra.Coverage:c.o (1.7s)
+✔ [45/91] Built GAlgebra.ZetaWindow (6.0s)
+✔ [47/91] Built GAlgebra.ArithmeticEnclosures:c.o (6.9s)
+✔ [48/91] Built GAlgebra.GrandRiemann (6.8s)
+✔ [50/91] Built GAlgebra.PrimePoisson (6.8s)
+✔ [52/91] Built GAlgebra.AnalyticCertificates (6.8s)
+✔ [54/91] Built GAlgebra.FiniteGeometry:c.o (6.8s)
+✔ [55/91] Built GAlgebra.FlowGluing (6.9s)
+✔ [57/91] Built GAlgebra.FlowGluing:c.o (222ms)
+✔ [58/91] Built GAlgebra.GrandRiemann:c.o (2.6s)
+✔ [59/91] Built GAlgebra.PrimePoisson:c.o (2.6s)
+✔ [60/91] Built GAlgebra.TrivialFiber (2.7s)
+✔ [62/91] Built GAlgebra.Plus (1.5s)
+✔ [64/91] Built GAlgebra.TrivialFiber:c.o (1.4s)
+✔ [65/91] Built GAlgebra.PlusInputs (2.4s)
+✔ [67/91] Built GAlgebra.Plus:c.o (2.4s)
+✔ [68/91] Built GAlgebra.PlusSearch (1.9s)
+✔ [70/91] Built GAlgebra.PlusInputs:c.o (3.5s)
+✔ [71/91] Built PlusCLI.Codec (1.7s)
+✔ [73/91] Built GAlgebra.PlusTheory (2.1s)
+✔ [75/91] Built GAlgebra.PlusSearch:c.o (2.8s)
+✔ [76/91] Built GAlgebra (1.5s)
+✔ [78/91] Built PlusCLI.Store (1.5s)
+✔ [80/91] Built GAlgebra.PlusTheory:c.o (1.4s)
+✔ [81/91] Built PlusCLI.Codec:c.o (2.3s)
+✔ [82/91] Built PlusCLI (1.5s)
+✔ [84/91] Built PlusCLI.Store:c.o (1.5s)
+✔ [85/91] Built PlusCLI:c.o (676ms)
+✔ [86/91] Built GAlgebraPlus (2.4s)
+ℹ [88/91] Built Audit (2.4s)
+✔ [91/91] Built gplus:exe (2.3s)
+Build completed successfully (91 jobs).
 
 $ lake env leanchecker GAlgebra
-Exit code 0, 14.192 s
+Exit code 0, 15.547 s
+
+$ lake env leanchecker GAlgebraPlus
+Exit code 0, 5.903 s
 
 $ lake env leanchecker Audit
-Exit code 0, 4.281 s
+Exit code 0, 5.942 s
 
-$ lake env lean Audit.lean
-Exit code 0, 2.017 s
+$ lake env lean lean/Audit.lean
+Exit code 0, 4.667 s
 GAlgebra.AdjointPair.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
   [GAlgebra.Abelian U] [GAlgebra.Abelian V] (P : GAlgebra.Pairing K U) (Q : GAlgebra.Pairing K V) : Type (max u_2 u_3)
 GAlgebra.AdjointPair.gram_energy.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
@@ -203,6 +239,92 @@ GAlgebra.OrthogonalSplitting.quotient_orthogonal.{u_1, u_2} {K : Type u_1} {V : 
   [GAlgebra.Abelian V] {P : GAlgebra.Pairing K V} {S : GAlgebra.Subgroup V} (C : GAlgebra.OrthogonalSplitting P S) :
   GAlgebra.Iso (Quotient S.congruence) { v // P.Perp S v }
 GAlgebra.Pairing.{u_1, u_2} (K : Type u_1) (V : Type u_2) [GAlgebra.Abelian K] [GAlgebra.Abelian V] : Type (max u_1 u_2)
+GAlgebra.Plus.EndpointSpec (m : GAlgebra.PlusChart) (w : GAlgebra.Plus.Vec) : Prop
+GAlgebra.Plus.Readback (t : GAlgebra.Plus.Task) (M P : Prop) : Prop
+GAlgebra.Plus.Task : Type
+GAlgebra.Plus.Task.chart : GAlgebra.Plus.Task → Except String GAlgebra.Plus.Chart
+GAlgebra.Plus.accepts_iff (m : GAlgebra.PlusChart) (w : GAlgebra.Plus.Vec) :
+  m.accepts w = true ↔ GAlgebra.Plus.EndpointSpec m w
+GAlgebra.Plus.atomic_readback (rank : Nat) (fiber : String) (atoms : List (Rat × Rat))
+  (hit :
+    GAlgebra.Plus.taskAccepts (GAlgebra.Plus.Task.spectral rank fiber none (GAlgebra.Plus.MomentInput.atoms atoms)) [] =
+      true)
+  (read : Rat → Rat) :
+  0 ≤
+      (List.map
+          (fun x =>
+            match x with
+            | (z, w) => z * w * read z ^ 2)
+          (GAlgebra.Plus.mergeAtoms atoms)).sum ∧
+    0 ≤
+      (List.map
+          (fun x =>
+            match x with
+            | (z, w) => (4 / 9 - z) * w * read z ^ 2)
+          (GAlgebra.Plus.mergeAtoms atoms)).sum
+GAlgebra.Plus.bernstein_lower (x lower : Rat) (unit : 0 ≤ x ∧ x ≤ 1) (n : Nat) (f : Nat → Rat)
+  (weights : ∀ (i : Nat), i ≤ n → lower ≤ f i) : lower ≤ GAlgebra.bernsteinAverage x n f
+GAlgebra.Plus.checkedHit (t : GAlgebra.Plus.Task) (c : GAlgebra.Plus.Chart) (r : GAlgebra.Plus.Result) : Bool
+GAlgebra.Plus.checked_readback {t : GAlgebra.Plus.Task} {c : GAlgebra.Plus.Chart} {r : GAlgebra.Plus.Result}
+  {M P : Prop} (fixed : t.chart = Except.ok c) (hit : GAlgebra.Plus.checkedHit t c r = true)
+  (read : GAlgebra.Plus.Readback t M P) : P
+GAlgebra.Plus.curl_bernstein_identity (u : Rat) :
+  8 * (1 + u) * (8 - (1 + u)) = 56 * (1 - u) ^ 2 + 2 * 80 * u * (1 - u) + 96 * u ^ 2
+GAlgebra.Plus.curl_certified :
+  GAlgebra.Plus.taskAccepts (GAlgebra.Plus.Task.poloidal 1 2) [56, 80, 96] = true ∧
+    GAlgebra.Plus.taskAccepts (GAlgebra.Plus.Task.poloidal 1 2) [55, 80, 96] = false
+GAlgebra.Plus.curl_interval (x : Rat) (h : 1 ≤ x ∧ x ≤ 2) :
+  56 ≤ 5 * (-88 + 64 * x - 8 * x ^ 2) - 8 * (5 - 2 * x) * (2 * x - 11)
+GAlgebra.Plus.curl_old_span (a b : Rat) : ¬(a = 56 ∧ -2 * a = 48 ∧ a + b = -8)
+GAlgebra.Plus.kinetic_interval (gamma q β right : Rat) (loss : 0 ≤ q) (within : β ≤ right)
+  (margin : 0 < gamma - (1 + q) * right) : 0 < gamma - (1 + q) * β
+GAlgebra.Plus.momentChart (rank : Nat) (fiber : String) (degree : Option Nat) (data : GAlgebra.Plus.MomentInput) :
+  Except String GAlgebra.Plus.Chart
+GAlgebra.Plus.orthogonal_energy (pairs : List (Rat × Rat)) (gain : Rat)
+  (orthogonal :
+    (List.map
+          (fun x =>
+            match x with
+            | (r, d) => r * d)
+          pairs).sum =
+      0) :
+  (List.map
+          (fun x =>
+            match x with
+            | (r, d) => (r + d) ^ 2)
+          pairs).sum -
+      (List.map
+          (fun x =>
+            match x with
+            | (r, d) => (r + (1 - gain) * d) ^ 2)
+          pairs).sum =
+    gain * (2 - gain) * (List.map (fun p => p.snd ^ 2) pairs).sum
+GAlgebra.Plus.packetChart (s bound : Rat) (bits : Nat) (scales : List Nat) : Except String GAlgebra.Plus.Chart
+GAlgebra.Plus.periodChart (p : GAlgebra.Plus.PeriodInput) : Except String GAlgebra.Plus.Chart
+GAlgebra.Plus.prime_support_iff (xs : List Nat) :
+  0 < (List.filter GAlgebra.trialPrime xs).length ↔ ∃ p, p ∈ xs ∧ GAlgebra.TrialPrime p
+GAlgebra.Plus.restart_crosses (start finish lifetime : Rat) :
+  GAlgebra.Plus.ScalarSign (start + lifetime - finish) true ↔ finish < start + lifetime
+GAlgebra.Plus.reverseReplay (c : GAlgebra.Plus.Chart) (r : GAlgebra.Plus.Result) : Bool
+GAlgebra.Plus.search (c : GAlgebra.Plus.Chart) (opt : GAlgebra.Plus.SearchOptions := { })
+  (prior : Option GAlgebra.Plus.Result := none) : Except String GAlgebra.Plus.Result
+GAlgebra.Plus.signed_enclosure (bounds : List (Rat × Rat × Rat))
+  (valid : ∀ (a : Rat × Rat × Rat), a ∈ bounds → a.fst ≤ a.snd.fst ∧ a.snd.fst ≤ a.snd.snd) :
+  (List.map Prod.fst bounds).sum ≤ (List.map (fun a => a.snd.fst) bounds).sum ∧
+    (List.map (fun a => a.snd.fst) bounds).sum ≤ (List.map (fun a => a.snd.snd) bounds).sum
+GAlgebra.Plus.taskAccepts (t : GAlgebra.Plus.Task) (w : GAlgebra.Plus.Vec) : Bool
+GAlgebra.Plus.taskHit (t : GAlgebra.Plus.Task) (w : GAlgebra.Plus.Vec) : Bool
+GAlgebra.Plus.task_accepts_iff (t : GAlgebra.Plus.Task) (w : GAlgebra.Plus.Vec) :
+  GAlgebra.Plus.taskAccepts t w = true ↔ ∃ c, t.chart = Except.ok c ∧ GAlgebra.Plus.EndpointSpec c.endpoint w
+GAlgebra.Plus.xi_zero_cutoff :
+  (∀ (w : GAlgebra.Plus.Vec),
+      GAlgebra.Plus.taskAccepts
+          (GAlgebra.Plus.Task.spectral 1 "trivial-Q" (some 0) (GAlgebra.Plus.MomentInput.xiStage 0)) w =
+        false) ∧
+    4 / 9 * (2 / 15) - 19 / 135 = -11 / 135
+GAlgebra.PlusChart : Type
+GAlgebra.PlusChart.accepts (m : GAlgebra.PlusChart) (w : List Rat) : Bool
+GAlgebra.PlusFamily : Type
 GAlgebra.PrimeOffsetsAdmissible (offsets : List Int) : Prop
 GAlgebra.QuadraticTailLaw.{u_1} (Z : Type u_1) [Add Z] : Type u_1
 GAlgebra.QuadraticTailLaw.Legal.{u_1} {Z : Type u_1} [Add Z] (law : GAlgebra.QuadraticTailLaw Z) (z : Z) : Prop
@@ -1154,6 +1276,37 @@ GAlgebra.periodic_weighted_phase_gate (amplitude delta timeBudget spaceBudget ti
   (jointBudget : timeBudget + spaceBudget ≤ delta) (timeBound : timeTail ≤ timeBudget)
   (spaceBound : spaceTail ≤ spaceBudget) :
   timeTail + spaceTail ≤ delta ∧ 0 < 4 * delta * (2 * amplitude) ∧ 4 * delta * (2 * amplitude) ≤ 1 / 2
+GAlgebra.plusCredit (old before after discount reward damage : Rat) : Rat
+GAlgebra.plusDot (row weights : List Rat) : Rat
+GAlgebra.plusHit (charts : GAlgebra.PlusFamily → GAlgebra.PlusChart) (proposals : GAlgebra.PlusFamily → Bool → List Rat)
+  (tag : GAlgebra.PlusFamily) (budget : Nat) : Option (Nat × List Bool)
+GAlgebra.plusModel (m : GAlgebra.PlusChart) (proposal : Bool → List Rat) : GAlgebra.LHTSFinite 2 Bool
+GAlgebra.plusSign (x : Rat) (strict : Bool) : Bool
+GAlgebra.plus_all_degrees {Fiber Polynomial : Type} (degree : Polynomial → Nat) (reads : Fiber → Polynomial → Prop)
+  (covered : ∀ (f : Fiber) (d : Nat) (p : Polynomial), degree p ≤ d → reads f p) (f : Fiber) (p : Polynomial) :
+  reads f p
+GAlgebra.plus_conservative {Task Proof : Type} (checks old new : Task → Proof → Prop)
+  (lift : ∀ (t : Task) (p : Proof), old t p → new t p) (t : Task) :
+  (∃ p, old t p ∧ checks t p) → ∃ p, new t p ∧ checks t p
+GAlgebra.plus_contraction_bound (energy : Nat → Rat) (q : Rat) (hq : 0 ≤ q)
+  (step : ∀ (n : Nat), energy (n + 1) ≤ q * energy n) (n : Nat) : energy n ≤ q ^ n * energy 0
+GAlgebra.plus_credit_descent (old before after discount reward damage : Rat) (h : after ≤ before) :
+  GAlgebra.plusCredit old before after discount reward damage = discount * old + reward * (before - after)
+GAlgebra.plus_endpoint_rows (m : GAlgebra.PlusChart) (w : List Rat) (hit : m.accepts w = true) :
+  List.map (fun r => GAlgebra.plusDot r w) m.rows = m.rhs
+GAlgebra.plus_gram_nonnegative (atoms : List (Rat × Rat)) (weights : ∀ (p : Rat × Rat), p ∈ atoms → 0 ≤ p.fst) :
+  0 ≤ (List.map (fun p => p.fst * p.snd ^ 2) atoms).sum
+GAlgebra.plus_pair_majorant (a b : Rat) : 2 * a * b ≤ a * a + b * b
+GAlgebra.plus_separator {Witness State : Type} (read : Witness → State) (old : Witness → Prop) (test : State → Rat)
+  (target : State) (vanish : ∀ (w : Witness), old w → test (read w) = 0) (detected : test target ≠ 0) :
+  ¬∃ w, old w ∧ read w = target
+GAlgebra.plus_two_family_hits :
+  GAlgebra.plusHit GAlgebra.exampleChart✝ GAlgebra.exampleWeights✝ GAlgebra.PlusFamily.number 1 = some (1, [true]) ∧
+    GAlgebra.plusHit GAlgebra.exampleChart✝ GAlgebra.exampleWeights✝ GAlgebra.PlusFamily.dynamics 1 = some (1, [true]) ∧
+      GAlgebra.plusHit GAlgebra.exampleChart✝ GAlgebra.exampleWeights✝ GAlgebra.PlusFamily.dynamics 0 = none
+GAlgebra.plus_xi_stage_zero :
+  GAlgebra.XiArithmetic.classicalMoment 0 [(0, 1)] = 2 / 15 ∧
+    GAlgebra.XiArithmetic.classicalMoment 0 [(1, 1)] = 19 / 135
 GAlgebra.poloidal_harmonic_product_coefficients (degree : Rat) :
   2 * (degree * (degree + 1)) - 2 * degree * (2 * degree + 1) = -2 * degree ^ 2 ∧
     2 * degree ^ 2 - degree * (degree + 1) = degree * (degree - 1)
@@ -1601,6 +1754,36 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.OrthogonalSplitting' does not depend on any axioms
 'GAlgebra.OrthogonalSplitting.quotient_orthogonal' depends on axioms: [propext, Quot.sound]
 'GAlgebra.Pairing' does not depend on any axioms
+'GAlgebra.Plus.EndpointSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.Readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.Task' does not depend on any axioms
+'GAlgebra.Plus.Task.chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.atomic_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.bernstein_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.checkedHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.checked_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.curl_bernstein_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.curl_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.curl_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.curl_old_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.kinetic_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.momentChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.orthogonal_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.packetChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.periodChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.prime_support_iff' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Plus.restart_crosses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.reverseReplay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.signed_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.taskAccepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.taskHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.task_accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Plus.xi_zero_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.PlusChart' does not depend on any axioms
+'GAlgebra.PlusChart.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.PlusFamily' does not depend on any axioms
 'GAlgebra.PrimeOffsetsAdmissible' does not depend on any axioms
 'GAlgebra.QuadraticTailLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.QuadraticTailLaw.Legal' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1884,6 +2067,21 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.periodic_unit_shape_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.periodic_weighted_block_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.periodic_weighted_phase_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plusCredit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plusDot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plusHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plusModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plusSign' depends on axioms: [propext, Quot.sound]
+'GAlgebra.plus_all_degrees' does not depend on any axioms
+'GAlgebra.plus_conservative' does not depend on any axioms
+'GAlgebra.plus_contraction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plus_credit_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plus_endpoint_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plus_gram_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plus_pair_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plus_separator' depends on axioms: [propext, Quot.sound]
+'GAlgebra.plus_two_family_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.plus_xi_stage_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.poloidal_harmonic_product_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.positive_two_direction_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.pressure_inner_weight_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1996,17 +2194,7 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.xi_vertical_resolvent_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.zero_line_readback_along_shift' does not depend on any axioms
 
-$ python -B g_algebra_rh_ns/check_mapping.py
-Exit code 0, 0.260 s
-6 public references, 170 TeX mappings, 410 Lean theorems, 0 main-route dependencies on finite zeta verification
-
-十四项登记与秩一回读的证明项依赖（本次实测）
-$ python -B audit/check_obligations.py --receipt out/trivial_fiber_20261128/verification/obligations.json
-Exit code 0, 0.190 s
-14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 51 input hashes and 434 declarations.
-
-在独立构建目录上一级将以下 Lean 源码保存为 RankOneDependencies.lean。
-
+RankOneDependencies 的独立复核输入
 import Lean
 import GAlgebra.TrivialFiber
 
@@ -2031,8 +2219,8 @@ run_cmd do
   let project := names.toList.filter (fun n => n.toString.startsWith "GAlgebra.")
   for n in project do logInfo m!"{n}"
 
-$ lake env lean ../RankOneDependencies.lean
-Exit code 0, 61.971 s
+$ lake env lean RankOneDependencies.lean
+Exit code 0, 3.767 s
 GAlgebra.TaylorSeries.moment.match_1
 GAlgebra.ZeroLineSpec.half
 GAlgebra.TaylorSeries.quotient._f
@@ -2081,9 +2269,7 @@ GAlgebra.grh_trivial_xi_square
 GAlgebra.XiTaylorGerm
 GAlgebra.TaylorSeries.product.match_1
 
-秩一算术坐标的有理数值复核
-N=1 时 u=(sqrt(9-4z)-3)/2，D(z)=(2-z)exp(-3u/5)/(4(1+u/2))。直接展开其负对数导数给出前四个系数。N=2 独立核对常数项和首个矩。以下文件保存为 RankOneSample.lean。
-
+RankOneSample 的独立复核输入
 import GAlgebra.TrivialFiber
 
 open GAlgebra
@@ -2101,12 +2287,10 @@ example : XiArithmetic.trivialMoment 0 (xiSquareTest 1 p) = -14/243 := by decide
 example : classical 1 0 = 25/36 := by decide +kernel
 example : TaylorSeries.resolvent (classical 1) 0 = 79021385345317/744635325258900 := by decide +kernel
 
-$ lake env lean ../RankOneSample.lean
-Exit code 0, 1.559 s
+$ lake env lean RankOneSample.lean
+Exit code 0, 2.848 s
 
-附录独立有限抽样（本次独立副本实测）
-将以下 Lean 源码保存为独立构建目录上一级的 FiniteWindowSample.lean。
-
+FiniteWindowSample 的独立复核输入
 import GAlgebra.ZetaWindow
 
 open GAlgebra.RationalComplex
@@ -2116,62 +2300,188 @@ open GAlgebra.RationalComplex
   let b ← criticalLineBatches.head?
   zetaCriticalSignTests b.lower b.upper (b.brackets.take 1) b.cutoff b.bits : Option (List Bool))
 
-$ lake env lean ../FiniteWindowSample.lean
-Exit code 0, 20.285 s
+$ lake env lean FiniteWindowSample.lean
+Exit code 0, 20.234 s
 some (74, 84)
 some [true]
 
-Lean 输入 SHA-256
-fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  g_algebra_rh_ns/lean/.gitignore
-085535f7a0a9aaec83ac01b28656474662e7ea4d51a430a20c90b66d69d14d21  g_algebra_rh_ns/lean/Audit.lean
-a8769af5fb7beb4d2958bbd69ee57d212a74152a6ca1a83f96a275894082cab2  g_algebra_rh_ns/lean/GAlgebra.lean
-31a43fba15ad7986fb8b1c36a1fcd4ed87c78d17c386252fc18aece8acf913b6  g_algebra_rh_ns/lean/GAlgebra/AnalyticCertificates.lean
-bcccc18df5f1320d73e009b4ca64f24d176823450ce69d404140c45c95c89eb0  g_algebra_rh_ns/lean/GAlgebra/ArithmeticEnclosures.lean
-321d30cb501cba9866a6440ac5b05bf6428ec77d3a79483b5dc9de5ad28b707f  g_algebra_rh_ns/lean/GAlgebra/Chain.lean
-4e306b42dd675655b6aa5259c716fe16c4566f55c59eac4b57e93fc2091d9695  g_algebra_rh_ns/lean/GAlgebra/Core.lean
-351a659aba0b1acbd673d5e4241a9de552af2cacfb9369d4b5806f1cfdc166e4  g_algebra_rh_ns/lean/GAlgebra/Coverage.lean
-a8f769999a6a7de813a4c9e759ee73912fe13aaeab7c460633b5f246a32976ee  g_algebra_rh_ns/lean/GAlgebra/FiniteGeometry.lean
-dfebb4812d60545575e8690dff95be94931c572dca5e78cf0ab09abbfe3b8b70  g_algebra_rh_ns/lean/GAlgebra/FlowGluing.lean
-16adeddc1644407b7170bfa82bb009f484a6c8aa60d2fce5e15c5cc8e8f52854  g_algebra_rh_ns/lean/GAlgebra/GrandRiemann.lean
-db4f901bef9cae82e5c95c817ae0fed610c3de1e0db2f3f0b7459ca486150ff1  g_algebra_rh_ns/lean/GAlgebra/HomotopyAlgebra.lean
-872ccf75dc4189f859b19193c268f7ba3d6a39a57114f530c2a869d594af4fb5  g_algebra_rh_ns/lean/GAlgebra/IntervalSequence.lean
-7d9e7f5f97a418e338c90844601a7d899deb36203b5d871cab588bfb40ce8769  g_algebra_rh_ns/lean/GAlgebra/KineticLimit.lean
-d0843001696e38c2768a20e57285d08b66bf1c40957a278fe84105839be22b18  g_algebra_rh_ns/lean/GAlgebra/Law.lean
-df30971d063dd9271d05494907fd8aeb3be091d4237ab646244c1cca97467ae7  g_algebra_rh_ns/lean/GAlgebra/Operators.lean
-0e61e9f6bb19336fc01d9530e4e7a55135b3b6eba4e6a6a55576cdb7e86f6cd8  g_algebra_rh_ns/lean/GAlgebra/Paths.lean
-5f51a6693a69658a10d062020d1c61a9f45a4b07033a02bd757d9ddd421cd681  g_algebra_rh_ns/lean/GAlgebra/PrimePoisson.lean
-d997b7b65afadde1d9b39e6bc2b2cd7afe1cad3837854444dbd3622c6ae913db  g_algebra_rh_ns/lean/GAlgebra/Proof.lean
-dd368d7c6d8d4b729ffd73d814e92455af70c037cbbda85ba76039976e4fa6ec  g_algebra_rh_ns/lean/GAlgebra/Repair.lean
-de44b96f515cd93f38cb62e5e4bf67787b45209bf4ef4277b72922b558266004  g_algebra_rh_ns/lean/GAlgebra/SpectralMoments.lean
-dbd05065e19584600a0bd205f17effd8588a1c70fbad88d7ef75efe8fd8f76bd  g_algebra_rh_ns/lean/GAlgebra/Targets.lean
-3fb7f068fdc9e22954e673c865438961def2c19f0f6740f2090547d27d35d6f5  g_algebra_rh_ns/lean/GAlgebra/TrivialFiber.lean
-ae68cb9b76594dcdf0e4053164a9ca5312d993956edf1459c752e82acb403609  g_algebra_rh_ns/lean/GAlgebra/ZetaWindow.lean
-2099361aa7ee0b8bccbab4f72dcd702e8e16d9c7420b9947e1f00b5c98b57016  g_algebra_rh_ns/lean/lake-manifest.json
-db7a9857d6d9fb4102064f1340ea44ff78dd261728ac2cdda4e253b80c2dfb82  g_algebra_rh_ns/lean/lakefile.toml
-582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  g_algebra_rh_ns/lean/lean-toolchain
+$ lake env lean examples/Correspondence.lean
+Exit code 0, 1.225 s
 
-映射输入 SHA-256
-3a1b416b3080b30182ec3d462fa1ee79e1e7f2c5f0a28b158b317bbe062dbb0d  20261124_g_algebra_rh_ns_formal_system.tex
-8f83de93d11038352daa76fda97da0f9d8f223a4286053fe5ddec653d7bbd4d4  audit/check_obligations.py
-3b5e8520a8a2918d822de15403a54856f9a804e71de4e0b085d94ec96cf0ed30  g_algebra_rh_ns/check_mapping.py
-b27c6c9c7ecbb07e9ce26f300b67c73a9e0b88c96360057af08e7ef508aecc13  g_algebra_rh_ns/parts/analysis.texinc
-48732742b50896aa2e2da3f298242297195f6cdb0b67d81573ba3697200ccdff  g_algebra_rh_ns/parts/arithmetic_enclosures.texinc
-6f4e17c093055fac7089385189fe07770fb8b2b7ea592686b8082cf247e7d26e  g_algebra_rh_ns/parts/chains.texinc
-04fa99a5ed0d67aeaf832eb9fef39bd2dfb1b2f3f81424283431ca24bd10741a  g_algebra_rh_ns/parts/coverage.texinc
-24e60f53b6801c92bc74604f2f218f71486e95511cd2f07af26f9a3960a241d5  g_algebra_rh_ns/parts/flow_core.texinc
-2554ca454c11e61bb196174faa1d0110b87f16ec2427d8b391e0407db5402b0e  g_algebra_rh_ns/parts/flow_periodic.texinc
-09849c904f21968a95de3632f04125958e017d9e8b7a5a426ae9937bb2e6b1af  g_algebra_rh_ns/parts/g_pde_chain.texinc
-0d5434ecfe232c8ec5c4ae665eb06001d627bd189194712dd5bd53daa7b7dd2f  g_algebra_rh_ns/parts/grand_riemann.texinc
-786d213fdb36640fa25352d503e80f814c0915a78cbe253154fa3425f8334d54  g_algebra_rh_ns/parts/internal_basis.texinc
-baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  g_algebra_rh_ns/parts/kinetic_limit.texinc
-1a03af7c7ffe0b62696924c8ae8f35e1817f4cbe5423d649a2dd6a499999d4b0  g_algebra_rh_ns/parts/law.texinc
-3d2d547308a301cf1dba4292d193d4ca1acaa63a7b6c895704a8bc86663e31da  g_algebra_rh_ns/parts/mapping.texinc
-99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  g_algebra_rh_ns/parts/prime_poisson.texinc
-02e4aad38936650efeab89aa22c0ed20bf268fd9be7325504af97c49dd085eb1  g_algebra_rh_ns/parts/proof_guide.texinc
-6f5e8c8434ea64132cd64aa41dec42083b45f99122a6630b29cc5a507c76f265  g_algebra_rh_ns/parts/repair.texinc
-29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  g_algebra_rh_ns/parts/spectral_moments.texinc
-ece0f0c33509a1e8cf2ec7e29290ceac7b98d53a0650b61806696623661aba5e  g_algebra_rh_ns/parts/targets.texinc
-999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  g_algebra_rh_ns/parts/zeta_window.texinc
-14aa9ff071e698663182e6dc8239239e49e5193ed576de9f04b56eb9b8aa339a  g_algebra_rh_ns/proof-index.md
-673def0047e13c015b4cd351a393a0a913fa88c66f09efdc96d315b3e6d03efd  g_algebra_rh_ns/proof-map.json
-961b1224a2e157e2e59ea685faae826e19f28f6f5569ec173c59e320089423a9  g_algebra_rh_ns/sources.json
+$ lake env lean --run lean/CheckPlus.lean examples ../kernel-certificates-final
+Exit code 0, 10.681 s
+curl: accepted 1ddb004870704672fe43f52b7af737bdc96231916ba5d875f8ab099462f227d5
+kinetic: accepted 3aab55382af49792089e1eb3a2a0dcc5fcfb61dc2f6362ad1c0470277df27008
+moments: accepted 59fe593fe14a155fa812250d6d4c2c9598ed0fd56e8daca45e2a54e413ff3db7
+packets: accepted b69ea7b044e528f78d7bc72d82ee768113d700137f8144ac3524a02484320c06
+period: accepted 7d5e093a3c7d18db2b937cac5bfefe8362e1b15370ee474f46628907769ce582
+prime: accepted 396e6f64d946d45442d402eb4a51316ddceb2cad981d6201df11d90d710009ad
+restart: accepted 42f624c505f3c9755c7a6c6f45e615d2d0830dae43a9719c65159eb333ef15fa
+xi: excluded 8c484016bda4c9413bb015d8914467d1941dd6cceaefdb14edb3006509d2fa99
+PASS: eight fixed transcripts, typed endpoints, independent reverse replay, old-span exclusion, unseen transfer, tamper rejection and nine Lean proof exports.
+
+$ lake env leanchecker PlusCLI.Codec
+Exit code 0, 4.165 s
+
+$ lake env leanchecker PlusCLI.Digest
+Exit code 0, 3.982 s
+
+$ lake env leanchecker PlusCLI.Store
+Exit code 0, 4.091 s
+
+九份从原始输入构造端点的独立 Lean 导出
+$ lake env lean ../kernel-certificates-final/all-degrees/Proof.lean
+Exit code 0, 1.324 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
+$ lake env lean ../kernel-certificates-final/curl/Proof.lean
+Exit code 0, 1.167 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
+$ lake env lean ../kernel-certificates-final/kinetic/Proof.lean
+Exit code 0, 1.147 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
+$ lake env lean ../kernel-certificates-final/moments/Proof.lean
+Exit code 0, 2.162 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
+$ lake env lean ../kernel-certificates-final/packets/Proof.lean
+Exit code 0, 1.909 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
+$ lake env lean ../kernel-certificates-final/period/Proof.lean
+Exit code 0, 1.893 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
+$ lake env lean ../kernel-certificates-final/prime/Proof.lean
+Exit code 0, 1.587 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
+$ lake env lean ../kernel-certificates-final/restart/Proof.lean
+Exit code 0, 1.377 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
+$ lake env lean ../kernel-certificates-final/unseen/Proof.lean
+Exit code 0, 1.368 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
+
+负对照：将同一旋度证书的首项权 56 改为 55
+out/lean-unified\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
+  @decide (taskAccepts actualTask witness = true) (instDecidableEqBool (taskAccepts actualTask witness) true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match
+    (((fun x1 x2 => x1 * x2)
+            ((fun col => col.vector[0]!)
+              ((fun i =>
+                  { name := toString "curl" ++ toString "-" ++ toString i, vector := bernsteinColumn 2 i,
+                    basic := i == 0 || i == 2, strict := true })
+                0))
+            55).add
+        (List.foldr (fun x1 x2 => x1 + x2) 0
+          (List.zipWith (fun x1 x2 => x1 * x2)
+            (List.map (fun col => col.vector[0]!)
+              (List.map
+                (fun i =>
+                  { name := toString "curl" ++ toString "-" ++ toString i, vector := bernsteinColumn 2 i,
+                    basic := i == 0 || i == 2, strict := true })
+                [1, 2]))
+            [80, 96]))).num,
+    (((fun j => [0, 64, -8][j]! * ↑(binom j 0) * 1 ^ (j - 0) * (2 - 1) ^ 0) 0).add
+        (List.foldr (fun x1 x2 => x1 + x2) 0
+          (List.map (fun j => [0, 64, -8][j]! * ↑(binom j 0) * 1 ^ (j - 0) * (2 - 1) ^ 0)
+            (List.range' (0 + 1) 2)))).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | { decide := true, reflects_decide := h } => isTrue ⋯
+    | { decide := false, reflects_decide := h } => isFalse ⋯
+out/lean-unified\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
+  @decide (taskHit actualTask witness = true) (instDecidableEqBool (taskHit actualTask witness) true)
+to `true` or `false`.
+
+Reduction got stuck at
+  match
+    plusHit
+      (fun x =>
+        { target := intervalCoefficients [0, 64, -8] 1 2, columns := GAlgebra.Plus.bernColumns✝ "curl" 2 true,
+            guards := [],
+            claim :=
+              "The Gaussian fourth-degree poloidal profile has a strictly positive reduced curl factor on this radial interval.",
+            premises := [], source := "prop:flow-cubic-poloidal-gate" }.endpoint)
+      (fun x edge => if edge = true then witness else List.replicate (List.length witness) 0) actualTask.family 1 with
+  | some val => true
+  | none => false
+
+$ python -B audit/check_mapping.py --source-dir <三份汇编目录> --design-file <chat.txt>
+6 public references, 177 TeX mappings, 436 Lean theorems, 0 main-route dependencies on finite zeta verification
+chat.txt SHA-256 cbb83258dae432253395dadec2d8b6a260e946da411da1386727d9b6c58782b1
+G_Framework_Plus.txt SHA-256 c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b
+G_Framework_Sample.txt SHA-256 6bf23b93c55671924136ed82abf0215820421c080ba44ee661f89e8f61c757aa
+G_Framework.txt SHA-256 05c4c6ae3b8a15b2593461f4ab9991a6ea2067565b99f303d5dc8a5c8c334c3f
+
+本次独立复核输入的 SHA-256
+3eea4f028092c489959801a11a59b428be468f34357c3ab3c09c9593ef3871e3  20261124_g_algebra_rh_ns_formal_system.tex
+fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  GAlgebraPlus/.gitignore
+f4275b789a39e728639ac20560043a411b91fd738afadbd1c4d300c78c5c905d  GAlgebraPlus/examples/Correspondence.lean
+3eda3a11e710d1c58339234786920e6c6ee4e8d6158e7dbdc743bc7f3b486039  GAlgebraPlus/examples/curl.json
+1a2562cd40aea54163d98b966058d340e36ede67749832e373784c33d82dd8c1  GAlgebraPlus/examples/kinetic.json
+932e505ce939f97b0e9b5467c3c09bcac026ece0a842701055ebba5794aba45f  GAlgebraPlus/examples/moments.json
+7f2c82789e39b3acad2736e15bbb1c55357faf32cc1487ee9b22a6e0acd27031  GAlgebraPlus/examples/packets.json
+3ecbdf7db50d98445766060f6d096a28c0fcf9d1b88277b5a9b5d6aa7999f3af  GAlgebraPlus/examples/period.json
+b6ba5a80279c4c437c5a4caaef7f2cd580d73fd3e6b64a3662a798342c43d038  GAlgebraPlus/examples/prime.json
+3ffefc6966540f8e375f7ef6122b34faa919bfba4c2f862e2e06d9051dfe52a4  GAlgebraPlus/examples/restart.json
+b8880a352bf85ee627bdd8881d6898257535c6e9a1f7535ede33492b4d23f00e  GAlgebraPlus/examples/xi.json
+b5cb71e22f776289f86a840bbeb57444b1737d512da742937d968ef6e4428bbb  GAlgebraPlus/lake-manifest.json
+1edaf4b918184738af5959657371f2f989377e6a297c1e12900276e54ffbb77e  GAlgebraPlus/lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  GAlgebraPlus/lean-toolchain
+5639a636d191dde0c3a0e2c7bd7d957ffda97d5a70479e6d289d7a87d086088c  GAlgebraPlus/lean/Audit.lean
+9d9eae9589676f3c57c3ae57b14482ffc8dad326177fa049447aa2efd43ee407  GAlgebraPlus/lean/CheckPlus.lean
+5759d56e8c2e6152b986ff19d51fa754fdccffd66491afc80fb02eedc7cb1873  GAlgebraPlus/lean/GAlgebra.lean
+31a43fba15ad7986fb8b1c36a1fcd4ed87c78d17c386252fc18aece8acf913b6  GAlgebraPlus/lean/GAlgebra/AnalyticCertificates.lean
+bcccc18df5f1320d73e009b4ca64f24d176823450ce69d404140c45c95c89eb0  GAlgebraPlus/lean/GAlgebra/ArithmeticEnclosures.lean
+321d30cb501cba9866a6440ac5b05bf6428ec77d3a79483b5dc9de5ad28b707f  GAlgebraPlus/lean/GAlgebra/Chain.lean
+4e306b42dd675655b6aa5259c716fe16c4566f55c59eac4b57e93fc2091d9695  GAlgebraPlus/lean/GAlgebra/Core.lean
+351a659aba0b1acbd673d5e4241a9de552af2cacfb9369d4b5806f1cfdc166e4  GAlgebraPlus/lean/GAlgebra/Coverage.lean
+a8f769999a6a7de813a4c9e759ee73912fe13aaeab7c460633b5f246a32976ee  GAlgebraPlus/lean/GAlgebra/FiniteGeometry.lean
+dfebb4812d60545575e8690dff95be94931c572dca5e78cf0ab09abbfe3b8b70  GAlgebraPlus/lean/GAlgebra/FlowGluing.lean
+16adeddc1644407b7170bfa82bb009f484a6c8aa60d2fce5e15c5cc8e8f52854  GAlgebraPlus/lean/GAlgebra/GrandRiemann.lean
+db4f901bef9cae82e5c95c817ae0fed610c3de1e0db2f3f0b7459ca486150ff1  GAlgebraPlus/lean/GAlgebra/HomotopyAlgebra.lean
+872ccf75dc4189f859b19193c268f7ba3d6a39a57114f530c2a869d594af4fb5  GAlgebraPlus/lean/GAlgebra/IntervalSequence.lean
+7d9e7f5f97a418e338c90844601a7d899deb36203b5d871cab588bfb40ce8769  GAlgebraPlus/lean/GAlgebra/KineticLimit.lean
+d0843001696e38c2768a20e57285d08b66bf1c40957a278fe84105839be22b18  GAlgebraPlus/lean/GAlgebra/Law.lean
+df30971d063dd9271d05494907fd8aeb3be091d4237ab646244c1cca97467ae7  GAlgebraPlus/lean/GAlgebra/Operators.lean
+0e61e9f6bb19336fc01d9530e4e7a55135b3b6eba4e6a6a55576cdb7e86f6cd8  GAlgebraPlus/lean/GAlgebra/Paths.lean
+df863bc0aa682571d487dcee1f7e1d5caac0d5d6bd21b5e259fb2d00fe2027d7  GAlgebraPlus/lean/GAlgebra/Plus.lean
+7981bce7a2f61cbe4af56f7ddfa83867c720a945e475a61f2e0cfe972afeaec4  GAlgebraPlus/lean/GAlgebra/PlusInputs.lean
+9be0a0398216ac26bd6b9cc2e024b1a5c8ba33dfc60bdd84ac44e59a3d480f5d  GAlgebraPlus/lean/GAlgebra/PlusSearch.lean
+c28897d8eac41e2b5a63ed958f87c5682a2bba1e870d396d0aea3876a7f31c02  GAlgebraPlus/lean/GAlgebra/PlusTheory.lean
+5f51a6693a69658a10d062020d1c61a9f45a4b07033a02bd757d9ddd421cd681  GAlgebraPlus/lean/GAlgebra/PrimePoisson.lean
+d997b7b65afadde1d9b39e6bc2b2cd7afe1cad3837854444dbd3622c6ae913db  GAlgebraPlus/lean/GAlgebra/Proof.lean
+dd368d7c6d8d4b729ffd73d814e92455af70c037cbbda85ba76039976e4fa6ec  GAlgebraPlus/lean/GAlgebra/Repair.lean
+de44b96f515cd93f38cb62e5e4bf67787b45209bf4ef4277b72922b558266004  GAlgebraPlus/lean/GAlgebra/SpectralMoments.lean
+dbd05065e19584600a0bd205f17effd8588a1c70fbad88d7ef75efe8fd8f76bd  GAlgebraPlus/lean/GAlgebra/Targets.lean
+3fb7f068fdc9e22954e673c865438961def2c19f0f6740f2090547d27d35d6f5  GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean
+ae68cb9b76594dcdf0e4053164a9ca5312d993956edf1459c752e82acb403609  GAlgebraPlus/lean/GAlgebra/ZetaWindow.lean
+67d53fdffc9e25914797da3c92b39359224c0c300b72b6e84210aee484d4e2bd  GAlgebraPlus/lean/GAlgebraPlus.lean
+ebc2e073923b05e7b5971c80d93b7d9d4be1bbf7e2344c9ff344448a9bc24fe1  GAlgebraPlus/lean/PlusCLI.lean
+67a08050d2ec0f515b66596cc173570ec4522130d4d45a5e4de1e63348ee4ff2  GAlgebraPlus/lean/PlusCLI/Codec.lean
+2d4202b0b26ed5e1eac917626875a356fa89ebfbb70ee94754cb10e2464235dd  GAlgebraPlus/lean/PlusCLI/Digest.lean
+17f832b8275ca162866f0f84898e3cbdedb4db2ee2142bda85d3aee2fb54fc8a  GAlgebraPlus/lean/PlusCLI/Store.lean
+05b9a0a681f61b5ab970c32455cbe8862657923fda06f2af315f8b5544464835  GAlgebraPlus/parts/analysis.texinc
+48732742b50896aa2e2da3f298242297195f6cdb0b67d81573ba3697200ccdff  GAlgebraPlus/parts/arithmetic_enclosures.texinc
+6f4e17c093055fac7089385189fe07770fb8b2b7ea592686b8082cf247e7d26e  GAlgebraPlus/parts/chains.texinc
+04fa99a5ed0d67aeaf832eb9fef39bd2dfb1b2f3f81424283431ca24bd10741a  GAlgebraPlus/parts/coverage.texinc
+24e60f53b6801c92bc74604f2f218f71486e95511cd2f07af26f9a3960a241d5  GAlgebraPlus/parts/flow_core.texinc
+2554ca454c11e61bb196174faa1d0110b87f16ec2427d8b391e0407db5402b0e  GAlgebraPlus/parts/flow_periodic.texinc
+09849c904f21968a95de3632f04125958e017d9e8b7a5a426ae9937bb2e6b1af  GAlgebraPlus/parts/g_pde_chain.texinc
+0d5434ecfe232c8ec5c4ae665eb06001d627bd189194712dd5bd53daa7b7dd2f  GAlgebraPlus/parts/grand_riemann.texinc
+786d213fdb36640fa25352d503e80f814c0915a78cbe253154fa3425f8334d54  GAlgebraPlus/parts/internal_basis.texinc
+baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  GAlgebraPlus/parts/kinetic_limit.texinc
+1a03af7c7ffe0b62696924c8ae8f35e1817f4cbe5423d649a2dd6a499999d4b0  GAlgebraPlus/parts/law.texinc
+da9b3a0df6ed304063d897d920ce1287c53d439afbeb857cd167896836850eb4  GAlgebraPlus/parts/mapping.texinc
+f6a5acb1f2f3a2c0a373545ae36c2939aa5d12c5fbaa21f151321f9cfaf0f956  GAlgebraPlus/parts/plus_engine.texinc
+99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  GAlgebraPlus/parts/prime_poisson.texinc
+02e4aad38936650efeab89aa22c0ed20bf268fd9be7325504af97c49dd085eb1  GAlgebraPlus/parts/proof_guide.texinc
+6f5e8c8434ea64132cd64aa41dec42083b45f99122a6630b29cc5a507c76f265  GAlgebraPlus/parts/repair.texinc
+29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  GAlgebraPlus/parts/spectral_moments.texinc
+c68a64709d1c8b1b16402a0a28c821b67dac5a0af9f62faac8f9a307c20d06db  GAlgebraPlus/parts/targets.texinc
+999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  GAlgebraPlus/parts/zeta_window.texinc
+6e582d9b3f43b7f321561f1d8c9a4bbc5b71778fd51f0af224a5fa2c469f6e56  GAlgebraPlus/proof-index.md
+b3b1492f3a03f98fd39d253e43cb06a6b1bf9c2ce27196d09ff05f1e139381fc  GAlgebraPlus/proof-map.json
+6ca3b73088d6a3b410ae64a27ae956dcbcb81b8c83e8f798c992ef7a028df99c  GAlgebraPlus/sources.json
+f4b03a33ad6bb59ebd094a4c8744557a28a3e2708a68e168837064f926719b89  audit/check_mapping.py
+e3cb5a1c1f736e99981fdf16ac034c7d265151a3569ecd7229af0c8d9847f7ad  audit/check_obligations.py
+
+$ python -B audit/check_obligations.py --receipt out/lean-unified/obligations.json
+14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 71 input hashes and 479 declarations.

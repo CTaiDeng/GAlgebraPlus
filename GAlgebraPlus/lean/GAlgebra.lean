@@ -8,3 +8,4 @@ import GAlgebra.SpectralMoments
 import GAlgebra.AnalyticCertificates
 import GAlgebra.FlowGluing
 import GAlgebra.KineticLimit
+import GAlgebra.PlusTheory

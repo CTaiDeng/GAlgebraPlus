@@ -1,6 +1,6 @@
 # GAlgebraPlus
 
-正文见 [正式稿](../20261124_g_algebra_rh_ns_formal_system.pdf)。
+《GAlgebraPlus 研究族的法空间证明与回读》将 44 个母题按研究对象归入八族。前三族共 26 个母题，逐项记录证明所用的输入和证毕范围。[正式稿](../GAlgebraPlus_lawspace_proofs.pdf) · [前三族逐项验收](proof-index.md#前三族逐项验收)
 [证明指引](parts/proof_guide.texinc) 给出各内核的原量词、母体前提与回读。
 [证明索引](proof-index.md) 对照正文使用处、对应公开文献或附录位置，以及 Lean 声明与实际核验范围。
 [六项公开文献](sources.json) 按指定版本登记作者、年份、题名和 DOI。[附录基础](parts/internal_basis.texinc) 给出有限路径、支持因子化和各题的解析输入。
@@ -26,7 +26,7 @@ $$
 
 ## 整体证明义务完成进度表
 
-核对日期 **2026-11-30**。本表对应 **177 页正式稿**和 **177 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-12-01**。全稿有 **243 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量和 Maxwell 平衡子域的联合极限均按已证的适用域登记。
 
@@ -34,22 +34,26 @@ $$
 | --- | --- | --- | --- | --- | --- |
 | 最初 | **经典黎曼猜想** \(\mathsf B_{\mathbf 1}\)。全秩大黎曼猜想在 \(\mathbb Q\) 上的秩一平凡特例，要求实际 \(\zeta\) 的每个非平凡零点 \(\rho\) 均满足 \(\Re\rho=\tfrac12\)。 | \(\mathsf E_\zeta\) 要求每个 \(p\in\mathbb R[t]\) 满足 \(0\le\mathcal L(tp^2)\le(4/9)\mathcal L(p^2)\)。给定全秩矩见证 \(\Pi\)，取平凡特征与零虚平移，将 \(\Pi(1,\mathbf1)\) 的两条不等式同除以 \(2\)，即得 \(\pi_\zeta:\mathsf E_\zeta\)。[母体命题](parts/targets.texinc#L146) · [全秩见证的限制](parts/grand_riemann.texinc#L231) | 在该分量，\(L(s,\mathbf1)=\zeta(s)\)，自对偶乘积为 \(\xi^2\)，故 \(\mathcal L_{\mathbf1}=2\mathcal L\)。正文给出算术系数极限的实现。Lean 在同一输入上核验全部 Taylor 系数和每个实多项式的倍数关系。[矩恒等式](lean/GAlgebra/TrivialFiber.lean#L418) · [秩一特例](parts/grand_riemann.texinc#L231) | \(\mathsf E_\zeta\Longleftrightarrow\mathsf B_{\mathbf 1}\)。正向回读 \(D_\zeta(\pi_\zeta):\mathsf B_{\mathbf 1}\) 证毕经典命题。[回读定理](parts/spectral_moments.texinc#L155) | **双向等价已证** |
 | 最初 | **带光滑紧支外力的 Navier–Stokes 有限时间爆破**。每个 \(\nu>0\)，全空间上零初值、\(0\le t<1\) 光滑、动能有界且 \(\limsup_{t\uparrow1}\lVert u(t)\rVert_\infty=\infty\)，外力在 \(\mathbb R^3\times(0,\infty)\) 光滑紧支。 | \(\mathsf E_{\rm per}\)。单位黏性下存在合法的 \((a,R,v)\)，满足 \(F_{a,R}(v)=0\) 及 \(v\not\equiv0\)。[母体存在性](parts/targets.texinc#L168) | 整周期有序复合在所列条件下给出尾方程闭合，并保留接缝、远场迹及已核验的有限读数。[整周期闭合](parts/flow_periodic.texinc#L216) · [有限读数](parts/flow_periodic.texinc#L4619) | \(\mathsf E_{\rm per}\Longrightarrow\mathsf P_{\rm NS}\)。控制右逆及紧支脉冲给出回读，黏性伸缩覆盖每个 \(\nu>0\)。[周期回读](parts/flow_periodic.texinc)（`lem:flow-period-controlled-inverse`、`thm:flow-period-pulse-readback`） | **充分回读已证** |
-| 追加 | **二元哥德巴赫猜想**。每个偶数 \(N\ge4\) 为两个素数之和。 | 对每个偶数 \(N\ge4\)，\(G_2(N)>0\)。[和频条件](parts/prime_poisson.texinc#L66) | 去阻尼后的和频 \(G_2(N)\) 精确读取加权素数对。[整数关系投影](parts/prime_poisson.texinc#L4) | 各 \(N\) 的 \(G_2(N)>0\) 与该 \(N\) 有素数分拆等价。[计数回读](parts/prime_poisson.texinc)（`prop:prime-additive-readback`） | **双向等价已证** |
+| 追加 | **二元哥德巴赫猜想**。每个偶数 \(N\ge4\) 为两个素数之和。 | 对每个偶数 \(N\ge4\)，\(G_2(N)>0\)。[和频条件](parts/prime_poisson.texinc#L66) | 去阻尼后的和频 \(G_2(N)\) 精确读取加权素数对。[整数关系投影](parts/prime_poisson.texinc#L4) 每个充分大的二倍尺度已有正比例的偶数具有足量素数分拆。[正比例见证](parts/research_arithmetic.texinc#L25) | 各 \(N\) 的 \(G_2(N)>0\) 与该 \(N\) 有素数分拆等价。[计数回读](parts/prime_poisson.texinc)（`prop:prime-additive-readback`） | **双向等价已证** |
 | 追加 | **孪生素数猜想**。对每个阈值 \(X\) 存在 \(p>X\)，且 \(p,p+2\) 均为素数。 | \(T_{(0,2)}(t)\to\infty\)（\(t\downarrow0\)）。[差频条件](parts/prime_poisson.texinc#L67) | 差频 \(2\) 的 Abel 迹给出孪生素数对的非负加权和。[差分投影](parts/prime_poisson.texinc#L55) | \(T_{(0,2)}(t)\to\infty\)（\(t\downarrow0\)）与素数对首项无界等价。[计数回读](parts/prime_poisson.texinc)（`prop:prime-additive-readback`） | **双向等价已证** |
 | 追加 | **Hardy–Littlewood 素数 \(k\) 元组猜想**。每个 \(k\ge1\) 及每个固定、互异、可容许且以 \(0\) 为首项的偏移组。 | 每个可容许偏移组的加权计数 \(R_{\mathbf h}(X)\sim\mathfrak S(\mathbf h)X\)。[渐近条件](parts/prime_poisson.texinc#L73) | 关系投影精确给出 \(R_{\mathbf h}(X)\)，可容许组的奇异级数 \(\mathfrak S(\mathbf h)\) 为正。[加权计数](parts/prime_poisson.texinc#L55) | 每组的 \(R_{\mathbf h}(X)\sim\mathfrak S(\mathbf h)X\) 与普通计数 \(\pi_{\mathbf h}(X)\sim\mathfrak S(\mathbf h)X/(\log X)^k\) 等价。[加权渐近回读](parts/prime_poisson.texinc)（`prop:prime-additive-readback`） | **双向等价已证** |
-| 追加 | **勒让德猜想**。每个整数 \(m\ge1\) 的 \((m^2,(m+1)^2)\) 含有素数。 | 对每个 \(m\ge1\)，\(I(m)>0\)。[区间条件](parts/prime_poisson.texinc#L80) | 同一素数场的去阻尼系数在平方区间求和，精确给出 \(I(m)\)。[区间读数](parts/prime_poisson.texinc#L55) | 各 \(I(m)>0\) 与对应开区间含有素数等价。[区间回读](parts/prime_poisson.texinc)（`prop:prime-additive-readback`） | **双向等价已证** |
+| 追加 | **勒让德猜想**。每个整数 \(m\ge1\) 的 \((m^2,(m+1)^2)\) 含有素数。 | 对每个 \(m\ge1\)，\(I(m)>0\)。[区间条件](parts/prime_poisson.texinc#L80) | 同一素数场的去阻尼系数在平方区间求和，精确给出 \(I(m)\)。[区间读数](parts/prime_poisson.texinc#L55) 每个充分大的二倍尺度已有正比例的平方区间含有足量素数。[平方窗见证](parts/research_arithmetic.texinc#L25) | 各 \(I(m)>0\) 与对应开区间含有素数等价。[区间回读](parts/prime_poisson.texinc)（`prop:prime-additive-readback`） | **双向等价已证** |
 | 全秩子义务 | **原始 Dirichlet 特征的广义黎曼猜想**。每个实际原始特征的全部非平凡零点。 | 每个实际原始 Dirichlet 纤维满足全称局部化矩条件 \(\mathsf E_\pi\)。[矩条件](parts/grand_riemann.texinc#L194) | Fourier–Mellin、对偶平方谱与虚平移给出秩一解析输入。[秩一输入构造](parts/grand_riemann.texinc#L45) | 逐纤维全称局部化矩正性与该特征的临界线命题等价。[自守矩回读](parts/grand_riemann.texinc)（`thm:grh-localized-moments`） | **双向等价已证** |
 | 追加 | **有理数域上的全秩大黎曼猜想**。每个 \(n\ge1\) 和每个单位归一化尖点自守 \(\pi\) 的标准 \(L(s,\pi)\) 的全部非平凡零点。 | 在给定解析输入的秩域内，每个 \(\pi\) 满足全称局部化矩条件 \(\mathsf E_\pi\)。[全秩判据](parts/grand_riemann.texinc#L231) | 对偶平方谱保留原零点与中心重数。在所列解析输入及矩条件下给出算子完成。秩一平凡纤维的对偶乘积为 \(\xi^2\)，故 \(R_{\mathbf1}=2R\)、\(\mathcal L_{\mathbf1}=2\mathcal L\)。[平凡分量回读](lean/GAlgebra/TrivialFiber.lean#L429) · [平方谱](parts/grand_riemann.texinc#L145) · [算子完成](parts/grand_riemann.texinc#L194) | 全族矩条件与全秩零点命题等价。全秩结论限制到平凡特征和零虚平移，即得经典黎曼猜想。[矩回读与经典特例](parts/grand_riemann.texinc#L231) | **双向等价已证** |
 | 联合极限子义务 | **硬球多体相流 → BBGKY**。固定合法粒子参数和可积入射接触迹，取 \(j\le k\le N\)。 | 同一对称制备下合法多体密度的边缘信息及可积入射接触迹。 | 已证边缘化的积分复合、接触面通量及弹性碰撞不变量，覆盖所列固定参数和接触迹条件。 | 保留所列接触迹条件，固定 \(N\) 与活动度归一分别读取系数 \((N-k)a^2\) 与 \(\lambda a^2\)。[通量回读](parts/kinetic_limit.texinc#L213) | **原域内精确读数已证** |
 | 联合极限子义务 | **BBGKY → 硬球玻尔兹曼**。同一制备和粒子时间窗 \(s\le T/\delta\) 上的碰撞与速度矩。 | 固定 \(\delta\) 时，初值、输运测试及入射接触配对按所列弱式收敛。配对极限为同地乘积。[弱式条件](parts/kinetic_limit.texinc#L251) | 对给定可积入射接触迹已证固定参数的时间弱式及碰撞不变量。[接触通量](parts/kinetic_limit.texinc#L213) | 给定收敛读取 \(Q(f,f)\) 的弱式。中心化尾界下，给定共同窗的 \(D_{\rm BG}=o(\delta)\) 可参与归一化矩的联合读回。[误差合成](parts/kinetic_limit.texinc#L366)（`thm:kinetic-joint-budget`） | **充分回读已证** |
 | 联合极限子义务 | **玻尔兹曼 → 不可压缩 Navier–Stokes–Fourier**。近 Maxwell 制备的共同光滑窗。 | 在碰撞与速度矩测试下具所列二阶展开，且线性化碰撞算子在所用域上具有单射性及两个输运源的逆证书。[矩闭合条件](parts/kinetic_limit.texinc#L308) | 在同一碰撞归一中给出碰撞二次型、守恒量及应力和热通量的配对恒等式。[闭合推导](parts/kinetic_limit.texinc#L308) | 在同一窗口调用所列展开和碰撞逆。中心化尾界下，给定 \(D_{\rm kin}=o(\delta)\) 可参与联合读回。[矩与误差回读](parts/kinetic_limit.texinc#L366)（`thm:kinetic-joint-budget`） | **充分回读已证** |
-| 追加 | **硬球 → 不可压缩 Navier–Stokes–Fourier 幂律联合极限**。固定近 Maxwell 制备与共同光滑窗，要求存在与 \(a\) 无关的 \(0<\beta<1,\kappa>0\)，使 \(\delta=a^\beta,\ R_a=a^{-\kappa},\ \mathbb E[N]a^2\sim\delta^{-1}\)，同时归一化矩在 \(L^\infty([0,T];L_x^1)\) 收敛。 | 中心化尾界下的充分条件为共同时间窗上 \(D_{\rm BG}+D_{\rm kin}=o(\delta)\)，指数及截断范围见定理。[联合误差条件](parts/kinetic_limit.texinc#L366) | 已证活动度制备、总比较复形和一粒子中心化尾界。全局 Maxwell 平衡子域给出实际联合极限的证明，覆盖 \(0<\beta<1/2\) 及任意固定 \(T,\kappa>0\)。[平衡子域的证明](parts/kinetic_limit.texinc#L438) | 给定共同误差条件回读密度与速度。全局 Maxwell 平衡纤维在 \(0<\beta<1/2\) 及任意固定 \(T,\kappa>0\) 已回读证毕。[误差门禁与平衡子情形](parts/kinetic_limit.texinc#L366)（`thm:kinetic-joint-budget`、`prop:kinetic-equilibrium-joint`） | **充分回读已证。平衡子域的原命题已证** |
+| 追加 | **硬球 → 不可压缩 Navier–Stokes–Fourier 幂律联合极限**。固定近 Maxwell 制备与共同光滑窗，要求存在与 \(a\) 无关的 \(0<\beta<1,\kappa>0\)，使 \(\delta=a^\beta,\ R_a=a^{-\kappa},\ \mathbb E[N]a^2\sim\delta^{-1}\)，同时归一化矩在 \(L^\infty([0,T];L_x^1)\) 收敛。 | 中心化尾界下的充分条件为共同时间窗上 \(D_{\rm BG}+D_{\rm kin}=o(\delta)\)，指数及截断范围见定理。[联合误差条件](parts/kinetic_limit.texinc#L366) | 已证活动度制备、总比较复形和一粒子中心化尾界。全局 Maxwell 平衡子域给出实际联合极限的证明，覆盖 \(0<\beta<1/2\) 及任意固定 \(T,\kappa>0\)。[平衡子域的证明](parts/kinetic_limit.texinc#L438) 空间非均匀、宏观零场且相对 Maxwell 的一致扰动为 $o(\delta)$ 的合法制备也已取得相同的尖锐幂指数范围。[非平衡证明](parts/research_dynamics.texinc#L148) | 给定共同误差条件回读密度与速度。全局 Maxwell 平衡纤维在 \(0<\beta<1/2\) 及任意固定 \(T,\kappa>0\) 已回读证毕。[误差门禁与平衡子情形](parts/kinetic_limit.texinc#L366)（`thm:kinetic-joint-budget`、`prop:kinetic-equilibrium-joint`） | **充分回读已证。平衡子域的原命题已证** |
 | 追加 | **三维环面硬球玻尔兹曼大数据经典适定性**。每个光滑非负、速度快速衰减且质量、能量有限的初值。 | 同一解类中的局部经典解、合法重启、局部唯一性、统一正重启寿命及有限端点的延拓范数界。 | 在这些条件下，重合区间的唯一性给出最大解拼接，正寿命下界及范数界给出端点延拓。 | 保留所列局部与有限端点前提，得到原解类的全局存在、非负性及唯一性。[条件延拓回读](parts/kinetic_limit.texinc#L596) | **充分回读已证** |
-| 追加 | **三维周期无外力 Navier–Stokes 全局光滑性**。任意 \(\nu>0\) 及光滑周期无散度初值。 | 同一初值解类中的局部经典解、合法重启、局部唯一性及有限端点的延拓范数界，重启寿命有统一正下界。 | 已证通量读数保持带符号的相互作用。在所列延拓条件下，局部解可沿相同压力规范拼接。[带符号通量](parts/kinetic_limit.texinc#L467) | 在所列局部与有限端点前提下回读全局光滑速度与空间均值零的压力。[条件延拓回读](parts/kinetic_limit.texinc#L596) | **充分回读已证** |
+| 追加 | **三维周期无外力 Navier–Stokes 全局光滑性**。任意 \(\nu>0\) 及光滑周期无散度初值。 | 同一初值解类中的局部经典解、合法重启、局部唯一性及有限端点的延拓范数界，重启寿命有统一正下界。 | 已证通量读数保持带符号的相互作用。在所列延拓条件下，局部解可沿相同压力规范拼接。[带符号通量](parts/kinetic_limit.texinc#L467) 沿一个坐标平移不变的全部光滑三分量初值已取得全时间解。[全局解](parts/research_dynamics.texinc#L130) | 在所列局部与有限端点前提下回读全局光滑速度与空间均值零的压力。[条件延拓回读](parts/kinetic_limit.texinc#L596) | **充分回读已证** |
 
 各行的覆盖范围以所链接定理的假设、定义域和量词为准。带外力爆破题面的紧支条件施加于外力，速度统一紧支是附加题面条件。[爆破题面的适用范围](parts/targets.texinc#L157)
 
 ## 已证的补充核验
+
+- **原命题取得新见证的范围。** 二元哥德巴赫和勒让德的精确计数在每个充分大的二倍尺度上各有正比例的输入达到显式量级。无外力三维周期流对沿一个坐标平移不变的任意光滑三分量初值有全局解。硬球制备在零宏观场、相对 Maxwell 的扰动以一致范数为 $o(\delta)$ 时，对任意固定 $\kappa,T>0$，在原题的 $0<\beta<1$ 中恰当且仅当 $\beta<1/2$ 有实际联合极限，允许空间非均匀。[素数正比例见证](parts/research_arithmetic.texinc#L25) · [三分量流体](parts/research_dynamics.texinc#L130) · [非平衡硬球制备](parts/research_dynamics.texinc#L148)
+- **前三族。** 26 个母题中，8 项对所列原问给出肯定答案，3 项由反例回答原问，15 项取得所列等价、充分回读或指定域内的证明。数论族、动力学/PDE 族、代数几何与函数论族分别有 3、1、7 项覆盖所列原问。第 4 项覆盖连续射影距离，第 15 项给出含退化和过量相交的枚举基础。补充定理随其母题登记。[验收表](proof-index.md#前三族逐项验收) · [编号与覆盖证明](parts/research_families.texinc)
+- **十五项内蕴回读。** 按汇编的原事件和所列原子前提，8 项 A 型、3 项 B 型、4 项 AB 型已逐项验收。三个 B 型各有可由 Lean 从四态原输入构造的完整回执。原对象上的结果为新增 12 项双向等价、2 项精确读数，第 8 项沿用既有定理。BSD 对每条有理椭圆曲线、三维周期流对每个光滑初值、Hodge 对每个光滑复射影簇和余维均有双向判据。原命题按相同输入上实际取得的母体见证登记。[十五项前提、结论与来源](proof-index.md#十五项内蕴回读验收)
 
 - **经典纤维的独立 G-PDE 判据。** 实际预解式给出唯一热解。TPH 高阶正交估计覆盖全部正权，完整能量已覆盖 \(\varepsilon\ge1/2\)。定理 7.35 给出全体整数的高阶 Gram 余项统一迹范数界。若每个 \(0<s<1/2\) 的低阶带符号合成具有一致窗口能量界，这一判据也给出 \(\pi_\zeta\)。[实际热解](parts/spectral_moments.texinc#L1359) · [窗口估计](parts/spectral_moments.texinc#L2213)
 - **有限算术。** 独立轮廓计数和临界线符号证书核验 \(0<\Im\rho\le1270\) 的 \(871\) 个零点均为临界线单零点。同一窗口给出 \(99<p/q\le715716\) 的半径下界 \(\operatorname{rad}S_{p,q}\ge M_{p,q}^{-1}\)。[有限零点证书](parts/zeta_window.texinc#L284) · [窗口覆盖的方向](parts/zeta_window.texinc#L315)
@@ -64,7 +68,7 @@ $$
 配套索引按实际声明类型标明 Lean 核验的结论及正文承担的实复分析、Hilbert 完备和连续 PDE 论证。[证明索引](proof-index.md)
 
 在仓库根目录运行 `python -B audit/check_mapping.py`，可检查六项公开引文的版本、顺序和正文定位，以及 TeX 主文引用、Lean 的传递导入和逐条映射。
-在仓库根目录运行 `python -B audit/check_obligations.py`，可核对本页十四行与[判定文章汇总表](../src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md#35-汇总)的结项类型和已证范围，并复核定理前提、正文定位及归档输入的 SHA-256。[十四项验收脚本](../audit/check_obligations.py)
+在仓库根目录运行 `python -B audit/check_obligations.py`，可核对本页十四行与判定文章的结项类型、前三族 26 个母题的题面与见证登记，以及归档输入的 SHA-256。[原十四项汇总](../src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md#35-汇总) · [验收脚本](../audit/check_obligations.py)
 以下命令在本页所在的 Lake 包根目录运行。独立复核可将 `lean/`、`examples/`、`lean-toolchain`、`lakefile.toml` 与 `lake-manifest.json` 复制到 `out/` 下的新目录再执行。
 
 ```powershell

@@ -9,3 +9,6 @@ import GAlgebra.AnalyticCertificates
 import GAlgebra.FlowGluing
 import GAlgebra.KineticLimit
 import GAlgebra.PlusTheory
+import GAlgebra.ResearchArithmetic
+import GAlgebra.ResearchDynamics
+import GAlgebra.ResearchGeometry

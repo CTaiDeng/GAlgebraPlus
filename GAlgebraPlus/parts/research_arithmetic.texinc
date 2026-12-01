@@ -1,0 +1,402 @@
+\section{数论族（含算术几何）}
+\label{sec:research-arithmetic}
+
+\subsection{超越数、零点与互反律}
+\begin{theorem}[7，代数幂的全域回读]\label{thm:research-transcendence}
+设 \(a,b\) 为复代数数，\(a\ne0,1\)，且 \(b\notin\QQ\)。对每个满足
+\(\exp u=a\) 的复数 \(u\)，数 \(\exp(bu)\) 超越。
+\end{theorem}
+\begin{proof}
+母体坐标取两个确定的对数 \(u,v=bu\)。若 \(m u+n v=0\) 且
+\(m,n\in\QQ\)，由 \(u\ne0\) 得 \(m+nb=0\)，故 \(m=n=0\)。
+采用 \href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1970.1/ICM1970.1.ocr.pdf}{Baker 的对数线性无关定理}：
+非零代数数的一组复对数若在 \(\QQ\) 上线性无关，在代数数域上仍线性无关。
+若 \(\exp v\) 代数，此定理作用于上述实际 \(u,v\)，与 \(bu-v=0\) 矛盾。
+正向回读是排除该代数值。分支 \(u\) 任取，证明同时覆盖原题的全部幂值。
+此处使用的是已证的多对数定理；Lean 核验两种依赖关系的排除步骤。
+\end{proof}
+
+\paragraph{8，素数分布与黎曼型零点。}
+定理~\ref{thm:xi-moment-readback}、\ref{thm:grh-family-readback} 和
+命题~\ref{prop:prime-additive-readback} 已给出零点矩和四种素数读数的双向回读。
+全秩实际自守纤维的全称局部化矩见证仍是该路线的原题义务；
+秩一限制从同一见证取值。有限零点、单个偏移或有限次数的证书各按原覆盖域使用。
+
+\begin{theorem}[8，两个素数读数的正比例子域]\label{thm:research-prime-density}
+存在绝对常数 \(c>0\)，使每个充分大整数 \(X\) 都有以下两项实际见证。
+至少 \(cX\) 个 \(2X<N\le4X\) 的偶数有至少 \(cX/(\log X)^2\) 个有序素数分拆。
+至少 \(cX\) 个 \(X\le m<2X\) 的平方间隔 \((m^2,(m+1)^2)\) 各含至少 \(cX/\log X\) 个素数。
+\end{theorem}
+\begin{proof}
+令 \(R(N)\) 只计两个素数均在 \((X,2X]\) 的分拆。配对读数给
+\(\sum_N R(N)=(\pi(2X)-\pi(X))^2\gg X^2/\log^2 X\)。
+采用素数定理和 \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{Selberg 上界筛}。
+对 \(p,N-p\) 的两个线性型，奇素数 \(\ell\nmid N\) 去掉两个剩余类，\(\ell\mid N\) 去掉一个；
+奇偶筛因子为绝对常数。上界筛于是给出
+\[
+ R(N)\ll \frac{X}{\log^2 X}\,w(N),\qquad
+ w(N)=\prod_{\ell\mid N,\ \ell>2}\left(1+\frac1{\ell-2}\right).
+\]
+这些 \(\ell\) 均为素数。展开平方，得 \(w(n)^2=\sum_{d\mid n}b(d)\)，其中 \(d\) 为奇无平方因子数，
+\(b\) 乘性且 \(b(\ell)=2/(\ell-2)+1/(\ell-2)^2\)。于是
+\(\sum_{n\le4X}w(n)^2\le4X\prod_{\ell>2}(1+b(\ell)/\ell)\ll X\)。
+对 \(R(N)\) 小于 \(c_0X/\log^2 X\) 的偶数求和，取足够小的绝对 \(c_0\)，贡献至多为总和的一半。
+余下集合 \(S\) 上 Cauchy 不等式给
+\((\sum_S R)^2\le |S|\sum_N R(N)^2\ll |S|X^3/\log^4 X\)，故 \(|S|\gg X\)。
+
+平方窗的总读数为 \(\pi(4X^2)-\pi(X^2)\gg X^2/\log X\)，平方端点均为合数。
+一维上界筛给长度 \(y\ge 3\) 的任意整数区间素数个数 \(\ll y/\log y\)，在本组各窗统一为
+\(O(X/\log X)\)。取足够小的阈值后，低读数窗口至多贡献总和一半，故高读数窗口也有 \(\gg X\) 个。
+每个命中分别给原和频 \(G_2(N)>0\) 及平方窗 \(I(m)>0\) 的见证。
+剩余输入的逐项全称正性不由密度结论推出。
+\end{proof}
+
+\begin{theorem}[9，数域的阿贝尔互反与整数格见证]\label{thm:research-reciprocity}
+对每个数域 \(K\) 的有限阿贝尔扩张 \(L\)，局部范数剩余符号的乘积诱导
+\(C_K/N_{L/K}C_L\simeq\mathrm{Gal}(L/K)\)，其中 \(C_K\) 是伊代尔类群。
+对任意不同的奇素数 \(p,q\)，令 \(a=(p-1)/2,\ b=(q-1)/2\)。则
+\(\bigl(\frac{q}{p}\bigr)\bigl(\frac{p}{q}\bigr)=(-1)^{ab}\)。
+\end{theorem}
+\begin{proof}
+记 \(G=\mathrm{Gal}(L/K)\)。在每处用局部互反读取 \(x_v\)，乘入分解群在 \(G\) 中的像。
+除有限处外 \(x_v\) 是未分歧处的单位，乘积有定义。取任意特征 \(\chi:G\to\QQ/\ZZ\)；
+对主伊代尔 \(a\)，此乘积的 \(\chi\) 读数为循环代数 \((\chi,a)\) 的各地方 Brauer
+不变量之和（固定同一 Frobenius 约定）。由 Brauer--Hasse--Noether 的局部不变量正合列，该和为零。
+有限阿贝尔群的特征分离点，故乘积在 \(C_K\) 上良定义。局部范数读零；Chebotarev
+定理给每个 \(\sigma\in G\) 提供未分歧素位，其均匀化元读为 \(\sigma\)。所以目标满射。
+最后用类域论的循环范数指数计算 \([C_E:N_{F/E}C_F]=[F:E]\)（循环数域扩张）；
+这是伊代尔类群的 Herbrand 商计算。沿阿贝尔群的一条循环商列取塔，范数传递，像中子群的指数
+至多等于原指数，得到 \([C_K:N_{L/K}C_L]\le [L:K]\)。满射给出反向界，故范数核恰好，
+原同构成立。以上调用的局部理论、Brauer 正合列及范数指数在
+\href{https://www.jmilne.org/math/CourseNotes/cft.html}{Milne 的类域论讲义}中有独立定位。
+
+二次情形另有只用整数的实际见证。
+在矩形 \(1\le i\le a,\ 1\le j\le b\) 上读取 \(qi-pj\) 的符号。
+零读数将推出 \(p\mid i\)，故两侧点数之和是 \(ab\)。两侧分别有
+\(\sum_{i=1}^a\lfloor qi/p\rfloor\) 和 \(\sum_{j=1}^b\lfloor pj/q\rfloor\) 个点。
+为读回第一项，写 \(qi=pk_i+r_i,\ 0<r_i<p\)，并将 \(r_i\) 折入
+\(\{1,\ldots,a\}\)。折后数两两不同，构成一次排列。若有 \(m\) 次折返，
+比较乘积模 \(p\) 得 \(q^a=(-1)^m\bmod p\)，Euler 判据给出
+\((q/p)=(-1)^m\)。比较和的奇偶，因 \(p,q\) 为奇数，每次折返改变一次奇偶，
+故 \(\sum k_i\equiv m\bmod 2\)。交换 \(p,q\)，两符号相乘即得原式。
+母体判断对整个矩形有一致的分割，覆盖所有上述素数对。
+\end{proof}
+
+\subsection{二次型与显式阿贝尔扩张}
+\begin{theorem}[11，数域二次型的局部等距回读]\label{thm:research-quadratic-forms}
+在任意数域 \(K\) 上，两个同维非退化二次型 \(q_1,q_2\) 等距，当且仅当
+对 \(K\) 的每个地方 \(v\)，它们在 \(K_v\) 等距。
+局部数据由维数、行列式的平方类、非 Archimedes 处的 Hasse 符号及各实处的惯性指数决定。
+给定 \(a\in K^\times\)，非退化型表示 \(a\) 当且仅当它在每个完成域表示 \(a\)。
+\end{theorem}
+\begin{proof}
+上卷取 \(q=q_1\perp(-q_2)\) 的 Witt 类。正向局部化保存等距。
+反之，各个 \(q_v\) 双曲。取 \(q\) 的极大双曲直和，剩余各向异性核 \(A\)。
+局部 Witt 消去表明 \(A_v\) 也双曲。如 \(A\ne0\)，其维数为正偶数，便在每处表示零且有非零向量。
+由 Hasse--Minkowski 的零表示定理，它在 \(K\) 有非零零向量，矛盾。
+故原差类为零；结合等维与 Witt 消去得到 \(q_1\simeq q_2\)。
+对于局部坐标，把型对角化，取所有对角系数的乘积及成对 Hilbert 符号之积。
+局部域的二次型分类定理表明这些数据和实处符号完全判定局部等距；在复处只需维数。
+要表示 \(a\)，对 \(q\perp\langle-a\rangle\) 应用同一零表示定理。若所得向量末坐标非零，
+除以该坐标即得实际见证；否则 \(q\) 自身含双曲平面，在该平面上已可表示任意 \(a\)。
+特征零下退化型另分出根基，其维数随同非退化商一起分类。整格的整等距另有局部格和类群问题。
+二元范数型还有显式见证。在 \(x^2-dy^2=1\) 上，
+\[
+ [X:Y:Z]=[s^2+dt^2:2st:s^2-dt^2].
+\]
+恒有 \(X^2-dY^2=Z^2\)。若 \(x\ne-1\)，取 \(s=x+1,t=y\)，即得
+\((X,Y,Z)=2(x+1)(x,y,1)\)；当 \(d\ne0\) 时遗漏点 \((-1,0)\) 由 \(s=0,t=1\) 取得。
+这两条多项式恒等式在有理系数上由 Lean 全称核验。
+\end{proof}
+
+\begin{theorem}[12，有理数域阿贝尔扩张的显式母体]\label{thm:research-cyclotomic}
+每个有限阿贝尔扩张 \(L/\QQ\) 都在某个 \(\QQ(\zeta_m)\) 中。
+取其对应子群 \(H\le(\ZZ/m)^\times\)，则有限组
+\(\eta_j=\sum_{h\in H}\zeta_m^{hj}\ (0\le j<m)\) 生成 \(L/\QQ\)。
+若基域为虚二次数域，其有限阿贝尔扩张也都有由复乘特殊值给出的显式生成域。
+\end{theorem}
+\begin{proof}
+取含无穷实位的导子模。全局类域存在定理给出相应射线类域包含 \(L\)。
+在 \(\QQ\) 上，每个素于 \(m\) 的分式理想有唯一正生成元；模去同余 \(1\bmod m\) 的主理想，
+得到射线类群 \((\ZZ/m)^\times\)。素数 \(p\nmid m\) 在圆分域的 Frobenius
+把 \(\zeta_m\) 送到 \(\zeta_m^p\)，这些作用给出整个单位群
+（每个素于 \(m\) 的正整数均为这类素数的乘积）。圆分域的次数为 \(\varphi(m)\)，
+Artin 核包含上述射线主理想，故按互反对应它就是该射线类域。
+在所得圆分表示中，指数的复合为模 \(m\) 乘法。任一 \(L\) 元素在圆分域可写成
+\(\sum_j c_j\zeta_m^j\)，对 \(H\) 平均后成为 \(\sum_j(c_j/|H|)\eta_j\)。
+各 \(\eta_j\) 实为 \(H\) 不变量，因此给出了两向包含以及显式生成元。
+对虚二次 \(K\)，取复乘曲线 \(E=\CC/\mathcal O_K\)，在 Hilbert 类域上取其代数模型及
+标准归一的 Weber 函数 \(h:E\to E/\mathcal O_K^\times\)。给定导子，取正整数 \(m\)
+使 \(m\mathcal O_K\) 包含于其导子理想。用
+\href{https://www.math.utoronto.ca/~ila/Cox-Primes_of_the_form_x2\%2Bny2.pdf}{Cox 第 11 节所述的复乘第二主定理}，
+\(j(E)\) 及 \(h(P)\) 在非零 \(m\)-挠点的有限值生成这个较大模的射线类域 \(F\)（可取 \(m\ge3\)）。
+若 \(H\) 为目标子域对应的子群，取上述有限生成元的一组有界次数单项式张成 \(F/K\)，
+例如每元指数小于其在 \(K\) 上的次数。分别对 \(H\) 求和，就像圆分情形一样生成 \(F^H\)。
+这给出虚二次域及其全部有限阿贝尔扩张的生成字典。一般基数域仍需相应的特殊值构造。
+\end{proof}
+
+\subsection{椭圆曲线的秩与算术对应}
+\begin{theorem}[27，Selmer 夹逼与一条实际秩零曲线]\label{thm:research-bsd}
+设 \(E/\QQ\)，固定素数 \(\ell\)。若 \(L(E,s)\) 在 \(s=1\) 的零点阶是 \(r\)，
+有 \(r\) 个独立有理点，而且
+\(\dim_{\mathbb F_\ell}\mathrm{Sel}_{\ell}(E)\le r+\dim_{\mathbb F_\ell}E(\QQ)[\ell]\)，
+则 \(\operatorname{rank}E(\QQ)=r\)，并且 \(\mathrm{Sha}(E)[\ell]=0\)，其中
+\(\mathrm{Sha}(E)\) 表示局部平凡的主齐性空间类群。对 \(E:y^2=x^3-x\)，实际解析秩与有理秩均为零。
+对任意有理椭圆曲线，下面两个中心积分还给出覆盖全部解析秩零或一曲线的读数。
+\end{theorem}
+\begin{proof}
+Kummer 正合列将 \(E(\QQ)/\ell E(\QQ)\) 单射入 Selmer 群，商为
+\(\mathrm{Sha}(E)[\ell]\)。因此维数为 \(\operatorname{rank}E(\QQ)+\dim E(\QQ)[\ell]+\dim\mathrm{Sha}(E)[\ell]\)；
+独立点给出反向不等式，两边夹逼得结论。此判据可分别由高度配对、局部下降和中心 Taylor 系数验证。
+
+对所列实际曲线，用核为 \(\{O,(0,0)\}\) 的二同源下降。商曲线是
+\(E':y^2=x^3+4x\)。对 \(y^2=x^3+Bx\)，下降映射取 \(x\) 的平方类，
+在 \((0,0)\) 取 \(B\)，在 \(O\) 取 \(1\)。其像的无平方因子代表必整除 \(B\)：
+若 \(p\nmid B\)，对 \(y^2=x(x^2+B)\) 在 \(v_p(x)>0\) 及 \(v_p(x)<0\)
+两种情形取赋值，分别得到 \(v_p(x)\) 和 \(3v_p(x)\) 为偶数。
+两个下降像分别是 \(\{1,-1\}\) 与 \(\{1,2\}\)；在 \(E'\) 上实点满足
+\(x\ge0\)，且 \((2,4)\) 提供平方类 \(2\)。二同源与对偶的复合是乘二；
+二同源下降公式 \(|\alpha(E)|\,|\alpha(E')|=4\cdot2^{\operatorname{rank}E(\QQ)}\)
+于是给出秩零。解析侧用导子 \(32\) 的模性对应。与本曲线相配的归一化权二新形式为
+\(f(z)=\eta(4z)^2\eta(8z)^2\)，其标识可核对
+\href{https://www.lmfdb.org/EllipticCurve/Q/32/a/3}{曲线 \(32.a3\)} 与
+\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/32/2/a/a/}{新形式 \(32.2.a.a\)}。
+对 \(t>0\)，Euler 乘积给出 \(f(it)>0\)。尖点处的衰减使 Mellin 积分收敛，故
+\(L(E,1)=2\pi\int_0^\infty f(it)\,dt>0\)。这样在同一曲线上从独立的几何、解析读数取得等式。
+
+一般 \(E/\QQ\) 取模性定理给出的实际新形式 \(f\)、导子 \(N\) 和根数 \(\varepsilon\)。
+记 \(g(t)=f(it/\sqrt N)\)。Fricke 关系给 \(g(1/t)=\varepsilon t^2g(t)\)，
+故其完备 Mellin 积分等于
+\(\int_1^\infty g(t)(t^{s-1}+\varepsilon t^{1-s})\,dt\)。积分在无穷端指数衰减，
+可在中心求导。当 \(\varepsilon=1\) 时中心值为 \(2\int_1^\infty g(t)\,dt\)；
+当 \(\varepsilon=-1\) 时中心值为零，一阶导数为 \(2\int_1^\infty g(t)\log t\,dt\)。
+相应积分非零恰好分别检出解析秩零、一，因完备因子在中心非零。
+对这两个域，调用 \href{https://abel.math.harvard.edu/~gross/preprints/lectures-pcmi.pdf}{Gross 讲义定理 3.3 所列的 Gross--Zagier 与 Kolyvagin 定理}，
+取得实际有理秩等于该读数及 \(\mathrm{Sha}(E)\) 有限。这里低秩定理是已证数学输入。
+较高秩仍须独立的秩上下界或其他全域见证；强 BSD 还要求首项公式。
+\end{proof}
+
+\begin{theorem}[42，有限阶秩一对应与有限像]\label{thm:research-langlands}
+对每个数域，有限阶的一维连续 Galois 特征与有限阶 Hecke 特征对应，并保持未分歧地方的 Euler 因子。
+每个 \(m\ge1\) 上，\(\mathrm{Gal}(\QQ(\zeta_m)/\QQ)\) 的一维复特征与
+导子整除 \(m\) 的有限阶有理 Hecke 特征对应，在 \(p\nmid m\) 具有相同的未分歧 Euler 因子。
+此外，每条有理椭圆曲线的二维 Tate 表示族都有权二自守伙伴，所有好素数处的 Euler 多项式相同。
+一般读数 \(d:A\to K,\ c:B\to K\) 可由一张有限条目的目标字典覆盖，当且仅当
+\(d(A)\) 有限且 \(d(A)\subseteq c(B)\)。
+\end{theorem}
+\begin{proof}
+给定有限阶算术特征，取它的核的固定域 \(L\)。该扩张有限阿贝尔，由定理~\ref{thm:research-reciprocity}
+拉回即得 \(C_K\) 的有限阶连续特征。反过来，Hecke 特征的核是开有限指数子群，
+类域存在定理给出以此为范数群的阿贝尔扩张；同一同构的逆给出算术特征。
+将两份证据推至共同的复合域，范数及局部互反的相容性说明结果独立于所选扩张。
+未分歧处的均匀化元读作算术 Frobenius，Euler 因子的相等随即成立。
+
+沿用定理~\ref{thm:research-cyclotomic} 的单位群。对有理数域的伊代尔群
+\(\mathbb A_\QQ^\times\) 中的元 \(x\)，唯一选取 \(r\in\QQ^\times\)
+使 \(rx_\infty>0\) 且 \(v_p(rx_p)=0\) 对每个素数成立。
+存在性来自有限个非零赋值与无穷位符号，唯一性来自正有理单位只有 \(1\)。
+余下的有限分量 \(u\in\widehat{\ZZ}^{\times}\) 再模 \(m\) 即得相同的单位群。
+给定算术特征 \(\chi\)，取 Hecke 读数 \(\chi(u\bmod m)^{-1}\)。
+在 \(p\nmid m\) 的素元伊代尔上，归一化因子为 \(p^{-1}\)，
+故与算术 Frobenius 的读数同为 \(\chi(p)\)，因子同为 \((1-\chi(p)p^{-s})^{-1}\)。
+由有限商的满射性和特征的限制即得逆对应。两侧均取由该特征实际决定的导子。
+
+二维取 \(E/\QQ\) 及 \(\rho_{E,\ell}\) 在 \(T_\ell E\otimes\QQ_\ell\) 上的实际线性作用。
+模性定理给出权二归一化新形式 \(f_E\)，其 Fourier 系数在每个好素数满足
+\(a_p(f_E)=p+1-\#E(\mathbb F_p)\)。椭圆曲线 Frobenius 的迹和行列式给出
+\(\det(1-T\rho_{E,\ell}(\mathrm{Frob}_p))=1-a_p(f_E)T+pT^2\)（\(p\ne\ell\)，算术 Frobenius）。
+右式是相应新形式的经典归一局部因子分母。例如上述 \(y^2=x^3-x\) 在 \(p=5\) 有八个点（含无穷点），
+两侧读数同为 \(1+2T+5T^2\)。计算每个好素数时任选另一 \(\ell\) 即可。
+这给出实际二维自守伙伴的存在及这组局部数据的回读。
+
+对于一般字典，有限表的像给出所需包含和有限性。反之列举有限集合 \(d(A)\)，
+对其中每个读数选取一个确有该读数的目标对象，收集为表即可。
+这同时给出有限条目所需的精确条件；一般群的自守伙伴、局部参数与函子性仍须按具体对应取得。
+\end{proof}
+
+\subsection{有界指数阿贝尔扩张与较高秩椭圆曲线}
+\begin{theorem}[12，给定分歧集和指数的显式根式]\label{thm:research-kummer-radicals}
+给定数域 \(K\supset\mu_n\)、整数 \(n\ge2\) 及包含 \(n\) 的所有素因子的有限素理想集 \(S\)。
+允许无穷处任意分歧。\(K\) 上在 \(S\) 外不分歧、指数整除 \(n\) 的最大阿贝尔扩张
+可以由一份有限根式表生成。给定 \(S\)-单位生成元及 \(S\)-类群的 \(n\)-挠生成元和主理想关系，即可写出这份表。
+\end{theorem}
+\begin{proof}
+在实际输入上取商
+\[
+ V=\{a\in K^\times:v_{\mathfrak p}(a)\equiv0\bmod n
+                  \text{ 对每个 }\mathfrak p\notin S\}/K^{\times n}.
+\]
+记 \(R=\mathcal O_{K,S}\)。将 \([a]\) 送到分式理想 \(I\) 的类，其中
+\(I=\prod_{\mathfrak p\notin S}\mathfrak p^{v_{\mathfrak p}(a)/n}\)，故 \(I^n=(a)R\)。
+更换 \(a\) 的代表只乘一个主理想。每个 \(n\)-挠理想类都有这样的主理想关系，
+而主类的提升恰好是 \(S\)-单位乘 \(n\) 次幂。因此
+\[
+ 1\longrightarrow R^\times/R^{\times n}\longrightarrow V
+   \longrightarrow \operatorname{Cl}(R)[n]\longrightarrow1 .
+\]
+\(S\)-单位定理和类群有限性给出有限生成表。在每个所选挠类上写 \(I_i^n=(a_i)R\)，
+把这些 \(a_i\) 和 \(S\)-单位生成元合在一起；每个 \(V\) 的代表都由表中元素的幂积乘一个 \(n\) 次幂得到。
+有限 Kummer 对偶把所求扩张回读为给这些元素逐一开 \(n\) 次根所得的复合域。
+具体地，在 \(\mathfrak p\notin S\) 处，分歧指数为一必使 \(v_{\mathfrak p}(a)\) 被 \(n\) 整除。
+反之可先去掉均匀化元的 \(n\) 次幂。余域的有限扩张含有所余单位的 \(n\) 次根；
+因剩余特征不整除 \(n\)，简单根由 Hensel 引理提升到非分歧扩张。由此每个实际根式满足原局部条件。
+反向由含 \(\mu_n\) 的有限阿贝尔指数 \(n\) 扩张的 Kummer 配对，每个目标域均落在这个复合域中。
+例如取 \(K=\QQ(\sqrt5),\,n=2,\,S=\{(2)\}\)，\(\varphi=(1+\sqrt5)/2\)。
+因 \(X^2-X-1\) 模二不可约，\(2\) 惰性；Minkowski 理想类界 \(\sqrt5/2<2\) 给出类数一。
+介于 \(1\) 与 \(\varphi\) 之间的正单位不可能存在：范数为一时其整数迹严格介于 \(2\) 与 \(\sqrt5\) 之间，
+范数为负一时严格介于零与一之间。用 \(\varphi\) 的幂归一化任一单位，得单位群由 \(-1,\varphi\) 生成。
+故本例的根式表恰为 \(-1,\varphi,2\)。在惰性素点的赋值先检出 \(2\)，两个实嵌入的符号再检出
+\(-1,\varphi\) 的平方类，三者独立。最大扩张就是 \(K(\sqrt{-1},\sqrt\varphi,\sqrt2)\)，相对次数为八。
+一般数域的全导子特殊函数值生成仍是另一层量词。
+\end{proof}
+
+\begin{theorem}[27，秩二与秩三的中心检验及导子 5077 的见证]\label{thm:research-bsd-three}
+设 \(E/\QQ\) 的 Mordell--Weil 秩已独立确定为 \(r\in\{2,3\}\)，根数为 \((-1)^r\)。
+则秩等式成立恰当且仅当完备函数的第 \(r\) 个中心导数非零。
+在实际曲线 \(E:y^2+y=x^3-7x+6\) 上，两种秩都为 \(3\)。
+\end{theorem}
+\begin{proof}
+把曲线送到它的权二新形式及其实际 Mordell--Weil 群。中心阶数 \(m\) 有限，
+由函数方程 \(m\equiv r\bmod2\)。若 \(m\le1\)，定理~\ref{thm:research-bsd}
+所用低解析秩定理给出算术秩 \(m\)，与独立确定的 \(r\ge2\) 冲突。
+因此 \(m\ge r\)。第 \(r\) 导数非零又等价于 \(m=r\)；完备因子在中心可逆。
+在上文的 Mellin 归一化下，设 \(f_E\) 为对应新形式、\(N\) 为导子，检验量可取
+\[
+   2\int_1^\infty f_E(it/\sqrt N)(\log t)^r\,dt .
+\]
+无穷远指数衰减允许逐次求导，半线反演和给定根数使两项相加。
+
+对所列曲线，独立的下降与高度计算给出有理群的一组自由基
+\((0,2),(1,0),(2,0)\)。在其整极小模型上，\(b_2=0,b_4=-14,b_6=25\)，
+判别式 \(-8b_4^3-27b_6^2=5077\) 是素数，\(c_4=336\)。
+唯一坏处是乘法约化，\(-c_6=5400\) 的平方类为 \(6\)，且
+\(6^{2538}\equiv-1\bmod 5077\)，故是非分裂乘法约化；连同实处，根数为负。
+中心求导使用
+\href{https://people.mpim-bonn.mpg.de/zagier/files/doi/10.2307/2007967/fulltext.pdf}{Buhler、Gross、Zagier 对同一模型的级数及截尾估计（第 3、4 节）}，
+其三阶非零读数有严格误差界；文中所需模性由有理椭圆曲线模性定理给出。
+三阶导数非零使消失阶至多为三，再用前段的奇偶和低秩排除回读，即得 \(m=3\)。
+有理点生成的下降输入另见
+\href{https://abel.math.harvard.edu/~gross/preprints/lectures-pcmi.pdf}{Gross 讲义第 2 讲，例 (2.14)}。
+这里用到的两份输入分别控制原曲线的有理群与中心导数，均未假定秩等式或强 BSD 的首项公式。
+\end{proof}
+
+\begin{theorem}[8，全部 Dirichlet 纤维的边界无零点]\label{thm:research-dirichlet-edge}
+每个 Dirichlet 特征的 \(L(s,\chi)\) 在 \(\Re s=1\) 的正则点均非零。
+每个本原特征的完备函数在两条边界线 \(\Re s=0,1\) 的正则点均非零，覆盖任意实高度。
+\end{theorem}
+\begin{proof}
+给定模数、特征和高度 \(t\)。在 \(\sigma>1\) 上对 Euler 乘积取对数实部；
+对每个不整除模数的素数及其每一次幂，局部相位 \(\theta\) 满足
+\(3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2\ge0\)。
+其余素数只有来自 \(\zeta\) 的正项。回到乘积即得
+\[
+  \zeta(\sigma)^3 |L(\sigma+it,\chi)|^4 |L(\sigma+2it,\chi^2)|\ge1 .
+\]
+若 \(t\ne0\)，末因子在 \(\sigma=1\) 附近有界。假设中间函数在 \(1+it\) 有零点，
+其四次幂的消失阶至少四，超过 \(\zeta^3\) 的三阶极点，矛盾。
+当 \(t=0,\ \chi^2\) 非主时同理。主特征在 \(1\) 有极点。
+
+余下是非主实特征。令 \(F(s)=\zeta(s)L(s,\chi)=\sum a_n n^{-s}\)。
+其局部系数为 \(1+\chi(p)+\cdots+\chi(p)^j\)，皆非负，且 \(a_{m^2}\ge1\)。
+若 \(L(1,\chi)=0\)，乘积在 \(\Re s>0\) 全纯。在 \(2\) 处的 Taylor 级数于 \(1/2\) 收敛。
+其向左的各项非负，可交换求和，得
+\[
+ F(1/2)=\sum_{k\ge0}\sum_{n\ge1}a_n n^{-2}
+              \frac{((3/2)\log n)^k}{k!}
+        =\sum_{n\ge1}a_n n^{-1/2}\ \ge\sum_{m\ge1}1/m .
+\]
+矛盾。对本原纤维取完备因子和对偶函数方程可传到另一条边界；
+导子一的两个极点按原输入保留。整个论证同时适用于所有高度。临界带内部的零点仍属于原矩正性义务。
+\end{proof}
+
+\begin{theorem}[42，任意素数秩的循环单项对应]\label{thm:research-monomial-langlands}
+设 \(L/K\) 为素数次数 \(\ell\) 的循环数域扩张，\(\chi\) 为 \(L\) 的有限阶 Galois 特征，
+其 \(\ell\) 个共轭两两不同。则 \(\operatorname{Ind}_{G_L}^{G_K}\chi\) 有
+\(\mathrm{GL}_{\ell}(\mathbb A_K)\) 上的尖点自守伙伴。在 \(L/K\) 和特征均无分歧的每处 \(v\)，两侧的 Euler 多项式都是
+\(\prod_{w\mid v}(1-\chi(\mathrm{Frob}_w)T^{f(w/v)})\)。
+\end{theorem}
+\begin{proof}
+由定理~\ref{thm:research-langlands} 在所有数域上的秩一部分，取同一 \(\chi\) 的 Hecke 特征。
+使用\href{https://www.math.toronto.edu/arthur/pdf/30.pdf}{Arthur--Clozel 的循环自守诱导定理}，将该特征诱导到 \(K\)。
+非平凡共轭均不同给出尖点性。这里高秩伙伴的存在使用已证的自守诱导；
+局部读数还可直接在原输入上复核。以 \(G_K/G_L\) 的陪集为诱导表示的一组基。
+未分歧 Frobenius 的每个置换圈对应一处 \(w\)，圈长为惯性次数 \(f(w/v)\)，
+走完整圈的权之积为 \(\chi(\mathrm{Frob}_w)\)。加权循环块 \(C\) 的
+\(\det(1-TC)=1-(\prod\mathrm{权})T^{f(w/v)}\)：行列式展开中只有恒等置换和整圈置换能贡献；
+圈长为一时直接读对角项。各圈相乘即为算术侧读数。自守诱导的未分歧局部参数是同一组诱导块，
+故在相同归一化上得到同一多项式。实际取 \(K=\QQ,\ L=\QQ(\sqrt{-3})\) 及
+\(F=L(\sqrt[3]2)\)。后者是 \(X^3-2\) 的分裂域，其在 \(L\) 上的群为三阶循环群；
+复共轭把一个非平凡特征变为其逆，故诱导得二维尖点伙伴。
+在非分歧素数 \(5\) 处，\(L\) 惰性，\(X^3-2\) 模五恰有一根，
+所以 Frobenius 为对换，平方为一，读数恰为 \(1-T^2\)。
+该结论允许 \(\ell\) 任大；一般非单项表示仍需自己的自守伙伴。
+\end{proof}
+
+\subsection{数域、自守伙伴与椭圆曲线的全量词回读}
+\begin{theorem}[12，解析值分离 Artin 作用的生成判据]\label{thm:research-artin-separation}
+固定任意数域 \(K\) 和有限阿贝尔扩张 \(L/K\)，包括任意模数的射类域。令 \(G=\operatorname{Gal}(L/K)\)。
+给定已证代数性和 Artin 作用公式的实际解析值 \(v_0,\ldots,v_{m-1}\in L\)，\(m\ge1\)。
+它们生成 \(L\) 当且仅当每个 \(1\ne g\in G\) 移动至少一个 \(v_j\)。
+此时在 \(0\le t\le(m-1)\binom{|G|}{2}\) 中已有整数使 \(h_t=\sum_j t^j v_j\) 单独生成 \(L\)。
+\end{theorem}
+\begin{proof}
+同一 \(K\)-嵌入对所有列取相同读数，恰在其商固定所有列时发生。
+Galois 基本定理把共同稳定子读回所生成的子域。对每对不同的嵌入 \(\sigma,\tau\)，
+\(\sum_j(\sigma v_j-\tau v_j)t^j\) 是次数至多 \(m-1\) 的非零多项式。
+全部坏参数共至多占所给区间内除一个以外的整数。其余参数给出 \(|G|\) 个不同共轭。
+对子群 \(H\)，取 \(\prod_{g\in H}(Y-gh_t)\) 的各项系数。另一元素固定全部系数
+恰在它把这组不同根映回自身时发生，故这些系数生成 \(L^H\)。
+此证明保留无穷处符号、导子和给定的嵌入。
+对全实 \(K\) 还可用\href{https://arxiv.org/abs/2103.02516}{Dasgupta--Kakde 的全实域生成定理}：
+Brumer--Stark 单位与 \([K:\QQ]-1\) 个符号平方根生成 \(K^{\rm ab}\)；其解析表达遍历素数，
+该文的 \(p\)-进积分公式按所述有界单位根误差读取。固定有限 \(L\) 后，一个本原元只涉及有限多个生成元素，
+故有它们生成的有限阿贝尔扩张 \(L'\supseteq L\)。在 \(L'\) 对该有限元组使用上面的整数压缩，
+再以 \(\operatorname{Gal}(L'/L)\) 的轨道多项式系数取回 \(L\)。读数使用定理的实际代数单位及所需的单位根数据。
+混合签名的一般基域仍须取得相应的解析生成族及作用公式。
+\end{proof}
+
+\begin{theorem}[27，典范高度和中心函数值的尺度判据]\label{thm:research-bsd-scale}
+对每条 \(E/\QQ\)，令 \(N(B)=\#\{P\in E(\QQ):\widehat h(P)\le B\}\)。
+取同一曲线的 Hasse--Weil 函数，定义
+\[
+ Q(B)=\frac{|L(E,1+1/(4B))|\,N(4B)^2}{|L(E,1+1/B)|\,N(B)^2}.
+\]
+分母最终非零。BSD 秩等式等价于对所有充分大 \(B\) 成立 \(1/2<Q(B)<2\)，
+也等价于该不等式在一个无界的正实数列上成立。读数本身无须输入任一秩。
+\end{theorem}
+\begin{proof}
+按 Mordell--Weil 定理和 Néron--Tate 高度的正定性，把有理点模有限挠群写成秩 \(r\) 的 Euclid 格。
+取一个半开基本平行多面体，在高度平方根的范数中令其半径上界为 \(D\)。
+范数 \(\le\sqrt B\) 的格点所对应元胞的并包含半径 \(\sqrt B-D\) 的球并含于半径
+\(\sqrt B+D\) 的球。两边同除以余体积再乘挠群阶，得到
+\(N(B)=c_E B^{r/2}(1+O_E(B^{-1/2}))\)，其中 \(c_E>0\)。秩零时读数恒为挠群阶。
+模性给出 \(L(E,s)\) 的解析延拓，Euler 级数在右半平面保证它并非恒零。设中心消失阶为 \(m\)，
+则 \(L(E,1+t)=a_Et^m(1+O_E(t))\)，\(a_E\ne0\)。代回同一曲线、两个尺度的商，
+得 \(Q(B)\longrightarrow4^{r-m}\)。若 \(r=m\)，极限为一。若 \(r>m\)，极限至少为四；
+若 \(r<m\)，极限至多为四分之一。甚至只要有正读数 \(q\) 及同一极限 \(l=4^{r-m}\)
+的独立误差证书 \(2l\le3q,\ 2q\le3l\)，窗口 \(1/2<q<2\) 就与 \(l=1\) 等价。
+三段间隔分别代入两条误差界即可。这一间隔同时证明两个逆向蕴含。
+它覆盖任意秩；取得一般曲线的中央窗口仍需对两个独立的原域读数作估计。
+\end{proof}
+
+\begin{theorem}[42，有限局部检验与实际全局伙伴]\label{thm:research-global-partner}
+固定任意源对象和规定的全部测试 \(I\)，其中可包含分歧处、无穷处、函子或等式。
+在原题的全局自守候选类中，存在满足全部测试的实际伙伴，当且仅当存在一个
+\emph{同一的有限候选集} \(K\)，使每个有限测试集合都由 \(K\) 中某个对象同时通过。
+若 \(I\) 可数，在候选空间固定概率测度且各测试可测，则有限交的质量有统一正下界也是充分条件。
+对所有单点质量为正的可数候选空间，后者也是必要条件。
+\end{theorem}
+\begin{proof}
+实际伙伴本身给出单元集。反向若 \(K\) 的每个元素都失败，从每个元素取一条失败的原测试；
+这一有限测试集无人通过，矛盾。共同有限候选集的量词先于测试集。
+若目标是一张保函子关系的全局字典，候选元素须取整张赋值，并将态射、恒等和复合关系都列入测试；
+逐对象分开选取伙伴本身不足以检验这些关系。概率版本沿固定枚举取递减有限交，测度从上连续，全部测试的交仍有正质量，因而有实际元素。
+反向使用实际伙伴的单点质量；仅有每批有限测试分别可解无法给出这一共同下界。
+
+一族无界秩的实际伙伴取自每条无复乘 \(E/\QQ\) 的全部 \(\mathrm{Sym}^k\)，\(k\ge1\)。
+由模性和\href{https://arxiv.org/abs/2009.07180}{Newton--Thorne 的全对称幂提升定理}取得
+\(\mathrm{GL}_{k+1}\) 的尖点伙伴。在好素数处令算术 Frobenius 的两个本征值为
+\(\alpha,\beta\)，取相同的算术归一。对称幂基 \(e_1^{k-j}e_2^j\) 上的对角读数为
+\(\alpha^{k-j}\beta^j\)，故两侧均读出 \(\prod_{j=0}^k(1-\alpha^{k-j}\beta^j T)\)。
+这给出该族各好处的全局伙伴与实际读数；任意源范畴的全部局部条件仍需要自己的共同候选或质量界。
+\end{proof}

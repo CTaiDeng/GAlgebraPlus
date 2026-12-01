@@ -1,0 +1,607 @@
+\section{动力学/PDE 族（含变分与统计力学）}
+\label{sec:research-dynamics}
+
+\subsection{椭圆方程、边值与单值群}
+\begin{theorem}[19，周期 Poisson 变分解的解析性]\label{thm:research-elliptic}
+在 \((\RR/2\pi\ZZ)^d\) 上取实零均值 \(f\)，且
+\(|\widehat f(k)|\le C e^{-\rho|k|_1}\)，\(\rho>0\)。
+Dirichlet 泛函 \(\int(|\nabla u|^2/2-fu)\) 在零均值 \(H^1\) 空间有唯一极小元。
+它在 \(\|\operatorname{Im}z\|_\infty<\rho\) 全纯。
+\end{theorem}
+\begin{proof}
+在 Fourier 母体中取 \(u_0=0,\ u_k=\widehat f(k)/|k|_2^2\ (k\ne0)\)。
+实数据的共轭对称性给出实解。每个非零模态的除数至少为 \(1\)。
+对任意 \(\rho'<\rho\) 和任意导数阶 \(j\)，该导数级数在闭子带上一致受
+\(C\sum_{k\ne0}|k|_1^j e^{-(\rho-\rho')|k|_1}\) 支配，因而可逐项回读导数。
+所得函数满足 \(-\Delta u=f\)。将任一同域竞争者写作 \(u+h\)，弱方程消去交叉项，
+能量差恰是 \(\|\nabla h\|_2^2/2\)；等号时 \(h\) 为零均值常数。此证书覆盖所列全体数据和全部阶数。
+一般非线性椭圆变分积分须另行验证系数与正则性。
+\end{proof}
+
+\begin{theorem}[19，解析自治标量变分问题]\label{thm:research-analytic-minimizer}
+设 \(F:\RR^d\to\RR\) 实解析且
+\(\lambda I\le D^2F(p)\le\Lambda I\) 对每个 \(p\) 成立，其中 \(0<\lambda\le\Lambda\)。
+任意开域上 \(\int F(\nabla u)\) 的局部 \(W^{1,2}\) 标量极小元在内部实解析。
+\end{theorem}
+\begin{proof}
+有界 Hessian 给出第一变分的可积主控，故
+\(\operatorname{div} DF(\nabla u)=0\)。任取紧含于域内的球，对每个坐标方向取差商 \(w_h\)。
+两弱方程相减表明 \(\operatorname{div}(A_h\nabla w_h)=0\)，其中
+\[
+ A_h(x)=\int_0^1 D^2F((1-s)\nabla u(x)+s\nabla u(x+he_i))\,ds .
+\]
+同一椭圆界对全部合法平移成立，且稍小球上的 \(\|w_h\|_2\) 一致受
+\(\|\nabla u\|_2\) 控制。Caccioppoli 估计和 De Giorgi--Nash 内点 Hölder 估计给出
+差商在更小球上的统一 \(H^1\) 界与 \(C^\gamma\) 界。由差商的分布极限取得实际
+\(\partial_i u\in H^1_{\rm loc}\cap C^\gamma_{\rm loc}\)。极限方程为
+\(\operatorname{div}(D^2F(\nabla u)\nabla\partial_i u)=0\)，局部 Hölder 系数的
+Schauder 估计给出 \(u\in C^{2,\gamma}_{\rm loc}\)（必要时降低指数）。
+此时方程写作 \(\sum_{ij}F_{p_ip_j}(\nabla u)u_{ij}=0\)，对 Hessian 的线性化一致椭圆。
+应用 Morrey 的解析非线性椭圆系统内点正则性定理，得到解析代表；其梯度与原变分弱解一致。
+所用正则性定理作用在已取得的经典解上，原弱极小元无需先验解析性。
+\end{proof}
+
+\begin{theorem}[20，强制双线性边值问题的全域见证]\label{thm:research-boundary}
+设 \(V\) 为非零实 Hilbert 空间，双线性型满足
+\(|a(u,v)|\le L\|u\|\|v\|\) 和 \(a(u,u)\ge\alpha\|u\|^2\)，其中 \(L\ge\alpha>0\)。
+每个 \(f\in V^*\) 有唯一 \(u\in V\) 使 \(a(u,v)=f(v)\) 对所有 \(v\in V\) 成立，
+且 \(\|u\|\le\|f\|/\alpha\)。双线性型允许非对称。
+\end{theorem}
+\begin{proof}
+Riesz 表示给出 \(A,g\) 满足 \(a(u,v)=\langle Au,v\rangle\) 和
+\(f(v)=\langle g,v\rangle\)。母体映射 \(T(u)=u+\tau(g-Au)\)，取 \(\tau=\alpha/L^2\)。
+对所有差 \(w\) 同时有
+\[
+ \|(I-\tau A)w\|^2
+ \le(1-2\tau\alpha+\tau^2L^2)\|w\|^2=(1-\alpha^2/L^2)\|w\|^2 .
+\]
+完备性与单一收缩常数给出唯一不动点。代回得 \(Au=g\)，测试 \(v=u\) 得范数界。
+例如在有界 Lipschitz 域取 \(V=H^1_0\) 并给定一致椭圆系数与满足上述界的低阶项，
+零边界由空间本身保持。非零可提升边值先减去一个具有该迹的提升。
+\end{proof}
+
+\begin{theorem}[21，指定单值群的对数联络]\label{thm:research-monodromy}
+在穿孔球面 \(X=\mathbb P^1(\CC)\setminus S\) 上给定基点和任意复表示
+\(\rho:\pi_1(X)\to GL_n(\CC)\)。存在向量丛上的平坦联络，延到球面后仅在 \(S\)
+有对数极点，原单值表示共轭于 \(\rho\)。若外围单值矩阵可同时对角化，可在平凡丛上给出显式 Fuchs 系统。
+\end{theorem}
+\begin{proof}
+在万有覆盖上取平凡平坦丛，按覆盖变换和 \(\rho\) 下降，选择商作用使平行运输为 \(\rho\)。
+在每个穿孔圆盘，对外围矩阵 \(M\) 取 \(A\) 使 \(e^{2\pi iA}=M\)。
+各 Jordan 块中可对非零特征值取对数，幂零部分的对数是有限多项式。
+在平行多值标架中乘 \(z^{-A}\) 即得单值标架；联络矩阵在该标架中至多含 \(A\,dz/z\)
+的简单极点（符号依平行方程约定）。由这些标架在圆盘中心的自由延拓与原丛粘合，即得所称对数联络。
+若可同时对角化，将一个穿孔置于无穷点，对其余点 \(a_i\) 选共同基中的对角对数 \(A_i\)。
+方程 \(Y'=\sum_i A_iY/(z-a_i)\) 的基本解为 \(\prod_i(z-a_i)^{A_i}\)。
+无穷处留数为 \(-\sum_i A_i\)，单值为其余外围单值乘积的逆。
+两个构造分别给出一般向量丛和所列平凡丛的见证。
+\end{proof}
+
+\begin{theorem}[21，强 Fuchs 实现的否定见证]\label{thm:research-fuchs-obstruction}
+在球面给定三个互异奇点，存在四维单值表示，无法由平凡丛上仅在这些点有简单极点的线性系统实现。
+\end{theorem}
+\begin{proof}
+在原球面取外围环路乘积为一的约定，分别赋予三个整矩阵
+\[
+ G_1=\begin{pmatrix}1&1&0&0\\0&1&1&0\\0&0&1&1\\0&0&0&1\end{pmatrix},\quad
+ G_2=\begin{pmatrix}3&1&1&-1\\-4&-1&1&2\\0&0&3&1\\0&0&-4&-1\end{pmatrix},\quad
+ G_3=\begin{pmatrix}-1&0&2&-1\\4&-1&0&1\\0&0&-1&0\\0&0&4&-1\end{pmatrix}.
+\]
+在任意列向量上相乘给 \(G_1G_2G_3=I\)，故为合法单值数据。前三个矩阵都保持前两个坐标张成的平面。
+从对角上的两个二阶块读出各矩阵唯一的特征值分别是 \(1,1,-1\)。
+令 \(v=(1,1,1,1)^t\)。对每个 \(i\)，\((G_i-\lambda_i I)^3v\) 分别为
+\((1,0,0,0)^t,(9,-18,0,0)^t,(0,-16,0,0)^t\)，故每个矩阵只有一个 Jordan 块。
+用 \href{https://www.mathnet.ru/links/58e715a084f29bd86a5ef029c793ab9b/mp75.pdf}{Bolibrukh 的可实现性必要条件，原文第 29--30 页}：
+有共同真不变子空间且各外围矩阵各只有一个 Jordan 块时，平凡丛上的 Fuchs 实现要求各唯一特征值之积为 \(1\)。
+这里乘积为 \(-1\)，因而这组原输入给出普遍实现命题的反例。
+Lean 核验实际矩阵乘积和三个 Jordan 链读数；解析必要条件取自上述已证定理。
+\end{proof}
+
+\subsection{变分、流体与不可逆读数}
+\begin{theorem}[23，强中点凸作用量的极小见证]\label{thm:research-variational}
+设 \(C\) 为 Banach 空间中的非空闭凸集，\(F:C\to\RR\) 下半连续且有下界。若有
+\(c>0\) 使所有 \(x,y\in C\) 都满足
+\[
+ F((x+y)/2)+c\|x-y\|^2\le(F(x)+F(y))/2,
+\]
+则 \(F\) 在 \(C\) 恰有一个极小元；任一极小化序列均在范数中收敛到它。
+\end{theorem}
+\begin{proof}
+令 \(m=\inf_C F\)。同一 \(\varepsilon\) 次水平集内的两点满足
+\(c\|x-y\|^2\le\varepsilon\)。这是一致的直径估计，给出所有极小化序列的共同
+Cauchy 极限。闭性保留约束，下半连续性给出 \(F(x_*)=m\)。在零余量层套用同一估计即得唯一性。
+\end{proof}
+
+\begin{theorem}[26，周期剪切流的全时间回读]\label{thm:research-shear}
+对每个 \(\nu>0\)、每个光滑周期 \(a_0(x_2,x_3)\)，三维环面上无外力、
+初值 \((a_0,0,0)\) 的不可压缩 Navier--Stokes 方程有唯一全局光滑解。
+\end{theorem}
+\begin{proof}
+取热半群 \(a(t)=e^{\nu t\Delta_{23}}a_0\)，令 \(u=(a(t),0,0)\)，压力取零均值的零函数。
+母体的平移对称性使 \(\nabla\cdot u=\partial_1a=0\) 且 \(u\cdot\nabla u=0\)，故方程与初值均精确回读。
+对任意 \(j\)，热核与导数可交换，给出
+\(\|\partial^j a(t)\|_\infty\le\|\partial^j a_0\|_\infty\) 对所有 \(t\ge0\) 一致成立。
+若 \(v\) 为同初值的光滑解，差的能量不等式以
+\(2\|\nabla u\|_\infty\) 控制增长，初值差为零，故任意共同时间窗内二者一致。
+这一见证包括无限 Fourier 支撑的剪切数据。一般无散初值沿原有限端点延拓定理读取；
+带紧支外力的爆破义务沿定理~\ref{thm:flow-period-pulse-readback} 读取其非零周期见证。
+\end{proof}
+
+\begin{theorem}[26，沿一坐标平移不变的全部三分量初值]\label{thm:research-planar-flow}
+对每个 \(\nu>0\)，三维环面上一切与 \(x_3\) 无关的光滑无散三分量初值，都给出唯一全时间光滑速度与零均值压力。
+\end{theorem}
+\begin{proof}
+母体取水平速度 \(v=(u_1,u_2)\) 及竖直分量 \(w=u_3\)。原输运变为 \(v\cdot\nabla_{12}\)。
+水平两式构成二维周期 Navier--Stokes。取其光滑局部解，涡量
+\(\omega=\partial_1v_2-\partial_2v_1\) 满足输运扩散方程。测试 \(\omega\) 给出
+\(\|\omega(t)\|_2^2+2\nu\int_0^t\|\nabla\omega\|_2^2=\|\omega(0)\|_2^2\)。
+速度均值守恒，环面 Fourier 恒等式给 \(\|\nabla v\|_2=\|\omega\|_2\)，
+故二维局部强解在 \(H^1\) 的重启寿命有共同正下界（二维局部适定性定理）。
+可越过每个有限端点。抛物正则性给出平滑的 \(v,p\)。
+竖直方程为 \(\partial_t w+v\cdot\nabla w=\nu\Delta w\)；每个有限窗上系数及其各阶导数有界，
+线性抛物初值理论给出同窗的唯一光滑 \(w\)，相交窗上由能量唯一性粘合。
+将 \(v,w,p\) 沿 \(x_3\) 常值提升便满足三维全部方程。对任一同初值光滑解，
+与此提升作差并用有限窗上的 \(\|\nabla u\|_\infty\) 作能量估计即得相等。
+三个速度分量的幅值均任意。一般三维涡量方程中的拉伸项仍需原域估计。
+\end{proof}
+
+\begin{theorem}[非平衡制备的实际硬球到流体联合极限]\label{thm:research-kinetic-entropy}
+沿定义~\ref{def:kinetic-fluid-obligations} 的合法制备，取零均值宏观零场，允许空间非均匀、
+非 Maxwell 的 \(f^\delta_{\rm in}=M(1+h_\delta)\)，其中
+\(\int Mh_\delta\,dx\,dv=0,\ \|h_\delta\|_\infty\le\epsilon_\delta=o(\delta)\)。
+对任意固定 \(\kappa,T>0\)，原题的幂律联合极限在 \(0<\beta<1\) 中恰当且仅当
+\(\beta<1/2\) 成立。在整个粒子时间轴还有
+\[
+ \sup_{s\ge0}\int (1+|v|)\,|F_1^{a,\delta}(s,x,v)-M(v)|\,dx\,dv
+ \le C\bigl(\epsilon_\delta+\lambda b_a\bigr),
+ \qquad b_a=4\pi a^3/3.
+\]
+\end{theorem}
+\begin{proof}
+取同一活动度的硬球 Maxwell 平衡律 \(Q\)，以 \(P_s\) 表示实际制备的推送。
+对一粒子测试 \(|g(x,v)|\le 1+|v|\)，记 \(S_g=\sum_i g(z_i)\)，
+\(K_g(t)=\lambda^{-1}\log\mathbb E_Q e^{tS_g}\)。先证明在 \(|t|\le1\)、\(\lambda b_a\) 充分小时，
+对所有这些测试均有 \(|K_g''(t)|\le C\)。把配分函数的容许指示函数写作
+\(\prod_{i<j}(1-\mathbf1_{\{|x_i-x_j|\le a\}})\)，位置距离按环面取。
+展开后按图的连通分量分解，带标号集合的指数公式表明，对数配分函数的活动度幂级数
+在 \(n\) 阶只取连通图。固定位置以后，允许的边为距离不超过 \(a\) 的点对。
+给所有边固定一个全序，按最小生成树 \(T\) 分组。产生同一 \(T\) 的连通图，恰由 \(T\)
+加入任意一组可选边得到；一条边可选恰在它较其树路径上每条边都大时。
+只要有可选边，成对切换这条边就使交替和为零。故连通系数的绝对值至多为允许的生成树数。
+
+令 \(Z_t\) 使用权 \(Me^{tg}\)。对 \(\lambda^{-1}\log Z_t\) 的 \(n\) 阶项求两次 \(t\) 导数，
+被积函数多出 \((\sum_i g_i)^2\le n\sum_i(1+|v_i|)^2\)。
+Gaussian 指数矩使每个速度积分至多为共同常数（包括带平方的那个）。
+沿树从叶至根积分，每条树边给一个体积因子 \(b_a\)，根的位置体积为 \(1\)。
+由带标号树数 \(n^{n-2}\)，每个求导项的绝对值因而至多为
+\[
+ \frac{\lambda^{n-1}}{n!}\, n^2 C_0^n n^{\,n-2} b_a^{\,n-1}.
+\]
+一阶项直接按 Gaussian 矩估计。由 \(n!\ge(n/e)^n\)，当 \(eC_0\lambda b_a<1/2\) 时
+上式可对全部 \(n\) 一致求和。未求导及一次求导同理。该绝对收敛的连通级数在零活动度邻域
+由分量分解给出 \(\log Z_t\)；其指数与配分函数有相同的 Taylor 系数，故在整个收敛圆盘内相等。
+实活动度上取实对数，并减去常数 \(\lambda^{-1}\log Z_0\)，即得所需 \(K_g''\) 界。
+此处的树界同时控制所有阶和所有测试。
+
+若 \(\epsilon_\delta>0\)，写 \(\phi=\log(1+h_\delta)/(2\epsilon_\delta)\)，则小 \(\delta\) 时
+\(|\phi|\le1\)，而 \(P_0\) 恰是以 \(t_0=2\epsilon_\delta\) 对 \(S_\phi\) 倾斜所得的 \(Q\)。
+因 \(K_\phi(0)=0\)，有 \(H(P_0\mid Q)/\lambda=t_0K_\phi'(t_0)-K_\phi(t_0)\le Ct_0^2\)。
+平衡不变性与硬球相流的可逆性使该相对熵在全部时间保持。对 \(\pm t S_g\)
+用熵变分不等式及 \(K_g'(0)=\mathbb E_Q S_g/\lambda\)，得到
+\(\lambda^{-1}|\mathbb E_{P_s}S_g-\mathbb E_Q S_g|\le C\epsilon_\delta^2/t+Ct\)。
+取 \(t=\epsilon_\delta\)，对所有带符号测试取上确界，得到实际一粒子边缘相对于平衡边缘的
+加权总变差至多 \(C\epsilon_\delta\)。若 \(\epsilon_\delta=0\)，两律直接相等。
+由命题~\ref{prop:kinetic-equilibrium-joint}，平衡边缘是 \((\mathbb E_Q N/\lambda)M\)，
+与 \(M\) 的加权总变差为 \(O(\lambda b_a)\)。这证明所列估计。
+因 \(\lambda b_a/\delta=(4\pi/3)a^{1-2\beta}\)，当 \(\beta<1/2\) 时总误差为 \(o(\delta)\)。
+以 \(R_a=a^{-\kappa}\) 截断，参考 Maxwell 的尾也为 \(o(\delta)\)，
+遂在原 \(L^\infty_\tau L_x^1\) 拓扑得到零密度涨落及零速度。取 \(g=1\) 同时得到
+\(\mathbb E[N]/\lambda\to1\)。若 \(\beta\ge1/2\)，命题~\ref{prop:kinetic-prepared-activity}
+在初时的实际总质量亏损已排除归一化密度收敛，故界为尖锐的。例如 \(h_\delta=e^{-1/\delta}\cos(2\pi x_1)\)
+是实际空间非均匀制备，满足任意阶准备精度。本定理取得的是这个零宏观场的非平衡制备域；
+一般非零首阶宏观场仍需原联合误差见证。
+\end{proof}
+
+\begin{theorem}[35，可逆微观动力与粗粒化熵]\label{thm:research-entropy}
+在任意有限状态集上，微观置换保持概率分布的 Shannon 熵。对任意分块，若将置换后的分布
+在每块内取平均，熵单调增加或相等。等号当且仅当平均前每块内的概率已经相同。
+\end{theorem}
+\begin{proof}
+设块 \(B\) 上的平均为 \(m_B\)。取 \(h(x)=-x\log x\)，约定 \(h(0)=0\)。
+置换保持 \(\sum_i h(p_i)\)；严格凹性逐块给出
+\(|B|h(m_B)-\sum_{i\in B}h(p_i)\ge0\)，并给出所列等号条件。
+这是对给定投影的精确读数。例如在两对状态上把
+\((1/2,1/2,0,0)\) 的第二、三项互换后逐对平均，熵由 \(\log2\) 变为 \(\log4\)。
+微观置换可逆，损失的信息位于块内。Lean 对二元块还给出严格损失的二次读数
+\(2(x^2+y^2)-(x+y)^2=(x-y)^2\)。具体统计物理系统所用分块及其观测意义随模型确定。
+\end{proof}
+
+\subsection{多体耦合与各态历经破缺}
+\begin{theorem}[36，强耦合下的精确分量消去]\label{thm:research-schur}
+设有界块算子作用在 \(U\oplus W\) 上。在 \(D:W\to W\) 有有界逆的整个域，
+\[
+ Au+Bv=f,\qquad Cu+Dv=g
+ \quad\Longleftrightarrow\quad
+ (A-BD^{-1}C)u=f-BD^{-1}g,\qquad v=D^{-1}(g-Cu).
+\]
+\end{theorem}
+\begin{proof}
+由第二行唯一恢复 \(v\)，代入第一行，再按原顺序重建，得到互逆的解纤维映射。
+无须缩小 \(B,C\) 的范数。对谱参数 \(z\) 用 \(A-z,D-z\) 即得
+\(D-z\) 可逆处的精确 Schur 补谱判据；整个块的有界可逆性与补算子的有界可逆性等价，
+由上述双向解算公式及有界复合即知。若 \(D-z\) 奇异须另选补空间或保留该模态。
+\end{proof}
+
+\begin{theorem}[38，不变观察量与各态历经破缺]\label{thm:research-ergodic}
+任一可逆保测概率变换 \(T\) 各态历经，当且仅当其 \(L^2\) 不变函数全为几乎处处常数。
+每个 \(L^2\) 观察量的时间 Cesàro 平均在 \(L^2\) 中收敛至不变子空间上的正交投影。
+\end{theorem}
+\begin{proof}
+以 \(U f=f\circ T\) 上卷为酉算子。不变集的指示函数不变；反之，一个非常数的不变实函数有
+有理阈值，使相应超水平集的测度严格介于 \(0,1\)。复函数可先取实部或虚部。
+又 \(\overline{\mathrm{ran}(I-U)}^\perp=\ker(I-U^*)=\ker(I-U)\)。
+在余边界 \(f=(I-U)g\) 上，时间平均是 \((g-U^Ng)/N\)；在不变分量上恒等。
+平均算子范数至多为 \(1\)，由稠密性得到整个 \(L^2\) 上的读数。
+有限置换的每个轨道均有严格正测度（取均匀分布），故各态历经恰为单一轨道。
+对长度 \(n\) 的轨道，整数读数是周期差分恰当且仅当一周和为零。
+原函数由部分和直接给出。这一反向构造亦已在 Lean 核验。
+\end{proof}
+
+\subsection{可逆输运下的观测变换与实际不变分支}
+\begin{theorem}[35，任意两次观测的全分布熵判据]\label{thm:research-entropy-observers}
+在概率空间上固定可逆保测变换 \(T\) 及两次观测的子 \(\sigma\)-代数
+\(\mathcal A_0,\mathcal A_1\)。写 \(P_{\mathcal A}\rho=\mathbb E(\rho\mid\mathcal A)\)，
+\(S_{\mathcal A}(\rho)=-\int P_{\mathcal A}\rho\log(P_{\mathcal A}\rho)\,d\mu\)，取 \(0\log0=0\)。
+每个有限相对熵的概率密度 \(\rho\) 都满足
+\(S_{\mathcal A_1}(T_\#\rho)\ge S_{\mathcal A_0}(\rho)\)，
+恰当且仅当 \(T^{-1}\mathcal A_1\subseteq\mathcal A_0\) 模零集成立。
+若要求对全部密度都取等，条件恰为两代数模零相同。
+\end{theorem}
+\begin{proof}
+将末次观测沿原动力拉回为 \(\mathcal B=T^{-1}\mathcal A_1\)。
+对有界观测函数换元即得
+\((P_{\mathcal A_1}T_\#\rho)\circ T=P_{\mathcal B}\rho\)。
+以 \(D\) 表示相对熵，条件期望的定义及对数截断给出
+\(D(\rho\Vert P_{\mathcal C}\rho)=\int\rho\log\rho-\int P_{\mathcal C}\rho\log(P_{\mathcal C}\rho)\)。
+在条件密度为零的集合上原密度也几乎处处为零。因此原熵增量恰为
+\(D(\rho\Vert P_{\mathcal B}\rho)-D(\rho\Vert P_{\mathcal A_0}\rho)\)。
+在所述包含下，塔式性质和严格凸函数 \(s\log s\) 的条件 Jensen 不等式给出非负性，
+且逐密度的等号恰为 \(P_{\mathcal A_0}\rho=P_{\mathcal B}\rho\)。
+
+若包含不成立，取 \(B\in\mathcal B\) 在模零意义下不可由 \(\mathcal A_0\) 测得。
+令 \(h=\mathbf1_B-P_{\mathcal A_0}\mathbf1_B\)，\(\rho=1+\varepsilon h\)（\(0<\varepsilon<1\)）。
+它严格正、有界且积分为一。初次观测得常数一，而
+\(\int_B h=\|h\|_2^2>0\)，故末次条件密度非常数。严格 Jensen 给出负熵增量。
+这份反向见证覆盖任一失败的观测包含。再交换两代数，即得全分布取等的判据。
+
+取单位方形上可逆保 Lebesgue 测度的面包师变换
+\[
+ T(x,y)=\bigl(2x\bmod1,\ (y+\lfloor2x\rfloor)/2\bigr),\qquad \mathcal A_0=\mathcal A_1=\sigma(x).
+\]
+两条半方形分别仿射映到上下半方形，边界取半开，逆变换由纵坐标所在半区确定。
+\(\mathcal B=\sigma(2x\bmod1)\) 真包含于 \(\sigma(x)\)；两元首位的符号在前者的条件期望为零。
+初始密度取 \(2^m\mathbf1_{[0,2^{-m})}(x)\)。在第 \(j\) 步，横坐标映射为 \(2^jx\bmod1\)：
+当 \(j<m\) 时缩放区间，\(j\ge m\) 时恰遍历整数个周期。故观测熵实际增加
+\(\min(j,m)\log2\)，微观熵恒定。这一公式同时覆盖所有 \(m,j\)。
+在共同的 \(L^2\) 坐标比较两个观测投影，\(P_{\mathcal A_0}-P_{\mathcal B}\)
+是非零正交投影（首位符号为其单位见证），算子范数恰为一。
+原母表达和目标直接给定时，对 \(0<\epsilon_{\mathrm{PS}}<1\) 即取得粗粒化承载的 B 型漂移见证。
+\end{proof}
+
+\begin{theorem}[36，含奇异消去块的精确解纤维]\label{thm:research-singular-schur}
+对有限维线性块系统 \(Au+Bv=f,\ Cu+Dv=g\)，允许任意强度的耦合和任意秩的 \(D\)。
+选广义逆 \(s\) 使 \(DsD=D\)，置 \(r=g-Cu\)。则有解恰当且仅当存在 \(u,k\) 满足
+\[
+ Dsr=r,\quad Dk=0,\quad Au+B(sr+k)=f .
+\]
+对固定 \(u\)，全部原解由 \(v=sr+k\) 逐个恢复，且 \(k\) 唯一。结论也适用于
+值域和核都有闭补的 Banach 空间有界块算子。
+\end{theorem}
+\begin{proof}
+选核的补空间及值域的补空间。将 \(D\) 限制到核补即可逆至值域，在像补上把该逆延为零，得到 \(s\)。
+Banach 情形的逆有界来自有界逆定理。若 \(Dv=r\)，则 \(Dsr=DsDv=r\)，
+\(k=v-sr\) 实际落在核中。反向代回两行即得原解；两次变换互逆。
+例如 \(D=\operatorname{diag}(1,0)\) 时，第二分量的源必须为零，同一分量的未知量保留在第一行。
+此消去不要求谱离奇异值有统一距离。若无闭补或要取无穷系统的极限，有界重建仍须相应控制。
+\end{proof}
+
+\begin{theorem}[38，双阱流的能壳与不变观测]\label{thm:research-well-components}
+令 \(H(q,p)=p^2/2+(q^2-1)^2\)。在正则能级 \(e>0,\ e\ne1\) 上对连续 Hamilton 流
+取归一化微正则测度。若 \(0<e<1\)，能壳恰分成两个等权的各态历经分支；
+若 \(e>1\)，整个能壳各态历经。观察量 \(\operatorname{sgn}(q)\) 的不变投影平方范数依次为 \(1,0\)。
+\end{theorem}
+\begin{proof}
+固定能量后，上卷为约束 \(p^2=2(e-(q^2-1)^2)\)。
+在低能域，\(1-\sqrt e\le q^2\le1+\sqrt e\)，故可达位置是避开零的两个闭区间。
+在高能域，可达位置是单个闭区间。每个区间内部有正负两张动量图，在两端
+由简单转向点光滑接合为一条椭圆型闭轨。Hamilton 向量场处处非零，
+半周期积分 \(\int dq/\sqrt{2(e-(q^2-1)^2)}\) 仅有平方根型端点，故周期有限。
+微正则测度在每圈上正比于时间测度。时间参数模一周把整个连续流运输为圆上的全部平移；
+平移不变的可积函数等于其圆平均，故每个分支各态历经。
+对称 \((q,p)\mapsto(-q,-p)\) 交换低能两支并保持测度，高能时保持同一圈。
+于是低能各支的符号恒为 \(+1,-1\)，高能整圈的符号均值为零，得到原观察量所列两种读数。
+把两壳上的观测均运输到带均匀概率的符号空间 \(\{-1,1\}\)（转向之外的零点无质量）。
+在这个共同空间，不变投影在低能为恒等，在高能为取均值；两者之差的算子范数为一。
+给定系统和目标时，任一 \(0<\epsilon_{\mathrm{PS}}<1\) 都检出跨能壳的有效分支改变。
+在临界值 \(1\) 出现鞍点和无穷驻留时间，前述归一化见证只取在所列正则域。
+\end{proof}
+
+\subsection{退化变分、边界相容与松弛}
+\begin{theorem}[19，退化一维变分解的精确正则性]\label{thm:research-degenerate-flux}
+设 \(p>2,\ f\in L^\infty(a,b)\)，固定任意两个端点值。在 \(W^{1,p}(a,b)\) 中，
+作用量 \(\int_a^b (|u'|^p/p+fu)\,dx\) 有唯一极小元。其导数为 \(1/(p-1)\)-Hölder 连续，
+对整个输入族此指数不可提高，即使取偶整数 \(p\) 及解析载荷。
+\end{theorem}
+\begin{proof}
+取绝对连续的通量 \(g_C(x)=C+\int_a^x f\) 及 \(h(s)=\operatorname{sgn}(s)|s|^{1/(p-1)}\)。
+映射 \(C\mapsto\int_a^b h(g_C)\) 连续严格递增且在两端趋于相应无穷，
+故端值差确定唯一 \(C\)。从左端积分 \(u'=h(g_C)\) 得到实际解。
+以任意零迹扰动试验，通量导数为 \(f\) 使一阶变分为零；梯度能量严格凸给出全局最优及唯一性。
+通量是 Lipschitz，\(h\) 在同号半轴上有指数 \(1/(p-1)\) 的 Hölder 界；
+跨零时分两段给同一指数，故结论成立。取 \((-1,1)\)、零端值和 \(f=1\)，则
+\(u=(p-1)(|x|^{p/(p-1)}-1)/p\)。在零点比较 \(u'(x)\) 和 \(u'(0)\)，
+对每个更高指数相应差商无界。退化处的正则性损失在原函数上实际发生。
+\end{proof}
+
+\begin{theorem}[20，含共振和非闭值域的线性边界判据]\label{thm:research-adjoint-range}
+给定实或复 Hilbert 空间中的有界线性算子 \(T:H\to Y\) 与数据 \(f\in Y\)，
+\(Tu=f\) 可解恰当且仅当存在有限 \(C\) 使
+\[
+       |\langle f,y\rangle|\le C\|T^*y\|\qquad(y\in Y).
+\]
+最小的 \(C\) 等于最小范数解的范数，全体解为此解加 \(\ker T\)。合并方程与迹取 \(Tu=(Lu,\gamma u)\)，
+即同时回读内部和边界数据；取图范数也适用于闭算子的 Hilbert 定义域。
+\end{theorem}
+\begin{proof}
+任一原解以 Cauchy--Schwarz 给出 \(C=\|u\|\)。反向在 \(\mathrm{ran}\,T^*\) 定义
+\(T^*y\mapsto\langle f,y\rangle\)，按所用内积约定取相应线性或反线性泛函。
+估计同时保证代表无关和连续性；延至闭包再用 Riesz 表示得
+\(u\in\overline{\mathrm{ran}\,T^*}=(\ker T)^\perp\)。对所有 \(y\) 的配对相等，故 \(Tu=f\)。
+表示范数就是最佳常数，正交分解给出全部解。若 \(T\) 有闭值域，判据简化为
+\(f\perp\ker T^*\)，因为限制到核补有有界逆。一般情形确需估计：
+在 \(\ell^2\) 上取 \((Tu)_n=u_n/n\)，其伴随核为零。
+数据 \(f_n=1/n^2\) 的解为 \(1/n\)；数据 \(f_n=1/n\) 迫使每一坐标为一，故无原空间解。
+前 \(N\) 个坐标只给出范数 \(\sqrt N\) 的解，不能代替全域见证。
+\end{proof}
+
+\begin{theorem}[23，含约束作用量的松弛与回读]\label{thm:research-relaxation}
+在度量空间中，以域外取 \(+\infty\) 表示约束，设 \(J\) 有下界且至少一处有限。
+其最大下半连续下界为
+\(\bar J(x)=\sup_{r>0}\inf_{d(x,y)<r}J(y)\)，两者下确界相等。
+每个有限的 \(\bar J(x)\) 都有实际恢复列；原作用量的子水平集 \(\{J\le c\}\) 均相对紧时，
+松弛问题取得极小值。该极小点回读为原极小元的充要条件为 \(J(x)=\bar J(x)\)。
+\end{theorem}
+\begin{proof}
+球的包含给出下半连续性，每个球含中心给 \(\bar J\le J\)；对任何下半连续下界在同一点取球缩小极限，
+即得其不超过 \(\bar J\)。两者都以下确界 \(\inf J\) 为下界，因此有相同下确界。
+在 \(1/k\) 球内取值至多比球内下确界高 \(1/k\) 的点即给恢复列。
+一份原近极小列在某固定子水平集内有收敛子列，由下半连续性得到松弛极小元，回读条件随即成立。
+
+例如在 \([0,1]\) 固定端点 \(0,b\)，取 \(J(u)=\int_0^1 W(u')\)，
+\(W(s)=(s^2-1)^2\)，允许 \(W^{1,4}\) 路径，观察拓扑取一致收敛。
+松弛密度在 \([-1,1]\) 为零，在其外等于 \(W\)：这个函数是 \(W\) 的凸包。
+能量有界给出导数在 \(L^4\) 有界。任一一致收敛子列的弱导数极限为原极限的导数，
+凸积分的弱下半连续性给出下界。在每条仿射段，斜率 \(s\in[-1,1]\) 由
+比例 \((1+s)/2,(1-s)/2\) 的两种斜率 \(+1,-1\) 实现；细分后端点不动，
+一致误差由最大段长的两倍控制。其他斜率保留原段。对一般 \(W^{1,4}\) 路径取分段线性插值，
+段斜率是导数的区间平均，随网格缩小在 \(L^4\) 中收敛，四次增长保证所得凸积分收敛。
+这给出保端点的恢复列；特别地 \(|b|<1\) 时原仿射路径和相同极限下的实际最优微结构有不同能量。
+\end{proof}
+
+\subsection{三维临界初值与强耦合多体极限}
+\begin{theorem}[26，三维全坐标临界小初值的全局回读]\label{thm:research-critical-ns}
+在固定三维平坦环面上存在只依赖环面的 \(C>0\)。对每个 \(\nu>0\) 和每个光滑无散初值，
+若其去均值部分满足 \(\|u_0-\overline u_0\|_{\dot H^{1/2}}<\nu/C\)，
+则无外力不可压缩 Navier--Stokes 方程有唯一全时间光滑解。此条件允许三坐标独立变化。
+\end{theorem}
+\begin{proof}
+均值守恒，经伽利略平移可先取零均值。记 \(\Lambda=(-\Delta)^{1/2}\)。
+在光滑寿命内以 \(\Lambda u\) 配对方程。压力消失；由 Hölder 及环面上零均值函数的
+\(\dot H^{1/2}\hookrightarrow L^3\)，
+\[
+ |\langle u\cdot\nabla u,\Lambda u\rangle|
+ \le\|u\|_3\|\nabla u\|_3\|\Lambda u\|_3
+ \le C\|u\|_{\dot H^{1/2}}\|u\|_{\dot H^{3/2}}^2 .
+\]
+令 \(b=\|u_0\|_{\dot H^{1/2}}<\nu/C\)。在任意中间阈值 \(b<c<\nu/C\) 以下，
+上述配对使临界范数单调不增；连续性排除首次达到 \(c\)。故整个寿命上
+\[
+ \|u(t)\|_{\dot H^{1/2}}^2+
+ 2(\nu-Cb)\int_0^t\|u\|_{\dot H^{3/2}}^2\le b^2 .
+\]
+谱 Cauchy--Schwarz 和 \(\dot H^1\hookrightarrow L^6\) 给
+\(\|u\|_6^4\le C_1\|u\|_{\dot H^{1/2}}^2\|u\|_{\dot H^{3/2}}^2\)，故右式在全寿命可积。
+再以 \(-\Delta u\) 配对，使用
+\(\|\nabla u\|_3\le C_2\|\nabla u\|_2^{1/2}\|\Delta u\|_2^{1/2}\) 和 Young 不等式，
+得到 \(\partial_t\|\nabla u\|_2^2\le C_3\nu^{-3}\|u\|_6^4\|\nabla u\|_2^2\)。
+Gronwall 给出任意有限端点前的统一 \(H^1\) 界。局部强解的重启寿命只依赖此界和黏性，
+故不存在有限最大端点；局部强解的唯一性与抛物光滑化完成回读。
+在边长 \(2\pi\) 且体积测度归一化的环面，取
+\[
+ u_0=\alpha(\sin x_2+\sin x_3,\,\sin x_3+\sin x_1,\,\sin x_1+\sin x_2).
+\]
+它无散，三组独立频率排除任何非零连续平移对称，且 \(b=\sqrt3|\alpha|\)（\(\alpha\ne0\)）。
+这给出原三维域的实际输入。任意大临界范数的数据仍需自己的端点界。
+\end{proof}
+
+\begin{theorem}[36，平均场强耦合的宏观承载漂移]\label{thm:research-curie-weiss}
+对任意 \(N\) 个 Ising 自旋 \(\sigma_i=\pm1\)，取无外场 Gibbs 权
+\(\exp(\theta(\sum_i\sigma_i)^2/(2N))\)，\(\theta\ge0\)。记 \(m=N^{-1}\sum_i\sigma_i\)。
+若 \(\theta\le1\)，\(m\) 的分布趋于 \(\delta_0\)；若 \(\theta>1\)，则趋于
+\((\delta_{-m_\theta}+\delta_{m_\theta})/2\)，其中 \(m_\theta\in(0,1)\) 是
+\(\operatorname{artanh}(m)=\theta m\) 的唯一正根。
+\end{theorem}
+\begin{proof}
+恒等式 \((\sum_i\sigma_i)^2=N+2\sum_{i<j}\sigma_i\sigma_j\) 把全部二体作用精确运输到单一磁化量。
+磁化量 \(m=2k/N-1\) 的纤维大小是 \(\binom Nk\)。置 \(p=k/N\)，
+\(h(p)=-p\log p-(1-p)\log(1-p)\) 取连续端点值。二项分布参数取 \(p\) 时 \(k\) 是众数
+（相邻两项之比直接给出），该单项质量在 \(1/(N+1)\) 与一之间。故每个格点的总权在
+\(\exp(N\phi_\theta(m))/(N+1)\) 与 \(\exp(N\phi_\theta(m))\) 之间，
+其中 \(\phi_\theta(m)=h((1+m)/2)+\theta m^2/2\)。
+紧区间的任一避开极大点的闭集和最大值之间有正间隔；分子至多有 \(N+1\) 项，
+分母可取趋近一个极大点的格点。两界给出该闭集的概率指数趋零，统一覆盖全部格点。
+
+\(\phi'_\theta(m)=\theta m-\operatorname{artanh}m\)，而
+\(\operatorname{artanh}(m)/m=\int_0^1(1-m^2s^2)^{-1}ds\) 在 \((0,1)\) 从一严格增至无穷。
+故极大点恰为所列一点或两点；全局翻转对称强制两点等权。
+在共同的原磁化坐标采用一阶 Wasserstein 距离，与弱耦合极限的距离恰为 \(m_\theta\)，
+因为从零出发的任何运输都支付同一平均绝对位移。
+给定这两个目标和 \(0<\epsilon_{\mathrm{PS}}<m_\theta\)，实际承载由单点变为两点且超过阈值，
+形成汇编第 36 项的 B 型见证。系统不依赖弱耦合级数的收敛。
+\end{proof}
+
+\subsection{正则性与非线性边值的原域判据}
+\begin{theorem}[19，局部系数衰减与原变分解的解析性]\label{thm:research-analytic-cubes}
+对任意开集 \(U\subset\RR^n\) 中局部可积的标量或有限分量变分解 \(u\)，在每个紧含于 \(U\) 的闭立方体上仿射归一到 \([-1,1]^n\)。
+以互相正交、在一处归一为一的 Legendre 多项式 \(P_j\) 写张量系数 \(a_\alpha\)，即把积分
+\(\int u(x)\prod P_{\alpha_j}(x_j)\,dx\) 除以相应的平方范数。
+\(u\) 有实解析代表，当且仅当每个这样的立方体都有 \(A<\infty,\rho>1\)，使
+\(|a_\alpha|\le A\rho^{-|\alpha|}\) 对全部 \(\alpha\) 同时成立。
+\end{theorem}
+\begin{proof}
+解析代表在每个较小紧盒附近有全纯延拓：局部实解析展开在各实邻域粘合，
+由紧性缩小复邻域即可。取包含实盒的乘积 Bernstein 椭圆，缩小后函数有界。
+令 \(x_j=(z_j+z_j^{-1})/2\)，圆环上的 Cauchy 公式给出张量 Chebyshev 展开，
+系数绝对值至多 \(C R^{-|\gamma|}\)，\(R>1\)。把它积分对偶于 \(\prod P_{\alpha_j}\)；
+只要某个 \(\gamma_j<\alpha_j\)，对应积分为零。其余各项用 \(|P_j|,|T_j|\le1\) 及
+\(\|P_j\|_2^2=2/(2j+1)\) 估计。所得 \(C'R^{-|\alpha|}\prod_j(2\alpha_j+1)\)
+可被较小的 \(1<\rho<R\) 吸收。
+
+反向在任意半轴参数 \(1<b<\rho\) 的乘积椭圆上有 \(|P_j(z)|\le b^j\)：
+在边界 \(z=(w+w^{-1})/2,\ |w|=b\)，Laplace 积分表示的被积底数是 \(w,w^{-1}\) 的实凸组合；
+再用最大值原理。于是展开正规收敛到全纯函数。其实限制与原 \(u\) 对所有多项式的积分相同。
+多项式在实盒上一致稠密，而局部可积性给出有限测度，故二者几乎处处相等。
+在重叠盒中解析代表因几乎处处相等而相同，拼出原域的唯一代表。
+所有阶在同一几何级数中受控。具体退化或多分量泛函若要推出所有解都解析，仍须从其方程推出这项指数界。
+\end{proof}
+
+\begin{theorem}[20，闭约束边值的同时有限检验与解的唯一性]\label{thm:research-metric-boundary}
+取完整度量解空间 \(X\)、稠密试验域 \(D\) 及原方程、相容性和边界迹的闭约束 \(C_i\subset X\)，
+指标集可不可数。存在同一个原解恰等价于下列母体见证。
+对每个 \(m\ge1\) 有有限非空 \(F_m\subset D\)；对每个有限 \(J\)、正整数 \(M\) 及 \(\eta>0\)，
+都能取一个 \(v\in D\) 满足
+\[
+ d(v,C_i)<\eta\ (i\in J),\qquad d(v,F_m)<2^{-m}\ (1\le m\le M).
+\]
+空集约定距离为无穷。在存在性成立后，唯一性等价于对每个正整数 \(k\)，
+在 \(X^2\) 为两组原约束加上 \(d(x,y)\ge1/k\) 的同一检验均失败。
+\end{theorem}
+\begin{proof}
+若 \(u\) 满足全部原约束，对每个 \(m\) 取一个距离它小于 \(2^{-m-2}\) 的试验点作 \(F_m\)；
+给定有限检验再以有余量的精度逼近 \(u\)。逆向按有限 \(J,M\) 的扩大及 \(\eta\downarrow0\) 有向化，
+选择一份对应试验点，延拓尾滤子为超滤子。对固定 \(m\)，其像最终落在 \(F_m\) 各点的半径 \(2^{-m}\)
+开球之并，有限并中至少一个球属于该超滤子。球的直径趋零，像滤子 Cauchy。
+完备性给出 \(u\in X\)，同时对每个固定 \(i\)，闭集距离连续且在滤子上趋零，所以 \(u\in C_i\)。
+若有空约束，单独测试它已排除通过。对角距离的超水平集在乘积中闭，两个不同解距离为正，
+必在某个 \(1/k\) 以上，反向也成立。该判据允许非线性、不单调及不可数的原测试；
+若选用的解空间较弱，须在合同一原解类的完备空间中保存强迹与方程的闭性。
+\end{proof}
+
+\begin{theorem}[23，给定原作用量的极小值与无松弛间隙]\label{thm:research-metric-variation}
+在定理~\ref{thm:research-metric-boundary} 的解空间中，令 \(A=\bigcap C_i\)，
+\(J:X\to\RR\cup\{+\infty\}\) 下半连续。给定 \(b\in\RR\)，\(b\) 是原约束问题可达到的极小值
+当且仅当 \(J\ge b\) 在 \(A\) 上成立，且原约束与全部闭子水平集
+\(\{J\le b+1/n\}\ (n\ge1)\) 共同通过同一套有限检验。若另有松弛问题的已证下界及其最优值 \(b\)，
+同一见证可回读为原问题达到该值。
+\end{theorem}
+\begin{proof}
+下半连续性给出子水平集闭性。极小元本身在每个子水平集中，取其逼近网得到正向见证。
+逆向只用一套 \(F_m\) 完成有限约束的共同极限，所得 \(u\) 满足全部原边界；
+同时 \(J(u)\le b+1/n\) 对每个 \(n\) 成立，故 \(J(u)=b\)。
+试验域只用于闭集的距离，毋须预先假定下半连续函数在稠密点列上连续。
+若弱拓扑或松弛泛函引入额外对象，必须验证此构造收敛于原可行域。
+例如 \(X=\RR,\ J(x)=\exp(-x)\) 的下确界为零，每个正的子水平集非空；
+第一层有限网已排除逃向正无穷的见证，正确检验到下确界无法达到。
+\end{proof}
+
+\subsection{三维流的全时间残差与整体观测漂移}
+\begin{theorem}[26，任意周期原输入的后验残差与全局光滑性的双向回读]\label{thm:research-ns-residual}
+取光滑三维周期无散初值，\(\nu>0\)。先作 Galilei 平移降至零均值，归一最低频率为一。
+置 \(s=3,\ \|\cdot\|_s=\|\cdot\|_{\dot H^s}\)。全局光滑性等价于对每个正整数 \(T\)，
+存在有限的有理系数、实值、零均值无散三角多项式 \(a(t,x)\)（时间系数为多项式），
+使其实际残差 \(R=\partial_t a-\nu\Delta a+\mathbb P\nabla\cdot(a\otimes a)\) 满足
+\[
+ \left(\|u_0-a(0)\|_s^2+\frac{2}{\nu}\int_0^T\|R\|_{s-1}^2\right)
+ \exp\!\left(\frac{8 C_s^2}{\nu}\int_0^T\|a\|_s^2\right)
+ <\left(\frac{\nu}{4C_s}\right)^2.
+\]
+\(C_s\) 是固定环面上的 Sobolev 乘积常数，包含 Leray 投影与散度的算子界。
+\end{theorem}
+\begin{proof}
+在唯一局部原解的存在窗中，令 \(Y=\|u-a\|_s^2,\ Z=\|u-a\|_{s+1}\)。
+对差方程与差的 \(s\) 阶导数配对，用 \(H^s\) 代数性（零频积在散度中消失）得
+\[
+ \tfrac12Y'+\nu Z^2
+ \le (C_sY+2C_s\|a\|_s\sqrt Y+\|R\|_{s-1})Z .
+\]
+若 \(\sqrt Y\le\nu/(4C_s)\)，因 \(Z\ge\sqrt Y\)，首项吸收进 \(\nu Z^2/4\)。
+其余两项各以 \(\nu Z^2/4\) 配方，得
+\(Y'\le (8C_s^2/\nu)\|a\|_s^2Y+(2/\nu)\|R\|_{s-1}^2\)。
+积分因子给出题述预算。首次达到阈值将与严格不等式矛盾。局部 \(H^3\) 理论的寿命依赖其范数和 \(\nu\)，
+所以解穿过 \(T\)；由光滑初值的正则性传播及唯一性粘合全部时间，均值零的压力由 Poisson 方程恢复。
+
+逆向固定一段实际光滑轨道。空间 Fourier 截断同时逼近它及其时间导数；
+在有限个模上，用有理多项式一致逼近每个系数导数，再积分并逼近初值。
+取共轭对与有理频率投影保证实值及无散性。于是 \(a\to u\) 于 \(C_tH^{s+1}\)，
+\(\partial_ta\to\partial_tu\) 于 \(C_tH^{s-1}\)。代数估计保证 \(R\to0\)，
+指数因子有界，故严格预算最终成立。各 \(T\) 的图册可独立选，回到同一初值时由唯一性给出同一解。
+
+另有任意振幅的实际开邻域。设 \(\operatorname{curl}W=\lambda W,\ \lambda\ne0\)，则非线性项是梯度，
+\(a=e^{-\nu\lambda^2t}W\) 为精确比较流。前向估计同样适用于光滑比较流，且积分至无穷为
+\(\|W\|_s^2/(2\nu\lambda^2)\)。故
+\[
+ \|u_0-W\|_s<\frac{\nu}{4C_s}
+       \exp\!\left(-\frac{2C_s^2\|W\|_s^2}{\nu^2\lambda^2}\right)
+\]
+即给出全局解。取 \(W=(A\sin z+C\cos y,B\sin x+A\cos z,C\sin y+B\cos x)\)，
+直接求旋度得 \(\lambda=1\)；三个系数可同时任意大，邻域内允许一般三维扰动。
+所有光滑初值都取得残差见证仍是全域原问所需的估计。
+\end{proof}
+
+\begin{theorem}[35，整体观测空间漂移的原向量见证]\label{thm:research-observer-gap}
+在同一实际 Hilbert 空间内协变运输前、后两个闭观测子空间的正交投影为 \(P,Q\)。
+定义整体距离为 \(\|P-Q\|\)。对任意 \(\epsilon\ge0\)，其严格超过阈值当且仅当有一个
+属于其中一空间的单位观测，其到另一空间的距离严格超过 \(\epsilon\)。
+\end{theorem}
+\begin{proof}
+以 \(P,I-P\) 分块，直接展开
+\((P-Q)^2=P(I-Q)P+(I-P)Q(I-P)\)；两块正且支撑正交。
+取范数并用 \(\|T^*T\|=\|T\|^2\)，得到
+\[
+ \|P-Q\|=\max\{\|(I-Q)P\|,\|(I-P)Q\|\}.
+\]
+每个单向范数就是在对应子空间单位球上取距离的上确界。严格间隔保证可取一个实际单位向量，
+毋须假设范数达到。两空间皆为零时两侧同假。将这一原域测量连同已知宏观目标、覆盖与策略回执
+代入逐叶定理~\ref{prop:research-event-readback}，可在全部合法观测窗口回读第 35 项的 B 型事件。
+\end{proof}
+
+\begin{theorem}[36，自伴多体动力在已知观测空间的精确谱回读]\label{thm:research-compressed-spectrum}
+给定任意自伴相互作用算子 \(H\) 和已知观测空间的等距嵌入 \(V:K\to\mathcal H\)。
+压缩谱测度 \(M(B)=V^*E_H(B)V\) 精确决定全部 \(V^*f(H)V\)（有界 Borel \(f\)），
+并在固定 \(K\) 的酉等价意义下唯一确定由 \(VK\) 生成的最小约化空间及其动力学。
+\end{theorem}
+\begin{proof}
+在简单 \(K\)-值函数的有限和上定义半内积，
+\(\langle{\bf1}_B k,{\bf1}_C l\rangle=\langle k,M(B\cap C)l\rangle\)。
+将简单元送到 \(E_H(B)Vk\) 保持所有配对；去零空间并完备化得到等距满射至这些向量张成的闭包。
+各谱投影对应乘以示性函数，因此该像是含 \(VK\) 的最小约化空间。
+由有界简单逼近及谱积分读取 \(f(H)\)，包括各实时间的传播子；无界 \(H\) 在乘以谱参数的自然平方可积域上恢复。
+两份有相同 \(M\) 的实现可由上述同一完备化酉共轭，恒等地识别原始 \(K\)。
+这个闭合允许强耦合、连续谱及任意维。以已知整个有效承载及实测超阈漂移、策略回放作输入时，
+逐叶定理~\ref{prop:research-event-readback} 给出第 36 项的 B 型回读。谱测度在看不见的正交补无读数。
+\end{proof}
+
+\begin{theorem}[38，各态历经破缺的可达分量及其阈值]\label{thm:research-component-gap}
+给定标准概率空间上的保测变换，在模零意义取不变 \(\sigma\)-代数 \(\mathcal I\)，
+令 \(P_{\mathcal I}\) 为其 \(L^2\) 条件期望，\(P_0\) 为常量投影。
+遍历分解只含一个分量当且仅当 \(P_{\mathcal I}=P_0\)；否则 \(\|P_{\mathcal I}-P_0\|=1\)。
+若比较的是两个经同一协变运输的可达观测空间，则其超阈漂移由定理~\ref{thm:research-observer-gap} 的单向向量精确读出。
+\end{theorem}
+\begin{proof}
+遍历分解定理将不变代数识别为分量因子的可测代数。它模零平凡时所有不变平方可积函数为常量，
+反向用任一概率严格介于零与一的不变集 \(A\)，将 \({\bf1}_A-\Pr(A)\) 归一即得非常数单位见证。
+因为常量空间嵌入不变空间，投影之差正是去常量后的正交投影，非零时范数为一。
+整体距离比较须使用实际登记的两端承载；当两端是同一不变空间时，在其中交换轨道不会改变投影。
+给定实际超阈运输、已知目标与完整策略证据，逐叶定理~\ref{prop:research-event-readback}
+才将该窗口回读为第 38 项的 B 型事件。
+\end{proof}

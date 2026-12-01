@@ -1,93 +1,97 @@
 GAlgebraPlus 纯 Lean 工程的独立核验
-核验日期 2026-11-30（北京时间）
-Git 基线 GAlgebraPlus，提交 5e99711a29610e07d82196fdb78261bc5a3feb5c
-核验对象为该基线上的工作树，归档 71 项输入。
-输入集合 SHA-256 da22e84ca95f7418bacf006dc5e57f108cba909d72629c0b35bdd520840df01f
+核验日期 2026-12-01（北京时间）
+Git 基线 GAlgebraPlus，提交 ffe4cb79ea3aa5f1ce796c8aa48bcd13dad0736d
+核验对象为该基线上的工作树，归档 79 项输入。
+输入集合 SHA-256 8b3d8d7e694ce7b0c9d71ca1f01005642e0415b5f660de30619dd78df9b2d752
 摘要按仓库相对路径升序对全部“SHA-256、两个空格、路径、LF”的 UTF-8 字节计算。
-配套正式稿 PDF 177 页，SHA-256 00fbfc593f369ba8e0226c9766ff0a425aa4132b6001dcebea0ffddb067ce82f（单独列示）。
-独立副本的 37 项 Lean 源码及构建输入、八份 JSON 实例及一份直接 Lean 表达示例与工作树逐字节相同。
-映射共 177 行，包含 479 个不同声明。每个声明的公理输出在下文归档一次。
+配套正式稿 PDF 211 页，SHA-256 4c146a4dbd2d3a55671382cb8639776aac2d7ad3acbe89445d49c64423e54f81（单独列示）。
+独立副本的 41 项 Lean 源码及构建输入、八份 JSON 实例及一份直接 Lean 表达示例与工作树逐字节相同。
+映射共 243 行，包含 585 个不同声明。每个声明的公理输出在下文归档一次。
 
 $ lean --version
-Exit code 0, 0.442 s
+Exit code 0, 0.250 s
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 $ lake --version
-Exit code 0, 0.418 s
+Exit code 0, 0.133 s
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 
 $ lake build
-Exit code 0, 39.691 s
-✔ [2/91] Built PlusCLI.Digest (1.9s)
-✔ [4/91] Built PlusCLI.Digest:c.o (858ms)
-✔ [5/91] Built GAlgebra.Core (6.4s)
-✔ [7/91] Built GAlgebra.SpectralMoments (6.4s)
-✔ [9/91] Built GAlgebra.SpectralMoments:c.o (429ms)
-✔ [10/91] Built GAlgebra.Repair (2.8s)
-✔ [12/91] Built GAlgebra.Law (2.8s)
-✔ [14/91] Built GAlgebra.Proof (2.8s)
-✔ [16/91] Built GAlgebra.Operators (1.4s)
-✔ [18/91] Built GAlgebra.Chain (4.2s)
-✔ [20/91] Built GAlgebra.IntervalSequence (4.2s)
-✔ [22/91] Built GAlgebra.Core:c.o (4.2s)
-✔ [23/91] Built GAlgebra.Repair:c.o (1.4s)
-✔ [24/91] Built GAlgebra.Paths (4.3s)
-✔ [26/91] Built GAlgebra.Paths:c.o (1.8s)
-✔ [27/91] Built GAlgebra.HomotopyAlgebra (2.7s)
-✔ [29/91] Built GAlgebra.Targets (2.7s)
-✔ [31/91] Built GAlgebra.KineticLimit (2.8s)
-✔ [33/91] Built GAlgebra.Operators:c.o (2.7s)
-✔ [34/91] Built GAlgebra.Targets:c.o (179ms)
-✔ [35/91] Built GAlgebra.KineticLimit:c.o (199ms)
-✔ [36/91] Built GAlgebra.Coverage (3.0s)
-✔ [38/91] Built GAlgebra.ArithmeticEnclosures (3.1s)
-✔ [40/91] Built GAlgebra.Chain:c.o (3.0s)
-✔ [41/91] Built GAlgebra.IntervalSequence:c.o (3.0s)
-✔ [42/91] Built GAlgebra.FiniteGeometry (1.8s)
-✔ [44/91] Built GAlgebra.Coverage:c.o (1.7s)
-✔ [45/91] Built GAlgebra.ZetaWindow (6.0s)
-✔ [47/91] Built GAlgebra.ArithmeticEnclosures:c.o (6.9s)
-✔ [48/91] Built GAlgebra.GrandRiemann (6.8s)
-✔ [50/91] Built GAlgebra.PrimePoisson (6.8s)
-✔ [52/91] Built GAlgebra.AnalyticCertificates (6.8s)
-✔ [54/91] Built GAlgebra.FiniteGeometry:c.o (6.8s)
-✔ [55/91] Built GAlgebra.FlowGluing (6.9s)
-✔ [57/91] Built GAlgebra.FlowGluing:c.o (222ms)
-✔ [58/91] Built GAlgebra.GrandRiemann:c.o (2.6s)
-✔ [59/91] Built GAlgebra.PrimePoisson:c.o (2.6s)
-✔ [60/91] Built GAlgebra.TrivialFiber (2.7s)
-✔ [62/91] Built GAlgebra.Plus (1.5s)
-✔ [64/91] Built GAlgebra.TrivialFiber:c.o (1.4s)
-✔ [65/91] Built GAlgebra.PlusInputs (2.4s)
-✔ [67/91] Built GAlgebra.Plus:c.o (2.4s)
-✔ [68/91] Built GAlgebra.PlusSearch (1.9s)
-✔ [70/91] Built GAlgebra.PlusInputs:c.o (3.5s)
-✔ [71/91] Built PlusCLI.Codec (1.7s)
-✔ [73/91] Built GAlgebra.PlusTheory (2.1s)
-✔ [75/91] Built GAlgebra.PlusSearch:c.o (2.8s)
-✔ [76/91] Built GAlgebra (1.5s)
-✔ [78/91] Built PlusCLI.Store (1.5s)
-✔ [80/91] Built GAlgebra.PlusTheory:c.o (1.4s)
-✔ [81/91] Built PlusCLI.Codec:c.o (2.3s)
-✔ [82/91] Built PlusCLI (1.5s)
-✔ [84/91] Built PlusCLI.Store:c.o (1.5s)
-✔ [85/91] Built PlusCLI:c.o (676ms)
-✔ [86/91] Built GAlgebraPlus (2.4s)
-ℹ [88/91] Built Audit (2.4s)
-✔ [91/91] Built gplus:exe (2.3s)
-Build completed successfully (91 jobs).
+Exit code 0, 45.224 s
+✔ [2/99] Built GAlgebra.ResearchFamilies (3.9s)
+✔ [4/99] Built GAlgebra.Core (5.4s)
+✔ [6/99] Built PlusCLI.Digest (5.4s)
+✔ [8/99] Built GAlgebra.SpectralMoments (5.5s)
+✔ [10/99] Built GAlgebra.SpectralMoments:c.o (477ms)
+✔ [11/99] Built GAlgebra.Proof (2.9s)
+✔ [13/99] Built GAlgebra.Repair (2.9s)
+✔ [15/99] Built GAlgebra.Chain (3.5s)
+✔ [17/99] Built GAlgebra.IntervalSequence (3.4s)
+✔ [19/99] Built GAlgebra.ResearchArithmetic (3.4s)
+✔ [21/99] Built GAlgebra.Core:c.o (3.4s)
+✔ [22/99] Built PlusCLI.Digest:c.o (3.4s)
+✔ [23/99] Built GAlgebra.Operators (2.3s)
+✔ [25/99] Built GAlgebra.Repair:c.o (2.2s)
+✔ [26/99] Built GAlgebra.Law (6.1s)
+✔ [28/99] Built GAlgebra.Paths (6.2s)
+✔ [30/99] Built GAlgebra.Chain:c.o (3.1s)
+✔ [31/99] Built GAlgebra.Coverage (3.2s)
+✔ [33/99] Built GAlgebra.ArithmeticEnclosures (3.7s)
+✔ [35/99] Built GAlgebra.IntervalSequence:c.o (3.6s)
+✔ [36/99] Built GAlgebra.Paths:c.o (2.2s)
+✔ [37/99] Built GAlgebra.HomotopyAlgebra (3.7s)
+✔ [39/99] Built GAlgebra.Targets (3.7s)
+✔ [41/99] Built GAlgebra.Operators:c.o (3.7s)
+✔ [42/99] Built GAlgebra.KineticLimit (3.8s)
+✔ [44/99] Built GAlgebra.Targets:c.o (283ms)
+✔ [45/99] Built GAlgebra.KineticLimit:c.o (415ms)
+✔ [46/99] Built GAlgebra.FiniteGeometry (4.2s)
+✔ [48/99] Built GAlgebra.ResearchGeometry (4.3s)
+✔ [50/99] Built GAlgebra.Coverage:c.o (4.2s)
+✔ [51/99] Built GAlgebra.ResearchDynamics (4.3s)
+✔ [53/99] Built GAlgebra.ArithmeticEnclosures:c.o (10s)
+✔ [54/99] Built GAlgebra.ZetaWindow (10s)
+✔ [56/99] Built GAlgebra.GrandRiemann (8.9s)
+✔ [58/99] Built GAlgebra.PrimePoisson (8.9s)
+✔ [60/99] Built GAlgebra.AnalyticCertificates (8.9s)
+✔ [62/99] Built GAlgebra.FiniteGeometry:c.o (8.9s)
+✔ [63/99] Built GAlgebra.FlowGluing (8.0s)
+✔ [65/99] Built GAlgebra.FlowGluing:c.o (256ms)
+✔ [66/99] Built GAlgebra.TrivialFiber (3.2s)
+✔ [68/99] Built GAlgebra.GrandRiemann:c.o (3.1s)
+✔ [69/99] Built GAlgebra.PrimePoisson:c.o (3.1s)
+✔ [70/99] Built GAlgebra.Plus (1.9s)
+✔ [72/99] Built GAlgebra.TrivialFiber:c.o (1.8s)
+✔ [73/99] Built GAlgebra.PlusInputs (2.7s)
+✔ [75/99] Built GAlgebra.Plus:c.o (2.7s)
+✔ [76/99] Built GAlgebra.PlusSearch (2.5s)
+✔ [78/99] Built GAlgebra.PlusInputs:c.o (4.5s)
+✔ [79/99] Built PlusCLI.Codec (2.4s)
+✔ [81/99] Built GAlgebra.PlusTheory (2.4s)
+✔ [83/99] Built GAlgebra.PlusSearch:c.o (3.3s)
+✔ [84/99] Built GAlgebra (1.7s)
+✔ [86/99] Built GAlgebra.PlusTheory:c.o (1.7s)
+✔ [87/99] Built PlusCLI.Store (1.8s)
+✔ [89/99] Built PlusCLI.Codec:c.o (2.9s)
+✔ [90/99] Built GAlgebraPlus (1.2s)
+✔ [92/99] Built PlusCLI.Store:c.o (1.5s)
+✔ [93/99] Built PlusCLI (1.6s)
+✔ [95/99] Built PlusCLI:c.o (755ms)
+ℹ [96/99] Built Audit (2.0s)
+✔ [99/99] Built gplus:exe (2.6s)
+Build completed successfully (99 jobs).
 
 $ lake env leanchecker GAlgebra
-Exit code 0, 15.547 s
+Exit code 0, 19.838 s
 
 $ lake env leanchecker GAlgebraPlus
-Exit code 0, 5.903 s
+Exit code 0, 7.845 s
 
 $ lake env leanchecker Audit
-Exit code 0, 5.942 s
+Exit code 0, 7.811 s
 
 $ lake env lean lean/Audit.lean
-Exit code 0, 4.667 s
+Exit code 0, 6.304 s
 GAlgebra.AdjointPair.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
   [GAlgebra.Abelian U] [GAlgebra.Abelian V] (P : GAlgebra.Pairing K U) (Q : GAlgebra.Pairing K V) : Type (max u_2 u_3)
 GAlgebra.AdjointPair.gram_energy.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
@@ -393,6 +397,310 @@ GAlgebra.RepairMorphism.transport.{u_1, u_2, u_3, u_4} {U : Type u_1} {V : Type 
   {B : U → V} {K : U → Prop} {B' : U' → V'} {K' : U' → Prop} (F : GAlgebra.RepairMorphism B K B' K') {x : V} {y : V'}
   (h : F.onTarget x = y) : GAlgebra.Repairable B K x → GAlgebra.Repairable B' K' y
 GAlgebra.Repairable.{u_1, u_2} {U : Type u_1} {V : Type u_2} (B : U → V) (K : U → Prop) (target : V) : Prop
+GAlgebra.Research.BinaryFormula.{u_1, u_2} (R : Type u_1) (I : Type u_2) : Type (max u_1 u_2)
+GAlgebra.Research.BinaryFormula.eval.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Add R] [Mul R] (x : I → R) :
+  GAlgebra.Research.BinaryFormula R I → R
+GAlgebra.Research.BinaryFormula.inJets.{u_1} {I : Type u_1} :
+  GAlgebra.Research.BinaryFormula Rat I → GAlgebra.Research.BinaryFormula GAlgebra.Research.InvariantJet I
+GAlgebra.Research.Dissection.{u_1} {P : Type u_1} (move : P → P → Prop) : P → P → Prop
+GAlgebra.Research.Family.indices : GAlgebra.Research.Family → List Nat
+GAlgebra.Research.InvariantJet : Type
+GAlgebra.Research.adjoint_range_functional.{u_1, u_2, u_3} {Y : Type u_1} {H : Type u_2} {K : Type u_3}
+  [GAlgebra.Abelian Y] [GAlgebra.Abelian H] [GAlgebra.Abelian K] (adj : GAlgebra.AddMap Y H)
+  (load : GAlgebra.AddMap Y K) (annihilates : ∀ (y : Y), adj.toFun y = 0 → load.toFun y = 0) (point : H)
+  (inRange : ∃ y, adj.toFun y = point) :
+  ∃ value,
+    (∀ (y : Y), adj.toFun y = point → load.toFun y = value) ∧
+      ∀ (v : K), (∀ (y : Y), adj.toFun y = point → load.toFun y = v) → v = value
+GAlgebra.Research.artin_separation.{u_1, u_2, u_3} {G : Type u_1} {I : Type u_2} {V : Type u_3} (value : G → I → V) :
+  (∀ (g h : G), (∀ (i : I), value g i = value h i) → g = h) ↔ ∀ (g h : G), g ≠ h → ∃ i, value g i ≠ value h i
+GAlgebra.Research.baker_dyadic_counts (m j : Nat) : 2 ^ (j - m) * 2 ^ m = 2 ^ j * 2 ^ (m - j) ∧ m - (m - j) = min j m
+GAlgebra.Research.binary_polynomial.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Zero R] [Add R] [Mul R] (x : I → R)
+  (terms : List (R × List I)) :
+  GAlgebra.Research.BinaryFormula.eval x (GAlgebra.Research.polynomialFormula terms) =
+    List.foldr (fun t a => List.foldr (fun i v => x i * v) t.fst t.snd + a) 0 terms
+GAlgebra.Research.certified_event_iff {s : GAlgebra.Research.Schedule} (w : GAlgebra.Research.EventWindow s) :
+  (∃ t g, w.accepts t g = true) ↔
+    w.protocolOK ∧ ∀ (i : Fin s.profile.length), w.sourceOK i ∧ w.parentsOK i ∧ (s.profile.get i = true ↔ w.fact i)
+GAlgebra.Research.closed_sublevel_readback.{u_1, u_2} {X : Type u_1} {I : Type u_2} (closedTests : I → X → Prop)
+  (admissible : X → Prop) (cost : X → Rat) (lower : Rat) (x : X) (closed : ∀ (i : I), closedTests i x)
+  (boundary : (∀ (i : I), closedTests i x) → admissible x) (lowerBound : ∀ (y : X), admissible y → lower ≤ cost y)
+  (sublevels : ∀ (e : Rat), 0 < e → cost x ≤ lower + e) :
+  admissible x ∧ cost x = lower ∧ ∀ (y : X), admissible y → cost x ≤ cost y
+GAlgebra.Research.coefficient_geometric_tail.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] (z : R) (start length : Nat) :
+  (1 - z) * (z ^ start * GAlgebra.Research.geomPrefix✝ z length) = z ^ start - z ^ (start + length)
+GAlgebra.Research.coercive_step (energy inner square alpha bound step : Rat) (coercive : alpha * energy ≤ inner)
+  (bounded : square ≤ bound * energy) (positive : 0 ≤ step) :
+  energy - 2 * step * inner + step ^ 2 * square ≤ (1 - 2 * step * alpha + step ^ 2 * bound) * energy
+GAlgebra.Research.common_cycle_degree.{u_1} {H : Type u_1} (stage : Nat → H → Prop)
+  (grows : ∀ (d e : Nat) (h : H), d ≤ e → stage d h → stage e h) (basis : List H) :
+  (∀ (h : H), h ∈ basis → ∃ d, stage d h) ↔ ∃ d, ∀ (h : H), h ∈ basis → stage d h
+GAlgebra.Research.conic_exceptional_degrees :
+  have ambient := GAlgebra.Research.divisorCoefficient✝ (List.replicate 6 (1, 2));
+  have surface := GAlgebra.Research.divisorCoefficient✝ (List.replicate 3 (1, 1));
+  have c₁ := ambient 1 - surface 1;
+  have c₂ := ambient 2 - surface 1 * c₁ - surface 2;
+  have s₁ := -c₁;
+  have s₂ := -(c₂ + c₁ * s₁);
+  (c₁, c₂) = (9, 30) ∧ (2 ^ 2, -2 * s₁, s₂) = (4, 18, 51)
+GAlgebra.Research.conic_intersection_number :
+  have coeff := GAlgebra.Research.divisorCoefficient✝ (List.replicate 5 (6, -2));
+  List.map coeff (List.range 6) = [7776, -12960, 8640, -2880, 480, -32] ∧
+    coeff 0 + 4 * coeff 3 + 18 * coeff 4 + 51 * coeff 5 = 3264
+GAlgebra.Research.container_density_gap (volumeRatio container density : Rat) (ratio : volumeRatio ≤ 1)
+  (unitBound : density ≤ 1) (periodic : container ≤ density) (cover : volumeRatio * density ≤ container) :
+  0 ≤ density - container ∧ density - container ≤ 1 - volumeRatio
+GAlgebra.Research.critical_energy_absorption (nu c b current integral energy initial : Rat) (positive : 0 ≤ c)
+  (small : c * b < nu) (below : current ≤ b) (dissipation : 0 ≤ integral)
+  (estimate : energy + 2 * nu * integral ≤ initial + 2 * (c * current) * integral) :
+  0 < nu - c * b ∧ energy + 2 * (nu - c * b) * integral ≤ initial
+GAlgebra.Research.cubic_frobenius_at_five : List.filter (fun x => x ^ 3 % 5 == 2) (List.range 5) = [3] ∧ 5 % 3 = 2
+GAlgebra.Research.curve5077_data :
+  GAlgebra.Research.onCurve5077✝ 0 2 ∧
+    GAlgebra.Research.onCurve5077✝ 1 0 ∧
+      GAlgebra.Research.onCurve5077✝ 2 0 ∧
+        -8 * (-14) ^ 3 - 27 * 25 ^ 2 = 5077 ∧
+          ((List.map (fun x => x + 2) (List.range 70)).all fun p => 5077 % p != 0) = true ∧ 6 ^ 2538 % 5077 = 5076
+GAlgebra.Research.cutCost (w : Rat) (x y : Bool) : Rat
+GAlgebra.Research.cut_segment (w : Rat) (a b c : Bool) (between : a = c → b = a) :
+  GAlgebra.Research.cutCost w a c = GAlgebra.Research.cutCost w a b + GAlgebra.Research.cutCost w b c
+GAlgebra.Research.cycle_obstruction.{u_1, u_2} {Z : Type u_1} {H : Type u_2} [GAlgebra.Abelian Z] [GAlgebra.Abelian H]
+  (cl : GAlgebra.AddMap Z H) (a : H) :
+  (GAlgebra.Subgroup.range cl).classOf a = (GAlgebra.Subgroup.range cl).classOf 0 ↔ ∃ z, cl.toFun z = a
+GAlgebra.Research.cyclotomic_exponent_composition (m a b k : Nat) : a * (b * k % m) % m = a * b * k % m
+GAlgebra.Research.deck_descent.{u_1, u_2, u_3, u_4} {X : Type u_1} {A : Type u_2} {Deck : Type u_3} (cover : X → A)
+  (shift : Deck → X → X) (over : ∀ (k : Deck) (x : X), cover (shift k x) = cover x)
+  (fibres : ∀ (x y : X), cover x = cover y → ∃ k, y = shift k x) {V : Type u_4} (read : X → V) :
+  (∀ (x y : X), cover x = cover y → read x = read y) ↔ ∀ (k : Deck) (x : X), read (shift k x) = read x
+GAlgebra.Research.disjoint_orbit_witnesses.{u_1, u_2} {I : Type u_1} {O : Type u_2} (tube : I → O → Prop)
+  (orbit : I → O) (realised : ∀ (i : I), tube i (orbit i)) (disjoint : ∀ (i j : I) (o : O), tube i o → tube j o → i = j)
+  (i j : I) : orbit i = orbit j → i = j
+GAlgebra.Research.dissection_invariant.{u_1, u_2} {P : Type u_1} {A : Type u_2} {move : P → P → Prop} (measure : P → A)
+  (preserves : ∀ {p q : P}, move p q → measure p = measure q) {p q : P} (h : GAlgebra.Research.Dissection move p q) :
+  measure p = measure q
+GAlgebra.Research.elliptic_five_points :
+  1 +
+      (List.flatMap (fun x => List.filter (fun y => (y * y + x) % 5 == x * x * x % 5) (List.range 5))
+          (List.range 5)).length =
+    8
+GAlgebra.Research.elliptic_segment (lower upper a b s : Rat) (ha : lower ≤ a ∧ a ≤ upper) (hb : lower ≤ b ∧ b ≤ upper)
+  (hs : 0 ≤ s ∧ s ≤ 1) : lower ≤ (1 - s) * a + s * b ∧ (1 - s) * a + s * b ≤ upper
+GAlgebra.Research.entropy_first_moment (moment entropy cost t : Rat) (pos : 0 < t)
+  (bound : moment * t ≤ entropy + cost * t ^ 2) (budget : entropy ≤ t ^ 2) : moment ≤ (1 + cost) * t
+GAlgebra.Research.euler_phase_square.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] (c : R) :
+  3 + 4 * c + (2 * c ^ 2 - 1) = 2 * (1 + c) ^ 2
+GAlgebra.Research.euler_zero_order (zeroOrder : Nat) (zeroAtBoundary : 0 < zeroOrder) : 3 < 4 * zeroOrder
+GAlgebra.Research.event_profiles :
+  GAlgebra.Research.Schedule.inverse.coordinates GAlgebra.Research.Schedule.inverse.profile.get = (true, false, false) ∧
+    GAlgebra.Research.Schedule.drift.coordinates GAlgebra.Research.Schedule.drift.profile.get = (false, true, false) ∧
+      GAlgebra.Research.Schedule.joint.coordinates GAlgebra.Research.Schedule.joint.profile.get = (true, true, false) ∧
+        List.filter (fun n => (GAlgebra.Research.outstandingSchedule n).isSome) (List.range 45) =
+          [8, 12, 13, 16, 18, 19, 20, 23, 24, 26, 27, 35, 36, 38, 42]
+GAlgebra.Research.event_replay_exact {s : GAlgebra.Research.Schedule} (w : GAlgebra.Research.EventWindow s) (t : w.Tape)
+  (gate : w.protocolOK)
+  (all : ∀ (i : Fin s.profile.length), Option.map GAlgebra.Research.AtomReceipt.bit (t i) = some (s.profile.get i)) :
+  w.replay t (some { down := gate }) = some (s.coordinates s.profile.get) ∧
+    ∀ (i : Fin s.profile.length), w.sourceOK i ∧ w.parentsOK i ∧ (s.profile.get i = true ↔ w.fact i)
+GAlgebra.Research.families : List GAlgebra.Research.Family
+GAlgebra.Research.family_partition :
+  (List.flatMap GAlgebra.Research.Family.indices GAlgebra.Research.families).length = 44 ∧
+    ((List.range 44).all fun i =>
+          List.count (i + 1) (List.flatMap GAlgebra.Research.Family.indices GAlgebra.Research.families) == 1) =
+        true ∧
+      List.map (fun f => f.indices.length) GAlgebra.Research.families = [7, 8, 11, 6, 5, 2, 3, 2]
+GAlgebra.Research.fibre_degrees.{u_1, u_2, u_3} {S : Type u_1} {V : Type u_2} [GAlgebra.Abelian V] {F : S → Type u_3}
+  [(t : S) → GAlgebra.Abelian (F t)] (genericDegree : GAlgebra.AddMap V Int)
+  (specialize : (t : S) → GAlgebra.AddMap V (F t)) (degree : (t : S) → GAlgebra.AddMap (F t) Int)
+  (natural : ∀ (t : S) (v : V), (degree t).toFun ((specialize t).toFun v) = genericDegree.toFun v) (t : S)
+  (components : List V) :
+  (degree t).toFun (GAlgebra.finiteSum (specialize t).toFun components) =
+    GAlgebra.finiteSum genericDegree.toFun components
+GAlgebra.Research.finite_dictionary_iff.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {K : Type u_3} (source : A → K)
+  (target : B → K) :
+  (∃ table, ∀ (a : A), ∃ b, b ∈ table ∧ target b = source a) ↔
+    ∃ keys, (∀ (a : A), source a ∈ keys) ∧ ∀ (k : K), k ∈ keys → ∃ b, target b = k
+GAlgebra.Research.finite_drift_certificates (m : GAlgebra.Research.DriftModel) : ∃ t g, m.window.accepts t g = true
+GAlgebra.Research.finite_filter_center.{u_1} {X : Type u_1} (large : (X → Prop) → Prop) (empty : ¬large fun x => False)
+  (split : ∀ (a b : X → Prop), (large fun x => a x ∨ b x) → large a ∨ large b) (near : X → X → Prop) (centers : List X)
+  (covered : large fun x => ∃ c, c ∈ centers ∧ near x c) : ∃ c, c ∈ centers ∧ large fun x => near x c
+GAlgebra.Research.finite_partner_tests.{u_1, u_2} {A : Type u_1} {I : Type u_2} (testPass : A → I → Prop)
+  (pool : List A) :
+  (∃ a, a ∈ pool ∧ ∀ (i : I), testPass a i) ↔ ∀ (tests : List I), ∃ a, a ∈ pool ∧ ∀ (i : I), i ∈ tests → testPass a i
+GAlgebra.Research.firstMonodromy : GAlgebra.Research.Column4 → GAlgebra.Research.Column4
+GAlgebra.Research.gram_cycle_readback.{u_1, u_2} {H : Type u_1} {Z : Type u_2} (synthesis : Z → H) (analysis : H → Z)
+  (solve : H → H) (rightInverse : ∀ (h : H), synthesis (analysis (solve h)) = h) :
+  ∃ coefficients, ∀ (h : H), synthesis (coefficients h) = h
+GAlgebra.Research.gram_square_zero (dots : List Rat) :
+  (List.map (fun z => z * z) dots).sum = 0 ↔ ∀ (z : Rat), z ∈ dots → z = 0
+GAlgebra.Research.height_scale_gap (r m : Nat) : 4 ^ r < 2 * 4 ^ m ∧ 4 ^ m < 2 * 4 ^ r ↔ r = m
+GAlgebra.Research.height_window_separation.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] [LE R] [LT R]
+  [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (observed limit : R)
+  (spectrum : 4 * limit ≤ 1 ∨ limit = 1 ∨ 4 ≤ limit) (lower : 2 * limit ≤ 3 * observed)
+  (upper : 2 * observed ≤ 3 * limit) : 1 < 2 * observed ∧ observed < 2 ↔ limit = 1
+GAlgebra.Research.high_rank_parity_gate (analytic algebraic : Nat) (rank : algebraic = 2 ∨ algebraic = 3)
+  (lowRank : analytic ≤ 1 → algebraic = analytic) (sign : analytic % 2 = algebraic % 2) :
+  analytic = algebraic ↔ analytic ≤ algebraic
+GAlgebra.Research.invariant_component_projection.{u_1} {V : Type u_1} [GAlgebra.Abelian V] (p q : GAlgebra.AddMap V V)
+  (pp : ∀ (x : V), p.toFun (p.toFun x) = p.toFun x) (qq : ∀ (x : V), q.toFun (q.toFun x) = q.toFun x)
+  (pq : ∀ (x : V), p.toFun (q.toFun x) = q.toFun x) (qp : ∀ (x : V), q.toFun (p.toFun x) = q.toFun x) (x : V) :
+  have diff := fun v => p.toFun v + -q.toFun v;
+  diff (diff x) = diff x
+GAlgebra.Research.invariant_correction.{u_1, u_2} {V : Type u_1} {W : Type u_2} [GAlgebra.Abelian V]
+  [GAlgebra.Abelian W] (average : GAlgebra.AddMap V W) (observable : V) (pairs : List (V × V))
+  (invariant : ∀ (p : V × V), p ∈ pairs → average.toFun p.fst = average.toFun p.snd) :
+  average.toFun (observable + GAlgebra.finiteSum (fun p => p.fst + -p.snd) pairs) = average.toFun observable
+GAlgebra.Research.invariant_jet_bound.{u_1} {I : Type u_1} (generators : I → GAlgebra.Research.InvariantJet) (n : Nat)
+  (vanish : ∀ (i : I), (generators i).coeff n = 0) (expr : GAlgebra.Research.BinaryFormula Rat I) :
+  (GAlgebra.Research.BinaryFormula.eval generators expr.inJets).coeff n = 0
+GAlgebra.Research.kummer_unit_and_lift.{u_1, u_2, u_3} {U : Type u_1} {V : Type u_2} {C : Type u_3} [GAlgebra.Abelian U]
+  [GAlgebra.Abelian V] [GAlgebra.Abelian C] (unit : GAlgebra.AddMap U V) (ideal : GAlgebra.AddMap V C) (lift : C → V)
+  (sectionLaw : ∀ (c : C), ideal.toFun (lift c) = c)
+  (kernelUnits : ∀ (v : V), ideal.toFun v = 0 → ∃ u, unit.toFun u = v) (v : V) :
+  ∃ u, v = unit.toFun u + lift (ideal.toFun v)
+GAlgebra.Research.kummer_valuation_fibre.{u_1} {I : Type u_1} (n : Int) (v w : I → Int) :
+  (∀ (i : I), n ∣ v i - w i) ↔ ∃ k, ∀ (i : I), v i = w i + n * k i
+GAlgebra.Research.lattice_chart.{u_1} {A : Type u_1} [GAlgebra.Abelian A] (lattice : GAlgebra.Subgroup A)
+  (patch : A → Prop) (small : ∀ (x y : A), patch x → patch y → lattice.mem (x + -y) → x = y) {x y : A} (hx : patch x)
+  (hy : patch y) : lattice.classOf x = lattice.classOf y ↔ x = y
+GAlgebra.Research.lattice_tile (x m : Int) (positive : 0 < m) : x % m + m * (x / m) = x ∧ 0 ≤ x % m ∧ x % m < m
+GAlgebra.Research.logarithm_exclusion.{u_1} {V : Type u_1} (algebraicExp : V → Prop)
+  (rationalLine algebraicLine : V → V → Prop) {u v : V}
+  (independence : ∀ (a b : V), algebraicExp a → algebraicExp b → ¬rationalLine a b → ¬algebraicLine a b)
+  (base : algebraicExp u) (irrational : ¬rationalLine u v) (dependent : algebraicLine u v) : ¬algebraicExp v
+GAlgebra.Research.magnetization_pair_energy (spins : List Int) (unit : ∀ (s : Int), s ∈ spins → s * s = 1) :
+  spins.sum ^ 2 = ↑spins.length + 2 * GAlgebra.Research.spinPairs✝ spins
+GAlgebra.Research.midpoint_deficit (a b mid infimum penalty eps : Rat) (lower : infimum ≤ mid)
+  (convex : 2 * mid + 2 * penalty ≤ a + b) (nearA : a ≤ infimum + eps) (nearB : b ≤ infimum + eps) : penalty ≤ eps
+GAlgebra.Research.missing_event_atom {s : GAlgebra.Research.Schedule} (w : GAlgebra.Research.EventWindow s) (t : w.Tape)
+  (gate : Option (PLift w.protocolOK)) (i : Fin s.profile.length) (missing : t i = none) : w.replay t gate = none
+GAlgebra.Research.monodromy_jordan_cubes :
+  GAlgebra.Research.cubeOnOnes✝ GAlgebra.Research.firstMonodromy 1 = (1, 0, 0, 0) ∧
+    GAlgebra.Research.cubeOnOnes✝ GAlgebra.Research.secondMonodromy 1 = (9, -18, 0, 0) ∧
+      GAlgebra.Research.cubeOnOnes✝ GAlgebra.Research.thirdMonodromy (-1) = (0, -16, 0, 0)
+GAlgebra.Research.monodromy_product (v : GAlgebra.Research.Column4) :
+  GAlgebra.Research.firstMonodromy (GAlgebra.Research.secondMonodromy (GAlgebra.Research.thirdMonodromy v)) = v
+GAlgebra.Research.monomial_eval.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Add R] [Mul R] (x : I → R) (c : R)
+  (vars : List I) :
+  GAlgebra.Research.BinaryFormula.eval x (GAlgebra.Research.monomialFormula c vars) =
+    List.foldr (fun i v => x i * v) c vars
+GAlgebra.Research.norm_conic_coordinates (d s t : Rat) :
+  (s * s + d * t * t) ^ 2 - d * (2 * s * t) ^ 2 = (s * s - d * t * t) ^ 2
+GAlgebra.Research.norm_conic_inverse (d x y : Rat) (onConic : x * x - d * y * y = 1) :
+  (x + 1) ^ 2 + d * y * y = 2 * x * (x + 1) ∧ (x + 1) ^ 2 - d * y * y = 2 * (x + 1)
+GAlgebra.Research.observation_tower_iff.{u_1} {A : Type u_1} [GAlgebra.Abelian A] (p q : GAlgebra.AddMap A A)
+  (projection : ∀ (x : A), p.toFun (p.toFun x) = p.toFun x) :
+  (∀ (x : A), p.toFun x = 0 → q.toFun x = 0) ↔ ∀ (x : A), q.toFun (p.toFun x) = q.toFun x
+GAlgebra.Research.optional_edge_cancellation.{u_1} {I : Type u_1} (without : List I) (weight : I → Int) :
+  (List.map weight without).sum + (List.map (fun i => -weight i) without).sum = 0
+GAlgebra.Research.orbitSum (read : Nat → Int) : Nat → Int
+GAlgebra.Research.packing_volume_bound.{u_1} {I : Type u_1} (centres : List I) (vol correction : I → Rat)
+  (cell enclosure boundary : Rat) (localBound : ∀ (i : I), i ∈ centres → cell ≤ vol i + correction i)
+  (covered : (List.map vol centres).sum ≤ enclosure) (negligible : (List.map correction centres).sum ≤ boundary) :
+  (List.map (fun x => cell) centres).sum ≤ enclosure + boundary
+GAlgebra.Research.pair_averaging_loss (x y : Rat) : 2 * (x * x + y * y) - (x + y) ^ 2 = (x - y) ^ 2
+GAlgebra.Research.pathCost.{u_1} {X : Type u_1} (cost : X → X → Rat) (start : X) : List X → Rat
+GAlgebra.Research.path_calibration.{u_1} {X : Type u_1} (cost : X → X → Rat) (potential : X → Rat)
+  (localBound : ∀ (p q : X), potential q - potential p ≤ cost p q) (start : X) (path : List X) :
+  potential (path.getLastD start) - potential start ≤ GAlgebra.Research.pathCost cost start path
+GAlgebra.Research.periodic_coboundary (read : Nat → Int) (n : Nat) :
+  (∃ g, g n = g 0 ∧ ∀ (i : Nat), i < n → g (i + 1) - g i = read i) ↔ GAlgebra.Research.orbitSum read n = 0
+GAlgebra.Research.planar_transport (u v w dx dy : Rat) : u * dx + v * dy + w * 0 = u * dx + v * dy
+GAlgebra.Research.poisson_mode (eigenvalue rhs : Rat) (positive : 0 < eigenvalue) : rhs / eigenvalue * eigenvalue = rhs
+GAlgebra.Research.polynomialFormula.{u_1, u_2} {R : Type u_1} {I : Type u_2} [Zero R] (terms : List (R × List I)) :
+  GAlgebra.Research.BinaryFormula R I
+GAlgebra.Research.primitive_change_roots.{u_1, u_2} {X : Type u_1} {Y : Type u_2} (encode : X → Y) (decode : Y → X)
+  (roots : List X) (recovery : ∀ (x : X), x ∈ roots → decode (encode x) = x) :
+  List.map decode (List.map encode roots) = roots
+GAlgebra.Research.primitive_diagonal.{u_1} {A : Type u_1} [GAlgebra.Abelian A] (l : GAlgebra.AddMap A A) (a : A)
+  (k : Nat) (primitive : GAlgebra.Research.lefschetzPower✝ l (k + 1) a = 0) :
+  GAlgebra.Research.signedPower✝ l 0 a = a ∧
+    (∀ (j : Nat),
+        j < k → l.toFun (GAlgebra.Research.signedPower✝ l j a) + GAlgebra.Research.signedPower✝ l (j + 1) a = 0) ∧
+      l.toFun (GAlgebra.Research.signedPower✝ l k a) = 0
+GAlgebra.Research.projection_square_split.{u_1} {V : Type u_1} [GAlgebra.Abelian V] (p q : GAlgebra.AddMap V V)
+  (pp : ∀ (x : V), p.toFun (p.toFun x) = p.toFun x) (qq : ∀ (x : V), q.toFun (q.toFun x) = q.toFun x) (x : V) :
+  have diff := fun v => p.toFun v + -q.toFun v;
+  diff (diff x) =
+    p.toFun x + -p.toFun (q.toFun (p.toFun x)) + (q.toFun (x + -p.toFun x) + -p.toFun (q.toFun (x + -p.toFun x)))
+GAlgebra.Research.quadratic_radical_coordinates (minusUnit goldenUnit primeTwo : Bool) :
+  primeTwo = false ∧ minusUnit = false ∧ (minusUnit ^^ goldenUnit) = false ↔
+    minusUnit = false ∧ goldenUnit = false ∧ primeTwo = false
+GAlgebra.Research.quartic_flux_defect.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] (x y : R) :
+  y ^ 4 - x ^ 4 - 4 * x ^ 3 * (y - x) = (y - x) ^ 2 * ((y + x) ^ 2 + 2 * x ^ 2)
+GAlgebra.Research.radial_flow (x y p : Rat) :
+  2 * x * (-y + x * p) + 2 * y * (x + y * p) = 2 * (x * x + y * y) * p ∧
+    x * (x + y * p) - y * (-y + x * p) = x * x + y * y
+GAlgebra.Research.rank_zero_of_two_isogenies (rank : Nat) (index : 2 ^ rank * 4 = 2 * 2) : rank = 0
+GAlgebra.Research.realise_cycle_sum.{u_1, u_2, u_3} {I : Type u_1} {Z : Type u_2} {H : Type u_3} [GAlgebra.Abelian Z]
+  [GAlgebra.Abelian H] (cl : GAlgebra.AddMap Z H) (cycles : I → Z) (representatives : I → H) (terms : List I)
+  (realised : ∀ (i : I), i ∈ terms → cl.toFun (cycles i) = representatives i) :
+  cl.toFun (GAlgebra.finiteSum cycles terms) = GAlgebra.finiteSum representatives terms
+GAlgebra.Research.reciprocity_count.{u_1} {I : Type u_1} (a b : I → Nat) (xs : List I)
+  (off : ∀ (i : I), i ∈ xs → a i ≠ b i) :
+  (List.filter (fun i => decide (a i < b i)) xs).length + (List.filter (fun i => decide (b i < a i)) xs).length =
+    xs.length
+GAlgebra.Research.residual_first_crossing.{u_1} {T : Type u_1} (energy : T → Rat) (budget radius : Rat)
+  (inside : budget < radius) (bound : ∀ (t : T), energy t = radius → energy t ≤ budget)
+  (first : ∀ (t : T), radius ≤ energy t → ∃ s, energy s = radius) (t : T) : energy t < radius
+GAlgebra.Research.residual_young.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] (z a b : R) :
+  (z - 2 * a) ^ 2 + (z - 2 * b) ^ 2 = 2 * z ^ 2 - 4 * (a + b) * z + 4 * (a ^ 2 + b ^ 2)
+GAlgebra.Research.residues_close.{u_1} {A : Type u_1} [GAlgebra.Abelian A] (residues : List A) :
+  GAlgebra.finiteSum id (residues ++ [-GAlgebra.finiteSum id residues]) = 0
+GAlgebra.Research.root_cartesian_readback (w : Rat) (positive : 0 < w) (coordinates : List Rat) :
+  List.map (fun y => y / w) (List.map (fun x => w * x) coordinates) = coordinates
+GAlgebra.Research.schur_fibre.{u_1, u_2} {U : Type u_1} {W : Type u_2} [GAlgebra.Abelian U] [GAlgebra.Abelian W]
+  (a : U → U) (b : W → U) (c : U → W) (d inverse : W → W) (left : ∀ (v : W), inverse (d v) = v)
+  (right : ∀ (t : W), d (inverse t) = t) (u : U) (v : W) (f : U) (g : W) :
+  a u + b v = f ∧ c u + d v = g ↔ a u + b (inverse (-c u + g)) = f ∧ v = inverse (-c u + g)
+GAlgebra.Research.secondMonodromy : GAlgebra.Research.Column4 → GAlgebra.Research.Column4
+GAlgebra.Research.segment_limit.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R]
+  [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (x y z : R)
+  (approx :
+    ∀ (e : R),
+      0 < e →
+        ∃ a b c δ, a + b = c ∧ 3 * δ < e ∧ x - δ ≤ a ∧ a ≤ x + δ ∧ y - δ ≤ b ∧ b ≤ y + δ ∧ z - δ ≤ c ∧ c ≤ z + δ) :
+  x + y = z
+GAlgebra.Research.selmer_rank_sandwich (rank torsion sha selmer analytic : Nat) (kummer : selmer = rank + torsion + sha)
+  (points : analytic ≤ rank) (upper : selmer ≤ analytic + torsion) : rank = analytic ∧ sha = 0
+GAlgebra.Research.shear_advection (u dy dz : Rat) : u * 0 + 0 * dy + 0 * dz = 0
+GAlgebra.Research.singular_schur_fibre.{u_1, u_2} {U : Type u_1} {W : Type u_2} [GAlgebra.Abelian U]
+  [GAlgebra.Abelian W] (a : U → U) (b : W → U) (c : U → W) (d : GAlgebra.AddMap W W) (s : W → W)
+  (innerInverse : ∀ (w : W), d.toFun (s (d.toFun w)) = d.toFun w) (u : U) (v : W) (f : U) (g : W) :
+  have r := -c u + g;
+  a u + b v = f ∧ c u + d.toFun v = g ↔ d.toFun (s r) = r ∧ ∃ k, d.toFun k = 0 ∧ v = s r + k ∧ a u + b (s r + k) = f
+GAlgebra.Research.spectral_gram_descends.{u_1, u_2, u_3} {S : Type u_1} {H : Type u_2} {K : Type u_3}
+  [GAlgebra.Abelian S] [GAlgebra.Abelian H] [GAlgebra.Abelian K] (first : GAlgebra.AddMap S H)
+  (second : GAlgebra.AddMap S K) (normH : H → Rat) (normK : K → Rat) (zero : normH 0 = 0)
+  (faithful : ∀ (v : K), normK v = 0 → v = 0) (gram : ∀ (s : S), normK (second.toFun s) = normH (first.toFun s))
+  (a b : S) (same : first.toFun a = first.toFun b) : second.toFun a = second.toFun b
+GAlgebra.Research.square_root_degree_obstruction (degree : Int) : 2 * degree ≠ 1
+GAlgebra.Research.squares_product (a b c d : Rat) :
+  (a * a + b * b) * (c * c + d * d) = (a * c - b * d) ^ 2 + (a * d + b * c) ^ 2
+GAlgebra.Research.thirdMonodromy : GAlgebra.Research.Column4 → GAlgebra.Research.Column4
+GAlgebra.Research.threshold_mass (total low high count second : Rat) (split : total = low + high) (nonneg : 0 ≤ total)
+  (small : 2 * low ≤ total) (secondMoment : high ^ 2 ≤ count * second) : total ^ 2 ≤ 4 * count * second
+GAlgebra.Research.transitive_factor.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} (actX : G → X → X)
+  (actY : G → Y → Y) (parent : X → Y) (onto : ∀ (y : Y), ∃ x, parent x = y)
+  (respects : ∀ (g : G) (x : X), parent (actX g x) = actY g (parent x)) (transitive : ∀ (x x' : X), ∃ g, actX g x = x')
+  (y y' : Y) : ∃ g, actY g y = y'
+GAlgebra.Research.transported_nesting.{u_1, u_2, u_3} {I : Type u_1} {X : Type u_2} {Y : Type u_3}
+  (diskX : I → X → Prop) (diskY : I → Y → Prop) (move : X → Y) (onto : ∀ (y : Y), ∃ x, move x = y)
+  (preserves : ∀ (i : I) (x : X), diskY i (move x) ↔ diskX i x) (i j : I) :
+  (∀ (x : X), diskX i x → diskX j x) ↔ ∀ (y : Y), diskY i y → diskY j y
+GAlgebra.Research.two_eigenlines (a b x y k : Rat) (distinct : a ≠ b) (first : a * x = k * x) (second : b * y = k * y) :
+  x = 0 ∨ y = 0
+GAlgebra.Research.two_well_mixture (s : Rat) (lower : -1 ≤ s) (upper : s ≤ 1) :
+  have plus := (1 + s) / 2;
+  have minus := (1 - s) / 2;
+  0 ≤ plus ∧ 0 ≤ minus ∧ plus + minus = 1 ∧ plus - minus = s
+GAlgebra.Research.weighted_cycle_factor.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] (t : R) (weight coord : Nat → R)
+  (n : Nat) (steps : ∀ (j : Nat), j < n → coord (j + 1) = t * weight j * coord j) (closes : coord n = coord 0) :
+  (1 - t ^ n * GAlgebra.Research.orbitProduct✝ weight n) * coord 0 = 0
+GAlgebra.Research.well_barrier.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] [LE R] [LT R] [Std.IsLinearOrder R]
+  [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] (p q e : R) (kinetic : 0 ≤ p * p)
+  (energy : p * p + 2 * (q * q - 1) ^ 2 = 2 * e) (low : e < 1) : q ≠ 0
+GAlgebra.Research.well_reflection.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] (p q : R) :
+  -p * -p + 2 * (-q * -q - 1) ^ 2 = p * p + 2 * (q * q - 1) ^ 2
 GAlgebra.ScalarGeometry.Frame.{u_1, u_2} {K : Type u_1} {V : Type u_2} [GAlgebra.Abelian K] [GAlgebra.Abelian V] [Mul K]
   {P : GAlgebra.Pairing K V} (G : GAlgebra.ScalarGeometry P) (S : GAlgebra.Subgroup V) : Type u_2
 GAlgebra.ScalarGeometry.frame_splitting.{u_1, u_2} {K : Type u_1} {V : Type u_2} [GAlgebra.Abelian K]
@@ -1810,6 +2118,112 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.RationalComplex.zetaCriticalSignTests' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.RepairMorphism.transport' does not depend on any axioms
 'GAlgebra.Repairable' does not depend on any axioms
+'GAlgebra.Research.BinaryFormula' does not depend on any axioms
+'GAlgebra.Research.BinaryFormula.eval' does not depend on any axioms
+'GAlgebra.Research.BinaryFormula.inJets' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.Dissection' does not depend on any axioms
+'GAlgebra.Research.Family.indices' does not depend on any axioms
+'GAlgebra.Research.InvariantJet' does not depend on any axioms
+'GAlgebra.Research.adjoint_range_functional' depends on axioms: [propext]
+'GAlgebra.Research.artin_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.baker_dyadic_counts' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.binary_polynomial' does not depend on any axioms
+'GAlgebra.Research.certified_event_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.closed_sublevel_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.coefficient_geometric_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.coercive_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.common_cycle_degree' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.conic_exceptional_degrees' does not depend on any axioms
+'GAlgebra.Research.conic_intersection_number' does not depend on any axioms
+'GAlgebra.Research.container_density_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.critical_energy_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.cubic_frobenius_at_five' does not depend on any axioms
+'GAlgebra.Research.curve5077_data' does not depend on any axioms
+'GAlgebra.Research.cutCost' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.cut_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.cycle_obstruction' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.cyclotomic_exponent_composition' depends on axioms: [propext]
+'GAlgebra.Research.deck_descent' does not depend on any axioms
+'GAlgebra.Research.disjoint_orbit_witnesses' does not depend on any axioms
+'GAlgebra.Research.dissection_invariant' does not depend on any axioms
+'GAlgebra.Research.elliptic_five_points' does not depend on any axioms
+'GAlgebra.Research.elliptic_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.entropy_first_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.euler_phase_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.euler_zero_order' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.event_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.event_replay_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.families' does not depend on any axioms
+'GAlgebra.Research.family_partition' does not depend on any axioms
+'GAlgebra.Research.fibre_degrees' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.finite_dictionary_iff' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.finite_drift_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.finite_filter_center' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.finite_partner_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.firstMonodromy' does not depend on any axioms
+'GAlgebra.Research.gram_cycle_readback' does not depend on any axioms
+'GAlgebra.Research.gram_square_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.height_scale_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.height_window_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.high_rank_parity_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.invariant_component_projection' depends on axioms: [propext]
+'GAlgebra.Research.invariant_correction' depends on axioms: [propext]
+'GAlgebra.Research.invariant_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.kummer_unit_and_lift' depends on axioms: [propext]
+'GAlgebra.Research.kummer_valuation_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.lattice_chart' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.lattice_tile' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.logarithm_exclusion' does not depend on any axioms
+'GAlgebra.Research.magnetization_pair_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.midpoint_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.missing_event_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.monodromy_jordan_cubes' does not depend on any axioms
+'GAlgebra.Research.monodromy_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.monomial_eval' does not depend on any axioms
+'GAlgebra.Research.norm_conic_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.norm_conic_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.observation_tower_iff' depends on axioms: [propext]
+'GAlgebra.Research.optional_edge_cancellation' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.orbitSum' does not depend on any axioms
+'GAlgebra.Research.packing_volume_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.pair_averaging_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.pathCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.path_calibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.periodic_coboundary' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.planar_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.poisson_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.polynomialFormula' does not depend on any axioms
+'GAlgebra.Research.primitive_change_roots' depends on axioms: [propext]
+'GAlgebra.Research.primitive_diagonal' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.projection_square_split' depends on axioms: [propext]
+'GAlgebra.Research.quadratic_radical_coordinates' does not depend on any axioms
+'GAlgebra.Research.quartic_flux_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.radial_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.rank_zero_of_two_isogenies' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.realise_cycle_sum' depends on axioms: [propext]
+'GAlgebra.Research.reciprocity_count' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.residual_first_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.residual_young' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.residues_close' depends on axioms: [propext]
+'GAlgebra.Research.root_cartesian_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.schur_fibre' depends on axioms: [propext]
+'GAlgebra.Research.secondMonodromy' does not depend on any axioms
+'GAlgebra.Research.segment_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.selmer_rank_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.shear_advection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.singular_schur_fibre' depends on axioms: [propext]
+'GAlgebra.Research.spectral_gram_descends' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.square_root_degree_obstruction' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.squares_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.thirdMonodromy' does not depend on any axioms
+'GAlgebra.Research.threshold_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.transitive_factor' does not depend on any axioms
+'GAlgebra.Research.transported_nesting' does not depend on any axioms
+'GAlgebra.Research.two_eigenlines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.two_well_mixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.weighted_cycle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.well_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.well_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.ScalarGeometry.Frame' does not depend on any axioms
 'GAlgebra.ScalarGeometry.frame_splitting' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.ScalarGeometry.ontoFrame_agrees_on_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2220,7 +2634,7 @@ run_cmd do
   for n in project do logInfo m!"{n}"
 
 $ lake env lean RankOneDependencies.lean
-Exit code 0, 3.767 s
+Exit code 0, 4.155 s
 GAlgebra.TaylorSeries.moment.match_1
 GAlgebra.ZeroLineSpec.half
 GAlgebra.TaylorSeries.quotient._f
@@ -2288,7 +2702,7 @@ example : classical 1 0 = 25/36 := by decide +kernel
 example : TaylorSeries.resolvent (classical 1) 0 = 79021385345317/744635325258900 := by decide +kernel
 
 $ lake env lean RankOneSample.lean
-Exit code 0, 2.848 s
+Exit code 0, 2.093 s
 
 FiniteWindowSample 的独立复核输入
 import GAlgebra.ZetaWindow
@@ -2301,15 +2715,15 @@ open GAlgebra.RationalComplex
   zetaCriticalSignTests b.lower b.upper (b.brackets.take 1) b.cutoff b.bits : Option (List Bool))
 
 $ lake env lean FiniteWindowSample.lean
-Exit code 0, 20.234 s
+Exit code 0, 23.105 s
 some (74, 84)
 some [true]
 
 $ lake env lean examples/Correspondence.lean
-Exit code 0, 1.225 s
+Exit code 0, 2.220 s
 
-$ lake env lean --run lean/CheckPlus.lean examples ../kernel-certificates-final
-Exit code 0, 10.681 s
+$ lake env lean --run lean/CheckPlus.lean examples ../certificates-release
+Exit code 0, 12.226 s
 curl: accepted 1ddb004870704672fe43f52b7af737bdc96231916ba5d875f8ab099462f227d5
 kinetic: accepted 3aab55382af49792089e1eb3a2a0dcc5fcfb61dc2f6362ad1c0470277df27008
 moments: accepted 59fe593fe14a155fa812250d6d4c2c9598ed0fd56e8daca45e2a54e413ff3db7
@@ -2321,36 +2735,36 @@ xi: excluded 8c484016bda4c9413bb015d8914467d1941dd6cceaefdb14edb3006509d2fa99
 PASS: eight fixed transcripts, typed endpoints, independent reverse replay, old-span exclusion, unseen transfer, tamper rejection and nine Lean proof exports.
 
 $ lake env leanchecker PlusCLI.Codec
-Exit code 0, 4.165 s
+Exit code 0, 4.564 s
 
 $ lake env leanchecker PlusCLI.Digest
-Exit code 0, 3.982 s
+Exit code 0, 4.553 s
 
 $ lake env leanchecker PlusCLI.Store
-Exit code 0, 4.091 s
+Exit code 0, 4.808 s
 
 九份从原始输入构造端点的独立 Lean 导出
-$ lake env lean ../kernel-certificates-final/all-degrees/Proof.lean
-Exit code 0, 1.324 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
-$ lake env lean ../kernel-certificates-final/curl/Proof.lean
-Exit code 0, 1.167 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
-$ lake env lean ../kernel-certificates-final/kinetic/Proof.lean
-Exit code 0, 1.147 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
-$ lake env lean ../kernel-certificates-final/moments/Proof.lean
-Exit code 0, 2.162 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
-$ lake env lean ../kernel-certificates-final/packets/Proof.lean
-Exit code 0, 1.909 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
-$ lake env lean ../kernel-certificates-final/period/Proof.lean
-Exit code 0, 1.893 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
-$ lake env lean ../kernel-certificates-final/prime/Proof.lean
-Exit code 0, 1.587 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
-$ lake env lean ../kernel-certificates-final/restart/Proof.lean
-Exit code 0, 1.377 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
-$ lake env lean ../kernel-certificates-final/unseen/Proof.lean
-Exit code 0, 1.368 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
+$ lake env lean ../certificates-release/all-degrees/Proof.lean
+Exit code 0, 1.506 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
+$ lake env lean ../certificates-release/curl/Proof.lean
+Exit code 0, 1.328 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
+$ lake env lean ../certificates-release/kinetic/Proof.lean
+Exit code 0, 1.358 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
+$ lake env lean ../certificates-release/moments/Proof.lean
+Exit code 0, 1.974 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
+$ lake env lean ../certificates-release/packets/Proof.lean
+Exit code 0, 1.703 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
+$ lake env lean ../certificates-release/period/Proof.lean
+Exit code 0, 1.751 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
+$ lake env lean ../certificates-release/prime/Proof.lean
+Exit code 0, 1.641 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
+$ lake env lean ../certificates-release/restart/Proof.lean
+Exit code 0, 1.412 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
+$ lake env lean ../certificates-release/unseen/Proof.lean
+Exit code 0, 1.362 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
 
 负对照：将同一旋度证书的首项权 56 改为 55
-out/lean-unified\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
+out/research-families-round3\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
   @decide (taskAccepts actualTask witness = true) (instDecidableEqBool (taskAccepts actualTask witness) true)
 to `true` or `false`.
 
@@ -2386,7 +2800,7 @@ Reduction got stuck at
     match decEq a b with
     | { decide := true, reflects_decide := h } => isTrue ⋯
     | { decide := false, reflects_decide := h } => isFalse ⋯
-out/lean-unified\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
+out/research-families-round3\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
   @decide (taskHit actualTask witness = true) (instDecidableEqBool (taskHit actualTask witness) true)
 to `true` or `false`.
 
@@ -2403,15 +2817,32 @@ Reduction got stuck at
   | some val => true
   | none => false
 
+研究族的纯 Lean 正负对照
+$ lake env lean --stdin
+Exit code 0
+import GAlgebra.ResearchFamilies
+open GAlgebra.Research
+example (m : DriftModel) (t : m.window.Tape) : m.window.accepts t none = false := by simp [EventWindow.accepts]
+example (m : DriftModel) (g : Option (PLift m.window.protocolOK)) : m.window.accepts (fun _ => none) g = false := by cases m <;> cases g <;> rfl
+example (m : DriftModel) : ∃ (t : m.window.Tape) (g : Option (PLift m.window.protocolOK)), m.window.accepts t g = true := finite_drift_certificates m
+$ lake env lean --stdin
+Exit code 1 (expected)
+import GAlgebra.ResearchFamilies
+open GAlgebra.Research
+example : DriftModel.spins.window.accepts (fun _ => none) none = true := by decide
+
+<stdin>:3:76: error: Tactic `decide` proved that the proposition
+  DriftModel.spins.window.accepts (fun x => none) none = true
+is false
+
 $ python -B audit/check_mapping.py --source-dir <三份汇编目录> --design-file <chat.txt>
-6 public references, 177 TeX mappings, 436 Lean theorems, 0 main-route dependencies on finite zeta verification
+6 public references, 243 TeX mappings, 528 Lean theorems, 0 main-route dependencies on finite zeta verification
 chat.txt SHA-256 cbb83258dae432253395dadec2d8b6a260e946da411da1386727d9b6c58782b1
 G_Framework_Plus.txt SHA-256 c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b
 G_Framework_Sample.txt SHA-256 6bf23b93c55671924136ed82abf0215820421c080ba44ee661f89e8f61c757aa
 G_Framework.txt SHA-256 05c4c6ae3b8a15b2593461f4ab9991a6ea2067565b99f303d5dc8a5c8c334c3f
 
 本次独立复核输入的 SHA-256
-3eea4f028092c489959801a11a59b428be468f34357c3ab3c09c9593ef3871e3  20261124_g_algebra_rh_ns_formal_system.tex
 fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  GAlgebraPlus/.gitignore
 f4275b789a39e728639ac20560043a411b91fd738afadbd1c4d300c78c5c905d  GAlgebraPlus/examples/Correspondence.lean
 3eda3a11e710d1c58339234786920e6c6ee4e8d6158e7dbdc743bc7f3b486039  GAlgebraPlus/examples/curl.json
@@ -2425,9 +2856,9 @@ b8880a352bf85ee627bdd8881d6898257535c6e9a1f7535ede33492b4d23f00e  GAlgebraPlus/e
 b5cb71e22f776289f86a840bbeb57444b1737d512da742937d968ef6e4428bbb  GAlgebraPlus/lake-manifest.json
 1edaf4b918184738af5959657371f2f989377e6a297c1e12900276e54ffbb77e  GAlgebraPlus/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  GAlgebraPlus/lean-toolchain
-5639a636d191dde0c3a0e2c7bd7d957ffda97d5a70479e6d289d7a87d086088c  GAlgebraPlus/lean/Audit.lean
+46eb7a4fd65e8abc9c1f0819913867b6891e32d6788e39b92214ee55b892ff5e  GAlgebraPlus/lean/Audit.lean
 9d9eae9589676f3c57c3ae57b14482ffc8dad326177fa049447aa2efd43ee407  GAlgebraPlus/lean/CheckPlus.lean
-5759d56e8c2e6152b986ff19d51fa754fdccffd66491afc80fb02eedc7cb1873  GAlgebraPlus/lean/GAlgebra.lean
+9dc9ddff16679c8aba5f656625043dd4d759daa5dddac246dd90b89f77bba2de  GAlgebraPlus/lean/GAlgebra.lean
 31a43fba15ad7986fb8b1c36a1fcd4ed87c78d17c386252fc18aece8acf913b6  GAlgebraPlus/lean/GAlgebra/AnalyticCertificates.lean
 bcccc18df5f1320d73e009b4ca64f24d176823450ce69d404140c45c95c89eb0  GAlgebraPlus/lean/GAlgebra/ArithmeticEnclosures.lean
 321d30cb501cba9866a6440ac5b05bf6428ec77d3a79483b5dc9de5ad28b707f  GAlgebraPlus/lean/GAlgebra/Chain.lean
@@ -2449,6 +2880,10 @@ c28897d8eac41e2b5a63ed958f87c5682a2bba1e870d396d0aea3876a7f31c02  GAlgebraPlus/l
 5f51a6693a69658a10d062020d1c61a9f45a4b07033a02bd757d9ddd421cd681  GAlgebraPlus/lean/GAlgebra/PrimePoisson.lean
 d997b7b65afadde1d9b39e6bc2b2cd7afe1cad3837854444dbd3622c6ae913db  GAlgebraPlus/lean/GAlgebra/Proof.lean
 dd368d7c6d8d4b729ffd73d814e92455af70c037cbbda85ba76039976e4fa6ec  GAlgebraPlus/lean/GAlgebra/Repair.lean
+a1ccd21d16b3d3582eec53c4ce0b7b64a0b1f90991af843782b10c265c4e0b84  GAlgebraPlus/lean/GAlgebra/ResearchArithmetic.lean
+0ff6b8bc1764474fe5063bc79657fe91853b0ac0591e40115cccbd0ab812029d  GAlgebraPlus/lean/GAlgebra/ResearchDynamics.lean
+0dac35f57e623af1fee3313b6620252c50caf413651a185eba952ad26763c8f7  GAlgebraPlus/lean/GAlgebra/ResearchFamilies.lean
+28630bfd1de1d4688c47f150ea8fe28a0e9d6fa26b7b2673bf9ba1254804aa09  GAlgebraPlus/lean/GAlgebra/ResearchGeometry.lean
 de44b96f515cd93f38cb62e5e4bf67787b45209bf4ef4277b72922b558266004  GAlgebraPlus/lean/GAlgebra/SpectralMoments.lean
 dbd05065e19584600a0bd205f17effd8588a1c70fbad88d7ef75efe8fd8f76bd  GAlgebraPlus/lean/GAlgebra/Targets.lean
 3fb7f068fdc9e22954e673c865438961def2c19f0f6740f2090547d27d35d6f5  GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean
@@ -2469,19 +2904,26 @@ ebc2e073923b05e7b5971c80d93b7d9d4be1bbf7e2344c9ff344448a9bc24fe1  GAlgebraPlus/l
 786d213fdb36640fa25352d503e80f814c0915a78cbe253154fa3425f8334d54  GAlgebraPlus/parts/internal_basis.texinc
 baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  GAlgebraPlus/parts/kinetic_limit.texinc
 1a03af7c7ffe0b62696924c8ae8f35e1817f4cbe5423d649a2dd6a499999d4b0  GAlgebraPlus/parts/law.texinc
-da9b3a0df6ed304063d897d920ce1287c53d439afbeb857cd167896836850eb4  GAlgebraPlus/parts/mapping.texinc
+42c1bd063aecdbb6d087f2841cd684f99d5ae29a3a69f6292f422ccaff3f3ba5  GAlgebraPlus/parts/mapping.texinc
 f6a5acb1f2f3a2c0a373545ae36c2939aa5d12c5fbaa21f151321f9cfaf0f956  GAlgebraPlus/parts/plus_engine.texinc
 99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  GAlgebraPlus/parts/prime_poisson.texinc
 02e4aad38936650efeab89aa22c0ed20bf268fd9be7325504af97c49dd085eb1  GAlgebraPlus/parts/proof_guide.texinc
 6f5e8c8434ea64132cd64aa41dec42083b45f99122a6630b29cc5a507c76f265  GAlgebraPlus/parts/repair.texinc
+29f10647244fe338decd405fceb778dd285bdfc5dd23a8635635e0119bfbfa09  GAlgebraPlus/parts/research_arithmetic.texinc
+4fc3f3c27c551032489043bd728d6879eb65515d6cb5f6d327595785e2dff65c  GAlgebraPlus/parts/research_dynamics.texinc
+a29a59c15e7124fc994d6defa45c447284000703228633667e0f31f1f9aa27e0  GAlgebraPlus/parts/research_families.texinc
+6f1fd52440f6cf6221b3c9ef4cdf83a4f8aab7b79672c52d35695818b625cf96  GAlgebraPlus/parts/research_geometry.texinc
 29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  GAlgebraPlus/parts/spectral_moments.texinc
 c68a64709d1c8b1b16402a0a28c821b67dac5a0af9f62faac8f9a307c20d06db  GAlgebraPlus/parts/targets.texinc
 999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  GAlgebraPlus/parts/zeta_window.texinc
-6e582d9b3f43b7f321561f1d8c9a4bbc5b71778fd51f0af224a5fa2c469f6e56  GAlgebraPlus/proof-index.md
-b3b1492f3a03f98fd39d253e43cb06a6b1bf9c2ce27196d09ff05f1e139381fc  GAlgebraPlus/proof-map.json
-6ca3b73088d6a3b410ae64a27ae956dcbcb81b8c83e8f798c992ef7a028df99c  GAlgebraPlus/sources.json
-f4b03a33ad6bb59ebd094a4c8744557a28a3e2708a68e168837064f926719b89  audit/check_mapping.py
-e3cb5a1c1f736e99981fdf16ac034c7d265151a3569ecd7229af0c8d9847f7ad  audit/check_obligations.py
+ed923c401676ccd40889f20f53d525f21ff2938f3d19796c03eaf96679f108c8  GAlgebraPlus/proof-index.md
+e2df8a485730ca8b3c83392232277f094c1de94f3a1215244af78bea48cab57e  GAlgebraPlus/proof-map.json
+8c5ec48e907b70227542d11554030aa9fc625d4bbe254562ffcfd670ed189050  GAlgebraPlus/sources.json
+e5366d4b0ab395c2848534986f9f061717fa6db3f8fd62754ca0a1717bc6bc65  GAlgebraPlus_lawspace_proofs.tex
+9eae96e707475bf5442c86be173c39391369f44fd9f82372981a483bdbc497ad  audit/check_mapping.py
+2602500d16d1a02c853f79214009bf2cfc39de4ba3e1ece672ad0d54a3d6900e  audit/check_obligations.py
 
-$ python -B audit/check_obligations.py --receipt out/lean-unified/obligations.json
-14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 71 input hashes and 479 declarations.
+$ python -B audit/check_obligations.py --receipt out/research-families-round3/obligations.json
+14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 79 input hashes and 585 declarations.
+44 distinct subjects in 8 families. 26 individually scoped records in the first three families.
+15 native event readbacks: 8 inverse, 3 drift, 4 joint. 12 original-domain equivalences, 2 exact readouts, 1 reused entry.

@@ -104,7 +104,27 @@
       "sha256": "c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b",
       "locations": [
         {"member": "20260515_gframework_tph_lhts_trajectory_parameter_homotopy_probability_fractal_d_structure_formal_system.tex", "first": 190870, "last": 191096, "anchor": "subsec:tph-enumeration", "use": "轨迹函数的参数格与有限分布律", "labels": ["def:plus-chart", "thm:plus-replay"]},
-        {"member": "gframework_chinese_whitebox_llm_semantic_normal_form_index_hub_covariant_tunnel_repair_formal_system.tex", "first": 315654, "last": 315711, "anchor": "具体算子反向审计闭合", "use": "三值剪枝、三重门禁与 H0 至 H4 的执行证据", "labels": ["thm:plus-replay", "prop:plus-extension"]}
+        {"member": "gframework_chinese_whitebox_llm_semantic_normal_form_index_hub_covariant_tunnel_repair_formal_system.tex", "first": 315654, "last": 315711, "anchor": "具体算子反向审计闭合", "use": "三值剪枝、三重门禁与 H0 至 H4 的执行证据", "labels": ["thm:plus-replay", "prop:plus-extension"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 439978, "last": 440030, "anchor": "去重后的有限障碍谱定义为", "use": "保留原四十四个编号和别名归一规则；按研究对象登记主归属。", "labels": ["prop:research-partition"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440171, "last": 440408, "anchor": "希尔伯特二十三问题", "use": "逐项核对希尔伯特问题与后续母题的对象、反求目标和原端点。", "labels": ["prop:research-partition", "thm:research-prime-density", "thm:research-bsd", "thm:research-hodge", "thm:research-ergodic", "thm:research-langlands"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 434836, "last": 434920, "anchor": "A 型十原子分类账本", "use": "冻结窗口中反求、漂移及反身动作的逐叶归约。", "labels": ["prop:research-event-readback"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 435364, "last": 435430, "anchor": "B 型十原子分类账本", "use": "已知目标的整体漂移、策略覆盖与反事实分支。", "labels": ["prop:research-event-readback"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 435920, "last": 435987, "anchor": "AB 型十二原子分类账本", "use": "两份独立证据根及联合治理的混合运输回放。", "labels": ["prop:research-event-readback"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440532, "last": 440546, "anchor": "FOS-08 唯一 A 型命题", "use": "母题 8 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:grh-localized-moments", "prop:prime-additive-readback"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440599, "last": 440614, "anchor": "FOS-12 唯一 A 型命题", "use": "母题 12 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-artin-separation"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440616, "last": 440633, "anchor": "FOS-13 唯一 A 型命题", "use": "母题 13 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-root-specialization"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440670, "last": 440685, "anchor": "FOS-16 唯一 A 型命题", "use": "母题 16 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-return-tubes"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440704, "last": 440719, "anchor": "FOS-18 唯一 A 型命题", "use": "母题 18 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-packing-dual"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440721, "last": 440738, "anchor": "FOS-19 唯一 AB 型命题", "use": "母题 19 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-analytic-cubes"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440740, "last": 440756, "anchor": "FOS-20 唯一 AB 型命题", "use": "母题 20 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-metric-boundary"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440790, "last": 440807, "anchor": "FOS-23 唯一 AB 型命题", "use": "母题 23 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-metric-variation"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440809, "last": 440824, "anchor": "FOS-24 唯一 A 型命题", "use": "母题 24 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-hodge-chow"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440845, "last": 440862, "anchor": "FOS-26 唯一 AB 型命题", "use": "母题 26 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-ns-residual"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 440864, "last": 440880, "anchor": "FOS-27 唯一 A 型命题", "use": "母题 27 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-bsd-scale"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 441010, "last": 441027, "anchor": "FOS-35 唯一 B 型命题", "use": "母题 35 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-observer-gap"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 441029, "last": 441046, "anchor": "FOS-36 唯一 B 型命题", "use": "母题 36 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-compressed-spectrum"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 441066, "last": 441083, "anchor": "FOS-38 唯一 B 型命题", "use": "母题 38 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-component-gap"]},
+        {"member": "gframework_abc_double_layer_linfty_cohomology_unified_methodology_formal_system.tex", "first": 441141, "last": 441158, "anchor": "FOS-42 唯一 A 型命题", "use": "母题 42 的原始事件、量词和独立证据窗。", "labels": ["prop:research-event-readback", "thm:research-global-partner"]}
       ]
     },
     {
@@ -113,14 +133,16 @@
       "locations": [
         {"member": "G_Framework_Unified_Synthesis_ZH.tex", "first": 1293, "last": 1331, "anchor": "pc:eq-exact", "use": "固定任务身份、观察及合法动作", "labels": ["def:plus-chart", "prop:plus-moments"]},
         {"member": "G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex", "first": 2605, "last": 2632, "anchor": "hgov:thm:atomsound", "use": "按拓扑序核验父证书和开放前提", "labels": ["thm:plus-replay", "prop:plus-period"]},
-        {"member": "G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex", "first": 7795, "last": 7808, "anchor": "exp:joint:derived-fields", "use": "保留旧任务的执行提升", "labels": ["prop:plus-extension"]}
+        {"member": "G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex", "first": 7795, "last": 7808, "anchor": "exp:joint:derived-fields", "use": "保留旧任务的执行提升", "labels": ["prop:plus-extension"]},
+        {"member": "G_Framework_Unified_Synthesis_ZH.tex", "first": 1235, "last": 1247, "anchor": "连续群结构", "use": "核对希尔伯特第 5 题的连续群条目及独立归属。", "labels": ["prop:research-partition", "thm:research-lie-group"]}
       ]
     },
     {
       "file": "G_Framework.txt",
       "sha256": "05c4c6ae3b8a15b2593461f4ab9991a6ea2067565b99f303d5dc8a5c8c334c3f",
       "locations": [
-        {"member": "20260514_gframework_lhts_delayed_credit_lattice_homotopy_twist_scoring_formal_system.tex", "first": 183583, "last": 183674, "anchor": "def:lhts-score-tensor", "use": "分量偏微下降、折扣信用与损伤记分", "labels": ["def:plus-chart", "thm:plus-replay"]}
+        {"member": "20260514_gframework_lhts_delayed_credit_lattice_homotopy_twist_scoring_formal_system.tex", "first": 183583, "last": 183674, "anchor": "def:lhts-score-tensor", "use": "分量偏微下降、折扣信用与损伤记分", "labels": ["def:plus-chart", "thm:plus-replay"]},
+        {"member": "20260708_gframework_foundational_obstruction_spectrum_formal_system.tex", "first": 200936, "last": 200974, "anchor": "def:tex59-resolution", "use": "核对证书谓词与原问题回读的适用域。", "labels": ["prop:research-partition"]}
       ]
     }
   ]

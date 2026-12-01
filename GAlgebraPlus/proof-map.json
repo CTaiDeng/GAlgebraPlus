@@ -1569,37 +1569,1002 @@
   },
   {
     "label": "def:plus-chart",
-    "lean": ["GAlgebra.PlusChart", "GAlgebra.plusDot", "GAlgebra.plusSign", "GAlgebra.PlusChart.accepts", "GAlgebra.plus_endpoint_rows", "GAlgebra.PlusFamily", "GAlgebra.plusModel", "GAlgebra.plusHit", "GAlgebra.plus_two_family_hits"],
+    "lean": [
+      "GAlgebra.PlusChart",
+      "GAlgebra.plusDot",
+      "GAlgebra.plusSign",
+      "GAlgebra.PlusChart.accepts",
+      "GAlgebra.plus_endpoint_rows",
+      "GAlgebra.PlusFamily",
+      "GAlgebra.plusModel",
+      "GAlgebra.plusHit",
+      "GAlgebra.plus_two_family_hits"
+    ],
     "note": "核验有理端点、分型有限图真实调用与零预算剪枝。两条算例分别覆盖一张有限矩图和给定极向多项式。"
   },
   {
     "label": "thm:plus-replay",
-    "lean": ["GAlgebra.plusCredit", "GAlgebra.plus_credit_descent", "GAlgebra.lhts_partial_credit", "GAlgebra.plus_contraction_bound", "GAlgebra.Plus.orthogonal_energy", "GAlgebra.Plus.search", "GAlgebra.Plus.reverseReplay"],
+    "lean": [
+      "GAlgebra.plusCredit",
+      "GAlgebra.plus_credit_descent",
+      "GAlgebra.lhts_partial_credit",
+      "GAlgebra.plus_contraction_bound",
+      "GAlgebra.Plus.orthogonal_energy",
+      "GAlgebra.Plus.search",
+      "GAlgebra.Plus.reverseReplay"
+    ],
     "note": "核验任意有限行族的正交能量恒等式、分量信用、统一几何界和独立反向正规方程。极限与原量词覆盖依正文前提。"
   },
   {
     "label": "prop:plus-extension",
-    "lean": ["GAlgebra.plus_separator", "GAlgebra.plus_conservative", "GAlgebra.Plus.curl_old_span"],
+    "lean": [
+      "GAlgebra.plus_separator",
+      "GAlgebra.plus_conservative",
+      "GAlgebra.Plus.curl_old_span"
+    ],
     "note": "分离读数排除旧见证，保留旧执行给出可达域包含。严格扩张另需真实新端点。"
   },
   {
     "label": "prop:plus-moments",
-    "lean": ["GAlgebra.plus_gram_nonnegative", "GAlgebra.plus_all_degrees", "GAlgebra.plus_xi_stage_zero", "GAlgebra.Plus.momentChart", "GAlgebra.Plus.atomic_readback", "GAlgebra.Plus.xi_zero_cutoff"],
+    "lean": [
+      "GAlgebra.plus_gram_nonnegative",
+      "GAlgebra.plus_all_degrees",
+      "GAlgebra.plus_xi_stage_zero",
+      "GAlgebra.Plus.momentChart",
+      "GAlgebra.Plus.atomic_readback",
+      "GAlgebra.Plus.xi_zero_cutoff"
+    ],
     "note": "从同点合并后的输入认证任意有理值测试的两种平方和。真实零截断的上侧负门禁排除全部权向量。实多项式与谱纤维的解析识别见正文。"
   },
   {
     "label": "prop:plus-window",
-    "lean": ["GAlgebra.plus_pair_majorant", "GAlgebra.Plus.packetChart", "GAlgebra.Plus.signed_enclosure"],
+    "lean": [
+      "GAlgebra.plus_pair_majorant",
+      "GAlgebra.Plus.packetChart",
+      "GAlgebra.Plus.signed_enclosure"
+    ],
     "note": "核验差分配对的有理标量界。正文求和给出全窗口充分估计；实际可和上端由各纤维提供。"
   },
   {
     "label": "prop:plus-period",
-    "lean": ["GAlgebra.plus_endpoint_rows", "GAlgebra.plus_two_family_hits", "GAlgebra.cubic_poloidal_residual_polynomial", "GAlgebra.Plus.periodChart", "GAlgebra.Plus.bernstein_lower", "GAlgebra.Plus.curl_bernstein_identity", "GAlgebra.Plus.curl_interval", "GAlgebra.Plus.curl_certified"],
+    "lean": [
+      "GAlgebra.plus_endpoint_rows",
+      "GAlgebra.plus_two_family_hits",
+      "GAlgebra.cubic_poloidal_residual_polynomial",
+      "GAlgebra.Plus.periodChart",
+      "GAlgebra.Plus.bernstein_lower",
+      "GAlgebra.Plus.curl_bernstein_identity",
+      "GAlgebra.Plus.curl_interval",
+      "GAlgebra.Plus.curl_certified"
+    ],
     "note": "核验有理 Bernstein 平均的整区间下界、极向算例原多项式及权值篡改的否决。周期中心的实际投影、逆界及共同窗为解析前提。"
   },
   {
     "label": "thm:plus-lean-correspondence",
-    "lean": ["GAlgebra.Plus.Task", "GAlgebra.Plus.Task.chart", "GAlgebra.Plus.EndpointSpec", "GAlgebra.Plus.accepts_iff", "GAlgebra.Plus.taskAccepts", "GAlgebra.Plus.task_accepts_iff", "GAlgebra.Plus.taskHit", "GAlgebra.Plus.checkedHit", "GAlgebra.Plus.Readback", "GAlgebra.Plus.checked_readback", "GAlgebra.Plus.prime_support_iff", "GAlgebra.Plus.kinetic_interval", "GAlgebra.Plus.restart_crosses"],
+    "lean": [
+      "GAlgebra.Plus.Task",
+      "GAlgebra.Plus.Task.chart",
+      "GAlgebra.Plus.EndpointSpec",
+      "GAlgebra.Plus.accepts_iff",
+      "GAlgebra.Plus.taskAccepts",
+      "GAlgebra.Plus.task_accepts_iff",
+      "GAlgebra.Plus.taskHit",
+      "GAlgebra.Plus.checkedHit",
+      "GAlgebra.Plus.Readback",
+      "GAlgebra.Plus.checked_readback",
+      "GAlgebra.Plus.prime_support_iff",
+      "GAlgebra.Plus.kinetic_interval",
+      "GAlgebra.Plus.restart_crosses"
+    ],
     "note": "原始类型化输入的计算验收与同一合法图册的行等式、列权和侧门禁双向等价。获得覆盖原量词的母体提升与正向读出后，原命题按同一推导验收。"
+  },
+  {
+    "label": "prop:research-partition",
+    "lean": [
+      "GAlgebra.Research.Family.indices",
+      "GAlgebra.Research.families",
+      "GAlgebra.Research.family_partition"
+    ],
+    "note": "内核逐号核验八行的重数和每行项数，前三族据此登记二十六个母题。"
+  },
+  {
+    "label": "prop:research-event-readback",
+    "lean": [
+      "GAlgebra.Research.missing_event_atom",
+      "GAlgebra.Research.event_replay_exact",
+      "GAlgebra.Research.certified_event_iff",
+      "GAlgebra.Research.event_profiles",
+      "GAlgebra.Research.finite_drift_certificates"
+    ],
+    "note": "内核从有来源和父证据的逐事件回执重算三坐标，证明验收的充要条件和缺叶拒绝。三种四态模型由原始矩阵生成完整凭据。"
+  },
+  {
+    "label": "thm:research-transcendence",
+    "lean": [
+      "GAlgebra.Research.logarithm_exclusion"
+    ],
+    "note": "Lean 核验从有理独立及代数依赖排除代数幂值。对实际复对数验证两个关系及应用 Baker 定理见正文。",
+    "mother": 7,
+    "subject": "代数幂的超越性",
+    "acceptance": "原问已答",
+    "scope": "任意非零且非一的代数底、代数无理指数及每个复对数分支。两个实际对数给出矛盾见证。",
+    "boundary": "已覆盖希尔伯特第 7 题的全部幂值。"
+  },
+  {
+    "label": "thm:research-prime-density",
+    "lean": [
+      "GAlgebra.Research.threshold_mass"
+    ],
+    "note": "Lean 核验低读数至多占一半时，由总量及二阶矩控制命中数。实际素数计数、筛界、素数定理与平方窗求和见正文。",
+    "mother": 8,
+    "subject": "素数分布与黎曼型零点",
+    "acceptance": "指定域已证",
+    "scope": "每个充分大的二倍尺度上已有正比例偶数和平方窗的计数。对每个 Dirichlet 特征还覆盖 Re(s)=1 的全部正则点，本原完备纤维两边界全高度无零。",
+    "boundary": "开放临界带内全部实际自守纤维的矩正性，以及逐偶数、逐平方窗、孪生和可容许元组的原量词。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "沿用既有回读",
+      "labels": [
+        "thm:grh-localized-moments",
+        "prop:prime-additive-readback"
+      ],
+      "premise": "实际自守纤维的全称局部化矩及原素数问题的计数、迹或渐近条件，分别按既有定理取用。",
+      "conclusion": "按已有零点与各素数读数回到各自原量词，第 8 项沿用既有声明。",
+      "source": [
+        440532,
+        440546
+      ]
+    }
+  },
+  {
+    "label": "thm:research-reciprocity",
+    "lean": [
+      "GAlgebra.Research.reciprocity_count"
+    ],
+    "note": "Lean 核验有限矩形上无零点时两侧计数覆盖全部点。数域处的局部互反、全局范数核与二次符号的解析及算术识别见正文。",
+    "mother": 9,
+    "subject": "一般互反律",
+    "acceptance": "原问已答",
+    "scope": "对所有数域及其有限阿贝尔扩张，由局部符号、全局范数核和 Frobenius 见证得到 Artin 互反；二次符号有整数格见证。",
+    "boundary": "原问按数域阿贝尔互反验收。"
+  },
+  {
+    "label": "thm:research-quadratic-forms",
+    "lean": [
+      "GAlgebra.Research.norm_conic_coordinates",
+      "GAlgebra.Research.norm_conic_inverse"
+    ],
+    "note": "有理二元范数曲线的齐次表达和逆向代入均由内核核验。数域完备化、Witt 消去和 Hasse–Minkowski 的应用见正文。",
+    "mother": 11,
+    "subject": "数域二次型",
+    "acceptance": "原问已答",
+    "scope": "任意数域上的二次型由根基和非退化局部数据分类，对各地方皆表示的非零标量取得整体表示。",
+    "boundary": "原问按域上的分类和表示验收。整格的整等距须另给格条件。"
+  },
+  {
+    "label": "thm:research-cyclotomic",
+    "lean": [
+      "GAlgebra.Research.cyclotomic_exponent_composition"
+    ],
+    "note": "Lean 核验有限模上幂作用的复合。圆分射线类域、虚二次复乘特殊值及子群平均生成固定域见正文。",
+    "mother": 12,
+    "subject": "阿贝尔扩张的显式生成",
+    "acceptance": "指定域已证",
+    "scope": "有理域和虚二次域的全部有限阿贝尔扩张有特殊值生成。在含 μₙ 的任意数域，另取得给定分歧集外不分歧、指数整除 n 的最大阿贝尔扩张的有限根式表。在 Q(√5) 的二元根式实例中最大扩张次数为八。 全实数域的最大阿贝尔扩张另由 Brumer–Stark 单位及符号平方根生成，固定有限子扩张可压缩回读。",
+    "boundary": "一般数域（含混合签名）上的解析生成族及其 Artin 作用公式；全实域构造使用跨素数的 p 进积分和相应单位根数据。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-artin-separation"
+      ],
+      "premise": "任意射类域中已取得解析值的代数性与 Artin 作用公式。",
+      "conclusion": "这些值生成全域，当且仅当共同稳定子平凡。",
+      "source": [
+        440599,
+        440614
+      ]
+    }
+  },
+  {
+    "label": "thm:research-bsd",
+    "lean": [
+      "GAlgebra.Research.selmer_rank_sandwich",
+      "GAlgebra.Research.rank_zero_of_two_isogenies"
+    ],
+    "note": "Lean 核验独立点与 Selmer 维数夹逼及二同源指数的秩零解。实际曲线下降、模形式积分和低解析秩定理的调用见正文。",
+    "mother": 27,
+    "subject": "BSD 秩等式",
+    "acceptance": "指定域已证",
+    "scope": "解析秩零、一的全部有理曲线及一条二同源下降实例。新增秩二、三的奇偶与中心导数判据，导子 5077 的实际曲线两秩均为三。 所有秩有高度计数和中心函数值的双向尺度判据。",
+    "boundary": "所有尚未取得独立算术秩与解析阶数的较高秩曲线。强 BSD 另含首项公式。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-bsd-scale"
+      ],
+      "premise": "每条有理椭圆曲线的实际高度计数及同一曲线的中心函数值。",
+      "conclusion": "秩等式当且仅当四倍尺度商在无界尺度序列上进入指定窗口。",
+      "source": [
+        440864,
+        440880
+      ]
+    }
+  },
+  {
+    "label": "thm:research-langlands",
+    "lean": [
+      "GAlgebra.Research.cyclotomic_exponent_composition",
+      "GAlgebra.Research.elliptic_five_points",
+      "GAlgebra.Research.finite_dictionary_iff"
+    ],
+    "note": "核验幂作用、有限字典的充要条件及实例在模五时的实际点数。数域互反、二维模性及局部 Euler 因子的识别在正文给出。",
+    "mother": 42,
+    "subject": "Langlands 字典",
+    "acceptance": "指定域已证",
+    "scope": "全部数域有限阶一维特征、有理椭圆曲线的二维伙伴、任意素数秩的循环单项诱导族均有实际对应及未分歧 Euler 因子。有限字典有充要条件。 全部无复乘有理椭圆曲线的各阶对称幂另有实际尖点伙伴与好处匹配。",
+    "boundary": "一般非单项表示和一般群的伙伴存在、逐处相容及函子性。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-global-partner"
+      ],
+      "premise": "在规定的全局候选范畴内，有共同的有限候选池覆盖每组有限测试。",
+      "conclusion": "存在通过所有原测试的同一伙伴。逆向可取实际伙伴的单元池。",
+      "source": [
+        441141,
+        441158
+      ]
+    }
+  },
+  {
+    "label": "thm:research-kummer-radicals",
+    "lean": [
+      "GAlgebra.Research.kummer_valuation_fibre",
+      "GAlgebra.Research.kummer_unit_and_lift",
+      "GAlgebra.Research.quadratic_radical_coordinates"
+    ],
+    "note": "核验所有外部赋值同时模 n 的纤维，以及从挠类提升和单位核重建原根式类。S-单位、理想关系、Kummer 对偶和局部分歧在正文落实。",
+    "supplements": 12,
+    "supplement": "有界指数的根式表"
+  },
+  {
+    "label": "thm:research-bsd-three",
+    "lean": [
+      "GAlgebra.Research.high_rank_parity_gate",
+      "GAlgebra.Research.curve5077_data"
+    ],
+    "note": "核验低秩排除与函数方程奇偶给出的阶数判据，并检查同一曲线的三点、判别式、素性试除及平方剩余。自由基和三阶导数的严格界取自正文所引证明。",
+    "supplements": 27,
+    "supplement": "导子 5077 的秩三见证"
+  },
+  {
+    "label": "thm:research-dirichlet-edge",
+    "lean": [
+      "GAlgebra.Research.euler_phase_square",
+      "GAlgebra.Research.euler_zero_order"
+    ],
+    "note": "核验局部相位平方与零阶超过极点阶的判据。全高度乘积估计、实特征的非负系数延拓及函数方程由正文证明。",
+    "supplements": 8,
+    "supplement": "全部高度的无零边界"
+  },
+  {
+    "label": "thm:research-monomial-langlands",
+    "lean": [
+      "GAlgebra.Research.weighted_cycle_factor",
+      "GAlgebra.Research.cubic_frobenius_at_five"
+    ],
+    "note": "对任意长度核验加权 Frobenius 圈的坐标消去。伙伴存在使用循环自守诱导定理，未分歧局部多项式按实际素理想分解回读。",
+    "supplements": 42,
+    "supplement": "任意素数秩的循环诱导"
+  },
+  {
+    "label": "thm:research-elliptic",
+    "lean": [
+      "GAlgebra.Research.poisson_mode"
+    ],
+    "note": "Lean 核验各正有理特征值上的求解恒等式。周期 Fourier 求和、解析带及全体竞争者的能量差由正文证明。",
+    "mother": 19,
+    "subject": "变分解的正则性",
+    "acceptance": "指定域已证",
+    "scope": "周期 Poisson 与解析统一椭圆自治标量极小元已覆盖；在整个一维退化 p 能量域，对任意端值和有界载荷构造通量解，证明并达到最佳 Hölder 指数。",
+    "boundary": "其他非自治、高维退化、向量值或奇异变分系统的正则性。",
+    "intrinsic_readback": {
+      "type": "AB",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-analytic-cubes"
+      ],
+      "premise": "每个紧含立方体的全部 Legendre 系数有一个共同指数界。",
+      "conclusion": "局部可积解有唯一解析代表，当且仅当各立方体的统一界成立。",
+      "source": [
+        440721,
+        440738
+      ]
+    }
+  },
+  {
+    "label": "thm:research-analytic-minimizer",
+    "lean": [
+      "GAlgebra.Research.elliptic_segment"
+    ],
+    "note": "核验共同上下界在凸组合下保持。对全部平移差商的连续积分、Hölder 估计与解析正则性由正文给出。",
+    "supplements": 19,
+    "supplement": "非线性极小元"
+  },
+  {
+    "label": "thm:research-boundary",
+    "lean": [
+      "GAlgebra.Research.coercive_step"
+    ],
+    "note": "Lean 核验含强制性和有界性常数的一步平方范数估计。Riesz 表示、完备性和边界迹提升见正文。",
+    "mother": 20,
+    "subject": "边界值问题",
+    "acceptance": "指定域已证",
+    "scope": "对任意 Hilbert 空间有界线性方程及边界迹，伴随估计与可解性等价，最佳常数给出最小解范数，覆盖共振和非闭值域，并保留强制型的直接解。",
+    "boundary": "具体原边值问题的约束闭性、抑制逃逸或集中所需的共同有限网，以及实际唯一性或反例。",
+    "intrinsic_readback": {
+      "type": "AB",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-metric-boundary"
+      ],
+      "premise": "原方程和边界测试在选定完备解空间中闭，各有限批次通过同一组有限网。",
+      "conclusion": "原解存在当且仅当共同检验通过。用两份解及正分离量检验唯一性。",
+      "source": [
+        440740,
+        440756
+      ]
+    }
+  },
+  {
+    "label": "thm:research-monodromy",
+    "lean": [
+      "GAlgebra.Research.residues_close"
+    ],
+    "note": "Lean 核验无穷点留数与有限留数之和为零。任意表示的平坦丛下降及对数延拓、可同时对角化的平凡丛构造在正文完成。",
+    "mother": 21,
+    "subject": "规定单值与奇点的线性系统",
+    "acceptance": "原问已答（反例）",
+    "scope": "任意球面穿孔表示有丛上对数联络。对强 Fuchs 题面，三个奇点的四维整数矩阵违反 Bolibrukh 必要条件。",
+    "boundary": "普遍平凡丛实现已被反例否定；可同时对角化的数据有显式实现。"
+  },
+  {
+    "label": "thm:research-fuchs-obstruction",
+    "lean": [
+      "GAlgebra.Research.firstMonodromy",
+      "GAlgebra.Research.secondMonodromy",
+      "GAlgebra.Research.thirdMonodromy",
+      "GAlgebra.Research.monodromy_product",
+      "GAlgebra.Research.monodromy_jordan_cubes"
+    ],
+    "note": "核验三个原矩阵在任意整向量上的乘积及各三次幂见证。对角块、共同不变平面和 Bolibrukh 的解析必要条件见正文。",
+    "supplements": 21,
+    "supplement": "强形式反例"
+  },
+  {
+    "label": "thm:research-variational",
+    "lean": [
+      "GAlgebra.Research.midpoint_deficit"
+    ],
+    "note": "核验所有近极小点的中点亏损上界。极小列的统一直径、完备域内的存在唯一性和下半连续回读见正文。",
+    "mother": 23,
+    "subject": "变分法",
+    "acceptance": "指定域已证",
+    "scope": "强中点凸域有唯一极小元。任意有下界的度量约束作用量具有下半连续松弛及恢复列，子水平集相对紧时取得松弛极小元。双阱积分有保端点的具体恢复列。",
+    "boundary": "指定作用量的紧性、极小点回读无松弛间隙，以及相应奇点和边界估计。",
+    "intrinsic_readback": {
+      "type": "AB",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-metric-variation"
+      ],
+      "premise": "作用量下半连续，原可行域上有下界，原约束与全部近极小子水平通过同一有限网检验。",
+      "conclusion": "给定有限下界被原问题达到，当且仅当共同检验通过。",
+      "source": [
+        440790,
+        440807
+      ]
+    }
+  },
+  {
+    "label": "thm:research-shear",
+    "lean": [
+      "GAlgebra.Research.shear_advection"
+    ],
+    "note": "Lean 核验剪切对流项的逐点代数消去。任意正黏性、任意光滑剪切态的热半群及三维唯一性见正文。",
+    "mother": 26,
+    "subject": "三维 Navier–Stokes",
+    "acceptance": "指定域已证",
+    "scope": "剪切及平移不变初值以外，所有去均值临界 Sobolev 半阶范数小于黏性与环面常数之比的光滑无散三维周期数据，有全时解；有三组独立频率的实际见证。 任意光滑周期三维初值的时窗残差判据已双向证明，任意振幅 Beltrami 场的显式开邻域已取得全局见证。",
+    "boundary": "任意三维大临界范数无散初值的端点控制。带紧支外力的爆破另需非零整周期解。",
+    "intrinsic_readback": {
+      "type": "AB",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-ns-residual"
+      ],
+      "premise": "每个整数时间窗有一个无散有理时空多项式，其初值误差和非线性残差通过同一严格预算。",
+      "conclusion": "对每个光滑周期初值，此条件等价于其全局光滑解存在。",
+      "source": [
+        440845,
+        440862
+      ]
+    }
+  },
+  {
+    "label": "thm:research-planar-flow",
+    "lean": [
+      "GAlgebra.Research.planar_transport"
+    ],
+    "note": "核验三分量速度在不依赖第三坐标的观察量上的输运。二维涡量控制、有限端点重启、竖直线性方程及三维唯一性见正文。",
+    "supplements": 26,
+    "supplement": "平移不变初值"
+  },
+  {
+    "label": "thm:research-kinetic-entropy",
+    "lean": [
+      "GAlgebra.Research.optional_edge_cancellation",
+      "GAlgebra.Research.entropy_first_moment"
+    ],
+    "note": "核验可选图边的配对消去和熵预算的标量估计。全阶树界、硬球平衡态方差、熵守恒和幂指数的充要条件在正文证明。"
+  },
+  {
+    "label": "thm:research-entropy",
+    "lean": [
+      "GAlgebra.Research.pair_averaging_loss"
+    ],
+    "note": "Lean 核验二点等权粗粒化的精确平方亏损。置换后的 Shannon 熵及等号条件在正文用严格凹性证明。",
+    "mother": 35,
+    "subject": "微观可逆与宏观不可逆",
+    "acceptance": "指定域已证",
+    "scope": "任意可逆保测系统与两次观测，对所有有限熵密度单调的充要条件是运输后的观测包含。面包师变换实际增加 min(j,m)log 2，观测投影漂移为一。",
+    "boundary": "其他指定物理系统须落实保测动力、观测映射与实际漂移。",
+    "intrinsic_readback": {
+      "type": "B",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-observer-gap"
+      ],
+      "premise": "同一协变空间中给定实际宏观观测投影、完整模型及严格漂移阈值。",
+      "conclusion": "两观测空间的整体间隔超阈，当且仅当有实测单向单位向量超阈。",
+      "source": [
+        441010,
+        441027
+      ]
+    }
+  },
+  {
+    "label": "thm:research-schur",
+    "lean": [
+      "GAlgebra.Research.schur_fibre"
+    ],
+    "note": "在互逆假设下对任意两个分量逐点双向消去并恢复，耦合不需小量界。谱参数与有界可逆性在正文回读。",
+    "mother": 36,
+    "subject": "多体与强耦合",
+    "acceptance": "指定域已证",
+    "scope": "有限维任意秩消去块，乃至核和值域有闭补的有界算子，都有重建全部解的核参数。全连接自旋系统跨过临界强度时磁化极限从单点变两点，给出实际漂移。",
+    "boundary": "给定其他物理系统的实际压缩谱测度与策略覆盖；未被观测空间生成的正交补不由该测度确定。",
+    "intrinsic_readback": {
+      "type": "B",
+      "kind": "精确读数",
+      "labels": [
+        "thm:research-compressed-spectrum"
+      ],
+      "premise": "给定自伴多体算子、等距观测嵌入及全部压缩谱测度。",
+      "conclusion": "每个有界谱观测及最小生成动力学可在原观测空间精确恢复。",
+      "source": [
+        441029,
+        441046
+      ]
+    }
+  },
+  {
+    "label": "thm:research-ergodic",
+    "lean": [
+      "GAlgebra.Research.orbitSum",
+      "GAlgebra.Research.periodic_coboundary"
+    ],
+    "note": "核验任意长度的整数轨道和及构造周期差分原函数的双向判据。一般保测变换的 Hilbert 空间投影见正文。",
+    "mother": 38,
+    "subject": "各态历经破缺",
+    "acceptance": "指定域已证",
+    "scope": "任意可逆保测变换有不变投影判据。连续双阱 Hamilton 流在全部低正则能级有两个等权分支，高正则能级有一个；共同符号观测的不变投影距离为一。",
+    "boundary": "给定其他实际系统时，须识别原可达空间、终端目标、协变运输及超阈整体变化。",
+    "intrinsic_readback": {
+      "type": "B",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-component-gap"
+      ],
+      "premise": "标准概率空间上的保测系统，取实际不变代数及常量投影。",
+      "conclusion": "单一遍历分量当且仅当两投影相等，否则间隔为一。",
+      "source": [
+        441066,
+        441083
+      ]
+    }
+  },
+  {
+    "label": "thm:research-entropy-observers",
+    "lean": [
+      "GAlgebra.Research.observation_tower_iff",
+      "GAlgebra.Research.baker_dyadic_counts"
+    ],
+    "note": "核验投影塔律等价于不可见核包含，并核验任意步数的二进制输运。条件熵的充要性、B 型距离及连续模型的精确熵增由正文证明。",
+    "supplements": 35,
+    "supplement": "两次观测与精确熵增"
+  },
+  {
+    "label": "thm:research-singular-schur",
+    "lean": [
+      "GAlgebra.Research.singular_schur_fibre"
+    ],
+    "note": "核验广义逆在实在值域和残余核上的双向重建。有限维补空间自动存在，Banach 版本明确要求有界补。",
+    "supplements": 36,
+    "supplement": "含奇异块的全部解"
+  },
+  {
+    "label": "thm:research-well-components",
+    "lean": [
+      "GAlgebra.Research.well_barrier",
+      "GAlgebra.Research.well_reflection"
+    ],
+    "note": "核验有序环的低能势垒与反射不变。闭轨、微正则权、正则能壳的各态历经分解和跨壳投影由正文回读。",
+    "supplements": 38,
+    "supplement": "双阱能壳分支"
+  },
+  {
+    "label": "thm:research-degenerate-flux",
+    "lean": [
+      "GAlgebra.Research.quartic_flux_defect"
+    ],
+    "note": "核验解析四次退化能量的支撑切线余量分解。全部有界载荷、端值和 p>2 的通量存在唯一性与尖锐正则性由正文证明。",
+    "supplements": 19,
+    "supplement": "通量解与最优 Hölder 指数"
+  },
+  {
+    "label": "thm:research-adjoint-range",
+    "lean": [
+      "GAlgebra.Research.adjoint_range_functional"
+    ],
+    "note": "核验零化伴随核时，原数据在伴随像上确定唯一泛函值。正文由有界估计和 Riesz 表示构造最小范数解并处理非闭值域。",
+    "supplements": 20,
+    "supplement": "任意有界线性边界算子"
+  },
+  {
+    "label": "thm:research-relaxation",
+    "lean": [
+      "GAlgebra.Research.two_well_mixture"
+    ],
+    "note": "核验双阱恢复段的非负比例、总质量和端值。一般度量空间的松弛公式、紧性取值与一维四次能量的恢复列见正文。",
+    "supplements": 23,
+    "supplement": "约束松弛与实际恢复列"
+  },
+  {
+    "label": "thm:research-critical-ns",
+    "lean": [
+      "GAlgebra.Research.critical_energy_absorption"
+    ],
+    "note": "核验同一黏性余量下的能量吸收。正文从实际对流项取得临界估计、空间六次范数的时间四次可积界和一阶 Sobolev 重启界。",
+    "supplements": 26,
+    "supplement": "真正三维的临界小初值"
+  },
+  {
+    "label": "thm:research-curie-weiss",
+    "lean": [
+      "GAlgebra.Research.magnetization_pair_energy"
+    ],
+    "note": "核验任意 N 个自旋的全部二体项与总磁化平方的恒等式。纤维重数、统一浓缩、临界值和有效承载的漂移距离在正文证明。",
+    "supplements": 36,
+    "supplement": "强耦合的磁化量极限"
+  },
+  {
+    "label": "thm:research-dissection",
+    "lean": [
+      "GAlgebra.Research.Dissection",
+      "GAlgebra.Research.dissection_invariant"
+    ],
+    "note": "Lean 核验不变量沿任意合法剪拼链及其逆保持。几何 Dehn 量的可加性、同体积实例与非零角类由正文证明。",
+    "mother": 3,
+    "subject": "等体积多面体剪拼",
+    "acceptance": "原问已答（反例）",
+    "scope": "立方体与同体积正四面体的 Dehn 不变量不同，排除所有有限合法剪拼链。",
+    "boundary": "原普遍断言由一对实际多面体否定。"
+  },
+  {
+    "label": "thm:research-projective-distance",
+    "lean": [
+      "GAlgebra.Research.cutCost",
+      "GAlgebra.Research.cut_segment"
+    ],
+    "note": "核验二值半空间读数在有序线段上相加。测度的正定性、积分、边界零测条件与路径连续性见正文。",
+    "supplements": 4,
+    "supplement": "分离半空间测度"
+  },
+  {
+    "label": "thm:research-hamel",
+    "lean": [
+      "GAlgebra.Research.pathCost",
+      "GAlgebra.Research.path_calibration"
+    ],
+    "note": "对任意有限路径核验局部势差下界的全路径相加。光滑变分、闭一形式及竞争路径积分在正文证明。",
+    "supplements": 4,
+    "supplement": "Hamel 判据"
+  },
+  {
+    "label": "thm:research-lie-group",
+    "lean": [
+      "GAlgebra.Research.lattice_chart"
+    ],
+    "note": "核验加法格商的小图中等类与点相等等价。一般局部欧氏群用无小子群及 Lie 商逼近定理回读。",
+    "mother": 5,
+    "subject": "拓扑群的 Lie 结构",
+    "acceptance": "原问已答",
+    "scope": "每个 Hausdorff 局部欧氏群有唯一相容光滑群图册。小邻域排除商核，平移覆盖全群。全群第二可数恰当且仅当分量至多可数。",
+    "boundary": "局部欧氏群的原量词和两种流形可数性约定均已说明。"
+  },
+  {
+    "label": "thm:research-superposition",
+    "lean": [
+      "GAlgebra.Research.BinaryFormula",
+      "GAlgebra.Research.BinaryFormula.eval",
+      "GAlgebra.Research.polynomialFormula",
+      "GAlgebra.Research.monomial_eval",
+      "GAlgebra.Research.binary_polynomial"
+    ],
+    "note": "Lean 对任意有限多项式表达给出二元树并核验求值。连续函数的普遍分解使用 Kolmogorov 定理。",
+    "mother": 13,
+    "subject": "高次方程的函数表达",
+    "acceptance": "指定域已证",
+    "scope": "在有限半代数选图、图内连续低元复合的协议中，任意给定次数复多项式的全部根含重数可回读，含所有分歧点；全局连续有序平方根有次数障碍。",
+    "boundary": "全局单值或限制图内函数为代数函数时，要按相应协议另行判断。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-root-specialization"
+      ],
+      "premise": "一般七次式的分裂塔中每个代数步骤至多有两个参数。",
+      "conclusion": "一般塔存在当且仅当全部次数至七的复系数纤维有保重数的同类有限图册。",
+      "source": [
+        440616,
+        440633
+      ]
+    }
+  },
+  {
+    "label": "thm:research-invariants",
+    "lean": [
+      "GAlgebra.Research.InvariantJet",
+      "GAlgebra.Research.BinaryFormula.inJets",
+      "GAlgebra.Research.invariant_jet_bound"
+    ],
+    "note": "对任意生成表达计算平方零一阶商坐标，核验超过给定支撑界的系数为零。导子不变量的两个结构输入及无穷反例族在正文。",
+    "mother": 14,
+    "subject": "不变量有限生成",
+    "acceptance": "原问已答（反例）",
+    "scope": "给出五元多项式环上的加法群作用，其不变环等于中间域与原环的交；一阶商中存在任意高次独立坐标。",
+    "boundary": "原普遍有限生成断言由该实际域交环否定。"
+  },
+  {
+    "label": "thm:research-schubert",
+    "lean": [
+      "GAlgebra.Research.two_eigenlines"
+    ],
+    "note": "核验相异特征值下的两条特征线所需坐标消去。矩阵构型的重数、一般旗的横截性及平坦退化的计重数见正文。",
+    "supplements": 15,
+    "supplement": "一般位置的 Schubert 计数"
+  },
+  {
+    "label": "thm:research-limit-cycles",
+    "lean": [
+      "GAlgebra.Research.radial_flow"
+    ],
+    "note": "Lean 核验半径平方和角向速度的两条多项式恒等式。实卵形的单调分区、周期轨道排尽与双曲性见正文。",
+    "mother": 16,
+    "subject": "曲线拓扑与极限环",
+    "acceptance": "指定域已证",
+    "scope": "任意固定次数的实射影平面曲线与三维射影空间中曲面有全系数的有限拓扑图册。光滑平面曲线以嵌套森林和伪直线去重；已有显式极限环构造。",
+    "boundary": "固定次数任意平面多项式向量场的极限环数上界与位置。曲面图册允许重复代表。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-return-tubes"
+      ],
+      "premise": "同一平面多项式流，给定互不相交并通过首次返回、实根与轨道隔离检验的管。",
+      "conclusion": "至少有指定数目的极限环当且仅当有同数目的管，实际管可同时回读嵌套。",
+      "source": [
+        440670,
+        440685
+      ]
+    }
+  },
+  {
+    "label": "thm:research-squares",
+    "lean": [
+      "GAlgebra.Research.squares_product"
+    ],
+    "note": "核验两平方和的乘法恒等式。预序的分离、实闭域量词消去、通分及有理函数的原域回读在正文证明。",
+    "mother": 17,
+    "subject": "有理平方和",
+    "acceptance": "原问已答",
+    "scope": "任意多个实变元，非负多项式及在有定义实点处处非负的有理函数均在原分式域内有有限平方和表示。",
+    "boundary": "已覆盖有理函数情形，分母零点按原定义域处理。"
+  },
+  {
+    "label": "thm:research-tiling",
+    "lean": [
+      "GAlgebra.Research.lattice_tile",
+      "GAlgebra.Research.transitive_factor",
+      "GAlgebra.Research.packing_volume_bound"
+    ],
+    "note": "核验整数格坐标的唯一余量读数和任意有限胞腔的修正体积界。晶体群有限性、三维球堆积的局部估计与达到格见正文。",
+    "mother": 18,
+    "subject": "空间铺砌与最优配置",
+    "acceptance": "指定域已证",
+    "scope": "已有铺砌群、格和三维等球结果。任意紧凸实体及紧朝向集都有统一双侧容器密度界和达到最优大球真极限的实际堆积；半代数输入可给任意精度。",
+    "boundary": "指定形体的精确最优密度与最优构型分类，包括正四面体等情形。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "精确读数",
+      "labels": [
+        "thm:research-packing-dual"
+      ],
+      "premise": "固定有内点紧凸体及允许旋转，使用全部合法装填的平移空间。",
+      "conclusion": "最优上密度等于不变测度最大平均，也等于所有有限余边界修正的极小上界。",
+      "source": [
+        440704,
+        440719
+      ]
+    }
+  },
+  {
+    "label": "thm:research-uniformization",
+    "lean": [
+      "GAlgebra.Research.deck_descent"
+    ],
+    "note": "对任意覆盖变换指标核验纤维读数下降的双向判据。解析延拓、亏格零、归一化单叶图紧性和三种标准域由正文证明。",
+    "mother": 22,
+    "subject": "解析关系单值化",
+    "acceptance": "原问已答",
+    "scope": "所有连通第二可数 Riemann 曲面的万有覆盖统一为球面、平面或圆盘；可沿全部路径延拓的芽单值，上方函数有确切下降判据。",
+    "boundary": "原问按单复变量关系的正规化曲面验收。"
+  },
+  {
+    "label": "thm:research-hodge",
+    "lean": [
+      "GAlgebra.Research.cycle_obstruction",
+      "GAlgebra.Research.realise_cycle_sum"
+    ],
+    "note": "核验原上同调中余核零的等价及给定代数代表的求和回读。除子、曲线、低维全域及射影空间乘积的实际循环由正文构造。",
+    "mother": 24,
+    "subject": "有理 Hodge 类",
+    "acceptance": "指定域已证",
+    "scope": "除子、曲线、低维全域和射影空间乘积已有实际代数代表。全维数全余维的有理 Hodge 命题与偶数复维的全部中间本原 Hodge 类有代数代表双向等价。 每个簇及余维有共同 Chow 次数判据；判别式一的 Weil 型四维阿贝尔簇及其所有幂有代数性见证。",
+    "boundary": "所有偶维中间本原类的代数循环存在性。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-hodge-chow"
+      ],
+      "premise": "每个固定光滑复射影簇、嵌入和余维，取同一原 Hodge 空间中有界次实际循环的列。",
+      "conclusion": "全部有理 Hodge 类有代数代表，当且仅当某一共同有限次数的 Gram 行列式为正。",
+      "source": [
+        440809,
+        440824
+      ]
+    }
+  },
+  {
+    "label": "thm:research-continuous-projective",
+    "lean": [
+      "GAlgebra.Research.segment_limit"
+    ],
+    "note": "核验任意精度端点误差下的线段相加回读。正文由仿射平滑、沿线微分及 Hamel 识别给出所有连续度量的生成与运输。",
+    "mother": 4,
+    "subject": "直线距离几何",
+    "acceptance": "原问已答",
+    "scope": "任意维实凸射影图中的全部连续直线最短距离，由光滑 Hamel 数据的非退化局部一致极限生成并识别；给出严格三角、闭球紧性和射影图册的运输判据。",
+    "boundary": "原问按连续实射影距离的标准题面验收。"
+  },
+  {
+    "label": "thm:research-refined-intersection",
+    "lean": [
+      "GAlgebra.Research.fibre_degrees"
+    ],
+    "note": "在精化特化与真推前的相容律下，核验任意分量表的纤维总度数。法锥、过量丛、Tor 重数及适用边界由正文给出。",
+    "mother": 15,
+    "subject": "Schubert 枚举",
+    "acceptance": "原问已答",
+    "scope": "固定 Schubert 几何范畴的任意位置用精化交类处理横截点、适当交重数及过量交；真一参数族给出守恒范围。五个一般复圆锥的公切圆锥恰有 3264 条。",
+    "boundary": "原问按交点数、重数和同调运输的严格基础验收。各历史枚举数须给其具体几何输入。"
+  },
+  {
+    "label": "thm:research-five-conics",
+    "lean": [
+      "GAlgebra.Research.conic_intersection_number",
+      "GAlgebra.Research.conic_exceptional_degrees"
+    ],
+    "note": "从切丛总 Chern 类算出例外次数，再展开五个相切除子配对得 3264。双直线基底、重数、边界排除及一般横截性见正文。",
+    "supplements": 15,
+    "supplement": "五个一般圆锥的 3264 条公切圆锥"
+  },
+  {
+    "label": "thm:research-packing-containers",
+    "lean": [
+      "GAlgebra.Research.container_density_gap"
+    ],
+    "note": "核验容器覆盖和周期下界给出的显式误差。任意容许朝向、大球真极限的实际实现以及半代数输入的精度算法由正文证明。",
+    "supplements": 18,
+    "supplement": "任意凸实体的最优密度界"
+  },
+  {
+    "label": "thm:research-hodge-primitive",
+    "lean": [
+      "GAlgebra.Research.primitive_diagonal"
+    ],
+    "note": "核验任意加性 Lefschetz 算子的全部交替系数、消项、末端本原性和首项回读。正文把见证落实为射影空间乘积上的真推前。",
+    "supplements": 24,
+    "supplement": "全族等价于偶维中间本原类"
+  },
+  {
+    "label": "thm:research-root-atlas",
+    "lean": [
+      "GAlgebra.Research.root_cartesian_readback",
+      "GAlgebra.Research.square_root_degree_obstruction"
+    ],
+    "note": "核验正权缩放后保存含重数的坐标表及平方根次数障碍。分片、连续低元叠加与分歧点的重数运输在正文完成。",
+    "supplements": 13,
+    "supplement": "含重根的全分支图册"
+  },
+  {
+    "label": "thm:research-topology-atlas",
+    "lean": [
+      "GAlgebra.Research.transported_nesting"
+    ],
+    "note": "核验满射运输下任意两盘嵌套关系的双向保持。相容半代数平凡化给出全部系数的环境同胚，正文给出光滑平面曲线的嵌套分类。",
+    "supplements": 16,
+    "supplement": "实曲线和曲面的全参数图册"
+  },
+  {
+    "label": "thm:research-artin-separation",
+    "lean": [
+      "GAlgebra.Research.artin_separation"
+    ],
+    "note": "核验共轭值的分离与共同纤维的单射性。正文以固定子域回读生成性，并给出压缩为单一生成元的有限参数界。",
+    "supplements": 12,
+    "supplement": "解析值分离全部 Artin 作用"
+  },
+  {
+    "label": "thm:research-bsd-scale",
+    "lean": [
+      "GAlgebra.Research.height_scale_gap",
+      "GAlgebra.Research.height_window_separation"
+    ],
+    "note": "核验全部自然数秩的离散间隔及有序环上的双侧误差窗口。高度格计数、中心展开与有理点识别在正文证明。",
+    "supplements": 27,
+    "supplement": "典范高度与中心函数值的尺度窗口"
+  },
+  {
+    "label": "thm:research-global-partner",
+    "lean": [
+      "GAlgebra.Research.finite_partner_tests"
+    ],
+    "note": "核验任意指标集、同一有限候选池上的全部有限测试与全局匹配等价。正文给出测度版本及已取得伙伴的全对称幂族。",
+    "supplements": 42,
+    "supplement": "保持全部指定测试的全局伙伴"
+  },
+  {
+    "label": "thm:research-analytic-cubes",
+    "lean": [
+      "GAlgebra.Research.coefficient_geometric_tail"
+    ],
+    "note": "核验控制正规收敛所用的任意起点和长度的几何尾和恒等式。张量正交、复延拓和原函数的几乎处处识别由正文证明。",
+    "supplements": 19,
+    "supplement": "原解解析性的统一系数判据"
+  },
+  {
+    "label": "thm:research-metric-boundary",
+    "lean": [
+      "GAlgebra.Research.finite_filter_center"
+    ],
+    "note": "核验从有限候选中心选出超滤大球。正文在原完备解空间构造共同极限，并在乘积空间单独检验唯一性。",
+    "supplements": 20,
+    "supplement": "非线性闭边值与原解唯一性"
+  },
+  {
+    "label": "thm:research-metric-variation",
+    "lean": [
+      "GAlgebra.Research.finite_filter_center",
+      "GAlgebra.Research.closed_sublevel_readback"
+    ],
+    "note": "核验共同中心以及从实际闭测试、全部正误差子水平和下界恢复同一极小值。正文完成原域取极限与松弛值的比较。",
+    "supplements": 23,
+    "supplement": "原可行域的极小元与回读"
+  },
+  {
+    "label": "thm:research-ns-residual",
+    "lean": [
+      "GAlgebra.Research.residual_young",
+      "GAlgebra.Research.residual_first_crossing"
+    ],
+    "note": "核验残差能量配方及首次触界的排除。正文证明实际方程的 Sobolev 预算、无散多项式逼近和任意振幅 Beltrami 流的开邻域。",
+    "supplements": 26,
+    "supplement": "三维流有限残差与任意时间正则性"
+  },
+  {
+    "label": "thm:research-observer-gap",
+    "lean": [
+      "GAlgebra.Research.projection_square_split",
+      "GAlgebra.Research.finite_drift_certificates"
+    ],
+    "note": "核验不交换投影的平方分块和实际四态回执。正文将整体算子间隔读回单位观测向量到另一空间的距离。",
+    "supplements": 35,
+    "supplement": "整体观测漂移的单向向量见证"
+  },
+  {
+    "label": "thm:research-compressed-spectrum",
+    "lean": [
+      "GAlgebra.Research.spectral_gram_descends",
+      "GAlgebra.Research.finite_drift_certificates"
+    ],
+    "note": "核验由相同 Gram 二次型下降到同一生成向量及实际两自旋回执。正文证明压缩谱测度对应的最小约化实现。",
+    "supplements": 36,
+    "supplement": "强耦合动力的全谱观测读数"
+  },
+  {
+    "label": "thm:research-component-gap",
+    "lean": [
+      "GAlgebra.Research.invariant_component_projection",
+      "GAlgebra.Research.projection_square_split",
+      "GAlgebra.Research.finite_drift_certificates"
+    ],
+    "note": "核验嵌套投影之差的幂等性及四态的两种轨道分解。正文证明遍历分解中的范数零或一和跨空间漂移判据。",
+    "supplements": 38,
+    "supplement": "不变分量与严格阈值"
+  },
+  {
+    "label": "thm:research-root-specialization",
+    "lean": [
+      "GAlgebra.Research.primitive_change_roots"
+    ],
+    "note": "核验逐根逆变换对整个根表和重数的保持。正文以结式、网格分离和可逆幂基证明一般七次纤维到全部输入的回读。",
+    "supplements": 13,
+    "supplement": "一般代数塔与全部根纤维"
+  },
+  {
+    "label": "thm:research-return-tubes",
+    "lean": [
+      "GAlgebra.Research.disjoint_orbit_witnesses",
+      "GAlgebra.Research.transported_nesting"
+    ],
+    "note": "核验不交管中的实际轨道互异及包含运输。正文证明含偶重零点的解析返回证书在两个方向覆盖全部孤立闭轨。",
+    "supplements": 16,
+    "supplement": "极限环的实首次返回管"
+  },
+  {
+    "label": "thm:research-packing-dual",
+    "lean": [
+      "GAlgebra.Research.invariant_correction"
+    ],
+    "note": "核验不变平均下任意有限余边界修正的精确抵消。正文用紧装填空间、平移平均和均匀容器界证明对偶取值。",
+    "supplements": 18,
+    "supplement": "不变装填测度与密度对偶"
+  },
+  {
+    "label": "thm:research-hodge-chow",
+    "lean": [
+      "GAlgebra.Research.common_cycle_degree",
+      "GAlgebra.Research.gram_square_zero",
+      "GAlgebra.Research.gram_cycle_readback"
+    ],
+    "note": "核验有限基共同次数、Gram 零能量逐项消失及逆像给出的实际系数。正文以有界次 Chow 分支代表实现原有理上同调等式。",
+    "supplements": 24,
+    "supplement": "共同 Chow 次数与 Gram 满秩"
   }
 ]

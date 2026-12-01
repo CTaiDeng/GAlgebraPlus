@@ -9,8 +9,8 @@ SPDX-License-Identifier: CC-BY-NC-ND-4.0
 文字、图表和研究说明采用知识共享-署名-非商业性使用-禁止演绎 4.0 国际许可协议
 （CC BY-NC-ND 4.0）。
 
-- 20261124_g_algebra_rh_ns_formal_system.tex
-- 20261124_g_algebra_rh_ns_formal_system.pdf
+- GAlgebraPlus_lawspace_proofs.tex
+- GAlgebraPlus_lawspace_proofs.pdf
 - GAlgebraPlus/parts/ 及其子目录中的 TeX 分节源文件
 - GAlgebraPlus/README.md、GAlgebraPlus/proof-index.md、
   GAlgebraPlus/proof-map.json 和 GAlgebraPlus/sources.json 中的原创说明
@@ -28,8 +28,8 @@ Attribution-NonCommercial-NoDerivatives 4.0 International License
 (CC BY-NC-ND 4.0) to the extent that GaoZheng owns or is authorized to license
 the relevant rights.
 
-- 20261124_g_algebra_rh_ns_formal_system.tex
-- 20261124_g_algebra_rh_ns_formal_system.pdf
+- GAlgebraPlus_lawspace_proofs.tex
+- GAlgebraPlus_lawspace_proofs.pdf
 - TeX section sources in GAlgebraPlus/parts/ and its subdirectories
 - Original explanatory material in GAlgebraPlus/README.md,
   GAlgebraPlus/proof-index.md, GAlgebraPlus/proof-map.json, and

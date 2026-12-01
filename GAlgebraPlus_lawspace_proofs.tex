@@ -7,7 +7,6 @@
 \usepackage{array,booktabs,longtable,tocloft,xcolor}
 \usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \usepackage{xurl}
-\hypersetup{pdftitle={Direct G-Algebra Kernels and Law-Space Readback}}
 \input{glyphtounicode}
 \pdfgentounicode=1
 \makeatletter
@@ -52,20 +51,21 @@
 \DeclareMathOperator{\Cert}{Cert}
 \begin{document}
 \begin{CJK*}{UTF8}{gkai}
+\hypersetup{pdftitle={GAlgebraPlus 研究族的法空间证明与回读},pdfauthor={高政 (GaoZheng)}}
 \renewcommand{\contentsname}{目录}
 \renewcommand{\refname}{参考文献}
 \renewcommand{\proofname}{证明}
 \renewcommand{\abstractname}{摘要}
 \renewcommand{\tablename}{表}
-\title{G 代数的直接上卷、分型内核与法空间回读\\
-\large 经典黎曼猜想与带外力 Navier--Stokes 爆破的回读\\
-（G 法空间与 Lean 形式系统）}
+\title{GAlgebraPlus 研究族的法空间证明与回读\\
+\large 数论与算术几何，动力学与偏微分方程，代数、几何与函数论}
 \author{高政 （GaoZheng）}
-\date{2026-11-30}
+\date{2026-12-01}
 \maketitle
 \begin{abstract}
 本文沿任务商保结构上卷至 G 母体，分型下卷求取见证，以纤维丛协变和多复合反身闭合内核。
-全稿登记十四项已证法空间结果，包含七项双向等价、六项充分回读及一项精确读数。覆盖原量词的母体证明经已证回读即为原命题的证明。
+四十四个母题依研究对象归入八族。本文先展开数论族、动力学与偏微分方程族、代数、几何与函数论族，共二十六个母题。
+原有十四项法空间结果包括七项双向等价、六项充分回读和一项精确读数。覆盖原量词的母体证明经已证回读即为原命题的证明。
 
 经典黎曼猜想是有理数域上全秩大黎曼猜想的秩一平凡特例。给定全秩矩见证，取平凡特征与零虚平移，
 将该分量的两条矩不等式同除以 \(2\)，即得实际 \(\xi\) 对全部实多项式的见证 \(\pi_\zeta\)。该矩条件与经典命题等价，经典命题在正向回读 \(D_\zeta(\pi_\zeta)\) 处证毕。
@@ -74,12 +74,13 @@
 则对每个正黏性，均存在零初值、动能有界且在光滑紧支外力下有限时间爆破的解。
 加性数论和全秩自守谱采用各自的等价读数，动理学和宏观流体按精确通量、
 共同尺度下的误差条件及有限端点条件验收相应回读。
-两族的证明轨迹使用分量延迟信用、正交投影和独立端点回放；新增的谱型矩阵与周期半径证书分别覆盖给定次数及整段参数。附录给出有限核验、G 文献定位与 Lean 证明映射。
+三族正文逐项给出实际对象、母体见证与回读范围，包括椭圆曲线的秩、周期流的光滑解、多面体等分解的反例以及代数循环的实现。附录列出 Lean 对照声明及其核验范围。
 \end{abstract}
 
 \section*{前言}
 \addcontentsline{toc}{section}{前言}
 第~\ref{sec:proof-guide} 节登记共同证明链、分型回读及其覆盖范围。
+第~\ref{sec:research-families} 节给出母题编号，第~\ref{sec:research-arithmetic}、\ref{sec:research-dynamics}、\ref{sec:research-geometry} 节给出前三族的证明和适用域。
 策略格、命中、LHTS、TPH 与 L-路径用于给定有限数据的任务商核验与成本比较
 \cite{GNotes,GUnified}。
 
@@ -105,6 +106,10 @@ Lean 工程固定为官方 Lean~4.36.0，直接基础模块为 \lean{Init}，版
 \input{GAlgebraPlus/parts/repair.texinc}
 \input{GAlgebraPlus/parts/targets.texinc}
 \input{GAlgebraPlus/parts/plus_engine.texinc}
+\input{GAlgebraPlus/parts/research_families.texinc}
+\input{GAlgebraPlus/parts/research_arithmetic.texinc}
+\input{GAlgebraPlus/parts/research_dynamics.texinc}
+\input{GAlgebraPlus/parts/research_geometry.texinc}
 \appendix
 \input{GAlgebraPlus/parts/internal_basis.texinc}
 \section{有限算术核验}

@@ -99,6 +99,112 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.RationalComplex.zetaCriticalSignTests
 #check GAlgebra.RepairMorphism.transport
 #check GAlgebra.Repairable
+#check GAlgebra.Research.BinaryFormula
+#check GAlgebra.Research.BinaryFormula.eval
+#check GAlgebra.Research.BinaryFormula.inJets
+#check GAlgebra.Research.Dissection
+#check GAlgebra.Research.Family.indices
+#check GAlgebra.Research.InvariantJet
+#check GAlgebra.Research.adjoint_range_functional
+#check GAlgebra.Research.artin_separation
+#check GAlgebra.Research.baker_dyadic_counts
+#check GAlgebra.Research.binary_polynomial
+#check GAlgebra.Research.certified_event_iff
+#check GAlgebra.Research.closed_sublevel_readback
+#check GAlgebra.Research.coefficient_geometric_tail
+#check GAlgebra.Research.coercive_step
+#check GAlgebra.Research.common_cycle_degree
+#check GAlgebra.Research.conic_exceptional_degrees
+#check GAlgebra.Research.conic_intersection_number
+#check GAlgebra.Research.container_density_gap
+#check GAlgebra.Research.critical_energy_absorption
+#check GAlgebra.Research.cubic_frobenius_at_five
+#check GAlgebra.Research.curve5077_data
+#check GAlgebra.Research.cutCost
+#check GAlgebra.Research.cut_segment
+#check GAlgebra.Research.cycle_obstruction
+#check GAlgebra.Research.cyclotomic_exponent_composition
+#check GAlgebra.Research.deck_descent
+#check GAlgebra.Research.disjoint_orbit_witnesses
+#check GAlgebra.Research.dissection_invariant
+#check GAlgebra.Research.elliptic_five_points
+#check GAlgebra.Research.elliptic_segment
+#check GAlgebra.Research.entropy_first_moment
+#check GAlgebra.Research.euler_phase_square
+#check GAlgebra.Research.euler_zero_order
+#check GAlgebra.Research.event_profiles
+#check GAlgebra.Research.event_replay_exact
+#check GAlgebra.Research.families
+#check GAlgebra.Research.family_partition
+#check GAlgebra.Research.fibre_degrees
+#check GAlgebra.Research.finite_dictionary_iff
+#check GAlgebra.Research.finite_drift_certificates
+#check GAlgebra.Research.finite_filter_center
+#check GAlgebra.Research.finite_partner_tests
+#check GAlgebra.Research.firstMonodromy
+#check GAlgebra.Research.gram_cycle_readback
+#check GAlgebra.Research.gram_square_zero
+#check GAlgebra.Research.height_scale_gap
+#check GAlgebra.Research.height_window_separation
+#check GAlgebra.Research.high_rank_parity_gate
+#check GAlgebra.Research.invariant_component_projection
+#check GAlgebra.Research.invariant_correction
+#check GAlgebra.Research.invariant_jet_bound
+#check GAlgebra.Research.kummer_unit_and_lift
+#check GAlgebra.Research.kummer_valuation_fibre
+#check GAlgebra.Research.lattice_chart
+#check GAlgebra.Research.lattice_tile
+#check GAlgebra.Research.logarithm_exclusion
+#check GAlgebra.Research.magnetization_pair_energy
+#check GAlgebra.Research.midpoint_deficit
+#check GAlgebra.Research.missing_event_atom
+#check GAlgebra.Research.monodromy_jordan_cubes
+#check GAlgebra.Research.monodromy_product
+#check GAlgebra.Research.monomial_eval
+#check GAlgebra.Research.norm_conic_coordinates
+#check GAlgebra.Research.norm_conic_inverse
+#check GAlgebra.Research.observation_tower_iff
+#check GAlgebra.Research.optional_edge_cancellation
+#check GAlgebra.Research.orbitSum
+#check GAlgebra.Research.packing_volume_bound
+#check GAlgebra.Research.pair_averaging_loss
+#check GAlgebra.Research.pathCost
+#check GAlgebra.Research.path_calibration
+#check GAlgebra.Research.periodic_coboundary
+#check GAlgebra.Research.planar_transport
+#check GAlgebra.Research.poisson_mode
+#check GAlgebra.Research.polynomialFormula
+#check GAlgebra.Research.primitive_change_roots
+#check GAlgebra.Research.primitive_diagonal
+#check GAlgebra.Research.projection_square_split
+#check GAlgebra.Research.quadratic_radical_coordinates
+#check GAlgebra.Research.quartic_flux_defect
+#check GAlgebra.Research.radial_flow
+#check GAlgebra.Research.rank_zero_of_two_isogenies
+#check GAlgebra.Research.realise_cycle_sum
+#check GAlgebra.Research.reciprocity_count
+#check GAlgebra.Research.residual_first_crossing
+#check GAlgebra.Research.residual_young
+#check GAlgebra.Research.residues_close
+#check GAlgebra.Research.root_cartesian_readback
+#check GAlgebra.Research.schur_fibre
+#check GAlgebra.Research.secondMonodromy
+#check GAlgebra.Research.segment_limit
+#check GAlgebra.Research.selmer_rank_sandwich
+#check GAlgebra.Research.shear_advection
+#check GAlgebra.Research.singular_schur_fibre
+#check GAlgebra.Research.spectral_gram_descends
+#check GAlgebra.Research.square_root_degree_obstruction
+#check GAlgebra.Research.squares_product
+#check GAlgebra.Research.thirdMonodromy
+#check GAlgebra.Research.threshold_mass
+#check GAlgebra.Research.transitive_factor
+#check GAlgebra.Research.transported_nesting
+#check GAlgebra.Research.two_eigenlines
+#check GAlgebra.Research.two_well_mixture
+#check GAlgebra.Research.weighted_cycle_factor
+#check GAlgebra.Research.well_barrier
+#check GAlgebra.Research.well_reflection
 #check GAlgebra.ScalarGeometry.Frame
 #check GAlgebra.ScalarGeometry.frame_splitting
 #check GAlgebra.ScalarGeometry.ontoFrame_agrees_on_basis
@@ -579,6 +685,112 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.RationalComplex.zetaCriticalSignTests
 #print axioms GAlgebra.RepairMorphism.transport
 #print axioms GAlgebra.Repairable
+#print axioms GAlgebra.Research.BinaryFormula
+#print axioms GAlgebra.Research.BinaryFormula.eval
+#print axioms GAlgebra.Research.BinaryFormula.inJets
+#print axioms GAlgebra.Research.Dissection
+#print axioms GAlgebra.Research.Family.indices
+#print axioms GAlgebra.Research.InvariantJet
+#print axioms GAlgebra.Research.adjoint_range_functional
+#print axioms GAlgebra.Research.artin_separation
+#print axioms GAlgebra.Research.baker_dyadic_counts
+#print axioms GAlgebra.Research.binary_polynomial
+#print axioms GAlgebra.Research.certified_event_iff
+#print axioms GAlgebra.Research.closed_sublevel_readback
+#print axioms GAlgebra.Research.coefficient_geometric_tail
+#print axioms GAlgebra.Research.coercive_step
+#print axioms GAlgebra.Research.common_cycle_degree
+#print axioms GAlgebra.Research.conic_exceptional_degrees
+#print axioms GAlgebra.Research.conic_intersection_number
+#print axioms GAlgebra.Research.container_density_gap
+#print axioms GAlgebra.Research.critical_energy_absorption
+#print axioms GAlgebra.Research.cubic_frobenius_at_five
+#print axioms GAlgebra.Research.curve5077_data
+#print axioms GAlgebra.Research.cutCost
+#print axioms GAlgebra.Research.cut_segment
+#print axioms GAlgebra.Research.cycle_obstruction
+#print axioms GAlgebra.Research.cyclotomic_exponent_composition
+#print axioms GAlgebra.Research.deck_descent
+#print axioms GAlgebra.Research.disjoint_orbit_witnesses
+#print axioms GAlgebra.Research.dissection_invariant
+#print axioms GAlgebra.Research.elliptic_five_points
+#print axioms GAlgebra.Research.elliptic_segment
+#print axioms GAlgebra.Research.entropy_first_moment
+#print axioms GAlgebra.Research.euler_phase_square
+#print axioms GAlgebra.Research.euler_zero_order
+#print axioms GAlgebra.Research.event_profiles
+#print axioms GAlgebra.Research.event_replay_exact
+#print axioms GAlgebra.Research.families
+#print axioms GAlgebra.Research.family_partition
+#print axioms GAlgebra.Research.fibre_degrees
+#print axioms GAlgebra.Research.finite_dictionary_iff
+#print axioms GAlgebra.Research.finite_drift_certificates
+#print axioms GAlgebra.Research.finite_filter_center
+#print axioms GAlgebra.Research.finite_partner_tests
+#print axioms GAlgebra.Research.firstMonodromy
+#print axioms GAlgebra.Research.gram_cycle_readback
+#print axioms GAlgebra.Research.gram_square_zero
+#print axioms GAlgebra.Research.height_scale_gap
+#print axioms GAlgebra.Research.height_window_separation
+#print axioms GAlgebra.Research.high_rank_parity_gate
+#print axioms GAlgebra.Research.invariant_component_projection
+#print axioms GAlgebra.Research.invariant_correction
+#print axioms GAlgebra.Research.invariant_jet_bound
+#print axioms GAlgebra.Research.kummer_unit_and_lift
+#print axioms GAlgebra.Research.kummer_valuation_fibre
+#print axioms GAlgebra.Research.lattice_chart
+#print axioms GAlgebra.Research.lattice_tile
+#print axioms GAlgebra.Research.logarithm_exclusion
+#print axioms GAlgebra.Research.magnetization_pair_energy
+#print axioms GAlgebra.Research.midpoint_deficit
+#print axioms GAlgebra.Research.missing_event_atom
+#print axioms GAlgebra.Research.monodromy_jordan_cubes
+#print axioms GAlgebra.Research.monodromy_product
+#print axioms GAlgebra.Research.monomial_eval
+#print axioms GAlgebra.Research.norm_conic_coordinates
+#print axioms GAlgebra.Research.norm_conic_inverse
+#print axioms GAlgebra.Research.observation_tower_iff
+#print axioms GAlgebra.Research.optional_edge_cancellation
+#print axioms GAlgebra.Research.orbitSum
+#print axioms GAlgebra.Research.packing_volume_bound
+#print axioms GAlgebra.Research.pair_averaging_loss
+#print axioms GAlgebra.Research.pathCost
+#print axioms GAlgebra.Research.path_calibration
+#print axioms GAlgebra.Research.periodic_coboundary
+#print axioms GAlgebra.Research.planar_transport
+#print axioms GAlgebra.Research.poisson_mode
+#print axioms GAlgebra.Research.polynomialFormula
+#print axioms GAlgebra.Research.primitive_change_roots
+#print axioms GAlgebra.Research.primitive_diagonal
+#print axioms GAlgebra.Research.projection_square_split
+#print axioms GAlgebra.Research.quadratic_radical_coordinates
+#print axioms GAlgebra.Research.quartic_flux_defect
+#print axioms GAlgebra.Research.radial_flow
+#print axioms GAlgebra.Research.rank_zero_of_two_isogenies
+#print axioms GAlgebra.Research.realise_cycle_sum
+#print axioms GAlgebra.Research.reciprocity_count
+#print axioms GAlgebra.Research.residual_first_crossing
+#print axioms GAlgebra.Research.residual_young
+#print axioms GAlgebra.Research.residues_close
+#print axioms GAlgebra.Research.root_cartesian_readback
+#print axioms GAlgebra.Research.schur_fibre
+#print axioms GAlgebra.Research.secondMonodromy
+#print axioms GAlgebra.Research.segment_limit
+#print axioms GAlgebra.Research.selmer_rank_sandwich
+#print axioms GAlgebra.Research.shear_advection
+#print axioms GAlgebra.Research.singular_schur_fibre
+#print axioms GAlgebra.Research.spectral_gram_descends
+#print axioms GAlgebra.Research.square_root_degree_obstruction
+#print axioms GAlgebra.Research.squares_product
+#print axioms GAlgebra.Research.thirdMonodromy
+#print axioms GAlgebra.Research.threshold_mass
+#print axioms GAlgebra.Research.transitive_factor
+#print axioms GAlgebra.Research.transported_nesting
+#print axioms GAlgebra.Research.two_eigenlines
+#print axioms GAlgebra.Research.two_well_mixture
+#print axioms GAlgebra.Research.weighted_cycle_factor
+#print axioms GAlgebra.Research.well_barrier
+#print axioms GAlgebra.Research.well_reflection
 #print axioms GAlgebra.ScalarGeometry.Frame
 #print axioms GAlgebra.ScalarGeometry.frame_splitting
 #print axioms GAlgebra.ScalarGeometry.ontoFrame_agrees_on_basis

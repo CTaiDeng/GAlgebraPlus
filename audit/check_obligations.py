@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-parser = ArgumentParser(description="Check the fourteen recorded conclusions against their manuscript locations and the published audit.")
+parser = ArgumentParser(description="Check the fourteen earlier conclusions and the first three families against their manuscript and build evidence.")
 parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument("--receipt", type=Path)
 args = parser.parse_args()
@@ -86,7 +86,7 @@ lean = project / "lean"
 expected = [*lean.rglob("*.lean"),
             *(project / name for name in (".gitignore", "lean-toolchain", "lakefile.toml", "lake-manifest.json")),
             *(project / name for name in ("proof-map.json", "proof-index.md", "sources.json")),
-            *(project / "parts").glob("*.texinc"), root / "20261124_g_algebra_rh_ns_formal_system.tex",
+            *(project / "parts").glob("*.texinc"), root / "GAlgebraPlus_lawspace_proofs.tex",
             root / "audit/check_obligations.py", root / "audit/check_mapping.py",
             *(project / "examples").glob("*.json"), *(project / "examples").glob("*.lean")]
 names = {p.relative_to(root).as_posix() for p in expected}
@@ -144,15 +144,53 @@ for idx, ((key, kind, refs, symbol, scope), (line, cols), (sn, heading)) in enum
     out_rows.append({"id": idx, "entry": heading, "kind": kind, "status": status, "scope": scope, "register_line": line, "evidence": locations})
 counts = Counter(r["kind"] for r in out_rows)
 assert counts == {eq: 7, impl: 6, exact: 1}
-pdf = root / "20261124_g_algebra_rh_ns_formal_system.pdf"
+pdf = root / "GAlgebraPlus_lawspace_proofs.pdf"
 digest = sha256(pdf.read_bytes()).hexdigest()
 assert re.search(r"^配套正式稿 PDF [1-9]\d* 页，SHA-256 " + digest, evidence, re.M)
 baseline = re.search(r"^Git 基线 [^\n]*，提交 ([a-f0-9]{40})$", evidence, re.M)
 assert baseline, "Missing Git baseline in the archived evidence"
+families = checker.research_families(list(maps.values()), project)
+subjects = {r["mother"]: r for r in maps.values() if "mother" in r}
+research = []
+for family, indices in families[:3]:
+    for n in indices:
+        main = subjects[n]
+        supporting = [main, *(r for r in maps.values() if r.get("supplements") == n)]
+        research.append({"family": family, "id": n, "subject": main["subject"],
+                         "acceptance": main["acceptance"], "scope": main["scope"],
+                         "boundary": main["boundary"], "labels": [r["label"] for r in supporting],
+                         "lean": sorted({decl for r in supporting for decl in r["lean"]})})
+        if "intrinsic_readback" in main:
+            research[-1]["intrinsic_readback"] = main["intrinsic_readback"]
+native = [r["intrinsic_readback"] for r in research if "intrinsic_readback" in r]
+native_types = Counter(r["type"] for r in native)
+native_kinds = Counter(r["kind"] for r in native)
+assert native_types == {"A": 8, "B": 3, "AB": 4}
+assert native_kinds == {"双向等价": 12, "精确读数": 2, "沿用既有回读": 1}
+event = maps["prop:research-event-readback"]
+assert {"GAlgebra.Research." + n for n in
+        ("missing_event_atom", "event_replay_exact", "certified_event_iff", "event_profiles",
+         "finite_drift_certificates")} <= set(event["lean"])
+kinetic = maps["thm:research-kinetic-entropy"]
+assert {"GAlgebra.Research.entropy_first_moment", "GAlgebra.Research.optional_edge_cancellation"} <= set(kinetic["lean"])
+kinetic_text = read(project / "parts/research_dynamics.texinc")
+kinetic_proof = next(b[0] for b in checker.PROOF_BLOCK.finditer(kinetic_text)
+                     if r"\label{thm:research-kinetic-entropy}" in b[0])
+assert all(term in kinetic_proof for term in
+           (r"\epsilon_\delta=o(\delta)", r"\beta<1/2", r"\lambda b_a/\delta", "零场", "生成树", "硬球相流", "质量亏损"))
 result = {"baseline": baseline[1],
           "acceptance": "双向等价以两个方向均已证明结项。充分回读以所列母体前提下推出原结论的证明结项。精确读数按适用域内的等式结项。覆盖原量词的母体见证 π 经已证正向回读，原命题即在 D(π) 处证毕。",
           "counts": dict(counts), "mappings": len(maps), "declarations": len(decls),
-          "verified_input_hashes": len(checksums), "pdf_sha256": digest, "rows": out_rows}
+          "verified_input_hashes": len(checksums), "pdf_sha256": digest, "rows": out_rows,
+          "research_families": research, "intrinsic_event_counts": dict(native_types),
+          "intrinsic_readback_kinds": dict(native_kinds), "intrinsic_event_theorem": event["label"],
+          "kinetic_supplement": {"label": kinetic["label"], "lean": kinetic["lean"],
+                                 "preparation": "零宏观场，合法近 Maxwell 制备，相对扰动的一致范数为 o(δ)。",
+                                 "scope": "全部粒子时间上的加权总变差界；在原幂指数域内，联合极限恰在 β<1/2 成立。"}}
 if args.receipt:
     args.receipt.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode())
 print(f"14 manuscript entries: {counts[eq]} equivalences, {counts[impl]} implications, {counts[exact]} exact readout. Verified {len(checksums)} input hashes and {len(decls)} declarations.")
+print(f"{sum(len(ids) for _, ids in families)} distinct subjects in {len(families)} families. "
+      f"{len(research)} individually scoped records in the first three families.")
+print(f"{len(native)} native event readbacks: 8 inverse, 3 drift, 4 joint. "
+      "12 original-domain equivalences, 2 exact readouts, 1 reused entry.")

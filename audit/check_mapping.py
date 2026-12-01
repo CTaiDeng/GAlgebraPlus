@@ -9,7 +9,7 @@ import tomllib
 
 HERE = Path(__file__).resolve().parents[1] / "GAlgebraPlus"
 PARTS = HERE / "parts"
-MANUSCRIPT = HERE.parent / "20261124_g_algebra_rh_ns_formal_system.tex"
+MANUSCRIPT = HERE.parent / "GAlgebraPlus_lawspace_proofs.tex"
 LEAN = HERE / "lean"
 TEX_MAP = PARTS / "mapping.texinc"
 LEAN_AUDIT = LEAN / "Audit.lean"
@@ -113,6 +113,70 @@ def manuscript_locations(mapping: list[dict]) -> dict[str, tuple[str, int]]:
     if len(mapped) != len(mapping) or mapped != actual.keys():
         raise ValueError(f"Unmatched manuscript labels: {actual.keys() ^ mapped}")
     return actual
+
+
+def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[str, list[int]]]:
+    tex = (package / "parts/research_families.texinc").read_text(encoding="utf-8")
+    rows = re.findall(r"^([^&\n]+?) & \\\(([0-9,]+)\\\) & (\d+)\\\\", tex, re.M)
+    families = [(name.strip(), [int(n) for n in ids.split(",")]) for name, ids, _ in rows]
+    lean = (package / "lean/GAlgebra/ResearchFamilies.lean").read_text(encoding="utf-8")
+    indices = [json.loads(ids) for ids in re.findall(r"^  \| \.\w+ => (\[[\d, ]+\])$", lean, re.M)]
+    if (len(rows) != 8 or [ids for _, ids in families] != indices
+            or any(len(ids) != int(row[2]) for (_, ids), row in zip(families, rows))
+            or sorted(i for ids in indices for i in ids) != list(range(1, 45))):
+        raise ValueError("The eight manuscript families must partition the 44 Lean indices exactly")
+    wanted = [n for ids in indices[:3] for n in ids]
+    registered = [row for row in mapping if "mother" in row]
+    if len(wanted) != 26 or sorted(r["mother"] for r in registered) != sorted(wanted):
+        raise ValueError("Each of the first 26 research subjects needs one acceptance entry")
+    for outcome, ending in [("原问已答", "获得肯定答案"), ("原问已答（反例）", "由反例回答")]:
+        printed = re.search(r"编号\s*\\\(([\d,]+)\\\)\s*" + ending, tex)
+        expected = sorted(r["mother"] for r in registered if r["acceptance"] == outcome)
+        if printed is None or list(map(int, printed[1].split(","))) != expected:
+            raise ValueError(f"The manuscript summary differs from the subject-level outcomes: {outcome}")
+    if any(row["supplements"] not in wanted or not row.get("supplement")
+           for row in mapping if "supplements" in row):
+        raise ValueError("Supplementary theorems must refer to a registered subject")
+    schedules = {"inverse": "A", "drift": "B", "joint": "AB"}
+    groups = {schedules[s]: json.loads(ids) for ids, s in
+              re.findall(r"if n ∈ (\[[\d, ]+\]) then some \.(inverse|drift|joint)", lean)}
+    printed = {s: [int(n) for n in ids.split(",")] for s, ids in
+               re.findall(r"^[ \t]*(A|B|AB)&([\d,]+)&[01]+&[01]+&[01]+(?:\\\\)?$", tex, re.M)}
+    intrinsic = {r["mother"]: r["intrinsic_readback"] for r in registered if "intrinsic_readback" in r}
+    labels = {r["label"]: r for r in mapping}
+    if (len(intrinsic) != 15 or groups != printed or set(groups) != {"A", "B", "AB"}
+            or sorted(n for ids in groups.values() for n in ids) != sorted(intrinsic)):
+        raise ValueError("Native source schedules must cover the same fifteen subjects in TeX, Lean and the index")
+    collection = read_json(package / "sources.json")["collections"][0]["locations"]
+    for n, result in intrinsic.items():
+        profile = result["type"]
+        if (n not in groups[profile] or not result["premise"] or not result["conclusion"]
+                or result["kind"] not in {"双向等价", "精确读数", "沿用既有回读"} or not result["labels"]):
+            raise ValueError(f"Incomplete or mismatched native readback for {n}")
+        for name in result["labels"]:
+            if name not in labels or (n != 8 and labels[name].get("supplements") != n):
+                raise ValueError(f"Missing original-domain readback for {n}: {name}")
+        if not any([r["first"], r["last"]] == result["source"]
+                   and r["anchor"] == f"FOS-{n:02} 唯一 {profile} 型命题"
+                   and {"prop:research-event-readback", *result["labels"]} <= set(r["labels"])
+                   for r in collection):
+            raise ValueError(f"Missing independently located original FOS receipt for {n}")
+    parts = ["research_arithmetic.texinc", "research_dynamics.texinc", "research_geometry.texinc"]
+    for (_, ids), file in zip(families, parts):
+        body = (package / "parts" / file).read_text(encoding="utf-8")
+        for row in mapping:
+            n = row.get("mother", row.get("supplements"))
+            if n is None or n not in ids:
+                continue
+            label = row["label"]
+            statement = re.search(r"\\begin\{theorem\}\[" + str(n) + r"，[^\]\n]+\]\\label\{"
+                                  + re.escape(label) + r"\}.*?\\end\{theorem\}\s*"
+                                  + r"\\begin\{proof\}.+?\\end\{proof\}", body, re.S)
+            if not statement or not row["lean"]:
+                raise ValueError(f"Missing numbered theorem and proof in {file}: {label}")
+            if "mother" in row and not all(row.get(key) for key in ("subject", "acceptance", "scope", "boundary")):
+                raise ValueError(f"Incomplete research acceptance or wrong family: {label}")
+    return families
 
 
 def verify_collections(source_map: dict, labels: set[str], directory: Path | None) -> None:
@@ -351,7 +415,7 @@ def make_index(
     lines = [
         "# 正文与 Lean 声明索引", "",
         "正文与附录的 TeX 标签直接定位原式。正文的文献引用及内化附录调用均定位到使用行。"
-        "第二表按声明类型标明 Lean 核验的结论及正文的证明环节。"
+        "研究族按母题编号登记，定理映射另列 Lean 核验的结论及正文的证明环节。"
         "声明类型和公理依赖在 Audit.lean 核验。母体见证、回读及其覆盖域见[专项进度表](README.md#整体证明义务完成进度表)。", "",
         "## 正文引用位置", "",
         "| 正文调用处 | 公开文献或内化附录 | Lean 声明 |", "| --- | --- | --- |",
@@ -359,6 +423,37 @@ def make_index(
     publications = {item["key"]: item for item in source_map["references"]}
     proof_map = {item["label"]: item for item in mapping}
     lines.extend(reference_index(locations, publications, proof_map, declarations))
+    subjects = {row["mother"]: row for row in mapping if "mother" in row}
+    lines.extend(["", "## 前三族逐项验收", "",
+                  "每个母题登记一次。原问指本行明确指定的数学题面。指定域记录实际取得见证的输入。"
+                  "依赖的经典定理与 Lean 的核验范围见正文及下方映射。",
+                  "原有十四项结果及硬球联合极限的补充见[专项进度表](README.md#整体证明义务完成进度表)。"])
+    for family, ids in research_families(mapping)[:3]:
+        lines.extend(["", f"### {family}", "",
+                      "| 编号与母题 | 验收结论 | 已取得的见证与适用域 | 原问题的其余范围 |",
+                      "| --- | --- | --- | --- |"])
+        for n in ids:
+            row = subjects[n]
+            links = [manuscript_link(*locations[row["label"]], row["subject"])]
+            links.extend(manuscript_link(*locations[r["label"]], r["supplement"])
+                         for r in mapping if r.get("supplements") == n)
+            lines.append(f"| {n} {' · '.join(links)} | {row['acceptance']} | {row['scope']} | {row['boundary']} |")
+    lines.extend(["", "## 十五项内蕴回读验收", "",
+                  "八项 A 型、三项 B 型和四项 AB 型的事件证明采用同一逐叶定理。每行另列原数学对象的回读及其实际前提。"
+                  "三个 B 型母题各有一份由原始四态输入计算的完整 Lean 回执。"
+                  + manuscript_link(*locations["prop:research-event-readback"], "逐叶定理与三份实际回执"), "",
+                  "| 母题 | 汇编事件与来源行 | 回读结果类型 | 母体前提 | 原对象上的结论 |",
+                  "| --- | --- | --- | --- | --- |"])
+    for family, ids in research_families(mapping)[:3]:
+        for n in ids:
+            result = subjects[n].get("intrinsic_readback")
+            if result is None:
+                continue
+            links = "、".join(manuscript_link(*locations[name], "原定理" if i == 0 else "关联回读")
+                             for i, name in enumerate(result["labels"]))
+            a, b = result["source"]
+            lines.append(f"| {n} {subjects[n]['subject']} | {result['type']}（{a}–{b}） | {result['kind']} | "
+                         f"{result['premise']} | {result['conclusion']} {links} |")
     lines.extend([
         "", "## 定理、构造与核验范围", "",
         "| TeX 定位 | 公开文献定位 | Lean 声明与位置 | 覆盖范围 |",
@@ -368,7 +463,9 @@ def make_index(
         label = row["label"]
         link = manuscript_link(*locations[label], label)
         sources = "<br>".join(public_location(item) for item in publications.values()
-                               if label in item["labels"]) or "文稿推导"
+                               if label in item["labels"])
+        if not sources:
+            sources = "正文推导及其中指明的数学输入" if ":research-" in label else "文稿推导"
         scope = "有限核验。" if label in finite_labels else ""
         lines.append(f"| {link} | {sources} | {lean_links(declarations, row['lean'])} | {scope}{row['note']} |")
     lines.extend(["", "## Plus 内化构造的原稿定位", "",

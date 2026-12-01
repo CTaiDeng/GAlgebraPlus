@@ -1,6 +1,8 @@
 # GAlgebraPlus
 
-GAlgebraPlus 用同一个 Lean 工程表达数论与动力学/PDE 两族任务，从原始输入构造有理证书，并将可执行验收与数学端点逐项对照。原有十四项法空间结果及其前提在同一库中登记。[纯 Lean 求解、证书复验与理论对照](GAlgebraPlus/README.md#纯-lean-求解与理论对照) · [正式稿推导](GAlgebraPlus/parts/plus_engine.texinc) · [三份汇编的原稿定位](GAlgebraPlus/proof-index.md#plus-内化构造的原稿定位)
+GAlgebraPlus 将障碍谱的 44 个母题按研究对象归入八族，正式稿先处理数论族、动力学/PDE 族、代数、几何与函数论族的 26 个母题。各项登记实际见证、回读范围和所用经典定理。纯 Lean 工程核验对应的结构、有限计算及证明步骤，原有十四项法空间结果沿用同一库中的声明。[正式稿](GAlgebraPlus_lawspace_proofs.pdf) · [前三族逐项验收](GAlgebraPlus/proof-index.md#前三族逐项验收) · [纯 Lean 求解与理论对照](GAlgebraPlus/README.md#纯-lean-求解与理论对照)
+
+前三族余下 15 项的内蕴分型定理已按源事件验收。对应原数学对象新增 12 项双向等价和 2 项精确读数，第 8 项复用既有数论定理。逐项记录可查母体前提、原域量词、实际见证及回读方向。[十五项内蕴回读验收](GAlgebraPlus/proof-index.md#十五项内蕴回读验收)
 
 下列 DOI 对应继承的 GAlgebra v3.2 基线。
 
@@ -30,7 +32,7 @@ GAlgebraPlus 继承在同一 G 母体上构造数论与动力学/PDE 两族原�
 
 ## 两族证明义务
 
-以下列出原命题及其量词。各项已证的定理、母体前提和适用域见[专项进度表](GAlgebraPlus/README.md#整体证明义务完成进度表)。
+以下列出原两族十四项的原命题及其量词。八族各有唯一的母题编号，前三族依次有 7、8、11 个母题。母题 8 和 26 引用既有回读，硬球联合极限另登记取得新见证的制备域。[原十四项进度表](GAlgebraPlus/README.md#整体证明义务完成进度表) · [八族覆盖证明](GAlgebraPlus/parts/research_families.texinc) · [新增见证及其范围](GAlgebraPlus/proof-index.md#前三族逐项验收)
 
 ### 数论族
 
@@ -108,7 +110,7 @@ $$
 
 ## 阅读入口
 
-- [正式稿 PDF](20261124_g_algebra_rh_ns_formal_system.pdf) · [TeX 主文件](20261124_g_algebra_rh_ns_formal_system.tex)
+- [正式稿 PDF](GAlgebraPlus_lawspace_proofs.pdf) · [TeX 主文件](GAlgebraPlus_lawspace_proofs.tex)
 - [跨域证明的完备性判定：求解在G母体与回读处的证毕](src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md)
 - [跨集合论的逻辑域：GAlgebra的证明世界观与方法论](src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md)
 - [GAlgebra 十四项义务的证据链审计](src/markdown/1795704572379_GAlgebra%20十四项义务的证据链审计.md)
@@ -121,7 +123,7 @@ $$
 
 ## 复核
 
-在仓库根目录使用 Python 3.11 或更高版本核对 TeX–Lean 映射和十四项结果。经典黎曼条目依次核对定理 7.40 的秩一限制与定理 7.12 的正向回读，定理 7.35 的窗口估计按独立 G-PDE 判据收入全稿索引。[十四项验收脚本](audit/check_obligations.py)
+在仓库根目录使用 Python 3.11 或更高版本核对 TeX–Lean 映射、原十四项结果、八族编号和前三族逐项验收记录。经典黎曼条目依次核对定理 7.40 的秩一限制与定理 7.12 的正向回读，定理 7.35 的窗口估计按独立 G-PDE 判据收入全稿索引。[验收脚本](audit/check_obligations.py)
 
 ```powershell
 python -B .\audit\check_mapping.py
@@ -133,7 +135,7 @@ python -B .\audit\check_obligations.py
 使用带 CJK 宏包的 pdfLaTeX 编译正式稿，输出到 `out/tex/`。
 
 ```powershell
-.\compile_notebook_tex.ps1 -TexTargets '20261124_g_algebra_rh_ns_formal_system.tex' -OutputDir 'out/tex'
+.\compile_notebook_tex.ps1 -TexTargets 'GAlgebraPlus_lawspace_proofs.tex' -OutputDir 'out/tex'
 ```
 
 ## 许可

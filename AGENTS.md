@@ -7,7 +7,7 @@
 
 ## 文稿与形式核验
 
-- 根目录的 `20261124_g_algebra_rh_ns_formal_system.tex` 是正式稿入口。TeX 分节、Lean 工程和证明索引位于 `GAlgebraPlus/`。
+- 根目录的 `GAlgebraPlus_lawspace_proofs.tex` 是正式稿入口。TeX 分节、Lean 工程和证明索引位于 `GAlgebraPlus/`。
 - 数论与动力学/PDE 的全局证明沿「固定实际输入、合法域和原量词 → 沿任务商保结构上卷到 G 母体 → 分型下卷求解 → 纤维丛协变与多复合反身统一闭合 → 回读投影域」推进。统一估计覆盖整个合法复合族。禁止用暴力递推或逐阶试探推进全局证明。
 - 按实际假设、量词和回读方向登记结论。有限证书保留其已证覆盖域。涉及证明或映射的改动应同步相关 TeX 标签、Lean 声明、`proof-map.json` 和 `proof-index.md`。
 - 从仓库根目录运行 `python -B .\audit\check_mapping.py` 核验映射。涉及 Lean 构建或公理审计时，按专项说明使用固定工具链和独立复核目录。[复核步骤](GAlgebraPlus/README.md#复核)

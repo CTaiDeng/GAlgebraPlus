@@ -140,7 +140,7 @@ $$
 - [八族的 44 个母题及其主归属](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 - [跨域证明的完备性判定：求解在G母体与回读处的证毕](src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md)
 - [跨集合论的逻辑域：GAlgebra的证明世界观与方法论](src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md)
-- [GAlgebra 十四项义务的证据链审计](src/markdown/1795704572379_GAlgebra%20十四项义务的证据链审计.md)
+- [GAlgebraPlus 所有证明义务的证据链审计](src/markdown/1795704572379_GAlgebraPlus%20所有证明义务的证据链审计.md)
 - [法空间内蕴证明与经典原命题的无条件证明](src/markdown/1795785591720_法空间内蕴证明与经典原命题的无条件证明.md)
 - [数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱](src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra%20的证书化混沌控制工具箱.md)
 - [从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值](src/markdown/1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra%20的高阶统一价值.md)

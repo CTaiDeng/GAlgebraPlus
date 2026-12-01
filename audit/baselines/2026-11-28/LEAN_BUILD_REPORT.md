@@ -61,7 +61,7 @@
 
 递归读取 `GAlgebra.grh_trivial_xi_readback` 的类型和证明项，确认其依赖实际算术近似、常数项非零、乘法求导、矩恒等式、原有约因子与回读定理。另用七个精确有理等式核验两个截断的归一化、导数符号和 $tp^2,p^2$ 两项测试。[证明项依赖与数值复核](LEAN_BUILD_EVIDENCE.txt#L2003)
 
-十四项验收脚本核对定理 7.40 和定理 7.12 给出的经典回读。定理 7.35 属于经典纤维的独立 G-PDE 判据。Lean 核验有序复合、加权正交分解和有限带符号 Gram 差。实际热解及窗口算子的迹范数估计由正文证明。三维环面上两项全局延拓的拼接论证也见正文。[谱型声明与正文分工](../../../GAlgebraPlus/proof-index.md#L131) · [两项条件延拓](../../../GAlgebraPlus/parts/kinetic_limit.texinc#L596) · [验收脚本](../../../audit/check_obligations.py) · [十四项逐项审计](../../../src/markdown/1795704572379_GAlgebra%20十四项义务的证据链审计.md)
+十四项验收脚本核对定理 7.40 和定理 7.12 给出的经典回读。定理 7.35 属于经典纤维的独立 G-PDE 判据。Lean 核验有序复合、加权正交分解和有限带符号 Gram 差。实际热解及窗口算子的迹范数估计由正文证明。三维环面上两项全局延拓的拼接论证也见正文。[谱型声明与正文分工](../../../GAlgebraPlus/proof-index.md#L131) · [两项条件延拓](../../../GAlgebraPlus/parts/kinetic_limit.texinc#L596) · [验收脚本](../../../audit/check_obligations.py) · [十四项逐项审计](../../../src/markdown/1795704572379_GAlgebraPlus%20所有证明义务的证据链审计.md#2-原十四项具体义务的证据链)
 
 附录 B.8、B.9 分别给出高度 $0<\Im\rho\le1270$ 内的 $871$ 个临界线单零点及 $99<p/q\le715716$ 的半径下界。[TeX–Lean 证明索引](../../../GAlgebraPlus/proof-index.md) · [有限窗口命题](../../../GAlgebraPlus/parts/zeta_window.texinc#L284) · [窗口的斜率范围](../../../GAlgebraPlus/parts/zeta_window.texinc#L315)
 

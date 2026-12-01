@@ -1,6 +1,6 @@
-"""Check navigation in the active Markdown documents and the research article format."""
+"""Check Markdown navigation, research article format and the repository-wide obligation audit."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import cache
 from hashlib import sha256
 from pathlib import Path
@@ -8,6 +8,8 @@ import re
 import subprocess
 import unicodedata
 from urllib.parse import unquote, urlsplit
+
+from check_mapping import read_json, research_families
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\]\((?:<([^>\n]+)>|((?:\\.|[^()\s]|\([^()\s]*\))+))\)")
@@ -63,6 +65,49 @@ def check_article(path: Path) -> None:
         raise ValueError(f"Research article format: {path.relative_to(ROOT)}")
 
 
+def check_obligation_article(path: Path) -> None:
+    mapping = read_json(ROOT / "GAlgebraPlus/proof-map.json")
+    families = dict(research_families(mapping))
+    subjects = {r["mother"]: r for r in mapping if "mother" in r}
+    supplements = defaultdict(list)
+    for row in mapping:
+        if "supplements" in row:
+            supplements[row["supplements"]].append(row)
+
+    index = "../../GAlgebraPlus/proof-index.md#"
+    seen = {}
+    family = None
+    for number, line in prose(path):
+        if line.startswith("#"):
+            heading = re.fullmatch(r"### \d+\.\d+ (.+)", line)
+            family = heading[1] if heading and heading[1] in families else None
+            if family:
+                if family in seen:
+                    raise ValueError(f"{path.name}:{number}: repeated research family {family}")
+                seen[family] = []
+        elif family and line.startswith("| ["):
+            cells = [s.strip() for s in line.strip("|").split(" | ")]
+            topic = re.match(r"\[(\d+) ", cells[0])
+            if not topic or int(topic[1]) not in families[family] or len(cells) != 5:
+                raise ValueError(f"{path.name}:{number}: invalid subject row in {family}")
+            n = int(topic[1])
+            main = subjects[n]
+            expected = [index + "proof-" + r["label"].replace(":", "-") for r in [main, *supplements[n]]]
+            if event := main.get("intrinsic_readback"):
+                expected.append(f"{index}event-{n:02}")
+                if f"[{event['type']} 型事件]({expected[-1]})" not in cells[4]:
+                    raise ValueError(f"{path.name}:{number}: incorrect event type for subject {n}")
+            urls = [m[1] or m[2] for m in LINK.finditer(cells[4])]
+            if (cells[0] != f"[{n} {main['subject']}]({index}fos-{n:02})" or cells[1] != main["acceptance"]
+                    or not all(cells[2:4]) or urls[:1] != expected[:1] or Counter(urls) != Counter(expected)):
+                raise ValueError(f"{path.name}:{number}: evidence or acceptance differs for subject {n}")
+            seen[family].append(n)
+    if list(seen.items()) != [(family, list(ids)) for family, ids in families.items()]:
+        raise ValueError(f"{path.name}: subject coverage differs from the eight registered research families")
+    print(f"{len(subjects)} subject evidence chains, {sum(map(len, supplements.values()))} supplementary "
+          f"theorem links and {sum('intrinsic_readback' in r for r in subjects.values())} event links verified.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fingerprints", action="store_true", help="Print the document audit inputs and SHA-256 values.")
@@ -96,6 +141,10 @@ def main() -> None:
                     problems.append(f"{path.relative_to(ROOT)}:{number}  {match[1] or match[2]}")
     if problems:
         raise SystemExit("\n".join(problems))
+    audits = [path for path in documents if path.parent == ROOT / "src/markdown" and path.name.startswith("1795704572379_")]
+    if len(audits) != 1:
+        raise SystemExit("Expected exactly one repository-wide proof obligation article.")
+    check_obligation_article(audits[0])
     print(f"{len(documents)} active Markdown documents, {link_count} local links and "
           f"{article_count} research article formats verified.")
     if args.fingerprints or args.check_archive:

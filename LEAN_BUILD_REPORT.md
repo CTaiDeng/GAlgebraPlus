@@ -36,6 +36,8 @@
 
 索引把定理中的直接文献链接列在对应证明行，并保留前言和附录中的独立引用。Hodge 条目标明次数界对固定簇、嵌入和余维的全部类共用。Wigner 条目标明两次采样判据的共同递推前提。历史文章将 11 月 28 日的 51 项输入定位到当日归档。[定理与核验范围](GAlgebraPlus/proof-index.md#定理构造与核验范围) · [Hodge](GAlgebraPlus/proof-index.md#fos-24) · [两次采样判据](GAlgebraPlus/proof-index.md#fos-39)
 
+全仓证据链审计逐题列出已得见证与原问范围，文档复核同时比对八族归属、验收类型及每题的主定理、补充定理和事件链接。[全仓证据链审计](src/markdown/1795704572379_GAlgebraPlus%20所有证明义务的证据链审计.md#3-八个研究族的四十四项母题)
+
 逐份文档和复核脚本的摘要以 `DOC` 开头，随原始证据归档。在仓库根目录运行 `python -B audit/check_documentation.py --check-archive` 可复验这些输入。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3421)
 
 ## 公理依赖

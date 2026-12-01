@@ -62,7 +62,7 @@
 反过来，对任意 \(\eta>0\) 可取 \(0<p\le1/4\) 且 \(2p<\eta\)，逐格正性本身给出的统一下界为零。
 上述规范轨道、特征模式和反例族均已核验。\lean{Research.Physics.plaquette_gauge}，
 \lean{Research.Physics.plaquette_transfer}，\lean{Research.Physics.no_uniform_plaquette_gap}。
-对每个紧单规范群在 \(\RR^4\) 构造符合要求的量子场并取得某个 \(m>0\) 的全测试见证，
+对每个紧单规范群 \(G\)，在 \(\RR^4\) 构造符合要求的非平凡量子场，并为该理论取得某个 \(m_G>0\) 的全测试见证，
 仍是\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten 原题}的输入义务。
 \end{proof}
 

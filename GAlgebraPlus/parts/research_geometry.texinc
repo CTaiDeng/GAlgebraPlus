@@ -188,7 +188,7 @@ Kleiman 横截性对有限个胞腔的平移给出共同的稠密开旗域。余
 各型只有有限种整格同构类。扩张类落在 \(H^2(P,\ZZ^d)\)。该群由有限生成上链复形求得，
 且由限制与转移被 \(|P|\) 消去，故为有限群。截取其中实际给出晶体群的类即证所称有限性。
 
-取 \href{https://de.scribd.com/document/757815785/Reinhardt-1928-1}{Reinhardt 原构造第 153--154 页}的多面体。
+取 \href{https://commons.wikimedia.org/wiki/File:Zur_Zerlegung_der_euklidischen_R\%C3\%A4ume_in_kongruente_Polytope_Reinhardt_1928.pdf}{Reinhardt 1928 年原文影印本第 153--154 页}的多面体。
 其母块是加榫槽的带孔板；沿指定中面切成全等的两半，并给对应截面加成对的榫槽，
 所得半块单连通。原构造的几何拼接引理给出两项实际性质：
 母块可铺空间且其每种允许的铺法都有不同的块轨道；带榫半块铺法中配成母块的伙伴由榫槽强制确定。
@@ -257,7 +257,7 @@ Koebe 畸变定理在每个紧子盘上给出与 \(j\) 无关的界。正规族�
 对 \(X=\prod_i\mathbb P^{n_i}\)，各因子的胞腔计算和 Künneth 同构给出
 \(\QQ[h_1,\ldots,h_r]/(h_i^{n_i+1})\)。每个单项式 \(\prod h_i^{a_i}\)
 由乘积线性子空间 \(\prod_i\mathbb P^{n_i-a_i}\) 实现。取原类的有理系数线性组合即是所求循环。
-一般余维的全族义务是证明上述余核读数对每个有理 Hodge 类消失。文中的 Gram 核与链同调读数
+\href{https://www.claymath.org/wp-content/uploads/2022/06/hodge.pdf}{Deligne 所述的有理 Hodge 原题}要求对每个簇、余维及有理 Hodge 类证明上述余核读数消失。文中的 Gram 核与链同调读数
 各自保持其原适用域，循环映射在此处指定为实际的 \(c\)。
 \end{proof}
 

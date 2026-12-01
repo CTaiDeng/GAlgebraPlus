@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
@@ -23,10 +24,16 @@ RESEARCH_PARTS = {
     "动力学/PDE 族（含变分与统计力学）": "research_dynamics.texinc",
     "代数、几何与函数论族": "research_geometry.texinc",
     "物理基础与量子理论族": "research_physics.texinc",
+    "数理逻辑、可计算性与算法信息族": "research_logic.texinc",
+    "生命与复杂系统族": "research_life.texinc",
+    "信息、语义与认知族": "research_information.texinc",
+    "社会选择与约束治理族": "research_governance.texinc",
 }
 TEX_LABEL = re.compile(r"\\label\{((?!sec:)[^{}]+)\}")
 TEX_REFERENCE = re.compile(r"\\(?:auto|eq)?ref\{([^{}]+)\}")
 TEX_CITE = re.compile(r"\\cite(?:\[[^]]*\])?\{([^{}]+)\}")
+TEX_HREF = re.compile(r"\\href(?:\[[^]]*\])?\s*\{(https?://[^{}\s]+)\}\s*\{")
+TEX_GROUP_TOKEN = re.compile(r"\\.|[{}]")
 TEX_LEAN = re.compile(r"\\lean\{([^{}]+)\}")
 PROOF_BLOCK = re.compile(
     r"\\begin\{(theorem|lemma|proposition|corollary|definition|example)\}.*?\\end\{\1\}"
@@ -43,9 +50,9 @@ def read_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def read_lean_declarations() -> dict[str, tuple[str, str, int]]:
+def read_lean_declarations(package: Path = HERE) -> dict[str, tuple[str, str, int]]:
     declarations = {}
-    for path in sorted((LEAN / "GAlgebra").glob("*.lean")):
+    for path in sorted((package / "lean/GAlgebra").glob("*.lean")):
         stack = []
         source = path.read_text(encoding="utf-8")
         for line_no, line in enumerate(source.splitlines(), 1):
@@ -68,10 +75,10 @@ def read_lean_declarations() -> dict[str, tuple[str, str, int]]:
         for module in re.findall(r"^import (\S+)", source, re.M):
             if module != "Init" and not module.startswith("GAlgebra."):
                 raise ValueError(f"Unexpected proof import {module}")
-    lakefile = (HERE / "lakefile.toml").read_text(encoding="utf-8")
+    lakefile = (package / "lakefile.toml").read_text(encoding="utf-8")
     if re.search(r"^\s*(?:\[\[?\s*require\b|require\s*=)", lakefile, re.M):
         raise ValueError("Unexpected Lake dependency")
-    manifest = HERE / "lake-manifest.json"
+    manifest = package / "lake-manifest.json"
     if manifest.exists() and read_json(manifest)["packages"]:
         raise ValueError("Unexpected package in the Lake manifest")
     return declarations
@@ -138,8 +145,8 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
         raise ValueError("The eight manuscript families must partition the 44 Lean indices exactly")
     wanted = [n for family, ids in families if family in RESEARCH_PARTS for n in ids]
     registered = [row for row in mapping if "mother" in row]
-    if len(wanted) != 31 or sorted(r["mother"] for r in registered) != sorted(wanted):
-        raise ValueError("Each of the 31 subjects in the four completed research families needs one acceptance entry")
+    if sorted(wanted) != list(range(1, 45)) or sorted(r["mother"] for r in registered) != sorted(wanted):
+        raise ValueError("Each of the 44 subjects in the eight research families needs one acceptance entry")
     for outcome, ending in [("原问已答", "获得肯定答案"), ("原问已答（反例）", "由反例回答")]:
         printed = re.search(r"编号\s*\\\(([\d,]+)\\\)\s*" + ending, tex)
         expected = sorted(r["mother"] for r in registered if r["acceptance"] == outcome)
@@ -151,24 +158,40 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
     schedules = {"inverse": "A", "drift": "B", "joint": "AB", "feedback": "C"}
     groups = {schedules[s]: json.loads(ids) for ids, s in
               re.findall(r"if n ∈ (\[[\d, ]+\]) then some \.(inverse|drift|joint|feedback)", lean)}
+    keyed = lean.split("def eventSchedule ", 1)[1].split("else outstandingSchedule subject", 1)[0]
+    keys = {int(k): schedules[s] for k, s in re.findall(r"\| (\d+) => some \.(\w+)", keyed)}
+    if "if subject = 43 then" not in keyed or keys != {0: "B", 1: "AB", 2: "C"}:
+        raise ValueError("Subject 43 requires three distinct source event keys")
+    for profile in keys.values():
+        groups[profile] = sorted([*groups[profile], 43])
     printed = {s: [int(n) for n in ids.split(",")] for s, ids in
                re.findall(r"^[ \t]*(A|B|AB|C)&([\d,]+)&[01]+&[01]+&[01]+(?:\\\\)?$", tex, re.M)}
     intrinsic = {r["mother"]: r["intrinsic_readback"] for r in registered if "intrinsic_readback" in r}
     labels = {r["label"]: r for r in mapping}
-    if (len(intrinsic) != 20 or groups != printed or set(groups) != set(schedules.values())
-            or sorted(n for ids in groups.values() for n in ids) != sorted(intrinsic)):
-        raise ValueError("Native source schedules must cover the same twenty subjects in TeX, Lean and the index")
+    if (len(intrinsic) != 33 or groups != printed or set(groups) != set(schedules.values())
+            or {n for ids in groups.values() for n in ids} != set(intrinsic)
+            or sum(map(len, groups.values())) != 35):
+        raise ValueError("TeX, Lean and the index must cover the same 33 subjects and 35 event registrations")
     collection = read_json(package / "sources.json")["collections"][0]["locations"]
     for n, result in intrinsic.items():
         profile = result["type"]
-        if (n not in groups[profile] or not result["premise"] or not result["conclusion"]
-                or result["kind"] not in {"双向等价", "精确读数", "沿用既有回读"} or not result["labels"]):
+        if n == 43:
+            if profile != "B、AB、C" or result.get("events") != [{"key": k, "type": s} for k, s in keys.items()]:
+                raise ValueError("Missing or misassigned governance event snapshot")
+            anchor = "FOS-43 事件条件唯一分型命题"
+        else:
+            if n not in groups.get(profile, []):
+                raise ValueError(f"Wrong event profile for {n}")
+            anchor = f"FOS-{n:02} 唯一 {profile} 型命题"
+        if (not result["premise"] or not result["conclusion"] or not result["labels"]
+                or result["kind"] not in {"双向等价", "精确读数", "沿用既有回读", "相对独立性", "相容性界限",
+                                          "不可判定性", "不可证性", "描述长度界", "不可能性"}):
             raise ValueError(f"Incomplete or mismatched native readback for {n}")
         for name in result["labels"]:
             if name not in labels or (n != 8 and n not in (labels[name].get("mother"), labels[name].get("supplements"))):
                 raise ValueError(f"Missing original-domain readback for {n}: {name}")
         if not any([r["first"], r["last"]] == result["source"]
-                   and r["anchor"] == f"FOS-{n:02} 唯一 {profile} 型命题"
+                   and r["anchor"] == anchor
                    and {"prop:research-event-readback", *result["labels"]} <= set(r["labels"])
                    for r in collection):
             raise ValueError(f"Missing independently located original FOS receipt for {n}")
@@ -193,10 +216,10 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
     return families
 
 
-def family_table(families: list[tuple[str, dict[int, str]]]) -> str:
+def family_table(families: list[tuple[str, dict[int, str]]], index: str = "") -> str:
     lines = ["| 一级研究族 | 母题数 | 母题编号及对象 |", "| --- | ---: | --- |"]
     for family, subjects in families:
-        objects = "、".join(f"{i} {title}" for i, title in subjects.items())
+        objects = "、".join(f"[{i} {title}]({index}#fos-{i:02})" for i, title in subjects.items())
         lines.append(f"| {family} | {len(subjects)} | {objects} |")
     lines.append("| **合计** | **44** | 编号 1 至 44 各出现一次。 |")
     return "\n".join(lines)
@@ -392,6 +415,65 @@ def manuscript_link(file: str, line: int, title: str | None = None) -> str:
     return f"[{title or Path(file).name + ':' + str(line)}]({file}#L{line})"
 
 
+def finite_event_models(declarations: dict, subjects: dict, package: Path = HERE) -> dict[int, tuple[int, str]]:
+    """Index concrete event windows by their actual Lean constructor-to-subject maps."""
+    result = {}
+    for declaration, carrier in [
+        ("GAlgebra.Research.finite_drift_certificates", "DriftModel"),
+        ("GAlgebra.Research.Physics.physics_event_certificates", "Trial"),
+        ("GAlgebra.Research.Remaining.remaining_event_certificates", "Trial"),
+    ]:
+        _, file, line = declarations[declaration]
+        source = (package / "lean/GAlgebra" / file).read_text(encoding="utf-8")
+        cases = re.search(rf"\bdef\s+{carrier}\.subject\s*:\s*{carrier}\s*→\s*Nat[ \t]*(?::=[ \t]*)?\n"
+                          r"((?:[ \t]+\|[^\n]+\n)+)", source)
+        if cases is None:
+            raise ValueError(f"Missing event subject map for {declaration}")
+        arms = re.findall(r"((?:\|\s*\.\w+\s*)+)=>\s*(\d+)", cases[1])
+        counts = Counter(int(n) for alternatives, n in arms for _ in re.findall(r"\.\w+", alternatives))
+        if not counts or sum(counts.values()) != cases[1].count("|"):
+            raise ValueError(f"Unrecognized event model in {file}")
+        for n, count in counts.items():
+            event = subjects[n]["intrinsic_readback"]
+            if n in result or count != len(event.get("events", [event])):
+                raise ValueError(f"Concrete models and registered events disagree for subject {n}")
+            result[n] = (count, f"lean/GAlgebra/{file}#L{line}")
+    return result
+
+
+def direct_sources() -> tuple[dict[str, list[str]], list[str]]:
+    """Keep cited works with their proofs and other external links with their use sites."""
+    by_label = {}
+    standalone = []
+    for path in [MANUSCRIPT, *sorted(PARTS.glob("*.texinc"))]:
+        if path == TEX_MAP:
+            continue
+        source = path.read_text(encoding="utf-8")
+        blocks = [(b.start(), b.end(), labels[0]) for b in PROOF_BLOCK.finditer(source)
+                  if len(labels := TEX_LABEL.findall(b[0])) == 1]
+        file = "../" + path.name if path == MANUSCRIPT else path.relative_to(HERE).as_posix()
+        for match in TEX_HREF.finditer(source):
+            depth = 1
+            for token in TEX_GROUP_TOKEN.finditer(source, match.end()):
+                depth += (token[0] == "{") - (token[0] == "}")
+                if depth == 0:
+                    break
+            else:
+                raise ValueError(f"Unclosed link text in {file} at offset {match.start()}")
+            url = re.sub(r"\\([%_&])", r"\1", match[1])
+            title = " ".join(source[match.end():token.start()].split())
+            title = re.sub(r"\\(?:emph|textit|textbf|texttt)\{([^{}]*)\}", r"\1", title)
+            title = title.replace(r"\(", "").replace(r"\)", "").replace("--", "–").replace("|", r"\|")
+            citation = f"[{title}]({url})"
+            label = next((key for start, end, key in blocks if start <= match.start() < end), None)
+            if label is None:
+                line = source.count("\n", 0, match.start()) + 1
+                standalone.append(f"| {manuscript_link(file, line)} | {citation} |")
+            else:
+                by_label.setdefault(label, []).append(citation)
+    return by_label, standalone
+
+
 def reference_index(
     locations: dict[str, tuple[str, int]], publications: dict[str, dict], proof_map: dict[str, dict],
     declarations: dict[str, tuple[str, str, int]],
@@ -449,24 +531,37 @@ def make_index(
 ) -> str:
     lines = [
         "# 正文与 Lean 声明索引", "",
-        "正文与附录的 TeX 标签直接定位原式。正文的文献引用及内化附录调用均定位到使用行。"
-        "研究族按母题编号登记，定理映射另列 Lean 核验的结论及正文的证明环节。"
-        "声明类型和公理依赖在 Audit.lean 核验。原十四项的母体见证、回读及覆盖域见[专项进度表](README.md#原十四项证明义务进度表)。", "",
+        "按编号查母题的题面、已得见证和原问边界。定理表逐条列出正文使用的数学输入、Lean 声明及其证明范围。"
+        "原十四项按具体原命题和量词登记。[十四项进度表](README.md#原十四项证明义务进度表) · "
+        "[定理与核验范围](#定理构造与核验范围) · [正文引用位置](#正文引用位置)", "",
         "## 八个研究族与四十四个母题", "",
-        "母题按研究对象各设一个主归属，跨族引用沿用原编号。前三族 26 项与物理族 5 项均有逐项验收记录，其余四族 13 项已归类。"
+        "全部 44 个母题均有逐项证明和验收记录。每个编号以下列研究对象为主归属，跨族引用沿用该编号。"
         + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",
         family_table(families), "",
-        "相对原十四项具体义务，第 8 项和第 26 项已有直接对应。前三族净增 24 个母题，加入物理族后累计净增 29 个。"
+        "相对原十四项具体义务，第 8 项和第 26 项已有直接对应。前三族净增 24 个母题，物理族增加 5 个，其余四族增加 13 个，累计净增 42 个母题。"
         "第 26 项的新残差判据计入回读结果，母题编号沿用 26。"
-        "[四族逐项验收](#四族逐项验收) · [物理族五项](#物理基础与量子理论族) · [二十项内蕴回读验收](#二十项内蕴回读验收)", "",
-        "## 正文引用位置", "",
-        "| 正文调用处 | 公开文献或内化附录 | Lean 声明 |", "| --- | --- | --- |",
+        "[八族逐项验收](#八族逐项验收) · [逐项事件与前提](#三十三项内蕴回读验收)", "",
+        "## 各族的事件与有限模型", "",
+        "母题按编号计一次，事件按该编号下的登记窗计数。最后一列只统计 Lean 从具体模型构造出整份有符号回执的登记窗。", "",
+        "| 研究族 | 已验收母题 | 有事件的母题 | 登记事件 | 有限模型回执 |", "| --- | ---: | ---: | ---: | ---: |",
     ]
     publications = {item["key"]: item for item in source_map["references"]}
     proof_map = {item["label"]: item for item in mapping}
-    lines.extend(reference_index(locations, publications, proof_map, declarations))
     subjects = {row["mother"]: row for row in mapping if "mother" in row}
-    lines.extend(["", '<a id="前三族逐项验收"></a>', "", "## 四族逐项验收", "",
+    models = finite_event_models(declarations, subjects)
+    totals = [0, 0, 0, 0]
+    for family, ids in families:
+        events = [subjects[n]["intrinsic_readback"] for n in ids if "intrinsic_readback" in subjects[n]]
+        counts = [len(ids), len(events), sum(len(e.get("events", [e])) for e in events),
+                  sum(models[n][0] for n in ids if n in models)]
+        totals = [a + b for a, b in zip(totals, counts)]
+        lines.append(f"| {family} | " + " | ".join(map(str, counts)) + " |")
+    lines.append("| **合计** | " + " | ".join(f"**{n}**" for n in totals) + " |")
+    conditional = sorted(n for n, row in subjects.items() if "intrinsic_readback" in row and n not in models)
+    lines.extend(["", f"{totals[3]} 份有限模型回执覆盖 {len(models)} 个母题。下列 "
+                  f"{len(conditional)} 项在各自的登记窗上使用通用充要定理，实际回放须给齐协议与逐叶凭据。"
+                  + "、".join(f"[{n}](#event-{n:02})" for n in conditional) + "。"])
+    lines.extend(["", '<a id="前三族逐项验收"></a>', '<a id="四族逐项验收"></a>', "", "## 八族逐项验收", "",
                   "每个母题登记一次。原问指本行明确指定的数学题面。指定域记录实际取得见证的输入。"
                   "依赖的经典定理与 Lean 的核验范围见正文及下方映射。",
                   "原有十四项结果及硬球联合极限的补充见[专项进度表](README.md#原十四项证明义务进度表)。"])
@@ -480,14 +575,18 @@ def make_index(
             links = [manuscript_link(*locations[row["label"]], row["subject"])]
             links.extend(manuscript_link(*locations[r["label"]], r["supplement"])
                          for r in mapping if r.get("supplements") == n)
-            lines.append(f"| {n} {' · '.join(links)} | {row['acceptance']} | {row['scope']} | {row['boundary']} |")
-    lines.extend(["", '<a id="十五项内蕴回读验收"></a>', "", "## 二十项内蕴回读验收", "",
-                  "十项 A 型、三项 B 型、六项 AB 型和一项 C 型采用同一逐叶定理。每行另列原对象的回读及其实际前提。"
-                  "三个 B 型母题和五个物理母题均有从指定模型的原输入计算的完整 Lean 回执。"
+            evidence = f" · [分型前提](#event-{n:02})" if "intrinsic_readback" in row else ""
+            lines.append(f'| <a id="fos-{n:02}"></a>{n} {" · ".join(links)}{evidence} | '
+                         f"{row['acceptance']} | {row['scope']} | {row['boundary']} |")
+    lines.extend(["", '<a id="十五项内蕴回读验收"></a>', '<a id="二十项内蕴回读验收"></a>', "", "## 三十三项内蕴回读验收", "",
+                  "35 个事件登记包含 18 个 A、5 个 B、8 个 AB、4 个 C。第 43 项的三个事件键分别取 0、1、2，母题计一次。"
+                  "事件类型刻画指定实验窗。原对象的结论另依本行所列的母体前提和回读。"
                   + manuscript_link(*locations["prop:research-event-readback"], "逐叶定理") + " · "
-                  + manuscript_link(*locations["prop:research-physics-events"], "物理五项的实际回放"), "",
-                  "| 母题 | 汇编事件与来源行 | 回读结果类型 | 母体前提 | 原对象上的结论 |",
-                  "| --- | --- | --- | --- | --- |"])
+                  + manuscript_link(*locations["prop:research-physics-events"], "物理五项的实际回放") + " · "
+                  + manuscript_link(*locations["prop:research-remaining-events"], "十三项的十五份回放"), "",
+                  "| 母题 | 汇编事件与来源行 | 事件回执的依据 | 原对象回读类型 | 母体前提 | 原对象上的结论 |",
+                  "| --- | --- | --- | --- | --- | --- |"])
+    generic = lean_links(declarations, ["GAlgebra.Research.certified_event_iff"])
     for family, ids in completed:
         for n in ids:
             result = subjects[n].get("intrinsic_readback")
@@ -496,18 +595,26 @@ def make_index(
             links = "、".join(manuscript_link(*locations[name], "原定理" if i == 0 else "关联回读")
                              for i, name in enumerate(result["labels"]))
             a, b = result["source"]
-            lines.append(f"| {n} {subjects[n]['subject']} | {result['type']}（{a}–{b}） | {result['kind']} | "
+            model = (f"[{models[n][0]} 份有限模型回执]({models[n][1]})" if n in models
+                     else f"须给齐协议与逐叶凭据。{generic}")
+            lines.append(f'| <a id="event-{n:02}"></a>[{n} {subjects[n]["subject"]}](#fos-{n:02}) '
+                         f"| {result['type']}（{a}–{b}） | {model} | {result['kind']} | "
                          f"{result['premise']} | {result['conclusion']} {links} |")
+    lines.extend(["", "## 正文引用位置", "", "| 正文调用处 | G 框架公开文献或内化附录 | 对应 Lean 声明 |",
+                  "| --- | --- | --- |", *reference_index(locations, publications, proof_map, declarations)])
+    inline, standalone = direct_sources()
+    lines.extend(["", "定理中的直接文献链接列于下方对应行。前言及附录说明中单列的外部资料如下。", "",
+                  "| 正文使用处 | 直接来源 |", "| --- | --- |", *standalone])
     lines.extend([
         "", "## 定理、构造与核验范围", "",
-        "| TeX 定位 | 公开文献定位 | Lean 声明与位置 | 覆盖范围 |",
+        "| TeX 定位 | 正文使用的公开文献或数学输入 | Lean 声明与位置 | 覆盖范围 |",
         "| --- | --- | --- | --- |",
     ])
     for row in mapping:
         label = row["label"]
         link = manuscript_link(*locations[label], label)
-        sources = "<br>".join(public_location(item) for item in publications.values()
-                               if label in item["labels"])
+        sources = "<br>".join([*(public_location(item) for item in publications.values() if label in item["labels"]),
+                               *inline.get(label, [])])
         if not sources:
             sources = "正文推导及其中指明的数学输入" if ":research-" in label else "文稿推导"
         scope = "有限核验。" if label in finite_labels else ""
@@ -542,7 +649,7 @@ def main() -> None:
     families = research_families(mapping)
     readme = HERE.parent / "README.md"
     outputs = {
-        readme: replace_family_table(readme, family_table(families)),
+        readme: replace_family_table(readme, family_table(families, "GAlgebraPlus/proof-index.md")),
         TEX_MAP: make_tex(source_map, mapping, finite_labels),
         LEAN_AUDIT: make_lean_audit(["GAlgebra", FINITE_ZETA_MODULE], mapping),
         HERE / "proof-index.md": make_index(declarations, mapping, finite_labels, locations, source_map, families),

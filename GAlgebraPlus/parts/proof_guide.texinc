@@ -77,7 +77,7 @@
 并在接触配对及弱式收敛的假设下回读玻尔兹曼碰撞项。
 命题~\ref{prop:kinetic-nsf-moment-closure} 与定理~\ref{thm:kinetic-joint-budget}
 保留共同时间窗上的展开、碰撞逆和放大误差前提，给出应力、热通量及归一化矩的回读。
-命题~\ref{prop:kinetic-equilibrium-joint} 给出全局 Maxwell 平衡纤维的实际极限。
+命题~\ref{prop:kinetic-equilibrium-joint} 给出全局 Maxwell 平衡纤维的实际极限。定理~\ref{thm:research-kinetic-entropy} 对宏观零场、相对 Maxwell 的一致扰动为 \(o(\delta)\) 的合法制备也给出同一尖锐范围 \(0<\beta<1/2\)。
 大数据玻尔兹曼和周期无外力 Navier--Stokes 的回读采用
 第~\ref{sec:kinetic-limit} 节的有限端点条件延拓，输入见定义~\ref{def:kinetic-fluid-obligations}。
 \end{description}
@@ -120,3 +120,8 @@
 两端相邻时低端即最大可达等级，该次试探所保留的最优路径给出 \(c_*\)。
 若 \(0\) 无命中，等级单调性给出全部无命中。
 \end{proof}
+
+原命题与事件分型可以用同一母题对照。定理~\ref{thm:research-physics-yang-mills} 在已识别的连续理论和逐测试收敛下
+把谱隙回读为隙内谱质量条件。对原题中的每个规范群，还须在其四维理论上取得相应的正隙见证。
+同一编号的有限事件回执核验指定模型的观测窗。定理~\ref{thm:research-diophantine} 把假定的全域判定器
+经可计算映射归约到停机判定，在所引表示定理下已经回答了原题的否定方向。

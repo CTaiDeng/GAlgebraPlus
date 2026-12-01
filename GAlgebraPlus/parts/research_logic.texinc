@@ -1,0 +1,97 @@
+\section{数理逻辑、可计算性与算法信息族}
+\label{sec:research-logic}
+本节固定理论、证明关系、解释和可执行程序模型。模型中的真值、理论中的可证性以及搜索器本次返回的值各有自己的定义域。
+
+\subsection{模型、算术与证明}
+\begin{theorem}[1，连续统假设的相对独立性回读]\label{thm:research-continuum}
+若一阶 ZFC 相容，则 ZFC 既推不出连续统假设 \(\mathrm{CH}\)，也推不出其否定。
+一般地，若 \(T\) 的两个模型分别满足 \(\varphi,\neg\varphi\)，则 \(T\) 对此句的两个方向均不可证。
+\end{theorem}
+\begin{proof}
+对一般断言，假设有肯定证明，将它在否定模型中解释，与可靠性矛盾。否定证明在肯定模型中同理。
+对 ZFC，使用 Gödel 的可构造宇宙和 Cohen 的力迫相对相容性定理，分别得到
+\(\operatorname{Con}(\mathrm{ZFC}+\mathrm{CH})\) 和
+\(\operatorname{Con}(\mathrm{ZFC}+\neg\mathrm{CH})\)。由一阶完备性各取一个模型，再用上述回读。
+相对相容性也直接蕴含两个不可证结论。这一推导只要求原理论相容。另一种输入是 Han 与 van Doorn 对两个方向的
+\href{https://arxiv.org/abs/2102.02901}{布尔值模型形式证明}。本包的
+\lean{Research.Logic.independent_of_models} 核验从两端模型和可靠性到不可证的步骤，力迫构造为所引的经典输入。
+\end{proof}
+
+\begin{theorem}[2，算术的标准解释与内部相容性界限]\label{thm:research-consistency}
+在含自然数标准模型与归纳法的元理论中，一阶 PA 相对相容。设 \(T\) 相容，采用满足通常可导性条件和对角引理的标准证明谓词。
+则 \(T\nvdash\Box_T\bot\to\bot\)。两种结论分别在元理论和 \(T\) 中读取。
+\end{theorem}
+\begin{proof}
+在 \(\NN\) 上解释零、后继、加法及乘法。后继单射且不取零，递归方程成立。
+对任一带参数公式 \(\phi(n,\bar a)\)，若零例及后继步骤为真，自然数归纳给出所有 \(n\) 的真值。
+逻辑公理有效，分离与概括在所有赋值下保真。对有限 PA 推导归纳即得每个结论在标准模型为真，故不能推出 \(0=1\)。
+Lean 的 \lean{Research.Logic.arithmetic_sound} 和 \lean{Research.Logic.arithmetic_consistent}
+实现自然数解释下含任意参数归纳的浅嵌入，正文中的语法论证处理一阶 PA。
+
+为证第二句，若 \(T\vdash\Box a\to a\)，取对角句 \(g\leftrightarrow(\Box g\to a)\)。
+在系统内将正向蕴含加框并两次用分配律，得
+\(\Box g\to(\Box\Box g\to\Box a)\)。由 \(\Box g\to\Box\Box g\) 得
+\(\Box g\to\Box a\)，再得 \(\Box g\to a\)。对角等价反向推出 \(g\)，加框后得到 \(a\)。
+取 \(a=\bot\) 与相容性矛盾。这给出\href{https://doi.org/10.2307/2266895}{Löb 的可证性定理}在矛盾式上的推论，见
+\lean{Research.Logic.loeb} 及 \lean{Research.Logic.consistency_boundary}。
+这里的标准模型证明使用元理论中的归纳，所给结果不宣称实现希尔伯特原纲领要求的绝对有穷主义证明。
+\end{proof}
+
+\begin{theorem}[28，Gödel 真值与 Rosser 不可判定句]\label{thm:research-incompleteness}
+对一个有效公理化、相容且包含 Robinson 算术的经典理论 \(T\)，存在句子 \(R\)，使 \(T\) 既不能证明 \(R\)，也不能证明 \(\neg R\)。
+若采用标准模型中可靠的 \(T\) 及通常的 Gödel 句 \(G\)，则还可回读 \(\NN\models G\)。
+\end{theorem}
+\begin{proof}
+给证明附上所用公理的枚举证据，令 \(\operatorname{Pf}(i,r)\) 为可逐数检验的证明编码。
+对角化使 \(R\) 等价于“每个 \(R\) 的证明码 \(i\) 都有一个不大于 \(i\) 的 \(\neg R\) 的证明码”。
+若存在 \(R\) 的码 \(i\)，相容性排除相反证明，逐一检验从 \(0\) 到 \(i\) 的否定码并在弱算术内合取，
+便得到 \(\neg R\)，与相容性矛盾。若存在 \(\neg R\) 的码 \(j\)，检验小于 \(j\) 的数均非 \(R\) 的证明码；
+对 \(i\ge j\) 直接以 \(j\) 为见证，遂在 \(T\) 内证明 \(R\)，再得矛盾。
+此处使用对角引理和逐数表示，见 \href{https://doi.org/10.2307/2269028}{Rosser 原文}。
+\lean{Research.Logic.rosser_exclusion} 核验两组有界检验的排除推理。
+若 \(G\leftrightarrow\neg\Box G\) 在标准解释下成立，则 \(G\) 的证明同时给出其真值与其可证性，矛盾。
+故无证明，对角句在标准模型为真；可靠性也排除 \(\neg G\) 的证明。此步由
+\lean{Research.Logic.diagonal_truth} 核验。
+\end{proof}
+
+\subsection{停机归约与描述长度}
+\begin{theorem}[29，停机的对角排除与不变域]\label{thm:research-halting}
+可执行程序模型若能把每个全停布尔程序 \(b\) 编译为“当 \(b(x)\) 为假时停机，否则循环”，则自输入停机无全停正确判定器。
+对指定确定性机器 \((s,F,H)\)，永不命中终止集 \(H\) 当且仅当 \(s\) 属于一个前向封闭且避开 \(H\) 的集合。
+\end{theorem}
+\begin{proof}
+假设 \(b\) 判定对角停机集。把编译所得程序 \(d\) 的编码输入自身，则 \(b(d)\) 为真当且仅当 \(b(d)\) 为假。
+普通图灵机可模拟 \(b\) 后按此分支，二元停机判定器也会判定其对角限制，
+见 \href{https://theory.stanford.edu/~trevisan/cs172-07/turing36.pdf}{Turing 的机器与对角构造}。
+对单机，取可达集 \(\{F^n(s):n\in\NN\}\) 即得不变域；反向由归纳覆盖每个时刻。
+该可达集的定义不要求它可判定。有限停机轨迹给出正见证，超时读数只覆盖已检查的前缀。
+见 \lean{Research.Logic.diagonal_undecidable} 与 \lean{Research.Logic.nonhalting_iff_invariant}。
+\end{proof}
+
+\begin{theorem}[10，整数多项式有根性的不可判定性]\label{thm:research-diophantine}
+在任意有限元数、整数系数多项式的全域，不存在总停机程序能判定其是否有整数根。
+\end{theorem}
+\begin{proof}
+自输入停机集可枚举。由 Davis--Putnam--Robinson--Matiyasevich 表示定理，有固定整数系数多项式 \(D\)，
+使 \(e\) 在此集中当且仅当存在自然数向量 \(z\) 满足 \(D(e,z)=0\)。
+把每个 \(z_i\) 替换为四个整数平方之和。由四平方定理，新方程有整数根与旧方程有自然数根等价。
+代入 \(e\) 并展开为多项式是可计算映射。任何假定的整数根判定器复合此映射都会判定定理~\ref{thm:research-halting} 的对角集。
+表示定理采用\href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{Matiyasevich 对可枚举谓词的丢番图表示}。
+\lean{Research.Logic.diophantine_reduction} 从已给的可计算表示得到否定答案。
+在个案中，整数根可代入验算，同余无解可作否定证书；两者均不能把此归约变为全域判定算法。
+\end{proof}
+
+\begin{theorem}[37，不可压缩字及可证描述长度的上界]\label{thm:research-complexity}
+固定通用二进制描述机 \(U\) 和最短程序长度 \(K_U\)。每个长度 \(n\) 都有字 \(x\) 满足 \(K_U(x)\ge n\)。
+对每个有效枚举证明、且对已证复杂度下界可靠的理论 \(T\)，存在常数 \(c_{T,U}\)，使 \(T\) 不能对任何具体字证明 \(K_U(x)>c_{T,U}\)。
+\end{theorem}
+\begin{proof}
+长度小于 \(n\) 的程序至多有 \(2^n-1\) 个输出，而长度为 \(n\) 的字有 \(2^n\) 个。
+不停止的程序不占输出。逐长度计数见 \lean{Research.Logic.incompressible_word}。
+给定 \(k\)，以固定解释器枚举 \(T\) 的证明，找到第一个形如 \(K_U(x)>n,\ n\ge k\) 的结论即输出该 \(x\)。
+搜索器连同自定界参数 \(k\) 可用 \(C+2\lceil\log_2(k+2)\rceil\) 位描述，例如一元写出二进制长度再附参数。
+固定一个使此长度不大于 \(k\) 的 \(k\)。若找到证明，其输出同时满足 \(K_U(x)\le k\) 与 \(K_U(x)>k\)。
+于是此 \(k\) 可作 \(c_{T,U}\)，同一次搜索排除所有更高阈值的已证下界。
+见 \lean{Research.Logic.proof_search_ceiling} 和 \href{https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/ieee74.pdf}{Chaitin 的原始论证}。
+该上界依赖于证明系统和编码；计数论证给出存在性，并未给出选出各长度不可压缩字的算法。
+\end{proof}

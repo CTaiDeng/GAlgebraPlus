@@ -104,7 +104,37 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.Research.BinaryFormula.inJets
 #check GAlgebra.Research.Dissection
 #check GAlgebra.Research.Family.indices
+#check GAlgebra.Research.Governance.arrow_dictator
+#check GAlgebra.Research.Governance.capacity_example
+#check GAlgebra.Research.Governance.field_expansion
+#check GAlgebra.Research.Governance.safe_selector
+#check GAlgebra.Research.Governance.stable_horizon_iff
+#check GAlgebra.Research.Governance.viability_fixed
+#check GAlgebra.Research.Governance.viable_at_horizon
+#check GAlgebra.Research.Information.adaptive_iff
+#check GAlgebra.Research.Information.grounding_iff
+#check GAlgebra.Research.Information.hidden_report
+#check GAlgebra.Research.Information.script_read
+#check GAlgebra.Research.Information.semantic_collision_iff
 #check GAlgebra.Research.InvariantJet
+#check GAlgebra.Research.Life.hitting_time_bound
+#check GAlgebra.Research.Life.landscape_duality
+#check GAlgebra.Research.Life.lumping_iff
+#check GAlgebra.Research.Life.two_bit_transition
+#check GAlgebra.Research.Life.walk_bound
+#check GAlgebra.Research.Logic.arithmetic_consistent
+#check GAlgebra.Research.Logic.arithmetic_sound
+#check GAlgebra.Research.Logic.consistency_boundary
+#check GAlgebra.Research.Logic.description_exclusion
+#check GAlgebra.Research.Logic.diagonal_truth
+#check GAlgebra.Research.Logic.diagonal_undecidable
+#check GAlgebra.Research.Logic.diophantine_reduction
+#check GAlgebra.Research.Logic.incompressible_word
+#check GAlgebra.Research.Logic.independent_of_models
+#check GAlgebra.Research.Logic.loeb
+#check GAlgebra.Research.Logic.nonhalting_iff_invariant
+#check GAlgebra.Research.Logic.proof_search_ceiling
+#check GAlgebra.Research.Logic.rosser_exclusion
 #check GAlgebra.Research.Physics.Trial.window
 #check GAlgebra.Research.Physics.carrier_replay_all
 #check GAlgebra.Research.Physics.common_prediction_iff
@@ -129,6 +159,11 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.Research.Physics.transfer_semigroup_descends
 #check GAlgebra.Research.Physics.two_samples_iff
 #check GAlgebra.Research.Physics.vacuum_energy_bound
+#check GAlgebra.Research.Remaining.feedback_recovery
+#check GAlgebra.Research.Remaining.governance_routes
+#check GAlgebra.Research.Remaining.remaining_event_certificates
+#check GAlgebra.Research.Remaining.remaining_event_replay
+#check GAlgebra.Research.Remaining.repair_control
 #check GAlgebra.Research.adjoint_range_functional
 #check GAlgebra.Research.artin_separation
 #check GAlgebra.Research.baker_dyadic_counts
@@ -166,6 +201,7 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.Research.finite_filter_center
 #check GAlgebra.Research.finite_partner_tests
 #check GAlgebra.Research.firstMonodromy
+#check GAlgebra.Research.governance_event_keys
 #check GAlgebra.Research.gram_cycle_readback
 #check GAlgebra.Research.gram_square_zero
 #check GAlgebra.Research.height_scale_gap
@@ -714,7 +750,37 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.Research.BinaryFormula.inJets
 #print axioms GAlgebra.Research.Dissection
 #print axioms GAlgebra.Research.Family.indices
+#print axioms GAlgebra.Research.Governance.arrow_dictator
+#print axioms GAlgebra.Research.Governance.capacity_example
+#print axioms GAlgebra.Research.Governance.field_expansion
+#print axioms GAlgebra.Research.Governance.safe_selector
+#print axioms GAlgebra.Research.Governance.stable_horizon_iff
+#print axioms GAlgebra.Research.Governance.viability_fixed
+#print axioms GAlgebra.Research.Governance.viable_at_horizon
+#print axioms GAlgebra.Research.Information.adaptive_iff
+#print axioms GAlgebra.Research.Information.grounding_iff
+#print axioms GAlgebra.Research.Information.hidden_report
+#print axioms GAlgebra.Research.Information.script_read
+#print axioms GAlgebra.Research.Information.semantic_collision_iff
 #print axioms GAlgebra.Research.InvariantJet
+#print axioms GAlgebra.Research.Life.hitting_time_bound
+#print axioms GAlgebra.Research.Life.landscape_duality
+#print axioms GAlgebra.Research.Life.lumping_iff
+#print axioms GAlgebra.Research.Life.two_bit_transition
+#print axioms GAlgebra.Research.Life.walk_bound
+#print axioms GAlgebra.Research.Logic.arithmetic_consistent
+#print axioms GAlgebra.Research.Logic.arithmetic_sound
+#print axioms GAlgebra.Research.Logic.consistency_boundary
+#print axioms GAlgebra.Research.Logic.description_exclusion
+#print axioms GAlgebra.Research.Logic.diagonal_truth
+#print axioms GAlgebra.Research.Logic.diagonal_undecidable
+#print axioms GAlgebra.Research.Logic.diophantine_reduction
+#print axioms GAlgebra.Research.Logic.incompressible_word
+#print axioms GAlgebra.Research.Logic.independent_of_models
+#print axioms GAlgebra.Research.Logic.loeb
+#print axioms GAlgebra.Research.Logic.nonhalting_iff_invariant
+#print axioms GAlgebra.Research.Logic.proof_search_ceiling
+#print axioms GAlgebra.Research.Logic.rosser_exclusion
 #print axioms GAlgebra.Research.Physics.Trial.window
 #print axioms GAlgebra.Research.Physics.carrier_replay_all
 #print axioms GAlgebra.Research.Physics.common_prediction_iff
@@ -739,6 +805,11 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.Research.Physics.transfer_semigroup_descends
 #print axioms GAlgebra.Research.Physics.two_samples_iff
 #print axioms GAlgebra.Research.Physics.vacuum_energy_bound
+#print axioms GAlgebra.Research.Remaining.feedback_recovery
+#print axioms GAlgebra.Research.Remaining.governance_routes
+#print axioms GAlgebra.Research.Remaining.remaining_event_certificates
+#print axioms GAlgebra.Research.Remaining.remaining_event_replay
+#print axioms GAlgebra.Research.Remaining.repair_control
 #print axioms GAlgebra.Research.adjoint_range_functional
 #print axioms GAlgebra.Research.artin_separation
 #print axioms GAlgebra.Research.baker_dyadic_counts
@@ -776,6 +847,7 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.Research.finite_filter_center
 #print axioms GAlgebra.Research.finite_partner_tests
 #print axioms GAlgebra.Research.firstMonodromy
+#print axioms GAlgebra.Research.governance_event_keys
 #print axioms GAlgebra.Research.gram_cycle_readback
 #print axioms GAlgebra.Research.gram_square_zero
 #print axioms GAlgebra.Research.height_scale_gap

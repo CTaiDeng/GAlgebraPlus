@@ -50,11 +50,26 @@ def Schedule.coordinates (s : Schedule) (b : Fin s.profile.length → Bool) :
                  b 8 && b 9 && b 10 && b 11)
 
 def outstandingSchedule (n : Nat) : Option Schedule :=
-  if n ∈ [6,8,12,13,16,18,24,27,39,42] then some .inverse
-  else if n ∈ [35,36,38] then some .drift
-  else if n ∈ [19,20,23,25,26,31] then some .joint
-  else if n ∈ [30] then some .feedback
+  if n ∈ [1,2,6,8,10,12,13,16,18,24,27,28,29,32,34,37,39,42] then some .inverse
+  else if n ∈ [35,36,38,40] then some .drift
+  else if n ∈ [19,20,23,25,26,31,33] then some .joint
+  else if n ∈ [30,41,44] then some .feedback
   else none
+
+/-- Subject 43 has three possible events. Their types belong to distinct keys. -/
+def eventSchedule (subject event : Nat) : Option Schedule :=
+  if subject = 43 then
+    match event with
+    | 0 => some .drift
+    | 1 => some .joint
+    | 2 => some .feedback
+    | _ => none
+  else outstandingSchedule subject
+
+theorem governance_event_keys (k : Nat) :
+    eventSchedule 43 0 = some .drift ∧ eventSchedule 43 1 = some .joint ∧
+    eventSchedule 43 2 = some .feedback ∧ eventSchedule 43 (k+3) = none := by
+  exact ⟨rfl,rfl,rfl,rfl⟩
 
 /-- A source check and its parent checks refer to this particular atom of
     this particular event. Both signs require evidence at the same key. -/
@@ -66,8 +81,8 @@ structure AtomReceipt (subject event atom : Nat) (sourceOK parentsOK fact : Prop
 
 structure EventWindow (s : Schedule) where
   subject : Nat
-  registered : outstandingSchedule subject = some s
   event : Nat
+  registered : eventSchedule subject event = some s
   sourceOK : Fin s.profile.length → Prop
   parentsOK : Fin s.profile.length → Prop
   fact : Fin s.profile.length → Prop
@@ -138,7 +153,7 @@ theorem event_profiles :
     Schedule.joint.coordinates Schedule.joint.profile.get = (true,true,false) ∧
     Schedule.feedback.coordinates Schedule.feedback.profile.get = (true,true,true) ∧
     (List.range 45).filter (fun n => (outstandingSchedule n).isSome) =
-      [6,8,12,13,16,18,19,20,23,24,25,26,27,30,31,35,36,38,39,42] := by decide
+      [1,2,6,8,10,12,13,16,18,19,20,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,44] := by decide
 
 inductive DriftModel where
   | coarse | spins | components

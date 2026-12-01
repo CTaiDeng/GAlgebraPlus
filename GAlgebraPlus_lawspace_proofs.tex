@@ -58,29 +58,27 @@
 \renewcommand{\abstractname}{摘要}
 \renewcommand{\tablename}{表}
 \title{GAlgebraPlus 研究族的法空间证明与回读\\
-\large 八个研究族的四十四个母题与四族的逐项验收}
+\large 八个研究族的四十四个母题及其逐项验收}
 \author{高政 （GaoZheng）}
 \date{2026-12-02}
 \maketitle
 \begin{abstract}
 本文沿任务商保结构上卷至 G 母体，分型下卷求取见证，以纤维丛协变和多复合反身闭合内核。
-四十四个母题各有一个研究族主归属。数论七项、动力学/PDE 八项、代数几何与函数论十一项、物理基础与量子理论五项，均按实际题面逐项验收。其余四族十三项列出编号和原问题。
+四十四个母题按研究对象归入八族，每项列明实际题面、见证、回读方向和覆盖域。数论七项、动力学/PDE 八项、代数几何与函数论十一项、数理逻辑六项、物理五项、生命两项、信息三项、治理两项。
 原有十四项法空间结果包括七项双向等价、六项充分回读和一项精确读数。覆盖原量词的母体证明经已证回读即为原命题的证明。
 
 经典黎曼猜想是有理数域上全秩大黎曼猜想的秩一平凡特例。给定全秩矩见证，取平凡特征与零虚平移，
 将该分量的两条矩不等式同除以 \(2\)，即得实际 \(\xi\) 对全部实多项式的见证 \(\pi_\zeta\)。该矩条件与经典命题等价，经典命题在正向回读 \(D_\zeta(\pi_\zeta)\) 处证毕。
-在所列多项式乘积族上，两条矩下界共有与因子数无关的正余量。全部有理方向的归一化半径给出同一母体命题的精确判据。
-带外力流体分型证明整周期尾方程的多复合闭合。该项的充分回读已证。若单位黏性下的完整周期方程存在合法非零解，
-则对每个正黏性，均存在零初值、动能有界且在光滑紧支外力下有限时间爆破的解。
-加性数论和全秩自守谱采用各自的等价读数，动理学和宏观流体按精确通量、
-共同尺度下的误差条件及有限端点条件验收相应回读。
-前三族的十一项已回答所列原问，其中三项给出反例。四族另有二十项内蕴回读，含十六项双向等价、三项精确读数和一项沿用的数论回读。物理五项覆盖扇区公理拼接、连续谱测试、测量反事实、边界量子信息与全实验预测。附录列出 Lean 核验范围。
+动力学中，单位黏性下完整周期方程的合法非零解可回读为每个正黏性下的带外力爆破解。几何中，固定簇、嵌入和余维后，全体有理 Hodge 类可由代数循环表示，等价于存在一个对这些类共用的有限次数满秩见证。
+
+前三族中八项取得所列原问的肯定答案，三项由反例回答。其余各族包括给定经典输入的相对独立性与不可判定性证明、物理模型中的谱隙与测量读数、有限动力学与可辨识性判据，以及有限选民下的 Arrow 不可能性。
+三十三个母题另有三十五条事件登记。Lean 从具体有限模型构造出其中二十三份完整回执。其余十二条在指定协议和逐项观测凭据下回读。附录列明各项 Lean 声明所核验的步骤。
 \end{abstract}
 
 \section*{前言}
 \addcontentsline{toc}{section}{前言}
 第~\ref{sec:proof-guide} 节登记共同证明链、分型回读及其覆盖范围。
-第~\ref{sec:research-families} 节按八族列出全部编号、对象及与原十四项的对应。第~\ref{sec:research-arithmetic}、\ref{sec:research-dynamics}、\ref{sec:research-geometry}、\ref{sec:research-physics} 节分别给出四族的证明与适用域。
+第~\ref{sec:research-families} 节按八族列出全部编号、对象及与原十四项的对应。第~\ref{sec:research-arithmetic} 至第~\ref{sec:research-governance} 节逐族给出证明与适用域。
 策略格、命中、LHTS、TPH 与 L-路径用于给定有限数据的任务商核验与成本比较
 \cite{GNotes,GUnified}。
 
@@ -110,7 +108,11 @@ Lean 工程固定为官方 Lean~4.36.0，直接基础模块为 \lean{Init}，版
 \input{GAlgebraPlus/parts/research_arithmetic.texinc}
 \input{GAlgebraPlus/parts/research_dynamics.texinc}
 \input{GAlgebraPlus/parts/research_geometry.texinc}
+\input{GAlgebraPlus/parts/research_logic.texinc}
 \input{GAlgebraPlus/parts/research_physics.texinc}
+\input{GAlgebraPlus/parts/research_life.texinc}
+\input{GAlgebraPlus/parts/research_information.texinc}
+\input{GAlgebraPlus/parts/research_governance.texinc}
 \appendix
 \input{GAlgebraPlus/parts/internal_basis.texinc}
 \section{有限算术核验}

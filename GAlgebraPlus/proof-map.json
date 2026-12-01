@@ -2344,8 +2344,8 @@
     "mother": 24,
     "subject": "Hodge 猜想",
     "acceptance": "指定域已证",
-    "scope": "除子、曲线、低维全域和射影空间乘积已有实际代数代表。全维数全余维的有理 Hodge 命题与偶数复维的全部中间本原 Hodge 类有代数代表双向等价。 每个簇及余维有共同 Chow 次数判据；判别式一的 Weil 型四维阿贝尔簇及其所有幂有代数性见证。",
-    "boundary": "所有偶维中间本原类的代数循环存在性。",
+    "scope": "除子、曲线、所列低维情形及射影空间乘积有实际代数代表。全域命题与所有偶数复维簇的中间本原有理 Hodge 类有代数代表等价。固定簇、嵌入及余维后有共同次数判据。判别式一的 Weil 型四维阿贝尔簇及其各次幂已有代数性见证。",
+    "boundary": "对一般簇取得覆盖该余维全部有理 Hodge 类的满秩循环矩阵。全域亦可经所有偶维中间本原类的代数代表回读。",
     "intrinsic_readback": {
       "type": "A",
       "kind": "双向等价",
@@ -2353,7 +2353,7 @@
         "thm:research-hodge-chow"
       ],
       "premise": "每个固定光滑复射影簇、嵌入和余维，取同一原 Hodge 空间中有界次实际循环的列。",
-      "conclusion": "全部有理 Hodge 类有代数代表，当且仅当某一共同有限次数的 Gram 行列式为正。",
+      "conclusion": "固定簇、嵌入和余维后，每个有理 Hodge 类在原上同调中有代数代表，当且仅当存在同一个有限次数上界 D，使次数至多 D 的实际循环类矩阵的 Gram 行列式为正。",
       "source": [
         440809,
         440824
@@ -2606,8 +2606,8 @@
     "mother": 25,
     "subject": "Yang–Mills 存在性与质量缺口",
     "acceptance": "双向等价已证",
-    "scope": "稠密源的隙内谱测试与尺度收敛。反射正核重建连续时间能量；无限维对角模型取得精确隙，单方格取得转移谱隙。",
-    "boundary": "对每个紧单规范群在四维连续时空构造所要求的非平凡理论，并取得共同正隙的全测试见证。",
+    "scope": "在已识别的连续理论上，稠密源的逐测试收敛给出谱隙充要判据。反射 Gram 核有归一化正极限、非零中心化态和满足对称、收缩及零时连续条件的时间平移时，可重建连续时间能量。无限维对角模型得到精确隙，单方格得到转移谱隙。",
+    "boundary": "对每个紧单规范群 G，在四维欧氏空间构造满足原题公理的非平凡 Yang–Mills 理论，并为该理论取得一个覆盖其全部隙内测试的正数 m_G。",
     "intrinsic_readback": {
       "type": "AB",
       "kind": "双向等价",
@@ -2615,8 +2615,8 @@
         "thm:research-physics-yang-mills",
         "thm:research-physics-reconstruction"
       ],
-      "premise": "给定连续理论与尺度谱读数收敛。对每个源、隙内测试、正精度及起始尺度可取得更细的小读数。",
-      "conclusion": "固定正质量阈值下，亚隙测试条件与连续能谱开区间为空等价。",
+      "premise": "固定已识别的连续理论、正阈值及真空正交补的稠密源。每个源和隙内非负紧支测试的尺度读数收敛到该连续读数。",
+      "conclusion": "连续能谱在隙内开区间为空，当且仅当对每个测试、每个正精度和每个起始尺度，都有不早于该尺度的一项读数低于该精度。",
       "source": [
         440826,
         440843
@@ -2662,7 +2662,7 @@
     "mother": 31,
     "subject": "黑洞信息",
     "acceptance": "双向等价已证",
-    "scope": "有限等距编码、可访问辐射和任意参考系。交换编码无损，留存正交内部标签时有显式相位丢失。",
+    "scope": "固定正文的有限等距编码、可访问的辐射基和对角相位校正，恢复判据覆盖任意编码态及其参考系。交换编码完整恢复，内部留下正交标签的编码丢失相位。",
     "boundary": "实际形成与蒸发的引力演化及其辐射边界代数、物理内积和编码对应仍须给出。",
     "intrinsic_readback": {
       "type": "AB",
@@ -2685,11 +2685,11 @@
       "GAlgebra.Research.Physics.recurrence_exact",
       "GAlgebra.Research.Physics.two_samples_iff"
     ],
-    "note": "内核核验不交并系统的共同行为商、二维转移的精确交织与所有实验串的两样本判据。",
+    "note": "内核核验两系统的共同行为商，以及固定二维转移与相应二阶标量递推之间的交织和两样本判据。",
     "mother": 39,
     "subject": "Wigner 数学有效性问题",
     "acceptance": "双向等价已证",
-    "scope": "任意同一观测与实验接口的两个系统；二维线性转移与线性传感器取得两次采样的全时间预测见证。",
+    "scope": "同一实验接口上的两个系统以全部有限实验预测刻画行为等价。二维特例固定转移矩阵 M 和线性传感器，候选序列满足由 M 的迹与行列式确定的同一二阶递推时，前两次读数相同即等价于所有后继读数相同。",
     "boundary": "新的经验对象须取得独立的物理标定、动力学及观测误差控制。",
     "intrinsic_readback": {
       "type": "A",
@@ -2697,7 +2697,7 @@
       "labels": [
         "thm:research-physics-wigner"
       ],
-      "premise": "原动作、观测及合法实验串给定；二维实例以转移矩阵和传感器确定递推系数。",
+      "premise": "原动作、观测及合法实验串给定。二维特例固定矩阵和线性传感器，比较对象须遵守矩阵特征多项式确定的同一递推。",
       "conclusion": "行为商同类等价于全部有限实验预测一致；二维模型与指定标量递推等价于两次初始采样相符。",
       "source": [
         441085,
@@ -2725,5 +2725,374 @@
     "note": "内核构造时间平移的商半群、验证其唯一性及非负加权界。正文由反射正核完备化重建生成元，并给出无限维连续时间的精确谱例。",
     "supplements": 25,
     "supplement": "反射正核的连续时间重建"
+  },
+  {
+    "label": "thm:research-continuum",
+    "lean": [
+      "GAlgebra.Research.Logic.independent_of_models"
+    ],
+    "note": "从正反模型和可靠性排除两个证明方向。实际 ZFC 扩展的相对相容性及一阶完备性在正文调用。",
+    "mother": 1,
+    "subject": "连续统假设",
+    "acceptance": "相对独立性已证",
+    "scope": "一阶 ZFC 及同一语言中的 CH，元理论从两个相对模型回读两个不可证方向。",
+    "boundary": "结论相对于 ZFC 相容性。本包核验模型到不可证的推理，力迫与可构造宇宙取自所引文献。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "相对独立性",
+      "labels": [
+        "thm:research-continuum"
+      ],
+      "premise": "ZFC 的相容性。两种扩理论的相对相容性取自 Gödel 与 Cohen 的经典构造。",
+      "conclusion": "ZFC 既不能证明 CH，也不能证明其否定。",
+      "source": [
+        440404,
+        440422
+      ]
+    }
+  },
+  {
+    "label": "thm:research-consistency",
+    "lean": [
+      "GAlgebra.Research.Logic.arithmetic_sound",
+      "GAlgebra.Research.Logic.arithmetic_consistent",
+      "GAlgebra.Research.Logic.loeb",
+      "GAlgebra.Research.Logic.consistency_boundary"
+    ],
+    "note": "核验带参数归纳的自然数浅嵌入可靠性、Löb 推导和内部相容性界限。完整 PA 的语法解释见正文。",
+    "mother": 2,
+    "subject": "算术相容性",
+    "acceptance": "相容性界限已证",
+    "scope": "标准自然数模型及带参数归纳，内部界限适用于满足所列条件的相容理论。",
+    "boundary": "正文给出一阶语法的模型论证。Lean 核验浅嵌入和 Löb 推导，希尔伯特原纲领要求的有穷主义基础另议。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "相容性界限",
+      "labels": [
+        "thm:research-consistency"
+      ],
+      "premise": "元理论可用自然数与归纳。对象理论相容，并有标准可导性条件和对角引理。",
+      "conclusion": "元理论得到 PA 相容性，对象理论内推不出自身的标准相容句。",
+      "source": [
+        440424,
+        440441
+      ]
+    }
+  },
+  {
+    "label": "thm:research-diophantine",
+    "lean": [
+      "GAlgebra.Research.Logic.diophantine_reduction",
+      "GAlgebra.Research.Logic.diagonal_undecidable"
+    ],
+    "note": "核验可执行归约的复合与对角排除。整数方程的原域化由正文调用 MRDP 与四平方定理。",
+    "mother": 10,
+    "subject": "丢番图方程可判定性",
+    "acceptance": "不可判定性已证",
+    "scope": "自然数根以整数四平方和编码，原量词覆盖任意有限元数；核验从可计算归约到否定答案。",
+    "boundary": "MRDP 和四平方定理是正文调用的经典输入。指定方程可另验正、负证书。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "不可判定性",
+      "labels": [
+        "thm:research-diophantine"
+      ],
+      "premise": "有效多项式编码、MRDP 表示、四平方定理与可执行复合。",
+      "conclusion": "不存在判定任意整数系数多元多项式有无整数根的总算法。",
+      "source": [
+        440564,
+        440580
+      ]
+    }
+  },
+  {
+    "label": "thm:research-incompleteness",
+    "lean": [
+      "GAlgebra.Research.Logic.rosser_exclusion",
+      "GAlgebra.Research.Logic.diagonal_truth"
+    ],
+    "note": "核验 Rosser 两组有界检验的排除步骤及可靠解释下的 Gödel 真值。对角编码取经典输入。",
+    "mother": 28,
+    "subject": "Gödel 不完备性解耦",
+    "acceptance": "不可证性已证",
+    "scope": "固定对角句和逐数可检验的证明码。Rosser 句的两个不可证方向与其标准模型真值分别验收。",
+    "boundary": "算术的语法编码、逐数表示与对角引理见所引经典证明。可执行证明搜索的超时只能报告已搜前缀。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "不可证性",
+      "labels": [
+        "thm:research-incompleteness"
+      ],
+      "premise": "一致且有效公理化的经典理论包含 Robinson 算术。标准 Gödel 句的真值读数另要求可靠的解释。",
+      "conclusion": "Rosser 句的正反两方向均不可证。对可靠解释还取得标准 Gödel 句的真值。",
+      "source": [
+        440882,
+        440898
+      ]
+    }
+  },
+  {
+    "label": "thm:research-halting",
+    "lean": [
+      "GAlgebra.Research.Logic.diagonal_undecidable",
+      "GAlgebra.Research.Logic.nonhalting_iff_invariant"
+    ],
+    "note": "从可执行分支编译构造矛盾。用全部可达态证明逐时刻不停机与封闭不变域等价。",
+    "mother": 29,
+    "subject": "图灵停机问题",
+    "acceptance": "不可判定性已证",
+    "scope": "对角机排除全域判定；单机正例由轨迹回读，否定端可取全部可达态为见证。",
+    "boundary": "一般可达不变域未必可判定。单个有限前缀本身不能证成无限不停止。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "不可判定性",
+      "labels": [
+        "thm:research-halting"
+      ],
+      "premise": "程序可编译布尔分支与循环。另固定单个确定性演化、初态和停止集。",
+      "conclusion": "无全停的通用停机判定器。单机无限避开停止集等价于存在封闭安全不变域。",
+      "source": [
+        440900,
+        440916
+      ]
+    }
+  },
+  {
+    "label": "thm:research-complexity",
+    "lean": [
+      "GAlgebra.Research.Logic.incompressible_word",
+      "GAlgebra.Research.Logic.description_exclusion",
+      "GAlgebra.Research.Logic.proof_search_ceiling"
+    ],
+    "note": "核验每个长度的计数、最短描述排除及证明搜索的全阈值上界。自定界程序的长度估计见正文。",
+    "mother": 37,
+    "subject": "Kolmogorov–Chaitin 算法信息边界",
+    "acceptance": "描述长度界已证",
+    "scope": "短程序计数覆盖每个字长。有界长度的实际证明搜索器给出依赖理论及编码的门槛。",
+    "boundary": "不提供对每个字的最短描述算法。程序大小及所枚举证明以指定描述机和理论为准。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "描述长度界",
+      "labels": [
+        "thm:research-complexity"
+      ],
+      "premise": "固定通用描述机、有效的证明枚举，对复杂度下界可靠，搜索程序的参数有自定界编码。",
+      "conclusion": "每个长度均有不可压缩字。每个这样的理论都有其可证具体复杂度下界的统一上限。",
+      "source": [
+        441048,
+        441064
+      ]
+    }
+  },
+  {
+    "label": "thm:research-landscape",
+    "lean": [
+      "GAlgebra.Research.Life.walk_bound",
+      "GAlgebra.Research.Life.landscape_duality",
+      "GAlgebra.Research.Life.hitting_time_bound"
+    ],
+    "note": "核验任意图路径的势下界、在最小代价达到时的充要性及有理生存概率部分和估计。正文取单调极限。",
+    "mother": 33,
+    "subject": "蛋白质折叠的组合爆炸",
+    "acceptance": "双向等价已证",
+    "scope": "有限分层图自动取得达到性。两选择分层图有显式最优路径，反射吸收链有线性到达时间界。",
+    "boundary": "实际蛋白的构象空间、势能、转移速率和实验终态对应须由该系统提供。",
+    "intrinsic_readback": {
+      "type": "AB",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-landscape"
+      ],
+      "premise": "有合法路径且各可达点的最小代价达到。动力学另给非负停止势和统一正漂移。",
+      "conclusion": "路径最优当且仅当有端点取等的可行势。生存概率的全部部分和受控，推出平均首次到达时间上界。",
+      "source": [
+        440974,
+        440991
+      ]
+    }
+  },
+  {
+    "label": "thm:research-emergence",
+    "lean": [
+      "GAlgebra.Research.Life.lumping_iff",
+      "GAlgebra.Research.Life.two_bit_transition"
+    ],
+    "note": "对有理观测核验唯一后继算子和所有时间步的交换式，并算出双位翻转的三个宏观转移。有限实核见正文。",
+    "mother": 40,
+    "subject": "复杂涌现",
+    "acceptance": "双向等价已证",
+    "scope": "给定有限 Markov 链和满射宏观变量，同一纤维的各代表向每个宏观块的一步转移质量相等，恰可定义保持所有时刻预测的唯一宏观核。Lean 对有理观测核验交织，并精确算出双位翻转例的三个宏观状态的转移。",
+    "boundary": "具体系统的宏观变量、实际转移核及二者的标定由该系统确定。",
+    "intrinsic_readback": {
+      "type": "B",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-emergence"
+      ],
+      "premise": "给定满射宏观变量及原 Markov 核，对每个宏观块检验一步转移质量的纤维一致性。",
+      "conclusion": "存在唯一保持所有时刻和所有宏观观测的转移核，当且仅当块和一致。",
+      "source": [
+        441101,
+        441118
+      ]
+    }
+  },
+  {
+    "label": "thm:research-grounding",
+    "lean": [
+      "GAlgebra.Research.Information.grounding_iff"
+    ],
+    "note": "核验任意探针和目标上的异目标分离与实际包上唯一解码的两个方向。",
+    "mother": 32,
+    "subject": "符号接地",
+    "acceptance": "双向等价已证",
+    "scope": "任意探针族与值域，双位符号示例给出缺来源时冲突及补入约定后的全域解码。",
+    "boundary": "外部所指对象及来源真实性需要独立标定。唯一性只量化实际取得的观测包。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-grounding"
+      ],
+      "premise": "给定真实来源约束、全部合法世界、观测探针和指定指称或真值。",
+      "conclusion": "探针分离每一对异目标世界，当且仅当在所有实际观测包上存在唯一正确解码。",
+      "source": [
+        440957,
+        440972
+      ]
+    }
+  },
+  {
+    "label": "thm:research-semantic-entropy",
+    "lean": [
+      "GAlgebra.Research.Information.semantic_collision_iff"
+    ],
+    "note": "核验非负有理联合质量的无碰撞判据和零行处理。有限实分布的条件熵等价及相反解码例见正文。",
+    "mother": 34,
+    "subject": "Shannon 信息的语义盲区",
+    "acceptance": "双向等价已证",
+    "scope": "正文对有限实概率证明条件熵为零与正确解码的等价，并给出消息熵相同、目标相反的例子。Lean 核验非负有理权上的支持判据及零质量行的处置。",
+    "boundary": "具体语义标签与来源在联合分布中指定，消息边际分布本身不足以辨识目标。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-semantic-entropy"
+      ],
+      "premise": "有限联合分布或非负有理权。有限熵结论要求归一化，零概率行返回空。",
+      "conclusion": "条件熵为零、正支撑内无异标签碰撞、原对象上的零误差解码三者等价。",
+      "source": [
+        440993,
+        441008
+      ]
+    }
+  },
+  {
+    "label": "thm:research-report",
+    "lean": [
+      "GAlgebra.Research.Information.script_read",
+      "GAlgebra.Research.Information.adaptive_iff",
+      "GAlgebra.Research.Information.hidden_report"
+    ],
+    "note": "对良基自适应实验和动作串证明双向等价，给出全协议下同报告且潜在位相反的一对状态。",
+    "mother": 44,
+    "subject": "意识硬问题",
+    "acceptance": "双向等价已证",
+    "scope": "回读覆盖固定动作与报告系统的所有良基自适应实验。四态主动回写例中，终态合并两个前态，终态读数和预先存档的一位可唯一恢复前态。",
+    "boundary": "现象体验与可观察模型变量的对应仍需独立证据。",
+    "intrinsic_readback": {
+      "type": "C",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-report"
+      ],
+      "premise": "固定确定性动作与报告。实验是良基观测树，可按先前读数选择后续动作。",
+      "conclusion": "全部自适应实验不可区分等价于全部有限动作串不可区分。显式两态具有同一报告行为和相反潜在标签。",
+      "source": [
+        441205,
+        441224
+      ]
+    }
+  },
+  {
+    "label": "thm:research-arrow",
+    "lean": [
+      "GAlgebra.Research.Governance.field_expansion",
+      "GAlgebra.Research.Governance.arrow_dictator"
+    ],
+    "note": "从成对规则、全体一致和社会传递推出胜集扩张及单人独裁。在正文中由任意严格个人剖面取得成对规则。",
+    "mother": 41,
+    "subject": "Arrow 社会选择不可能性",
+    "acceptance": "不可能性已证",
+    "scope": "分割决胜联盟并扩张有序对，对每个合法规则取得独裁者的存在性。两人反馈例另验偏好变化的因果作用。",
+    "boundary": "独裁者结论按所列原公理和严格个人剖面成立。反馈结论限于另行指定的干预模型。",
+    "intrinsic_readback": {
+      "type": "C",
+      "kind": "不可能性",
+      "labels": [
+        "thm:research-arrow"
+      ],
+      "premise": "有限非空选民、至少三项、严格个人排序的无约束域。社会弱序满足成对独立性和一致优先。",
+      "conclusion": "存在固定选民，其全部严格比较决定社会严格比较，因此这些条件与非独裁性不能并立。",
+      "source": [
+        441120,
+        441139
+      ]
+    }
+  },
+  {
+    "label": "thm:research-viability",
+    "lean": [
+      "GAlgebra.Research.Governance.viability_fixed",
+      "GAlgebra.Research.Governance.safe_selector",
+      "GAlgebra.Research.Governance.viable_at_horizon",
+      "GAlgebra.Research.Governance.stable_horizon_iff",
+      "GAlgebra.Research.Governance.capacity_example"
+    ],
+    "note": "核验最大可行域的不动点、无记忆选择、有限截面与三态例。有限下降步数由正文的基数论证得到。",
+    "mother": 43,
+    "subject": "高阶符号演化的约束相容性",
+    "acceptance": "双向等价已证",
+    "scope": "任意扰动的共同选择器，有限系统的排除阶数及三态例。三个事件键各有独立回执，编号只计一次。",
+    "boundary": "实际治理系统的合法转移、版本及时序由输入确定。缺少独立中间快照时只能登记从 B 到 C。",
+    "intrinsic_readback": {
+      "type": "B、AB、C",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-viability"
+      ],
+      "premise": "指定硬约束、合法动作、全部扰动和演化。有限域另取稳定的下降截面。",
+      "conclusion": "最大可行域满足不动点等式，与存在鲁棒安全策略等价。有限状态求得稳定域和有限失败证书。",
+      "source": [
+        441160,
+        441203
+      ],
+      "events": [
+        {
+          "key": 0,
+          "type": "B"
+        },
+        {
+          "key": 1,
+          "type": "AB"
+        },
+        {
+          "key": 2,
+          "type": "C"
+        }
+      ]
+    }
+  },
+  {
+    "label": "prop:research-remaining-events",
+    "lean": [
+      "GAlgebra.Research.governance_event_keys",
+      "GAlgebra.Research.Remaining.remaining_event_certificates",
+      "GAlgebra.Research.Remaining.remaining_event_replay",
+      "GAlgebra.Research.Remaining.repair_control",
+      "GAlgebra.Research.Remaining.feedback_recovery",
+      "GAlgebra.Research.Remaining.governance_routes"
+    ],
+    "note": "核验十五份回放、三种主动干预的碰撞、独立存档一位后的全域重建、终端稳定性及治理快照次序。"
   }
 ]

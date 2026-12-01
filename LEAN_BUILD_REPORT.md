@@ -1,20 +1,22 @@
 # GAlgebraPlus 纯 Lean 构建与核验报告
 
-核验日期为 **2026-12-02（北京时间）**。本次以提交 `f9a4df1` 上的工作树为输入，使用固定工具链 Lean 4.36.0，Lake 无第三方依赖。正式稿共 217 页。独立副本核对 83 项输入的 SHA-256。[完整输入清单](LEAN_BUILD_EVIDENCE.txt#L3110)
+核验日期为 **2026-12-02（北京时间）**。本次以提交 `915ae94` 上的工作树为输入，使用固定工具链 Lean 4.36.0，Lake 无第三方依赖。正式稿共 224 页。归档 93 项构建、文稿和证明验收输入的 SHA-256，独立副本中的 Lean 工程与示例逐字节核对。[完整输入清单](LEAN_BUILD_EVIDENCE.txt#L3320)
 
 ## 编译摘要
 
 | 检查 | 实测结果 |
 | --- | --- |
-| 清洁构建 | 103 个 Lake 作业，39.289 秒，编译警告 0 条。[核验输出](LEAN_BUILD_EVIDENCE.txt#L19) |
-| 内核重放 | 已分别重放数学库 `GAlgebra`、统一入口 `GAlgebraPlus` 和审计入口 `Audit`，并逐个重放命令行的三个支持模块。[核验输出](LEAN_BUILD_EVIDENCE.txt#L86) |
-| 声明与公理 | 609 个不同声明逐一执行 `#check` 及 `#print axioms`。[核验输出](LEAN_BUILD_EVIDENCE.txt#L95) |
-| 内蕴事件回读 | 从三个四态漂移模型取得有符号回执，缺协议或缺叶时拒绝，空回执伪造通过的证明被内核拒绝。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2962) |
-| 物理五项 | 五份实际回执与其坐标均已回放，独立核验五个对照断言的否定并逐一拒绝相反断言。严格 C 的零相干对照与缺叶、缺协议的拒绝已核验。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2980) |
-| 证书回放 | 八份固定原输入的裁决及完整 SHA-256 标识逐一相符，另核验父证书、未见区间、外部提议、零预算和篡改拒绝。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2867) |
-| 导出的 Lean 证明 | 九份文件各自从原输入重建图册，内核核验 `taskAccepts`、`taskHit` 和 `EndpointSpec`。将权 56 改为 55 后内核拒绝。[九份证明](LEAN_BUILD_EVIDENCE.txt#L2888) · [负对照](LEAN_BUILD_EVIDENCE.txt#L2908) |
-| 来源与映射 | 6 项公开引文，250 项 TeX–Lean 映射（含前三族及物理族共 31 个母题），数学源码中 551 个公开定理。主线对有限零点核验的依赖为零。三份汇编与设计输入逐一核对摘要和实际定位。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3103) |
-| 原十四项结果 | 7 项双向等价、6 项充分回读、1 项精确读数。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3195) |
+| 清洁构建 | 113 个 Lake 作业，46.004 秒，编译警告 0 条。[核验输出](LEAN_BUILD_EVIDENCE.txt#L19) |
+| 内核重放 | 已分别重放数学库 `GAlgebra`、统一入口 `GAlgebraPlus` 和审计入口 `Audit`，并逐个重放命令行的三个支持模块。[核验输出](LEAN_BUILD_EVIDENCE.txt#L91) |
+| 声明与公理 | 645 个不同声明逐一执行 `#check` 及 `#print axioms`。[核验输出](LEAN_BUILD_EVIDENCE.txt#L100) |
+| 内蕴事件回读 | 从三个四态漂移模型取得有符号回执，缺协议或缺叶时拒绝，空回执伪造通过的证明被内核拒绝。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3152) |
+| 物理五项 | 五份实际回执与其坐标均已回放，独立核验五个对照断言的否定并逐一拒绝相反断言。严格 C 的零相干对照与缺叶、缺协议的拒绝已核验。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3170) |
+| 逻辑、生命、信息与治理十三项 | 内核重放 15 份有符号事件回执，逐一证实对照命题的否定并拒绝反向断言。另验证缺少协议、缺少原子和不可行状态。第 43 项占三个事件键。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3293) |
+| 证书回放 | 八份固定原输入的裁决及完整 SHA-256 标识逐一相符，另核验父证书、未见区间、外部提议、零预算和篡改拒绝。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3057) |
+| 导出的 Lean 证明 | 九份文件各自从原输入重建图册，内核核验 `taskAccepts`、`taskHit` 和 `EndpointSpec`。将权 56 改为 55 后内核拒绝。[九份证明](LEAN_BUILD_EVIDENCE.txt#L3078) · [负对照](LEAN_BUILD_EVIDENCE.txt#L3098) |
+| 来源与映射 | 6 项 G 框架公开引文，264 项 TeX–Lean 映射，覆盖八族 44 个母题。数学源码中有 587 个公开定理。三份汇编与设计输入逐一核对摘要和实际定位。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3313) |
+| 文档与来源定位 | 首页和索引直接定位每个母题。核对现行 Markdown 的相对链接、片段、行号和研究文章格式。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3421) |
+| 原十四项结果 | 7 项双向等价、6 项充分回读、1 项精确读数。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3415) |
 
 ## 证明覆盖范围
 
@@ -22,13 +24,19 @@
 
 有理原子输入可在零轮搜索中认证两种局部化平方和对任意有理值测试非负。秩一第零截断的上侧余量为 $-11/135$，该截断对任意权向量都无法通过。实际全秩纤维的矩识别和全域见证依其定理前提取用。高斯极向算例在 $1\le X\le2$ 上的整段下界为 56，对应 Bernstein 权 $(56,80,96)$。实际周期中心的投影、逆界和共同窗随任务登记。[任务与适用域](GAlgebraPlus/README.md#纯-lean-求解与理论对照) · [十四项登记](GAlgebraPlus/README.md#原十四项证明义务进度表)
 
-继承的秩一声明、有限算术抽样另行运行。高度 192 的有限窗口抽样得到 `some (74, 84)`，变号检查得到 `some [true]`。[核验输出](LEAN_BUILD_EVIDENCE.txt#L2859)
+继承的秩一声明、有限算术抽样另行运行。高度 192 的有限窗口抽样得到 `some (74, 84)`，变号检查得到 `some [true]`。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3049)
 
-全仓按八族登记 44 个唯一母题，分布为 7、8、11、6、5、2、3、2。前三族 26 项与物理族 5 项共 31 项有逐项验收记录，其余四族 13 项已分类。第 8、26 项与原十四项直接对应，按主归属累计净增 29 个母题。正式稿与两份 Markdown 总表已逐个核对名称、编号和顺序。[八族母题总表](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题)
+八族 44 个母题均已按各自的题面、前提及见证验收。第 8、26 项与原十四项直接对应，按唯一编号净增 42 个母题。原十四项的 7 个双向等价、6 个充分回读和 1 个精确读数按具体原命题的量词登记。其中硬球联合极限已覆盖 Maxwell 平衡及所列宏观零场、相对扰动一致为 $o(\delta)$ 的合法非平衡制备。[八族逐项记录](GAlgebraPlus/proof-index.md#八族逐项验收) · [非平衡子域](GAlgebraPlus/proof-index.md#proof-thm-research-kinetic-entropy)
 
-前三族余下 15 项的内蕴事件验收覆盖 8 个 A 型、3 个 B 型和 4 个 AB 型。内核从三个具体四态模型独立取得完整 B 型回执。对应原对象新增 12 个双向等价和 2 个精确读数，第 8 项沿用已有数论回读。原问的无条件结论依赖各行列明的实际见证。[十五项回读](GAlgebraPlus/proof-index.md#十五项内蕴回读验收) · [二十六项验收](GAlgebraPlus/proof-index.md#前三族逐项验收)
+33 个母题有 35 条事件登记，分别为 18 个 A、5 个 B、8 个 AB、4 个 C。三个漂移模型、五个物理模型与其余十五个模型合计产生 23 份完整回执，覆盖 21 个母题。第 43 项占三个事件键。其余 12 条登记依赖所列协议、来源及有符号的原子观测。[分族统计](GAlgebraPlus/proof-index.md#各族的事件与有限模型) · [第 43 项](GAlgebraPlus/proof-index.md#event-43)
 
-物理族取得四个双向判据与一个测量精确读数。反射正核构造连续时间能量，单方格和无限维对角例有实际谱隙。四维规范场的构造及统一估计仍是原题义务。五个事件分为两项 A、两项 AB、一项严格 C，与其他十五项合计为 10 A、3 B、6 AB、1 C。[物理逐项验收](GAlgebraPlus/proof-index.md#物理基础与量子理论族) · [五项回放与对照](audit/check_physics.py)
+645 个受审声明包括定理、定义和结构。映射表注明内核负责的步骤、正文的数学论证和经典输入。连续统假设条目由已给的两端模型回读不可证性，整数多项式条目调用丢番图表示定理。Yang–Mills 谱隙判据要求连续理论和逐测试收敛，四维原题仍须对每个紧单规范群构造相应理论并取得正隙。[连续统假设](GAlgebraPlus/proof-index.md#fos-01) · [丢番图判定](GAlgebraPlus/proof-index.md#fos-10) · [Yang–Mills](GAlgebraPlus/proof-index.md#fos-25)
+
+## 文档审计
+
+索引把定理中的直接文献链接列在对应证明行，并保留前言和附录中的独立引用。Hodge 条目标明次数界对固定簇、嵌入和余维的全部类共用。Wigner 条目标明两次采样判据的共同递推前提。历史文章将 11 月 28 日的 51 项输入定位到当日归档。[定理与核验范围](GAlgebraPlus/proof-index.md#定理构造与核验范围) · [Hodge](GAlgebraPlus/proof-index.md#fos-24) · [两次采样判据](GAlgebraPlus/proof-index.md#fos-39)
+
+逐份文档和复核脚本的摘要以 `DOC` 开头，随原始证据归档。在仓库根目录运行 `python -B audit/check_documentation.py --check-archive` 可复验这些输入。[核验输出](LEAN_BUILD_EVIDENCE.txt#L3421)
 
 ## 公理依赖
 
@@ -36,13 +44,14 @@
 
 | 传递公理集合 | 声明数 |
 | --- | ---: |
-| 空集 | 148 |
+| 空集 | 160 |
+| `Classical.choice` | 1 |
 | `Quot.sound` | 8 |
-| `propext` | 51 |
-| `Classical.choice`、`Quot.sound` | 1 |
-| `Quot.sound`、`propext` | 71 |
-| `Classical.choice`、`Quot.sound`、`propext` | 330 |
-| **合计** | **609** |
+| `propext` | 55 |
+| `Classical.choice`、`Quot.sound` | 2 |
+| `Quot.sound`、`propext` | 76 |
+| `Classical.choice`、`Quot.sound`、`propext` | 343 |
+| **合计** | **645** |
 
 11 月 28 日的原始核验日志按原字节保存，历史研究文章的行号指向当日记录。[上次构建报告](audit/baselines/2026-11-28/LEAN_BUILD_REPORT.md) · [当日日志](audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt)
 

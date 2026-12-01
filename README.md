@@ -1,10 +1,12 @@
 # GAlgebraPlus
 
-GAlgebraPlus 按研究对象将障碍谱的 44 个母题归入八族，每个编号只设一个主归属。正式稿逐项登记前三族 26 个母题和物理基础与量子理论族 5 个母题，共 31 项。其余四族的 13 个母题已列入分类总表。纯 Lean 工程核验正文明确映射的结构、有限计算和证明步骤。[八族总表](#八个研究族与四十四个母题) · [正式稿](GAlgebraPlus_lawspace_proofs.pdf) · [四族逐项验收](GAlgebraPlus/proof-index.md#四族逐项验收)
+GAlgebraPlus 将障碍谱的 44 个母题按研究对象归入八族，每个编号各有一份定理、证明和验收记录。正文列明所用前提、取得的见证和适用域，纯 Lean 工程核验所映射的声明。[八族总表](#八个研究族与四十四个母题) · [正式稿](GAlgebraPlus_lawspace_proofs.pdf) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 
-前三族中，11 项已回答所列原问，其中 8 项获肯定答案、3 项由反例回答。其余 15 项的内蕴回读按所列前提验收，新增 12 项双向等价、2 项精确读数，第 8 项复用既有数论定理。[十五项内蕴回读验收](GAlgebraPlus/proof-index.md#十五项内蕴回读验收)
+**44 项均已按各自的定理陈述验收。** 原十四项按具体命题和量词登记，结果为 7 项双向等价、6 项充分回读、1 项精确读数。八族按唯一母题编号登记，第 8、26 项承接原义务，另有 42 个新增母题。前三族的 26 项中，8 项对所列原问给出肯定答案，3 项给出反例，其余 15 项各有指定范围的回读与见证。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 
 物理族第 6、25、31、39 项分别取得扇区定律拼接、连续谱隙、辐射信息恢复和预测同一性的双向判据。第 30 项给出测量损伤与几何指针的精确读数。五项均有可重放的 Lean 模型见证及各自的物理适用域。[物理族五项验收](GAlgebraPlus/proof-index.md#物理基础与量子理论族) · [证明正文](GAlgebraPlus/parts/research_physics.texinc)
+
+逻辑族给出相对独立性、相容性、不可判定性与描述长度界。生命族研究最优路径与宏观转移，信息族研究接地、解码与报告的可辨识性，治理族给出有限选民下的 Arrow 不可能性与硬约束的最大可行域。八族中，33 个母题另有 35 条事件登记。Lean 从具体有限模型构造了其中 23 份完整回执，覆盖 21 个母题。其余 12 条登记在给齐协议和逐项观测凭据时可回放。第 43 项的三个事件键各有一份回执。[各族的事件与有限模型](GAlgebraPlus/proof-index.md#各族的事件与有限模型) · [第 43 项的三份回执](GAlgebraPlus/proof-index.md#event-43)
 
 下列 DOI 对应继承的 GAlgebra v3.2 基线。
 
@@ -18,7 +20,7 @@ GAlgebraPlus 按研究对象将障碍谱的 44 个母题归入八族，每个编
 
 ## 项目目的
 
-GAlgebraPlus 在同一 G 母体上组织八个研究族的原题、证据与回读。原数论与动力学/PDE 两族的算子、估计和覆盖条件已接入可执行求解器。**仓库规定的法空间证明义务在内蕴证明下符合经典原命题的无条件证明义务，不构成原命题的附加条件。** 这里的“无条件”指最终证明只依赖原命题认可的数学基础和原始假设。[纯 Lean 求解与理论对照](GAlgebraPlus/README.md#纯-lean-求解与理论对照)
+GAlgebraPlus 在同一 G 母体上组织八族的原题、证据与回读。**在原题认可的数学基础和原始假设内取得覆盖全部原量词的母体证明，再应用保持这些量词的正向回读，原命题即证毕。** 只取得局部见证时，相应结论覆盖该见证的定义域。例如，第 25 项对重建的连续理论给出谱隙判据，四维 Yang–Mills 原题仍须对每个紧单规范群构造相应理论并取得正隙。可执行求解器接受数论与动力学中已给出类型化表达的有限输入。[第 25 项的见证与边界](GAlgebraPlus/proof-index.md#fos-25) · [纯 Lean 求解与理论对照](GAlgebraPlus/README.md#纯-lean-求解与理论对照)
 
 在周期流体中，整数加法关系筛出可能交换能量的速度模态，实际速度系数给出通量的大小与方向。在有理数域上，从黎曼 $\zeta$ 函数到任意秩的标准自守 $L$ 函数，只要核验了相应的解析输入，就能用同一种算术矩判据表述各自的零点问题。[数论与动力学的联合应用](#数论与动力学的证书化混沌控制工具箱) · [全秩谱型与经典回读](#全秩谱型与经典黎曼猜想)
 
@@ -30,14 +32,14 @@ GAlgebraPlus 在同一 G 母体上组织八个研究族的原题、证据与回�
 
 | 一级研究族 | 母题数 | 母题编号及对象 |
 | --- | ---: | --- |
-| 数论族（含算术几何） | 7 | 7 超越数、8 素数分布与黎曼型零点、9 一般互反律、11 数域上的二次型、12 阿贝尔扩张的显式生成、27 BSD 猜想、42 Langlands 对应 |
-| 动力学/PDE 族（含变分与统计力学） | 8 | 19 变分解的正则性、20 边界值问题、21 指定单值群的线性微分方程、23 变分法、26 Navier–Stokes 全局正则性、35 微观可逆与宏观不可逆、36 多体动力学与微扰失效、38 各态历经破缺 |
-| 代数、几何与函数论族 | 11 | 3 多面体等分解、4 距离几何、5 拓扑群的 Lie 结构、13 高次方程的函数表达、14 不变量有限生成、15 Schubert 枚举几何、16 代数曲线与曲面拓扑、17 有理函数平方和表示、18 空间铺砌与最优配置、22 解析关系单值化、24 Hodge 猜想 |
-| 数理逻辑、可计算性与算法信息族 | 6 | 1 连续统假设、2 算术相容性、10 丢番图方程可判定性、28 Gödel 不完备性解耦、29 图灵停机问题、37 Kolmogorov–Chaitin 算法信息边界 |
-| 物理基础与量子理论族 | 5 | 6 物理学公理化、25 Yang–Mills 存在性与质量缺口、30 量子引力与测量、31 黑洞信息、39 Wigner 数学有效性问题 |
-| 生命与复杂系统族 | 2 | 33 蛋白质折叠的组合爆炸、40 复杂涌现 |
-| 信息、语义与认知族 | 3 | 32 符号接地、34 Shannon 信息的语义盲区、44 意识硬问题 |
-| 社会选择与约束治理族 | 2 | 41 Arrow 社会选择不可能性、43 高阶符号演化的约束相容性 |
+| 数论族（含算术几何） | 7 | [7 超越数](GAlgebraPlus/proof-index.md#fos-07)、[8 素数分布与黎曼型零点](GAlgebraPlus/proof-index.md#fos-08)、[9 一般互反律](GAlgebraPlus/proof-index.md#fos-09)、[11 数域上的二次型](GAlgebraPlus/proof-index.md#fos-11)、[12 阿贝尔扩张的显式生成](GAlgebraPlus/proof-index.md#fos-12)、[27 BSD 猜想](GAlgebraPlus/proof-index.md#fos-27)、[42 Langlands 对应](GAlgebraPlus/proof-index.md#fos-42) |
+| 动力学/PDE 族（含变分与统计力学） | 8 | [19 变分解的正则性](GAlgebraPlus/proof-index.md#fos-19)、[20 边界值问题](GAlgebraPlus/proof-index.md#fos-20)、[21 指定单值群的线性微分方程](GAlgebraPlus/proof-index.md#fos-21)、[23 变分法](GAlgebraPlus/proof-index.md#fos-23)、[26 Navier–Stokes 全局正则性](GAlgebraPlus/proof-index.md#fos-26)、[35 微观可逆与宏观不可逆](GAlgebraPlus/proof-index.md#fos-35)、[36 多体动力学与微扰失效](GAlgebraPlus/proof-index.md#fos-36)、[38 各态历经破缺](GAlgebraPlus/proof-index.md#fos-38) |
+| 代数、几何与函数论族 | 11 | [3 多面体等分解](GAlgebraPlus/proof-index.md#fos-03)、[4 距离几何](GAlgebraPlus/proof-index.md#fos-04)、[5 拓扑群的 Lie 结构](GAlgebraPlus/proof-index.md#fos-05)、[13 高次方程的函数表达](GAlgebraPlus/proof-index.md#fos-13)、[14 不变量有限生成](GAlgebraPlus/proof-index.md#fos-14)、[15 Schubert 枚举几何](GAlgebraPlus/proof-index.md#fos-15)、[16 代数曲线与曲面拓扑](GAlgebraPlus/proof-index.md#fos-16)、[17 有理函数平方和表示](GAlgebraPlus/proof-index.md#fos-17)、[18 空间铺砌与最优配置](GAlgebraPlus/proof-index.md#fos-18)、[22 解析关系单值化](GAlgebraPlus/proof-index.md#fos-22)、[24 Hodge 猜想](GAlgebraPlus/proof-index.md#fos-24) |
+| 数理逻辑、可计算性与算法信息族 | 6 | [1 连续统假设](GAlgebraPlus/proof-index.md#fos-01)、[2 算术相容性](GAlgebraPlus/proof-index.md#fos-02)、[10 丢番图方程可判定性](GAlgebraPlus/proof-index.md#fos-10)、[28 Gödel 不完备性解耦](GAlgebraPlus/proof-index.md#fos-28)、[29 图灵停机问题](GAlgebraPlus/proof-index.md#fos-29)、[37 Kolmogorov–Chaitin 算法信息边界](GAlgebraPlus/proof-index.md#fos-37) |
+| 物理基础与量子理论族 | 5 | [6 物理学公理化](GAlgebraPlus/proof-index.md#fos-06)、[25 Yang–Mills 存在性与质量缺口](GAlgebraPlus/proof-index.md#fos-25)、[30 量子引力与测量](GAlgebraPlus/proof-index.md#fos-30)、[31 黑洞信息](GAlgebraPlus/proof-index.md#fos-31)、[39 Wigner 数学有效性问题](GAlgebraPlus/proof-index.md#fos-39) |
+| 生命与复杂系统族 | 2 | [33 蛋白质折叠的组合爆炸](GAlgebraPlus/proof-index.md#fos-33)、[40 复杂涌现](GAlgebraPlus/proof-index.md#fos-40) |
+| 信息、语义与认知族 | 3 | [32 符号接地](GAlgebraPlus/proof-index.md#fos-32)、[34 Shannon 信息的语义盲区](GAlgebraPlus/proof-index.md#fos-34)、[44 意识硬问题](GAlgebraPlus/proof-index.md#fos-44) |
+| 社会选择与约束治理族 | 2 | [41 Arrow 社会选择不可能性](GAlgebraPlus/proof-index.md#fos-41)、[43 高阶符号演化的约束相容性](GAlgebraPlus/proof-index.md#fos-43) |
 | **合计** | **44** | 编号 1 至 44 各出现一次。 |
 
 <!-- research-families:end -->
@@ -56,7 +58,7 @@ GAlgebraPlus 在同一 G 母体上组织八个研究族的原题、证据与回�
 
 ## 原两族的十四项证明义务
 
-原十四项按具体原命题及量词登记，数论和动力学各七项。按母题主归属去重，前三族的 26 个母题与原义务直接重合的是第 8 项和第 26 项，净增 24 个母题。物理族另增 5 个，四族**累计净增 29 个母题**。第 26 项已有三维流体义务，新证的全时间残差判据归入同一编号。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [四族逐项验收](GAlgebraPlus/proof-index.md#四族逐项验收)
+原十四项按具体原命题及量词登记，数论和动力学各七项。与八族母题直接对应的是第 8 项和第 26 项。按唯一母题编号，前三族净增 24 个、物理族另增 5 个、逻辑等四族再增 13 个，合计 **42 个新增母题**。第 26 项的全时间残差判据归入同一编号。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 
 ### 数论族
 
@@ -100,7 +102,7 @@ $$
 | 二元哥德巴赫猜想 | 对每个偶数 $N\ge4$，取和为 $N$ 的素数对的非负加权和 $G_2(N)$。 | $G_2(N)>0$ 与该 $N$ 有素数分拆等价。例如 $G_2(4)=(\log 2)^2>0$ 读出 $4=2+2$。全体偶数对应的母体命题要求上述正性对每个偶数 $N\ge4$ 成立。[和频正性与计数回读](GAlgebraPlus/parts/prime_poisson.texinc#L55) |
 | 带光滑紧支外力的 Navier–Stokes 爆破 | 单位黏性下的完整周期方程存在合法非零解。 | 由同一周期解及黏性伸缩，对每个 $\nu>0$ 回读零初值、有界动能和光滑紧支外力下的有限时间爆破存在性。这条蕴含按充分回读结项。[周期回读定理](GAlgebraPlus/parts/flow_periodic.texinc#L4950) |
 | 硬球多体相流到 BBGKY | 固定合法粒子参数，采用同一对称制备，入射接触迹可积。 | 固定粒子数 $N$ 时，第 $k$ 阶接触通量的系数为 $(N-k)a^2$。采用巨正则活动度归一化时，对应系数为 $\lambda a^2=\delta^{-1}$。两式均为适用域内的精确读数。[固定参数的接触通量](GAlgebraPlus/parts/kinetic_limit.texinc#L213) |
-| 硬球到不可压缩 Navier–Stokes–Fourier 的幂律联合极限 | 同一制备满足中心化尾界。在粒子窗 $0\le s\le T/\delta$ 上，从一粒子边缘到玻尔兹曼解、再到宏观提升的两层未加权 $L^\infty_s L^1_{x,v}$ 误差之和为 $o(\delta)$。 | 该误差条件足以回读归一化密度与速度矩的收敛。在全局 Maxwell 平衡制备上，沿用题设的活动度归一，对任意固定 $T,\kappa>0$，原联合极限恰在 $0<\beta<1/2$ 成立。[联合误差估计](GAlgebraPlus/parts/kinetic_limit.texinc#L366) · [平衡子域的证明](GAlgebraPlus/parts/kinetic_limit.texinc#L438) |
+| 硬球到不可压缩 Navier–Stokes–Fourier 的幂律联合极限 | 同一制备满足中心化尾界。在粒子窗 $0\le s\le T/\delta$ 上，从一粒子边缘到玻尔兹曼解、再到宏观提升的两层未加权 $L^\infty_s L^1_{x,v}$ 误差之和为 $o(\delta)$。 | 该误差条件足以回读归一化密度与速度矩的收敛。在全局 Maxwell 平衡制备上，沿用题设的活动度归一，对任意固定 $T,\kappa>0$，原联合极限恰在 $0<\beta<1/2$ 成立。在合法的零宏观场制备 $f^\delta_{\rm in}=M(1+h_\delta)$ 上，若 $\lVert h_\delta\rVert_\infty=o(\delta)$，同一指数范围也覆盖空间非均匀的情形。[零场扰动子域](GAlgebraPlus/proof-index.md#proof-thm-research-kinetic-entropy) · [联合误差估计](GAlgebraPlus/parts/kinetic_limit.texinc#L366) · [平衡子域的证明](GAlgebraPlus/parts/kinetic_limit.texinc#L438) |
 
 ## 数论与动力学的证书化混沌控制工具箱
 
@@ -135,7 +137,7 @@ $$
 ## 阅读入口
 
 - [正式稿 PDF](GAlgebraPlus_lawspace_proofs.pdf) · [TeX 主文件](GAlgebraPlus_lawspace_proofs.tex)
-- [八族的 44 个母题及其主归属](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [四族逐项验收](GAlgebraPlus/proof-index.md#四族逐项验收)
+- [八族的 44 个母题及其主归属](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 - [跨域证明的完备性判定：求解在G母体与回读处的证毕](src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md)
 - [跨集合论的逻辑域：GAlgebra的证明世界观与方法论](src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md)
 - [GAlgebra 十四项义务的证据链审计](src/markdown/1795704572379_GAlgebra%20十四项义务的证据链审计.md)
@@ -148,14 +150,15 @@ $$
 
 ## 复核
 
-在仓库根目录使用 Python 3.11 或更高版本，可核对正式稿与 Markdown 总表中的族名、母题编号及名称，再核验原十四项结果及四族 31 个母题的逐项记录。物理族的五个模型回执和五项反例可单独运行 `python -B audit/check_physics.py` 复核。分类修订后运行 `python -B audit/check_mapping.py --write` 即可同步首页总表和证明索引。经典黎曼条目依次核对定理 7.40 的秩一限制与定理 7.12 的正向回读，定理 7.35 的窗口估计按独立 G-PDE 判据收入全稿索引。[验收脚本](audit/check_obligations.py)
+在仓库根目录使用 Python 3.11 或更高版本复核。第一条命令对照 TeX、Lean 与索引，有三份汇编时可加 `--source-dir .\res` 核验原文摘要和行段。第二条核对原十四项、八族 44 项、事件回执及构建指纹。第三条检查现行 Markdown 的本地链接、标题锚点、行号和研究文章格式。修订分类后用 `check_mapping.py --write` 同步生成首页分类表和索引。[义务验收脚本](audit/check_obligations.py) · [文档核对脚本](audit/check_documentation.py)
 
 ```powershell
 python -B .\audit\check_mapping.py
 python -B .\audit\check_obligations.py
+python -B .\audit\check_documentation.py
 ```
 
-数学库和求解程序均使用 Lean 4.36.0。运行 `Set-Location GAlgebraPlus` 后执行 `lake build`，再用 `lake exe gplus solve examples/curl.json` 求解。理论层复用原有声明和官方 `Init`，命令行以工具链随附的 JSON 库读写证书，Lake 外部包数为零。独立复核覆盖类型化输入、权值与作用域，以及原有的十四项证明登记。[构建与公理审计](LEAN_BUILD_REPORT.md#证明覆盖范围) · [秩一回读](GAlgebraPlus/parts/grand_riemann.texinc#L231) · [复核步骤](GAlgebraPlus/README.md#复核)
+数学库和求解程序均使用 Lean 4.36.0。运行 `Set-Location GAlgebraPlus` 后执行 `lake build`，再用 `lake exe gplus solve examples/curl.json` 求解。理论层复用原有声明和官方 `Init`，命令行以工具链随附的 JSON 库读写证书，Lake 外部包数为零。物理五项及逻辑等四族的正负对照可在构建后独立重放。[构建与公理审计](LEAN_BUILD_REPORT.md#证明覆盖范围) · [复核步骤与事件重放命令](GAlgebraPlus/README.md#复核)
 
 使用带 CJK 宏包的 pdfLaTeX 编译正式稿，输出到 `out/tex/`。
 

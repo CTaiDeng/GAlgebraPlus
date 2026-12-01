@@ -5,16 +5,21 @@
 - 与用户交流时使用「您」。尊重用户，具体肯定已有成果，并认真回应用户的关注和困难。
 - 按用户授权的范围修改文件，保留工作区已有改动。临时输出与独立复核产物放在 `out/` 下。
 
+## 研究族与统计口径
+
+- 全仓采用八个研究族、44 个唯一母题编号。正式稿分类总表登记主归属、名称与顺序，Lean 的 `Family.indices` 核验编号分拆。跨族联系、扩展证书与补充判据沿用原编号。[八族母题总表](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题)
+- 前三族 26 项有逐项验收记录，后五族 18 项已归类。原十四项按具体命题与量词登记。计新增母题时，原义务已对应的第 8、26 项各扣一次，前三族净增 24 个母题。汇报新证明时，按该定理的结论与方向计数。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [前三族验收](GAlgebraPlus/proof-index.md#前三族逐项验收)
+
 ## 文稿与形式核验
 
 - 根目录的 `GAlgebraPlus_lawspace_proofs.tex` 是正式稿入口。TeX 分节、Lean 工程和证明索引位于 `GAlgebraPlus/`。
 - 数论与动力学/PDE 的全局证明沿「固定实际输入、合法域和原量词 → 沿任务商保结构上卷到 G 母体 → 分型下卷求解 → 纤维丛协变与多复合反身统一闭合 → 回读投影域」推进。统一估计覆盖整个合法复合族。禁止用暴力递推或逐阶试探推进全局证明。
 - 按实际假设、量词和回读方向登记结论。有限证书保留其已证覆盖域。涉及证明或映射的改动应同步相关 TeX 标签、Lean 声明、`proof-map.json` 和 `proof-index.md`。
-- 从仓库根目录运行 `python -B .\audit\check_mapping.py` 核验映射。涉及 Lean 构建或公理审计时，按专项说明使用固定工具链和独立复核目录。[复核步骤](GAlgebraPlus/README.md#复核)
+- 分类名称与编号在 `GAlgebraPlus/parts/research_families.texinc` 维护。根目录运行 `python -B audit/check_mapping.py --write` 可同步首页总表、证明索引和映射，省略 `--write` 可只读复核。涉及 Lean 构建或公理审计时，按专项说明使用固定工具链和独立复核目录。[复核步骤](GAlgebraPlus/README.md#复核)
 
 ## Plus 求解与回放
 
-- 在 `GAlgebraPlus/` 运行 `lake build` 与 `lake exe gplus`。两族的输入、算子搜索、证书反向回放和理论对照均写在同一 Lean 包内。[求解与理论对照](GAlgebraPlus/README.md#纯-lean-求解与理论对照)
+- 在 `GAlgebraPlus/` 运行 `lake build` 与 `lake exe gplus`。原数论与动力学/PDE 两族的可执行输入、算子搜索、证书反向回放和理论对照均写在同一 Lean 包内。[求解与理论对照](GAlgebraPlus/README.md#纯-lean-求解与理论对照)
 - 端点的结论按固定输入、图册、解析前提和量词登记。扩张后的实例重新执行原测试，旧空间的不可达证据与新端点分别保存在证书中。[两族回归](GAlgebraPlus/lean/CheckPlus.lean)
 
 ## 法空间回读的验收标准

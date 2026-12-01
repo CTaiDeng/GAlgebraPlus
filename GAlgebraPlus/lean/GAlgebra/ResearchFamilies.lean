@@ -8,7 +8,8 @@ inductive Family where
   | arithmetic | dynamics | geometry | logic | physics | life | cognition | governance
   deriving DecidableEq, Repr
 
-/-- Original FOS indices. Cross-references do not change the primary assignment. -/
+/-- The eight research families partition all 44 FOS indices. Each index keeps
+    its primary assignment when it occurs in another family's applications. -/
 def Family.indices : Family → List Nat
   | .arithmetic => [7, 8, 9, 11, 12, 27, 42]
   | .dynamics => [19, 20, 21, 23, 26, 35, 36, 38]
@@ -27,7 +28,7 @@ theorem family_partition :
     (List.range 44).all (fun i => (families.flatMap Family.indices).count (i+1) == 1) = true ∧
     families.map (fun f => f.indices.length) = [7, 8, 11, 6, 5, 2, 3, 2] := by decide
 
-/-- The three atom schedules used by the fifteen outstanding FOS subjects. -/
+/-- The three atom schedules for the fifteen subjects with individual event readbacks. -/
 inductive Schedule where
   | inverse | drift | joint
   deriving DecidableEq, Repr

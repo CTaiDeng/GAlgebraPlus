@@ -182,6 +182,9 @@ result = {"baseline": baseline[1],
           "acceptance": "双向等价以两个方向均已证明结项。充分回读以所列母体前提下推出原结论的证明结项。精确读数按适用域内的等式结项。覆盖原量词的母体见证 π 经已证正向回读，原命题即在 D(π) 处证毕。",
           "counts": dict(counts), "mappings": len(maps), "declarations": len(decls),
           "verified_input_hashes": len(checksums), "pdf_sha256": digest, "rows": out_rows,
+          "family_catalog": [{"family": family, "subjects": [
+              {"id": n, "name": name, "individually_registered": n in subjects} for n, name in members.items()
+          ]} for family, members in families],
           "research_families": research, "intrinsic_event_counts": dict(native_types),
           "intrinsic_readback_kinds": dict(native_kinds), "intrinsic_event_theorem": event["label"],
           "kinetic_supplement": {"label": kinetic["label"], "lean": kinetic["lean"],
@@ -191,6 +194,7 @@ if args.receipt:
     args.receipt.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode())
 print(f"14 manuscript entries: {counts[eq]} equivalences, {counts[impl]} implications, {counts[exact]} exact readout. Verified {len(checksums)} input hashes and {len(decls)} declarations.")
 print(f"{sum(len(ids) for _, ids in families)} distinct subjects in {len(families)} families. "
-      f"{len(research)} individually scoped records in the first three families.")
+      f"{len(research)} individually scoped records in the first three families; "
+      f"{sum(len(ids) for _, ids in families[3:])} classified subjects in the other five.")
 print(f"{len(native)} native event readbacks: 8 inverse, 3 drift, 4 joint. "
       "12 original-domain equivalences, 2 exact readouts, 1 reused entry.")

@@ -1,6 +1,6 @@
 \section{代数、几何与函数论族}
 \label{sec:research-geometry}
-
+本节对应编号 \(3,4,5,13,14,15,16,17,18,22,24\)。第 \(16\) 项的实代数拓扑与极限环共用编号，后者的动力学结果也在此处回读。
 \subsection{剪拼、距离与连续群}
 \begin{theorem}[3，等体积多面体的否定见证]\label{thm:research-dissection}
 存在同体积的三维实凸多面体，不能通过有限次多面体分割和刚体重组互相得到。

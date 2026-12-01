@@ -1,32 +1,39 @@
 \section{四十四个母题的研究族与验收}
 \label{sec:research-families}
 编号沿用基础障碍谱。编号 \(1\) 至 \(23\) 与希尔伯特问题同号。
-研究族按原题的主要对象确定。跨族应用可引用同一母题。求解事件的 A、B、AB、C 型描述固定输入、漂移和反身作用，
-与研究族同时记录。第 \(5\) 题在连续群条目有独立编号；统计时，扩展证书及桥接别名各回到原编号。
+每个母题按研究对象取得唯一的主归属。跨族应用、扩展证书和桥接别名沿用原编号。
+求解事件的 A、B、AB、C 型另按该事件的实际输入、整体漂移和反身作用登记。
 
 \begin{proposition}[八族的覆盖]\label{prop:research-partition}
-表中八行两两不交，并集为 \(\{1,\ldots,44\}\)。前三行共 \(26\) 项。
+表中八行两两不交，并集为 \(\{1,\ldots,44\}\)。前三族共 \(26\) 项，后五族共 \(18\) 项。
 \end{proposition}
-\begin{center}\small
-\begin{tabular}{@{}l l r@{}}
-\toprule 研究族 & 母题编号 & 项数\\\midrule
-数论（含算术几何） & \(7,8,9,11,12,27,42\) & 7\\
-动力学/PDE（含变分与统计力学） & \(19,20,21,23,26,35,36,38\) & 8\\
-代数、几何与函数论 & \(3,4,5,13,14,15,16,17,18,22,24\) & 11\\
-数理逻辑、可计算性与算法信息 & \(1,2,10,28,29,37\) & 6\\
-物理基础与量子理论 & \(6,25,30,31,39\) & 5\\
-生命与复杂系统 & \(33,40\) & 2\\
-信息、语义与认知 & \(32,34,44\) & 3\\
-社会选择与约束治理 & \(41,43\) & 2\\\bottomrule
-\end{tabular}\end{center}
+\begingroup\small
+\newcommand{\FOSsubject}[2]{\textbf{#1}\,#2}
+\begin{longtable}{@{}P{.245\textwidth}rP{.62\textwidth}@{}}
+\toprule 一级研究族 & 母题数 & 母题编号及对象\\\midrule
+\endfirsthead
+\toprule 一级研究族 & 母题数 & 母题编号及对象（续）\\\midrule
+\endhead
+数论族（含算术几何） & 7 & \FOSsubject{7}{超越数}、\FOSsubject{8}{素数分布与黎曼型零点}、\FOSsubject{9}{一般互反律}、\FOSsubject{11}{数域上的二次型}、\FOSsubject{12}{阿贝尔扩张的显式生成}、\FOSsubject{27}{BSD 猜想}、\FOSsubject{42}{Langlands 对应}\\
+动力学/PDE 族（含变分与统计力学） & 8 & \FOSsubject{19}{变分解的正则性}、\FOSsubject{20}{边界值问题}、\FOSsubject{21}{指定单值群的线性微分方程}、\FOSsubject{23}{变分法}、\FOSsubject{26}{Navier–Stokes 全局正则性}、\FOSsubject{35}{微观可逆与宏观不可逆}、\FOSsubject{36}{多体动力学与微扰失效}、\FOSsubject{38}{各态历经破缺}\\
+代数、几何与函数论族 & 11 & \FOSsubject{3}{多面体等分解}、\FOSsubject{4}{距离几何}、\FOSsubject{5}{拓扑群的 Lie 结构}、\FOSsubject{13}{高次方程的函数表达}、\FOSsubject{14}{不变量有限生成}、\FOSsubject{15}{Schubert 枚举几何}、\FOSsubject{16}{代数曲线与曲面拓扑}、\FOSsubject{17}{有理函数平方和表示}、\FOSsubject{18}{空间铺砌与最优配置}、\FOSsubject{22}{解析关系单值化}、\FOSsubject{24}{Hodge 猜想}\\
+数理逻辑、可计算性与算法信息族 & 6 & \FOSsubject{1}{连续统假设}、\FOSsubject{2}{算术相容性}、\FOSsubject{10}{丢番图方程可判定性}、\FOSsubject{28}{Gödel 不完备性解耦}、\FOSsubject{29}{图灵停机问题}、\FOSsubject{37}{Kolmogorov–Chaitin 算法信息边界}\\
+物理基础与量子理论族 & 5 & \FOSsubject{6}{物理学公理化}、\FOSsubject{25}{Yang–Mills 存在性与质量缺口}、\FOSsubject{30}{量子引力与测量}、\FOSsubject{31}{黑洞信息}、\FOSsubject{39}{Wigner 数学有效性问题}\\
+生命与复杂系统族 & 2 & \FOSsubject{33}{蛋白质折叠的组合爆炸}、\FOSsubject{40}{复杂涌现}\\
+信息、语义与认知族 & 3 & \FOSsubject{32}{符号接地}、\FOSsubject{34}{Shannon 信息的语义盲区}、\FOSsubject{44}{意识硬问题}\\
+社会选择与约束治理族 & 2 & \FOSsubject{41}{Arrow 社会选择不可能性}、\FOSsubject{43}{高阶符号演化的约束相容性}\\
+\midrule 合计 & 44 & 编号 \(1\) 至 \(44\) 各出现一次。\\\bottomrule
+\end{longtable}
+\endgroup
 \begin{proof}
 合并各行得到长度 \(44\) 的序列。对 \(i=1,\ldots,44\) 逐一读取重数，均为 \(1\)。
 同一计算在 \lean{Research.family_partition} 中由内核核验。
 \end{proof}
 
-原工程的数论七项与动力学七项按第~\ref{sec:proof-guide} 节的假设和量词各登记一次。
-母题 \(8,26\) 引用已有回读。母题 \(6\) 与硬球到流体的极限有跨族联系。
-母题 \(16\) 的代数部分和微分方程部分共用编号，后者联系动力学族。
+原工程的数论七项与动力学七项是按原量词拆分的十四项具体义务，见第~\ref{sec:proof-guide} 节。
+按母题主归属去重，前三族与原义务直接重合的是 \(8\) 和 \(26\)，新增 \(26-2=24\) 个母题。
+第 \(8\) 项沿用原数论回读，第 \(26\) 项在原流体义务上增加全时间残差判据。
+第 \(6\) 项与硬球到流体极限、第 \(16\) 项与动力学的极限环均可跨族引用。后五族已经归类，本稿的逐项验收范围为前三族。
 每个专项的结论以正文所给的对象、定义域和量词为准。充分回读按
 \(D_\sigma:M_\sigma\Rightarrow P_\sigma\) 验收；给定原假设内取得的全域见证，
 \(D_\sigma(\pi_\sigma)\) 即证毕原命题。原题为普遍断言而确有反例时，一份合法输入及其否定见证即完成否定答案。

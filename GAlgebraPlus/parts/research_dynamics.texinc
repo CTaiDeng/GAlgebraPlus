@@ -1,6 +1,6 @@
 \section{动力学/PDE 族（含变分与统计力学）}
 \label{sec:research-dynamics}
-
+本节对应编号 \(19,20,21,23,26,35,36,38\)。原三维流体义务在第 \(26\) 项继续登记，硬球到流体的极限仍按原具体义务及其适用域核验。
 \subsection{椭圆方程、边值与单值群}
 \begin{theorem}[19，周期 Poisson 变分解的解析性]\label{thm:research-elliptic}
 在 \((\RR/2\pi\ZZ)^d\) 上取实零均值 \(f\)，且

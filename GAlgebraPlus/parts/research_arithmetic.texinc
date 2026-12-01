@@ -1,6 +1,6 @@
 \section{数论族（含算术几何）}
 \label{sec:research-arithmetic}
-
+本节按八族总表的编号 \(7,8,9,11,12,27,42\) 登记。第 \(8\) 项沿用原数论义务的回读，椭圆曲线的秩及算术对应分别见第 \(27,42\) 项。
 \subsection{超越数、零点与互反律}
 \begin{theorem}[7，代数幂的全域回读]\label{thm:research-transcendence}
 设 \(a,b\) 为复代数数，\(a\ne0,1\)，且 \(b\notin\QQ\)。对每个满足

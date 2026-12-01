@@ -137,11 +137,11 @@ T_{ij;k,l}+\beta(b_{kl},b_{ij})-T_{ij;l,k}.
 展开乘积时按是否选取首字母分开，余下的词都保持原序。空列的和为单位元。若余列总和为 \(S\)，首字母的两个分支贡献 \(S\) 与 \(a_1S\)，其和等于 \((1+a_1)S\)。每加入一位，两个选择使词数翻倍，从 \(1\) 递推至 \(2^n\)。在自由结合代数且生成字母互异时，各子集给出不同单项词，因式表示只需线性数目的运算节点。完整成本还须计入构造桥梁、上卷、母层执行、下卷和核验。最后一项等价式在两边同时减 \(Kc\) 即得 \cite{GUnified}。
 \end{proof}
 
-\section{原命题的量词与法空间回读}
+\section{原十四项证明义务的量词与法空间回读}
 \label{sec:claims}
 
 \begin{definition}[原目标与共同结构的核验条件]\label{def:goals}
-数论目标由定义~\ref{def:arithmetic-family} 给出。谱型采用定义~\ref{def:grh-obligation} 的全秩标准自守纤维。
+原十四项中的数论目标由定义~\ref{def:arithmetic-family} 给出。谱型采用定义~\ref{def:grh-obligation} 的全秩标准自守纤维，在八族总表中对应母题 \(8\)。
 经典黎曼猜想记为 \(\mathsf B_{\mathbf 1}\)，是 \(F=\QQ\)、秩一平凡特征与零虚平移的特例，要求实际 \(\zeta\) 的每个非平凡零点满足 \(\Re\rho=1/2\)。
 对定理~\ref{thm:xi-moment-generator} 的实际算术矩泛函，记
 \[

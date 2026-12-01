@@ -29,7 +29,7 @@
 整周期有序树全和的反身闭合由定理~\ref{thm:flow-period-composite} 给出。
 \end{remark}
 
-十四项法空间结果均按其陈述结项。双向等价 \(M_\sigma(i)\Longleftrightarrow P_\sigma(i)\) 的两个方向均已证明。
+本节的十四项是原数论与动力学/PDE 两族的具体义务，均按其陈述结项。八族的母题编号及专项范围见第~\ref{sec:research-families} 节。双向等价 \(M_\sigma(i)\Longleftrightarrow P_\sigma(i)\) 的两个方向均已证明。
 充分回读在所列前提下证成 \(D_\sigma(i):M_\sigma(i)\Longrightarrow P_\sigma(i)\) 即结项。精确读数按适用域内的等式结项。
 取得覆盖原量词的母体证明 \(\pi_\sigma(i)\) 后，应用同一已证正向回读
 \[

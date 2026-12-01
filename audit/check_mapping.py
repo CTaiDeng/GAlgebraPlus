@@ -115,14 +115,19 @@ def manuscript_locations(mapping: list[dict]) -> dict[str, tuple[str, int]]:
     return actual
 
 
-def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[str, list[int]]]:
+def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[str, dict[int, str]]]:
     tex = (package / "parts/research_families.texinc").read_text(encoding="utf-8")
-    rows = re.findall(r"^([^&\n]+?) & \\\(([0-9,]+)\\\) & (\d+)\\\\", tex, re.M)
-    families = [(name.strip(), [int(n) for n in ids.split(",")]) for name, ids, _ in rows]
+    rows = re.findall(r"^([^&\n]+) & (\d+) & (\\FOSsubject\{[^\n]+)\\\\$", tex, re.M)
+    atom = re.compile(r"\\FOSsubject\{(\d+)\}\{([^{}\n]+)\}")
+    families = []
+    for name, size, cells in rows:
+        subjects = {int(i): title for i, title in atom.findall(cells)}
+        if len(subjects) != int(size) or atom.sub("", cells) != "、" * (int(size) - 1):
+            raise ValueError(f"Invalid subject names, separators or count in {name}")
+        families.append((name, subjects))
     lean = (package / "lean/GAlgebra/ResearchFamilies.lean").read_text(encoding="utf-8")
     indices = [json.loads(ids) for ids in re.findall(r"^  \| \.\w+ => (\[[\d, ]+\])$", lean, re.M)]
-    if (len(rows) != 8 or [ids for _, ids in families] != indices
-            or any(len(ids) != int(row[2]) for (_, ids), row in zip(families, rows))
+    if (len({name for name, _ in families}) != 8 or [list(ids) for _, ids in families] != indices
             or sorted(i for ids in indices for i in ids) != list(range(1, 45))):
         raise ValueError("The eight manuscript families must partition the 44 Lean indices exactly")
     wanted = [n for ids in indices[:3] for n in ids]
@@ -174,9 +179,30 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
                                   + r"\\begin\{proof\}.+?\\end\{proof\}", body, re.S)
             if not statement or not row["lean"]:
                 raise ValueError(f"Missing numbered theorem and proof in {file}: {label}")
-            if "mother" in row and not all(row.get(key) for key in ("subject", "acceptance", "scope", "boundary")):
+            if "mother" in row and (row.get("subject") != ids[n] or
+                                    not all(row.get(key) for key in ("acceptance", "scope", "boundary"))):
                 raise ValueError(f"Incomplete research acceptance or wrong family: {label}")
     return families
+
+
+def family_table(families: list[tuple[str, dict[int, str]]]) -> str:
+    lines = ["| 一级研究族 | 母题数 | 母题编号及对象 |", "| --- | ---: | --- |"]
+    for family, subjects in families:
+        objects = "、".join(f"{i} {title}" for i, title in subjects.items())
+        lines.append(f"| {family} | {len(subjects)} | {objects} |")
+    lines.append("| **合计** | **44** | 编号 1 至 44 各出现一次。 |")
+    return "\n".join(lines)
+
+
+def replace_family_table(readme: Path, table: str) -> str:
+    text = readme.read_text(encoding="utf-8")
+    start = "<!-- research-families:begin -->"
+    end = "<!-- research-families:end -->"
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        raise ValueError(f"Expected one delimited research family table in {readme}")
+    before, _, rest = text.partition(start)
+    _, _, after = rest.partition(end)
+    return before + start + "\n\n" + table + "\n\n" + end + after
 
 
 def verify_collections(source_map: dict, labels: set[str], directory: Path | None) -> None:
@@ -411,12 +437,20 @@ def public_location(publication: dict) -> str:
 def make_index(
     declarations: dict[str, tuple[str, str, int]], mapping: list[dict],
     finite_labels: set[str], locations: dict[str, tuple[str, int]], source_map: dict,
+    families: list[tuple[str, dict[int, str]]],
 ) -> str:
     lines = [
         "# 正文与 Lean 声明索引", "",
         "正文与附录的 TeX 标签直接定位原式。正文的文献引用及内化附录调用均定位到使用行。"
         "研究族按母题编号登记，定理映射另列 Lean 核验的结论及正文的证明环节。"
-        "声明类型和公理依赖在 Audit.lean 核验。母体见证、回读及其覆盖域见[专项进度表](README.md#整体证明义务完成进度表)。", "",
+        "声明类型和公理依赖在 Audit.lean 核验。原十四项的母体见证、回读及覆盖域见[专项进度表](README.md#原十四项证明义务进度表)。", "",
+        "## 八个研究族与四十四个母题", "",
+        "母题按研究对象各设一个主归属，跨族引用沿用原编号。前三族 26 个母题有逐项验收记录，后五族 18 个母题已归类。"
+        + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",
+        family_table(families), "",
+        "相对原十四项具体义务，第 8 项和第 26 项已有直接对应，前三族净增 24 个母题。"
+        "第 26 项的新残差判据计入回读结果，母题编号沿用 26。"
+        "[前三族逐项验收](#前三族逐项验收) · [十五项内蕴回读验收](#十五项内蕴回读验收)", "",
         "## 正文引用位置", "",
         "| 正文调用处 | 公开文献或内化附录 | Lean 声明 |", "| --- | --- | --- |",
     ]
@@ -427,8 +461,8 @@ def make_index(
     lines.extend(["", "## 前三族逐项验收", "",
                   "每个母题登记一次。原问指本行明确指定的数学题面。指定域记录实际取得见证的输入。"
                   "依赖的经典定理与 Lean 的核验范围见正文及下方映射。",
-                  "原有十四项结果及硬球联合极限的补充见[专项进度表](README.md#整体证明义务完成进度表)。"])
-    for family, ids in research_families(mapping)[:3]:
+                  "原有十四项结果及硬球联合极限的补充见[专项进度表](README.md#原十四项证明义务进度表)。"])
+    for family, ids in families[:3]:
         lines.extend(["", f"### {family}", "",
                       "| 编号与母题 | 验收结论 | 已取得的见证与适用域 | 原问题的其余范围 |",
                       "| --- | --- | --- | --- |"])
@@ -444,7 +478,7 @@ def make_index(
                   + manuscript_link(*locations["prop:research-event-readback"], "逐叶定理与三份实际回执"), "",
                   "| 母题 | 汇编事件与来源行 | 回读结果类型 | 母体前提 | 原对象上的结论 |",
                   "| --- | --- | --- | --- | --- |"])
-    for family, ids in research_families(mapping)[:3]:
+    for family, ids in families[:3]:
         for n in ids:
             result = subjects[n].get("intrinsic_readback")
             if result is None:
@@ -467,7 +501,8 @@ def make_index(
         if not sources:
             sources = "正文推导及其中指明的数学输入" if ":research-" in label else "文稿推导"
         scope = "有限核验。" if label in finite_labels else ""
-        lines.append(f"| {link} | {sources} | {lean_links(declarations, row['lean'])} | {scope}{row['note']} |")
+        anchor = "proof-" + label.replace(":", "-")
+        lines.append(f'| <a id="{anchor}"></a>{link} | {sources} | {lean_links(declarations, row["lean"])} | {scope}{row["note"]} |')
     lines.extend(["", "## Plus 内化构造的原稿定位", "",
                   "| 汇编及原文件 | 汇编行与原稿锚点 | 实际用途与正文 |", "| --- | --- | --- |"])
     for item in source_map["collections"]:
@@ -480,7 +515,7 @@ def make_index(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write", action="store_true", help="Regenerate the appendix and audit")
+    parser.add_argument("--write", action="store_true", help="Regenerate the family table, index, appendix and audit")
     parser.add_argument("--source-dir", type=Path, help="Also verify collection bytes, original members and section anchors")
     parser.add_argument("--design-file", type=Path, help="Also verify the design conversation against the recorded input")
     args = parser.parse_args()
@@ -494,10 +529,13 @@ def main() -> None:
     declarations = read_lean_declarations()
     finite_labels = check_proof_dependencies(mapping, declarations)
     mapping.sort(key=lambda row: row["label"] in finite_labels)
+    families = research_families(mapping)
+    readme = HERE.parent / "README.md"
     outputs = {
+        readme: replace_family_table(readme, family_table(families)),
         TEX_MAP: make_tex(source_map, mapping, finite_labels),
         LEAN_AUDIT: make_lean_audit(["GAlgebra", FINITE_ZETA_MODULE], mapping),
-        HERE / "proof-index.md": make_index(declarations, mapping, finite_labels, locations, source_map),
+        HERE / "proof-index.md": make_index(declarations, mapping, finite_labels, locations, source_map, families),
     }
     for path, content in outputs.items():
         if args.write:

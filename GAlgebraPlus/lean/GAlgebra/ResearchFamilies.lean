@@ -28,15 +28,16 @@ theorem family_partition :
     (List.range 44).all (fun i => (families.flatMap Family.indices).count (i+1) == 1) = true ∧
     families.map (fun f => f.indices.length) = [7, 8, 11, 6, 5, 2, 3, 2] := by decide
 
-/-- The three atom schedules for the fifteen subjects with individual event readbacks. -/
+/-- Atom schedules for reconstruction, drift, their joint occurrence, and causal feedback. -/
 inductive Schedule where
-  | inverse | drift | joint
+  | inverse | drift | joint | feedback
   deriving DecidableEq, Repr
 
 def Schedule.profile : Schedule → List Bool
   | .inverse => [true,true,true,true, true,false, true,false,false,false]
   | .drift   => [true,false, true,true,true,true, true,false,false,false]
   | .joint   => [true,true,true,true, true,true,true,true, true,false,false,false]
+  | .feedback => [true,true,true,true, true,true,true,true, true,true,true,true]
 
 instance (s : Schedule) : NeZero s.profile.length := ⟨by cases s <;> decide⟩
 
@@ -45,13 +46,14 @@ def Schedule.coordinates (s : Schedule) (b : Fin s.profile.length → Bool) :
   match s with
   | .inverse => (b 0 && b 1 && b 2 && b 3, b 5, b 7 && b 8 && b 9)
   | .drift   => (b 1, b 3 && b 4, b 6 && b 7 && b 8 && b 9)
-  | .joint   => (b 0 && b 1 && b 2 && b 3, b 4 && b 5 && b 6 && b 7,
+  | .joint | .feedback => (b 0 && b 1 && b 2 && b 3, b 4 && b 5 && b 6 && b 7,
                  b 8 && b 9 && b 10 && b 11)
 
 def outstandingSchedule (n : Nat) : Option Schedule :=
-  if n ∈ [8,12,13,16,18,24,27,42] then some .inverse
+  if n ∈ [6,8,12,13,16,18,24,27,39,42] then some .inverse
   else if n ∈ [35,36,38] then some .drift
-  else if n ∈ [19,20,23,26] then some .joint
+  else if n ∈ [19,20,23,25,26,31] then some .joint
+  else if n ∈ [30] then some .feedback
   else none
 
 /-- A source check and its parent checks refer to this particular atom of
@@ -134,8 +136,9 @@ theorem event_profiles :
     Schedule.inverse.coordinates Schedule.inverse.profile.get = (true,false,false) ∧
     Schedule.drift.coordinates Schedule.drift.profile.get = (false,true,false) ∧
     Schedule.joint.coordinates Schedule.joint.profile.get = (true,true,false) ∧
+    Schedule.feedback.coordinates Schedule.feedback.profile.get = (true,true,true) ∧
     (List.range 45).filter (fun n => (outstandingSchedule n).isSome) =
-      [8,12,13,16,18,19,20,23,24,26,27,35,36,38,42] := by decide
+      [6,8,12,13,16,18,19,20,23,24,25,26,27,30,31,35,36,38,39,42] := by decide
 
 inductive DriftModel where
   | coarse | spins | components

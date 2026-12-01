@@ -12,3 +12,4 @@ import GAlgebra.PlusTheory
 import GAlgebra.ResearchArithmetic
 import GAlgebra.ResearchDynamics
 import GAlgebra.ResearchGeometry
+import GAlgebra.PhysicsEvents

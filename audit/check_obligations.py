@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-parser = ArgumentParser(description="Check the fourteen earlier conclusions and the first three families against their manuscript and build evidence.")
+parser = ArgumentParser(description="Check the fourteen earlier conclusions and the four registered families against their manuscript and build evidence.")
 parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument("--receipt", type=Path)
 args = parser.parse_args()
@@ -87,7 +87,7 @@ expected = [*lean.rglob("*.lean"),
             *(project / name for name in (".gitignore", "lean-toolchain", "lakefile.toml", "lake-manifest.json")),
             *(project / name for name in ("proof-map.json", "proof-index.md", "sources.json")),
             *(project / "parts").glob("*.texinc"), root / "GAlgebraPlus_lawspace_proofs.tex",
-            root / "audit/check_obligations.py", root / "audit/check_mapping.py",
+            root / "audit/check_obligations.py", root / "audit/check_mapping.py", root / "audit/check_physics.py",
             *(project / "examples").glob("*.json"), *(project / "examples").glob("*.lean")]
 names = {p.relative_to(root).as_posix() for p in expected}
 assert len(checksums) == len(names) and {p for _, p in checksums} == names, "Audit input manifest differs from the project"
@@ -152,7 +152,9 @@ assert baseline, "Missing Git baseline in the archived evidence"
 families = checker.research_families(list(maps.values()), project)
 subjects = {r["mother"]: r for r in maps.values() if "mother" in r}
 research = []
-for family, indices in families[:3]:
+for family, indices in families:
+    if family not in checker.RESEARCH_PARTS:
+        continue
     for n in indices:
         main = subjects[n]
         supporting = [main, *(r for r in maps.values() if r.get("supplements") == n)]
@@ -165,12 +167,33 @@ for family, indices in families[:3]:
 native = [r["intrinsic_readback"] for r in research if "intrinsic_readback" in r]
 native_types = Counter(r["type"] for r in native)
 native_kinds = Counter(r["kind"] for r in native)
-assert native_types == {"A": 8, "B": 3, "AB": 4}
-assert native_kinds == {"双向等价": 12, "精确读数": 2, "沿用既有回读": 1}
+assert native_types == {"A": 10, "B": 3, "AB": 6, "C": 1}
+assert native_kinds == {"双向等价": 16, "精确读数": 3, "沿用既有回读": 1}
 event = maps["prop:research-event-readback"]
 assert {"GAlgebra.Research." + n for n in
         ("missing_event_atom", "event_replay_exact", "certified_event_iff", "event_profiles",
          "finite_drift_certificates")} <= set(event["lean"])
+physics_checks = {
+    6: ("A", eq, ["sector_gluing", "sector_dynamics_iff"]),
+    25: ("AB", eq, ["spectral_cut_iff", "vacuum_energy_bound", "plaquette_gauge",
+                    "plaquette_transfer", "no_uniform_plaquette_gap", "transfer_semigroup_descends",
+                    "diagonal_transfer_bound"]),
+    30: ("C", exact, ["luders_readback", "geometry_pointer", "phase_pair"]),
+    31: ("AB", eq, ["exterior_gram", "exterior_recovery_iff", "phase_corrected_recovery_iff", "radiation_examples"]),
+    39: ("A", eq, ["common_prediction_iff", "recurrence_exact", "two_samples_iff"]),
+}
+physics_rows = [r for r in research if r["family"] == "物理基础与量子理论族"]
+assert [r["id"] for r in physics_rows] == list(physics_checks)
+assert "物理族五项的独立正负对照" in evidence
+for r in physics_rows:
+    typ, kind, required = physics_checks[r["id"]]
+    result = r["intrinsic_readback"]
+    assert (result["type"], result["kind"], r["acceptance"]) == (typ, kind, kind + "已证")
+    assert {"GAlgebra.Research.Physics." + name for name in required} <= set(r["lean"])
+    assert f"FOS-{r['id']:02} negative rejected" in evidence
+physics_event = maps["prop:research-physics-events"]
+assert {"GAlgebra.Research.Physics." + name for name in
+        ("carrier_replay_all", "physics_event_certificates", "physics_event_replay", "physics_profiles")} <= set(physics_event["lean"])
 kinetic = maps["thm:research-kinetic-entropy"]
 assert {"GAlgebra.Research.entropy_first_moment", "GAlgebra.Research.optional_edge_cancellation"} <= set(kinetic["lean"])
 kinetic_text = read(project / "parts/research_dynamics.texinc")
@@ -187,6 +210,7 @@ result = {"baseline": baseline[1],
           ]} for family, members in families],
           "research_families": research, "intrinsic_event_counts": dict(native_types),
           "intrinsic_readback_kinds": dict(native_kinds), "intrinsic_event_theorem": event["label"],
+          "physics_event_theorem": physics_event["label"],
           "kinetic_supplement": {"label": kinetic["label"], "lean": kinetic["lean"],
                                  "preparation": "零宏观场，合法近 Maxwell 制备，相对扰动的一致范数为 o(δ)。",
                                  "scope": "全部粒子时间上的加权总变差界；在原幂指数域内，联合极限恰在 β<1/2 成立。"}}
@@ -194,7 +218,8 @@ if args.receipt:
     args.receipt.write_bytes((json.dumps(result, ensure_ascii=False, indent=2) + "\n").encode())
 print(f"14 manuscript entries: {counts[eq]} equivalences, {counts[impl]} implications, {counts[exact]} exact readout. Verified {len(checksums)} input hashes and {len(decls)} declarations.")
 print(f"{sum(len(ids) for _, ids in families)} distinct subjects in {len(families)} families. "
-      f"{len(research)} individually scoped records in the first three families; "
-      f"{sum(len(ids) for _, ids in families[3:])} classified subjects in the other five.")
-print(f"{len(native)} native event readbacks: 8 inverse, 3 drift, 4 joint. "
-      "12 original-domain equivalences, 2 exact readouts, 1 reused entry.")
+      f"{len(research)} individually scoped records in four families; "
+      f"{sum(len(ids) for family, ids in families if family not in checker.RESEARCH_PARTS)} classified in the other four.")
+print(f"{len(native)} native event readbacks: {native_types['A']} inverse, {native_types['B']} drift, "
+      f"{native_types['AB']} joint, {native_types['C']} feedback. "
+      f"{native_kinds[eq]} equivalences, {native_kinds[exact]} exact readouts, {native_kinds['沿用既有回读']} reused entry.")

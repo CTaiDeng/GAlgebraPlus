@@ -1,0 +1,223 @@
+\section{物理基础与量子理论族}
+\label{sec:research-physics}
+本节处理第 \(6,25,30,31,39\) 号母题。每项先固定原观测、允许的操作和回读域，再从母体上的计算取得结论。
+五个汇编事件均有实际模型及可由 Lean 内核重算的有符号回执，见本节末尾。事件类型和原对象的定理分别验收。
+
+\subsection{物理扇区的共同定律}
+\begin{theorem}[6，扇区接口的拼接与全实验回读]\label{thm:research-physics-sectors}
+令 \(X=\coprod_sX_s\) 为给定扇区的合法记录，\(E\) 为已核实的跨扇区接口对。
+共同实验字母为 \(A\)，一步作用为 \(T_a\)，读数为 \(o:X\to V\)；部分操作可加入吸收失败态。
+令 \(q:X\to Q\) 为按 \(E\) 生成的等价关系取商。存在 \(Q\) 上的作用和读数，使
+\(qT_a=\bar T_aq,\ o=\bar o q\)，当且仅当对每条原接口 \(xEy\)，有
+\[
+ o(x)=o(y),\qquad q(T_a x)=q(T_a y)\quad(a\in A).
+\]
+此时这些作用和读数唯一，并保持每个合法代表在任意有限实验串后的读数。
+\end{theorem}
+\begin{proof}
+必要性来自 \(qx=qy\)。反之，\(o\) 与每个 \(qT_a\) 在生成边上等值，因而沿边的逆和有限复合亦等值。
+在商类上分别取代表值即可构造 \(\bar o,\bar T_a\)，满射 \(q\) 保证唯一。
+由一阶交换式作函数复合，得到 \(qT_w=\bar T_wq\)，再作用 \(\bar o\)。
+值域也可取全实验读数函数空间。Lean 中 \lean{Research.Physics.sector_gluing} 给出一般读数的唯一因子，
+\lean{Research.Physics.sector_dynamics_iff} 从生成边取得整个动作系统和全部实验串的回读。
+
+例如固定两个符号 \(u,v\in\{-1,1\}\)，两扇区分别用 \((u,w)\) 和 \((w,v)\)，接口约束为 \(w=u+v\)。
+由独立读数 \((u,w)\) 直接重建 \(v=w-u\)，并能在另一扇区回放。若以同时变号为动作，共同约束在该动作下保持。
+两端给同一 \(w\) 加入不同偏移会直接违反必要条件。
+本题对任意给定扇区族的接口判据结项。将它用于具体物理理论，仍须在该理论的单位、实验和动力学上验证生成边条件。
+希尔伯特所要求的实际物理公理化范围见\href{https://www.mat.uc.pt/~delfos/hilbertprob.pdf}{原题第六问}；
+硬球到流体的既有结果沿用定理~\ref{thm:kinetic-joint-budget} 的制备与尺度。
+\end{proof}
+
+\subsection{真空、格点与连续谱}
+\begin{theorem}[25，连续质量隙的局部谱质量判据]\label{thm:research-physics-yang-mills}
+固定规范群、尺度列和候选连续理论。设已由该群的场关联数据重建非平凡物理 Hilbert 空间、真空及
+自伴非负能量 \(H\)，并核实所要求的场论公理与 Yang--Mills 识别。
+固定 \(m>0\)，在真空正交补取稠密测试向量集 \(D\)。测试 \(t=(v,f)\) 遍历 \(v\in D\) 及支撑紧含于
+\((0,m)\) 的所有非负连续函数，连续读数为 \(L(t)=\langle v,f(H)v\rangle\)。
+设同一测试在各尺度的读数 \(L_n(t)\) 收敛于 \(L(t)\)。则
+\[
+ \operatorname{spec}(H)\cap(0,m)=\varnothing
+ \quad\Longleftrightarrow\quad
+ \forall t\ \forall\epsilon>0\ \forall N\ \exists n\ge N:\ L_n(t)<\epsilon .
+\]
+\end{theorem}
+\begin{proof}
+由谱定理 \(L(t)\ge0\)。若开区间内没有谱，则所有 \(f(H)=0\)，逐测试收敛给出右式。
+反之，若某个 \(L(t)>0\)，取 \(2\epsilon<L(t)\)，足够大的 \(n\) 均有
+\(L(t)<L_n(t)+\epsilon\)，与右式矛盾。于是所有正算子的二次型在 \(D\) 上为零。
+由有界性及稠密性，\(f(H)\) 在真空正交补上为零，在真空上也为零。
+若区间内有谱点，可取一个在该点为正的连续紧支撑峰函数。连续函数演算给出
+\(\|f(H)\|=\sup_{\lambda\in\operatorname{spec}(H)}|f(\lambda)|>0\)，矛盾。
+这也排除了区间内的连续谱。Lean 声明 \lean{Research.Physics.spectral_cut_iff} 对一般有序系数及任意测试族
+核验逐测试的极限等价。谱定理、稠密源和实际场的重建是上述连续回读的数学输入。
+
+在汇编的语义能量域，若每个通过门禁的非真空态满足 \(d(a)\ge\delta>0\)、
+\(E(a)-E(\Omega)\ge\chi(d(a))\)，其中 \(\chi\) 单调且 \(\chi(\delta)>0\)，
+则一致下界为 \(\chi(\delta)\)，由 \lean{Research.Physics.vacuum_energy_bound} 的两次序比较得到。
+另可实际求解单方格的 \(\mathbb Z/2\) 规范模型。四条边的异或和是通量；逐顶点变换把每组边规范化为
+\((0,0,0,\mathrm{flux})\)，故恰有两个通量态。取翻转概率 \(p\)，转移矩阵为
+\(\left(\begin{smallmatrix}1-p&p\\p&1-p\end{smallmatrix}\right)\)。
+常数与反对称向量的特征值分别为 \(1,1-2p\)。对 \(1/8\le p\le1/4\)，单位格步的转移谱隙至少 \(1/4\)。
+反过来，对任意 \(\eta>0\) 可取 \(0<p\le1/4\) 且 \(2p<\eta\)，逐格正性本身给出的统一下界为零。
+上述规范轨道、特征模式和反例族均已核验。\lean{Research.Physics.plaquette_gauge}，
+\lean{Research.Physics.plaquette_transfer}，\lean{Research.Physics.no_uniform_plaquette_gap}。
+对每个紧单规范群在 \(\RR^4\) 构造符合要求的量子场并取得某个 \(m>0\) 的全测试见证，
+仍是\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten 原题}的输入义务。
+\end{proof}
+
+\begin{theorem}[25，反射正核的连续时间转移空间重建]\label{thm:research-physics-reconstruction}
+取有指定常元 \(\mathbf1\) 的正时间测试词及其有限复线性张成空间 \(V\)。
+各尺度的反射 Gram 核在每对测试词上收敛，极限核记为 \(K\)，各有限 Gram 矩阵半正定，
+\(K(\mathbf1,\mathbf1)=1\)。在原词上给定连续时间平移 \(S_t\)（\(t\ge0\)），
+满足半群律、\(S_0=\id,\ S_t\mathbf1=\mathbf1\)。以下条件在有限测试组合上核验：
+\[
+ K(S_tu,v)=K(u,S_tv),\quad
+ K(S_tv,S_tv)\le K(v,v),\quad
+ K(S_tv-v,S_tv-v)\longrightarrow0\quad(t\downarrow0).
+\]
+若某个 \(v\) 的中心化平方范数 \(Q(v)=K(v,v)-|K(\mathbf1,v)|^2\) 严格为正，则由这些原始数据
+可构造非平凡 Hilbert 空间、单位真空和非负自伴能量 \(H\)。在其真空正交补上的谱包含于
+\([m,\infty)\) 当且仅当对每个有限 \(v\) 及所有 \(t\ge0\) 有
+\[
+ K(v,S_tv)-|K(\mathbf1,v)|^2\le e^{-mt}Q(v).
+\]
+\end{theorem}
+\begin{proof}
+任一有限 Gram 二次型的极限仍非负。由半正定形式的 Cauchy--Schwarz 不等式，
+零范数向量与整个 \(V\) 正交，故以它们为核取商并完备化得到 Hilbert 空间。
+收缩条件使每个 \(S_t\) 保存零范数，半群律在商上成立并由稠密性唯一延伸。
+\lean{Research.Physics.transfer_semigroup_descends} 构造商半群并核验单位、复合与唯一性。
+时间对称等式给出各 \(S_t\) 自伴；\(S_t=S_{t/2}^2\) 给出算子非负；
+在稠密集上的零时连续性和收缩一起给出整个空间上的强连续性。由强连续自伴收缩半群的生成元定理，
+\(S_t=e^{-tH}\)，\(H\ge0\)。常元给出不动单位真空，\(Q(v)>0\) 给出一个非零正交态。
+上述不等式左端正是中心化向量与其时间平移的内积。在稠密集上有界的二次型不等式延拓到整个正交补。
+取 \(t=1\) 并用自伴算子的谱演算，等价于该补空间上的 \(H\) 谱下界为 \(m\)；反向对任意 \(t\) 成立。
+
+一份实际的无限维连续时间见证可取测试词 \((j,s)\)，其中 \(j\in\NN_0,\ s\ge0\)，
+常元取 \((0,0)\)，同一零通道的所有时间代表归入该类。固定 \(m>0\)，令
+\[
+ K((i,s),(j,t))=\mathbf1_{i=j} e^{-jm(s+t)},\qquad
+ S_h(j,t)=(j,t+h).
+\]
+在原词层将零通道各时刻预先识别，即得指定的不动常元。每个通道的 Gram 块为一个外积，
+有限测试的平方范数是各通道合并振幅的模平方和。在零时刻，每个通道都有单位基向量，
+故完备化为 \(\ell^2(\NN_0)\)，第 \(j\) 通道能量为 \(jm\)，精确质量阈值为 \(m\)。
+\lean{Research.Physics.diagonal_transfer_bound} 核验了非负权的有限谱和继承一致上界的有理算术步骤。
+本构造产生连续时间能量与真实正交激发。对四维 Yang--Mills 原题，还需从指定规范群的实际
+欧氏关联取得这些输入、全部时空与局域场公理、非平凡性及严格的统一估计。
+\end{proof}
+
+\subsection{测量反馈与几何指针}
+\begin{theorem}[30，联合测量记录与可归因的相干损伤]\label{thm:research-physics-measurement}
+取具有二值测量的合法密度矩阵
+\(\rho=\left(\begin{smallmatrix}p&c+\mathrm i d\\c-\mathrm i d&1-p\end{smallmatrix}\right)\)，
+其中 \(0\le p\le1,\ c^2+d^2\le p(1-p)\)。测量装置按两个结果报告实几何坐标 \(g,g+h\)。
+固定同一原制备，关闭装置时保留 \(\rho\)，开启后忽略经典结果时的状态记为 \(D\rho\)。
+则联合记录的几何均值和目标的 Hilbert--Schmidt 损伤有精确读数
+\[
+ \mathbb E[g_{\rm out}]=g+(1-p)h,\qquad
+ \|\rho-D\rho\|_{\rm HS}^2=2(c^2+d^2),\qquad D^2\rho=D\rho .
+\]
+原目标保持当且仅当 \(c=d=0\)。在含非零相干的原态域，单凭测后的输出无法恢复所有原态。
+\end{theorem}
+\begin{proof}
+对两个坐标投影 \(P_i\) 相乘，选择性操作为 \(P_i\rho P_i\)，迹为 \(p,1-p\)；
+其和 \(D\rho\) 保留对角元并消去两个非对角元。迹为零的分支权为零，上式覆盖 \(p=0,1\)。
+计算差矩阵的平方迹即得损伤，条件几何读数按 Born 权重相加。
+初始相干 \(c\) 和 \(-c\) 在 \(c\ne0,d=0\) 时给出两个不同原态及相同的测后状态和指针分布。
+Lean 声明 \lean{Research.Physics.luders_readback}、\lean{Research.Physics.geometry_pointer}
+和 \lean{Research.Physics.phase_pair} 核验这三个步骤。
+离散记录与几何记录通过同一指针函数及同一制备配对，故允许对每个给定的指针测试重放两条分支。
+
+在归一化的总体可观测空间上，测前可读取相干方向，测后为对角子空间；
+两者的正交投影在单位相干方向上相差一。可取整体漂移阈值 \(1/2\) 及目标损伤阈值 \(1/8\)（范数）。
+对 \(1/4\le p\le3/4,\ |c|\ge3/8\) 并满足正性的原制备，平方损伤至少 \(9/32\)。
+反事实的外部制备、几何控制和时刻相同，唯一开关是实际实施测量；关闭开关即恢复原相干。
+幂等性给出一次测量后的稳定停机，丢失的相位信息需要重新制备或另一个测量协议。
+若制备完全对角，损伤为零，此协议的严格 C 门失效。以上是联合量子--几何指针模型的测量结论；
+把它读为实际量子引力动力学，须另给离散态、连续几何及相应可观测量之间的物理映射。
+\end{proof}
+
+\subsection{辐射边界与全局相干}
+\begin{theorem}[31，含任意参考系的边界信息回读]\label{thm:research-physics-radiation}
+固定有限逻辑码、内部环境及一个外部基标识。在该标识下，等距编码为
+\(V|i\rangle=|e_i\rangle_{\rm int}|i\rangle_{\rm rad}\)，其中 \(\|e_i\|=1\)。
+令 \(G_{ij}=\sum_k e_i(k)\overline{e_j(k)}\)。辐射经指定的对角校正 \(U|i\rangle=u_i|i\rangle\)、
+\(|u_i|=1\)，能对全部输入及全部旁观参考系无损回读，当且仅当
+\[
+             u_i\overline{u_j}\,G_{ij}=1\qquad\text{对所有 }i,j.
+\]
+取全部 \(u_i=1\) 即得固定标识下无需校正的判据。
+\end{theorem}
+\begin{proof}
+以 \(a,b\) 为参考系指标。对编码态的内部取偏迹，辐射输出满足
+\[
+ (\rho_{\rm out})_{ia,jb}=\sum_k e_i(k)\rho_{ia,jb}\overline{e_j(k)}=G_{ij}\rho_{ia,jb}.
+\]
+校正后再乘 \(u_i\overline{u_j}\)，充分性逐元成立。必要性可取无参考系的均匀纯叠加态，
+它在每一对 \(i,j\) 上均有非零矩阵元。也可在线性张成的全矩阵空间逐元测试。
+Lean 声明 \lean{Research.Physics.exterior_gram}、\lean{Research.Physics.exterior_recovery_iff}
+与 \lean{Research.Physics.phase_corrected_recovery_iff} 核验偏迹和两种充要条件。
+
+任给可用的量子解码通道，此编码的全码可恢复性也要求所有 \(|G_{ij}|=1\)。
+在任意两基态上比较正、负等权叠加，输入迹距离为一，辐射迹距离为 \(|G_{ij}|\)；
+迹距离在量子通道下收缩。反过来，若所有模为一，由 Cauchy--Schwarz 的等号条件，
+单位环境向量只差相位，取逆相位校正即可。在真实两寄存器模型中，交换内部量子位与真空辐射位，
+所有环境向量为同一真空，故连同任意初始纠缠均可恢复。
+以受控非门向辐射复制基标签时，内部保留两个正交标签，非对角 \(G_{01}=0\)，两个相反相位在外部无法区别。
+\lean{Research.Physics.radiation_examples} 从两组环境振幅计算这两个 Gram 矩阵。
+该见证覆盖指定编码；对实际坍缩和蒸发，还须由引力演化识别其编码、可访问边界代数及其物理内积。
+\end{proof}
+
+\subsection{数学模型与物理预测}
+\begin{theorem}[39，全实验共同正规型与两次采样的回读]\label{thm:research-physics-wigner}
+给定使用同一合法实验和观测刻度的两个系统，其状态在不交并系统的行为商中有同一正规型，
+当且仅当每个有限实验串的终端读数一致。对各步相同的二维线性转移 \(v\mapsto Mv\) 和线性传感器
+\(\ell\)，令 \(x_0=\ell v,\ x_1=\ell Mv\)。候选标量模型取
+\[
+     y_{n+2}=(\operatorname{tr}M)y_{n+1}-(\det M)y_n .
+\]
+它在所有 \(n\ge0\) 上的预测与原系统一致，当且仅当 \((y_0,y_1)=(x_0,x_1)\)。
+\end{theorem}
+\begin{proof}
+不交并系统的两种嵌入都与每个操作及读数交换；
+用任务商的同类判据回读全部实验串，得到第一项等价。这一商直接由原操作和观测生成。
+在二维模型内，计算矩阵项得 \(M^2-(\operatorname{tr}M)M+(\det M)I=0\)。
+故映射 \(v\mapsto(\ell v,\ell Mv)\) 将物理一步与标量递推的一步交织。
+复合交换式对任意长度成立；反向只需空串和一次作用。Lean 声明
+\lean{Research.Physics.common_prediction_iff}、\lean{Research.Physics.recurrence_exact}
+和 \lean{Research.Physics.two_samples_iff} 直接验证两种等价。
+例如取 \(M(x,y)=(y,-x),\ell(x,y)=x\)，前两次观测恢复整个初态，
+全部后继预测由 \(y_{n+2}=-y_n\) 给出。若先验域含任意 \(y\)，一次 \(x\) 观测不足。
+这里的全称量词覆盖指定实验协议。新自然系统能否与该模型配对，取决于实际输入、校准、观测误差
+与动力学的对应见证。
+\end{proof}
+
+\subsection{五个原始事件的内核回执}
+\begin{proposition}[物理五个事件的实际回放]\label{prop:research-physics-events}
+在下述五份模型协议上均存在来源和父依赖齐备的有符号回执，回放所得
+\((\chi_\Pi,\chi_D,\chi_S)\) 按编号 \(6,25,30,31,39\) 依次为
+\((1,0,0),(1,1,0),(1,1,1),(1,1,0),(1,0,0)\)。
+\end{proposition}
+\begin{proof}
+每份协议有四个原制备，用两个符号标号。第 6 项投影为 \(u,u+v\)；
+第 25 项由规范通量及 \(8(1-2p)\) 区别两个通量和 \(p=1/8,1/4\)；
+第 30、31 项在 \(p=1/4,3/4\)、\(c=\pm3/8,d=0\) 的制备上记录占据及相干，
+使用已校准的同制备副本。第 31 项由交换通道的环境振幅计算输出。
+第 39 项使用四分之一转动的连续两次读数。每项的第一条观测都有不可区分的制备，
+两条合读时逆像唯一，按求得的原参再生成两条读数。
+
+整体载体另用两个基方向测试。第 6、39 项的投影冻结；第 25 项从原始探针的通量与规范奇分量
+投影到规范不变量，奇分量被消去；第 30 项失去相干方向；第 31 项的外部观测在交换作用拉回后
+由另一寄存器承载。两个基向量上取最大差，冻结组为零，后三种发生变化的情形为一。
+全部四个制备和两个独立载体方向的笛卡尔积都核对混合回放。
+第 25、31 项对原数据作被动反求；关闭反求而保留同一外部演化，目标相同。
+两个基方向还通过 \lean{Research.Physics.carrier_replay_all} 在线性模型上回放任意整数探针。
+第 30 项的主动操作消去两个不同原相位的区别。重新制备后，干涉基的正输出概率为 \(1/2+c\)，可据此重新辨认原相位。程序逐输入比较受控反事实、检查损伤超阈、
+求解后的新辨识问题和幂等的终端门，见定理~\ref{thm:research-physics-measurement}。
+按拓扑顺序检查每个原子和其父记录，再用命题~\ref{prop:research-event-readback} 的共同规则回放。
+\lean{Research.Physics.physics_event_certificates} 构造五份通过证书，
+\lean{Research.Physics.physics_event_replay} 证明同一证书的实际回放值，
+\lean{Research.Physics.physics_profiles} 核对题号和坐标次序。五份有限协议各有独立的原输入和阈值。
+\end{proof}

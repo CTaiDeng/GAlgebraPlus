@@ -1,97 +1,99 @@
 GAlgebraPlus 纯 Lean 工程的独立核验
-核验日期 2026-12-01（北京时间）
-Git 基线 GAlgebraPlus，提交 f644807cd6949c8e7620e987a1c5c840f4792117
-核验对象为该基线上的工作树，归档 79 项输入。
-输入集合 SHA-256 c171557ef65f3409917ed614153f5fba6b9e639f88f23f68e0c0adea42349434
+核验日期 2026-12-02（北京时间）
+Git 基线 GAlgebraPlus，提交 f9a4df1a6e233920d1296be1df5a3f0df8d771d6
+核验对象为该基线上的工作树，归档 83 项输入。
+输入集合 SHA-256 2a0b5a9187391022b98a7d85ea73cb02df68964643ee233f25d16e5c34369b86
 摘要按仓库相对路径升序对全部“SHA-256、两个空格、路径、LF”的 UTF-8 字节计算。
-配套正式稿 PDF 211 页，SHA-256 4827f4d5c20012d8037b850487e55ce544302140f0fb9d7ca4be34e39b0dfe44（单独列示）。
-独立副本的 41 项 Lean 源码及构建输入、八份 JSON 实例及一份直接 Lean 表达示例与工作树逐字节相同。
-映射共 243 行，包含 585 个不同声明。每个声明的公理输出在下文归档一次。
+配套正式稿 PDF 217 页，SHA-256 6e4509fd5207f249582cbabc179bbe245e5df530a362547d5320181d53e440cc（单独列示）。
+独立副本的 43 项 Lean 源码及构建输入、八份 JSON 实例及一份直接 Lean 表达示例与工作树逐字节相同。
+映射共 250 行，包含 609 个不同声明。每个声明的公理输出在下文归档一次。
 
 $ lean --version
-Exit code 0, 0.200 s
+Exit code 0, 0.154 s
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 $ lake --version
-Exit code 0, 0.185 s
+Exit code 0, 0.145 s
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 
 $ lake build
-Exit code 0, 39.876 s
-✔ [2/99] Built GAlgebra.Core (5.4s)
-✔ [4/99] Built GAlgebra.ResearchFamilies (5.4s)
-✔ [5/99] Built PlusCLI.Digest (5.4s)
-✔ [7/99] Built GAlgebra.SpectralMoments (5.5s)
-✔ [8/99] Built GAlgebra.Proof (2.1s)
-✔ [12/99] Built GAlgebra.IntervalSequence (2.5s)
-✔ [14/99] Built GAlgebra.Repair (2.6s)
-✔ [16/99] Built GAlgebra.Core:c.o (2.9s)
-✔ [17/99] Built GAlgebra.SpectralMoments:c.o (723ms)
-✔ [18/99] Built GAlgebra.Chain (2.0s)
-✔ [20/99] Built PlusCLI.Digest:c.o (2.9s)
-✔ [21/99] Built GAlgebra.Law (3.4s)
-✔ [23/99] Built GAlgebra.Repair:c.o (2.4s)
-✔ [24/99] Built GAlgebra.Operators (2.5s)
-✔ [26/99] Built GAlgebra.ResearchArithmetic (3.2s)
-✔ [28/99] Built GAlgebra.Chain:c.o (2.6s)
-✔ [29/99] Built GAlgebra.Coverage (2.7s)
-✔ [31/99] Built GAlgebra.Paths (5.9s)
-✔ [33/99] Built GAlgebra.IntervalSequence:c.o (3.7s)
-✔ [34/99] Built GAlgebra.ArithmeticEnclosures (3.7s)
-✔ [36/99] Built GAlgebra.Targets (2.9s)
-✔ [38/99] Built GAlgebra.HomotopyAlgebra (3.0s)
-✔ [40/99] Built GAlgebra.Targets:c.o (420ms)
-✔ [41/99] Built GAlgebra.Paths:c.o (2.4s)
-✔ [42/99] Built GAlgebra.Operators:c.o (3.5s)
-✔ [43/99] Built GAlgebra.KineticLimit (3.7s)
-✔ [45/99] Built GAlgebra.KineticLimit:c.o (359ms)
-✔ [46/99] Built GAlgebra.FiniteGeometry (3.8s)
-✔ [48/99] Built GAlgebra.Coverage:c.o (3.7s)
-✔ [49/99] Built GAlgebra.ResearchDynamics (3.9s)
-✔ [51/99] Built GAlgebra.ResearchGeometry (3.8s)
-✔ [53/99] Built GAlgebra.PrimePoisson (1.9s)
-✔ [55/99] Built GAlgebra.PrimePoisson:c.o (428ms)
-✔ [56/99] Built GAlgebra.ArithmeticEnclosures:c.o (8.6s)
-✔ [57/99] Built GAlgebra.ZetaWindow (8.7s)
-✔ [59/99] Built GAlgebra.GrandRiemann (7.1s)
-✔ [61/99] Built GAlgebra.AnalyticCertificates (7.1s)
-✔ [63/99] Built GAlgebra.FlowGluing (7.1s)
-✔ [65/99] Built GAlgebra.FiniteGeometry:c.o (7.1s)
-✔ [66/99] Built GAlgebra.FlowGluing:c.o (255ms)
-✔ [67/99] Built GAlgebra.TrivialFiber (2.0s)
-✔ [69/99] Built GAlgebra.GrandRiemann:c.o (2.9s)
-✔ [70/99] Built GAlgebra.TrivialFiber:c.o (1.5s)
-✔ [71/99] Built GAlgebra.Plus (1.5s)
-✔ [73/99] Built GAlgebra.PlusInputs (2.3s)
-✔ [75/99] Built GAlgebra.Plus:c.o (2.3s)
-✔ [76/99] Built GAlgebra.PlusSearch (2.2s)
-✔ [78/99] Built GAlgebra.PlusInputs:c.o (3.8s)
-✔ [79/99] Built GAlgebra.PlusTheory (2.2s)
-✔ [81/99] Built PlusCLI.Codec (2.1s)
-✔ [83/99] Built GAlgebra.PlusSearch:c.o (2.0s)
-✔ [84/99] Built GAlgebra (1.5s)
-✔ [86/99] Built GAlgebra.PlusTheory:c.o (1.5s)
-✔ [87/99] Built PlusCLI.Store (1.5s)
-✔ [89/99] Built PlusCLI.Codec:c.o (2.4s)
-✔ [90/99] Built PlusCLI.Store:c.o (1.5s)
-✔ [91/99] Built PlusCLI (1.5s)
-✔ [93/99] Built PlusCLI:c.o (694ms)
-✔ [94/99] Built GAlgebraPlus (2.7s)
-ℹ [96/99] Built Audit (2.8s)
-✔ [99/99] Built gplus:exe (2.3s)
-Build completed successfully (99 jobs).
+Exit code 0, 39.289 s
+✔ [2/103] Built GAlgebra.Core (5.2s)
+✔ [4/103] Built GAlgebra.ResearchFamilies (5.2s)
+✔ [6/103] Built PlusCLI.Digest (5.2s)
+✔ [8/103] Built GAlgebra.SpectralMoments (5.3s)
+✔ [10/103] Built GAlgebra.SpectralMoments:c.o (411ms)
+✔ [11/103] Built GAlgebra.IntervalSequence (3.1s)
+✔ [13/103] Built GAlgebra.Core:c.o (3.1s)
+✔ [14/103] Built PlusCLI.Digest:c.o (3.1s)
+✔ [15/103] Built GAlgebra.Repair (3.1s)
+✔ [17/103] Built GAlgebra.Chain (3.2s)
+✔ [19/103] Built GAlgebra.Proof (3.5s)
+✔ [21/103] Built GAlgebra.ResearchArithmetic (3.5s)
+✔ [23/103] Built GAlgebra.Law (3.6s)
+✔ [25/103] Built GAlgebra.Operators (2.3s)
+✔ [27/103] Built GAlgebra.Repair:c.o (2.2s)
+✔ [28/103] Built GAlgebra.Paths (5.9s)
+✔ [30/103] Built GAlgebra.Chain:c.o (2.8s)
+✔ [31/103] Built GAlgebra.Coverage (2.9s)
+✔ [33/103] Built GAlgebra.IntervalSequence:c.o (3.7s)
+✔ [34/103] Built GAlgebra.ArithmeticEnclosures (3.8s)
+✔ [36/103] Built GAlgebra.ResearchPhysics (3.4s)
+✔ [38/103] Built GAlgebra.Paths:c.o (2.1s)
+✔ [39/103] Built GAlgebra.HomotopyAlgebra (4.4s)
+✔ [41/103] Built GAlgebra.Targets (4.4s)
+✔ [43/103] Built GAlgebra.Operators:c.o (4.4s)
+✔ [44/103] Built GAlgebra.KineticLimit (4.5s)
+✔ [46/103] Built GAlgebra.FiniteGeometry (4.1s)
+✔ [48/103] Built GAlgebra.Targets:c.o (477ms)
+✔ [49/103] Built GAlgebra.KineticLimit:c.o (464ms)
+✔ [50/103] Built GAlgebra.Coverage:c.o (4.7s)
+✔ [51/103] Built GAlgebra.ResearchDynamics (4.7s)
+✔ [53/103] Built GAlgebra.ResearchGeometry (4.8s)
+✔ [55/103] Built GAlgebra.PhysicsEvents (5.3s)
+✔ [57/103] Built GAlgebra.GrandRiemann (2.6s)
+✔ [59/103] Built GAlgebra.GrandRiemann:c.o (3.9s)
+✔ [60/103] Built GAlgebra.TrivialFiber (3.0s)
+✔ [62/103] Built GAlgebra.ArithmeticEnclosures:c.o (10s)
+✔ [63/103] Built GAlgebra.ZetaWindow (10s)
+✔ [65/103] Built GAlgebra.TrivialFiber:c.o (648ms)
+✔ [66/103] Built GAlgebra.PrimePoisson (8.7s)
+✔ [68/103] Built GAlgebra.AnalyticCertificates (8.7s)
+✔ [70/103] Built GAlgebra.FiniteGeometry:c.o (8.7s)
+✔ [71/103] Built GAlgebra.FlowGluing (8.7s)
+✔ [73/103] Built GAlgebra.PrimePoisson:c.o (242ms)
+✔ [74/103] Built GAlgebra.Plus (1.4s)
+✔ [76/103] Built GAlgebra.FlowGluing:c.o (1.3s)
+✔ [77/103] Built GAlgebra.Plus:c.o (2.1s)
+✔ [78/103] Built GAlgebra.PlusInputs (2.2s)
+✔ [80/103] Built GAlgebra.PlusSearch (2.2s)
+✔ [82/103] Built GAlgebra.PlusInputs:c.o (3.9s)
+✔ [83/103] Built PlusCLI.Codec (2.1s)
+✔ [85/103] Built GAlgebra.PlusTheory (2.2s)
+✔ [87/103] Built GAlgebra.PlusSearch:c.o (2.9s)
+✔ [88/103] Built GAlgebra (1.5s)
+✔ [90/103] Built GAlgebra.PlusTheory:c.o (1.5s)
+✔ [91/103] Built PlusCLI.Store (1.6s)
+✔ [93/103] Built PlusCLI.Codec:c.o (2.4s)
+✔ [94/103] Built PlusCLI (1.5s)
+✔ [96/103] Built PlusCLI.Store:c.o (1.5s)
+✔ [97/103] Built PlusCLI:c.o (901ms)
+✔ [98/103] Built GAlgebraPlus (3.1s)
+ℹ [100/103] Built Audit (3.2s)
+✔ [103/103] Built gplus:exe (2.7s)
+Build completed successfully (103 jobs).
 
 $ lake env leanchecker GAlgebra
-Exit code 0, 17.053 s
+Exit code 0, 18.355 s
 
 $ lake env leanchecker GAlgebraPlus
-Exit code 0, 6.420 s
+Exit code 0, 7.317 s
 
 $ lake env leanchecker Audit
-Exit code 0, 6.439 s
+Exit code 0, 7.312 s
 
 $ lake env lean lean/Audit.lean
-Exit code 0, 5.879 s
+Exit code 0, 6.664 s
 GAlgebra.AdjointPair.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
   [GAlgebra.Abelian U] [GAlgebra.Abelian V] (P : GAlgebra.Pairing K U) (Q : GAlgebra.Pairing K V) : Type (max u_2 u_3)
 GAlgebra.AdjointPair.gram_energy.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
@@ -405,6 +407,120 @@ GAlgebra.Research.BinaryFormula.inJets.{u_1} {I : Type u_1} :
 GAlgebra.Research.Dissection.{u_1} {P : Type u_1} (move : P → P → Prop) : P → P → Prop
 GAlgebra.Research.Family.indices : GAlgebra.Research.Family → List Nat
 GAlgebra.Research.InvariantJet : Type
+GAlgebra.Research.Physics.Trial.window (m : GAlgebra.Research.Physics.Trial) : GAlgebra.Research.EventWindow m.schedule
+GAlgebra.Research.Physics.carrier_replay_all (m : GAlgebra.Research.Physics.Trial) (after : Bool) (v : Int × Int) :
+  GAlgebra.Research.Physics.linearReplay m after v = m.carrier after v
+GAlgebra.Research.Physics.common_prediction_iff.{u_1, u_2, u_3, u_4} {X : Type u_1} {Y : Type u_2} {A : Type u_3}
+  {O : Type u_4} (m : GAlgebra.Task X A O) (p : GAlgebra.Task Y A O) (x : X) (y : Y) :
+  (GAlgebra.Research.Physics.pairedSystem m p).encode (Sum.inl x) =
+      (GAlgebra.Research.Physics.pairedSystem m p).encode (Sum.inr y) ↔
+    ∀ (w : List A), m.signature x w = p.signature y w
+GAlgebra.Research.Physics.diagonal_transfer_bound.{u_1} {I : Type u_1} (support : List I) (weight rate : I → Rat)
+  (r : Rat) (positive : ∀ (i : I), i ∈ support → 0 ≤ weight i) (bound : ∀ (i : I), i ∈ support → rate i ≤ r) :
+  (List.map (fun i => rate i * weight i) support).sum ≤ r * (List.map weight support).sum
+GAlgebra.Research.Physics.exterior_gram.{u_1, u_2, u_3, u_4} {I : Type u_1} {E : Type u_2} {A : Type u_3} {R : Type u_4}
+  [Lean.Grind.CommRing R] (basis : List E) (env : I → E → R) (conj : R → R) (rho : I → A → I → A → R) (i : I) (a : A)
+  (j : I) (b : A) :
+  GAlgebra.Research.Physics.exterior basis env conj rho i a j b =
+    GAlgebra.Research.Physics.envGram basis env conj i j * rho i a j b
+GAlgebra.Research.Physics.exterior_recovery_iff.{u_1, u_2, u_3, u_4} {I : Type u_1} {E : Type u_2} {A : Type u_3}
+  {R : Type u_4} [Lean.Grind.CommRing R] (reference : A) (basis : List E) (env : I → E → R) (conj : R → R) :
+  (∀ (rho : I → A → I → A → R) (i : I) (a : A) (j : I) (b : A),
+      GAlgebra.Research.Physics.exterior basis env conj rho i a j b = rho i a j b) ↔
+    ∀ (i j : I), GAlgebra.Research.Physics.envGram basis env conj i j = 1
+GAlgebra.Research.Physics.geometry_pointer.{u_1} {R : Type u_1} [Lean.Grind.CommRing R]
+  (q : GAlgebra.Research.Physics.Qubit R) (g h : R) :
+  q.pop + (1 - q.pop) = 1 ∧
+    q.pop * g + (1 - q.pop) * (g + h) = g + (1 - q.pop) * h ∧
+      q.dephase.pop * g + (1 - q.dephase.pop) * (g + h) = q.pop * g + (1 - q.pop) * (g + h)
+GAlgebra.Research.Physics.luders_readback.{u_1} {R : Type u_1} [Lean.Grind.CommRing R]
+  (q : GAlgebra.Research.Physics.Qubit R) :
+  q.dephase.pop = q.pop ∧
+    q.dephase.dephase = q.dephase ∧
+      q.hsDistSq q.dephase = 2 * (q.re ^ 2 + q.im ^ 2) ∧ (q.dephase = q ↔ q.re = 0 ∧ q.im = 0)
+GAlgebra.Research.Physics.no_uniform_plaquette_gap (delta : Rat) (pos : 0 < delta) :
+  ∃ p, 0 < p ∧ p ≤ 1 / 4 ∧ 2 * p < delta
+GAlgebra.Research.Physics.phase_corrected_recovery_iff.{u_1, u_2, u_3, u_4} {I : Type u_1} {E : Type u_2} {A : Type u_3}
+  {R : Type u_4} [Lean.Grind.CommRing R] (reference : A) (basis : List E) (env : I → E → R) (conj : R → R) (u : I → R) :
+  (∀ (rho : I → A → I → A → R) (i : I) (a : A) (j : I) (b : A),
+      u i * conj (u j) * GAlgebra.Research.Physics.exterior basis env conj rho i a j b = rho i a j b) ↔
+    ∀ (i j : I), u i * conj (u j) * GAlgebra.Research.Physics.envGram basis env conj i j = 1
+GAlgebra.Research.Physics.phase_pair (p x : Rat) (nonzero : x ≠ 0) :
+  { pop := p, re := x, im := 0 }.dephase = { pop := p, re := -x, im := 0 }.dephase ∧
+    { pop := p, re := x, im := 0 } ≠ { pop := p, re := -x, im := 0 }
+GAlgebra.Research.Physics.physics_event_certificates (m : GAlgebra.Research.Physics.Trial) :
+  ∃ t g, m.window.accepts t g = true
+GAlgebra.Research.Physics.physics_event_replay (m : GAlgebra.Research.Physics.Trial) :
+  ∃ t g,
+    m.window.accepts t (some g) = true ∧
+      m.window.replay t (some g) = some (m.schedule.coordinates m.schedule.profile.get)
+GAlgebra.Research.Physics.physics_profiles :
+  GAlgebra.Research.Family.physics.indices = [6, 25, 30, 31, 39] ∧
+    List.map GAlgebra.Research.Physics.Trial.subject
+          [GAlgebra.Research.Physics.Trial.sectors, GAlgebra.Research.Physics.Trial.gauge,
+            GAlgebra.Research.Physics.Trial.measurement, GAlgebra.Research.Physics.Trial.radiation,
+            GAlgebra.Research.Physics.Trial.oscillator] =
+        GAlgebra.Research.Family.physics.indices ∧
+      List.map (fun m => m.schedule.coordinates m.schedule.profile.get)
+          [GAlgebra.Research.Physics.Trial.sectors, GAlgebra.Research.Physics.Trial.gauge,
+            GAlgebra.Research.Physics.Trial.measurement, GAlgebra.Research.Physics.Trial.radiation,
+            GAlgebra.Research.Physics.Trial.oscillator] =
+        [(true, false, false), (true, true, false), (true, true, true), (true, true, false), (true, false, false)]
+GAlgebra.Research.Physics.plaquette_gauge (a b c d u v w z : Bool) :
+  GAlgebra.Research.Physics.flux (u ^^ a ^^ v) (v ^^ b ^^ w) (w ^^ c ^^ z) (z ^^ d ^^ u) =
+      GAlgebra.Research.Physics.flux a b c d ∧
+    ∃ u' v' w' z',
+      (u' ^^ a ^^ v', v' ^^ b ^^ w', w' ^^ c ^^ z', z' ^^ d ^^ u') =
+        (false, false, false, GAlgebra.Research.Physics.flux a b c d)
+GAlgebra.Research.Physics.plaquette_transfer (p c a : Rat) :
+  GAlgebra.Research.Physics.fluxTransfer p (c, c) = (c, c) ∧
+    GAlgebra.Research.Physics.fluxTransfer p (a, -a) = ((1 - 2 * p) * a, -((1 - 2 * p) * a)) ∧
+      (1 / 8 ≤ p → p ≤ 1 / 4 → 1 / 4 ≤ 1 - (1 - 2 * p) ∧ 0 < 1 - 2 * p)
+GAlgebra.Research.Physics.radiation_examples :
+  (∀ (i j : Bool),
+      GAlgebra.Research.Physics.envGram [false, true] (fun x => GAlgebra.Research.Physics.basisBit false) id i j = 1) ∧
+    ∀ (i j : Bool),
+      GAlgebra.Research.Physics.envGram [false, true] GAlgebra.Research.Physics.basisBit id i j = if i = j then 1 else 0
+GAlgebra.Research.Physics.recurrence_exact.{u_1} {R : Type u_1} [Lean.Grind.CommRing R]
+  (m : GAlgebra.Research.Physics.Transfer R) (l : R × R) : (m.system l).Exact m.recurrence (m.samples l)
+GAlgebra.Research.Physics.sector_dynamics_iff.{u_1, u_2, u_3} {X : Type u_1} {A : Type u_2} {V : Type u_3}
+  (sys : GAlgebra.Task X A V) (edge : X → X → Prop) :
+  ((∀ (x y : X), edge x y → sys.observe x = sys.observe y) ∧
+      ∀ (a : A) (x y : X), edge x y → Quot.mk edge (sys.act a x) = Quot.mk edge (sys.act a y)) ↔
+    ∃ mother,
+      sys.Exact mother (Quot.mk edge) ∧ ∀ (x : X) (w : List A), sys.signature x w = mother.signature (Quot.mk edge x) w
+GAlgebra.Research.Physics.sector_gluing.{u_1, u_2} {X : Type u_1} {V : Type u_2} (overlap : X → X → Prop)
+  (read : X → V) :
+  (∀ (x y : X), overlap x y → read x = read y) ↔
+    ∃ law,
+      (∀ (x : X), law (Quot.mk overlap x) = read x) ∧
+        ∀ (other : Quot overlap → V), (∀ (x : X), other (Quot.mk overlap x) = read x) → other = law
+GAlgebra.Research.Physics.spectral_cut_iff.{u_1, u_2} {R : Type u_2} [Lean.Grind.CommRing R] [LE R] [LT R]
+  [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {T : Type u_1} (test : T → Prop) (mass : T → R)
+  (lattice : Nat → T → R) (positive : ∀ (t : T), test t → 0 ≤ mass t)
+  (subdivide : ∀ (x : R), 0 < x → ∃ e, 0 < e ∧ e + e < x)
+  (converges :
+    ∀ (t : T),
+      test t → ∀ (e : R), 0 < e → ∃ k, ∀ (n : Nat), k ≤ n → lattice n t < mass t + e ∧ mass t < lattice n t + e) :
+  (∀ (t : T), test t → mass t = 0) ↔
+    ∀ (t : T), test t → ∀ (e : R), 0 < e → ∀ (start : Nat), ∃ n, start ≤ n ∧ lattice n t < e
+GAlgebra.Research.Physics.transfer_semigroup_descends.{u_1, u_2} {X : Type u_1} {T : Type u_2} [Zero T] [Add T]
+  (rel : Setoid X) (shift : T → X → X) (zero : ∀ (x : X), shift 0 x = x)
+  (add : ∀ (s t : T) (x : X), shift (s + t) x = shift s (shift t x))
+  (nullStable : ∀ (t : T) (x y : X), Setoid.r x y → Setoid.r (shift t x) (shift t y)) :
+  ∃ flow,
+    (∀ (t : T) (x : X), flow t (Quotient.mk rel x) = Quotient.mk rel (shift t x)) ∧
+      (∀ (q : Quotient rel), flow 0 q = q) ∧
+        (∀ (s t : T) (q : Quotient rel), flow (s + t) q = flow s (flow t q)) ∧
+          ∀ (other : T → Quotient rel → Quotient rel),
+            (∀ (t : T) (x : X), other t (Quotient.mk rel x) = Quotient.mk rel (shift t x)) → other = flow
+GAlgebra.Research.Physics.two_samples_iff.{u_1} {R : Type u_1} [Lean.Grind.CommRing R]
+  (m : GAlgebra.Research.Physics.Transfer R) (l v s : R × R) :
+  (∀ (w : List Unit), (m.system l).signature v w = m.recurrence.signature s w) ↔ m.samples l v = s
+GAlgebra.Research.Physics.vacuum_energy_bound.{u_1, u_2} {X : Type u_1} {R : Type u_2} [LE R] [LT R] [Std.IsPreorder R]
+  (legal : X → Prop) (separation energy : X → R) (chi : R → R) (delta : R)
+  (floor : ∀ (x : X), legal x → delta ≤ separation x) (monotone : ∀ (a b : R), a ≤ b → chi a ≤ chi b)
+  (cost : ∀ (x : X), legal x → chi (separation x) ≤ energy x) (x : X) : legal x → chi delta ≤ energy x
 GAlgebra.Research.adjoint_range_functional.{u_1, u_2, u_3} {Y : Type u_1} {H : Type u_2} {K : Type u_3}
   [GAlgebra.Abelian Y] [GAlgebra.Abelian H] [GAlgebra.Abelian K] (adj : GAlgebra.AddMap Y H)
   (load : GAlgebra.AddMap Y K) (annihilates : ∀ (y : Y), adj.toFun y = 0 → load.toFun y = 0) (point : H)
@@ -494,8 +610,10 @@ GAlgebra.Research.event_profiles :
   GAlgebra.Research.Schedule.inverse.coordinates GAlgebra.Research.Schedule.inverse.profile.get = (true, false, false) ∧
     GAlgebra.Research.Schedule.drift.coordinates GAlgebra.Research.Schedule.drift.profile.get = (false, true, false) ∧
       GAlgebra.Research.Schedule.joint.coordinates GAlgebra.Research.Schedule.joint.profile.get = (true, true, false) ∧
-        List.filter (fun n => (GAlgebra.Research.outstandingSchedule n).isSome) (List.range 45) =
-          [8, 12, 13, 16, 18, 19, 20, 23, 24, 26, 27, 35, 36, 38, 42]
+        GAlgebra.Research.Schedule.feedback.coordinates GAlgebra.Research.Schedule.feedback.profile.get =
+            (true, true, true) ∧
+          List.filter (fun n => (GAlgebra.Research.outstandingSchedule n).isSome) (List.range 45) =
+            [6, 8, 12, 13, 16, 18, 19, 20, 23, 24, 25, 26, 27, 30, 31, 35, 36, 38, 39, 42]
 GAlgebra.Research.event_replay_exact {s : GAlgebra.Research.Schedule} (w : GAlgebra.Research.EventWindow s) (t : w.Tape)
   (gate : w.protocolOK)
   (all : ∀ (i : Fin s.profile.length), Option.map GAlgebra.Research.AtomReceipt.bit (t i) = some (s.profile.get i)) :
@@ -2124,6 +2242,30 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.Research.Dissection' does not depend on any axioms
 'GAlgebra.Research.Family.indices' does not depend on any axioms
 'GAlgebra.Research.InvariantJet' does not depend on any axioms
+'GAlgebra.Research.Physics.Trial.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.carrier_replay_all' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.Physics.common_prediction_iff' depends on axioms: [propext, Quot.sound]
+'GAlgebra.Research.Physics.diagonal_transfer_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.exterior_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.exterior_recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.geometry_pointer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.luders_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.no_uniform_plaquette_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.phase_corrected_recovery_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.phase_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.physics_event_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.physics_event_replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.physics_profiles' does not depend on any axioms
+'GAlgebra.Research.Physics.plaquette_gauge' depends on axioms: [propext]
+'GAlgebra.Research.Physics.plaquette_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.radiation_examples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.recurrence_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.sector_dynamics_iff' depends on axioms: [Quot.sound]
+'GAlgebra.Research.Physics.sector_gluing' depends on axioms: [Quot.sound]
+'GAlgebra.Research.Physics.spectral_cut_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.transfer_semigroup_descends' depends on axioms: [Quot.sound]
+'GAlgebra.Research.Physics.two_samples_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.Research.Physics.vacuum_energy_bound' does not depend on any axioms
 'GAlgebra.Research.adjoint_range_functional' depends on axioms: [propext]
 'GAlgebra.Research.artin_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.Research.baker_dyadic_counts' depends on axioms: [propext, Quot.sound]
@@ -2634,7 +2776,7 @@ run_cmd do
   for n in project do logInfo m!"{n}"
 
 $ lake env lean RankOneDependencies.lean
-Exit code 0, 3.734 s
+Exit code 0, 4.007 s
 GAlgebra.TaylorSeries.moment.match_1
 GAlgebra.ZeroLineSpec.half
 GAlgebra.TaylorSeries.quotient._f
@@ -2702,7 +2844,7 @@ example : classical 1 0 = 25/36 := by decide +kernel
 example : TaylorSeries.resolvent (classical 1) 0 = 79021385345317/744635325258900 := by decide +kernel
 
 $ lake env lean RankOneSample.lean
-Exit code 0, 2.120 s
+Exit code 0, 1.955 s
 
 FiniteWindowSample 的独立复核输入
 import GAlgebra.ZetaWindow
@@ -2715,15 +2857,15 @@ open GAlgebra.RationalComplex
   zetaCriticalSignTests b.lower b.upper (b.brackets.take 1) b.cutoff b.bits : Option (List Bool))
 
 $ lake env lean FiniteWindowSample.lean
-Exit code 0, 21.401 s
+Exit code 0, 23.499 s
 some (74, 84)
 some [true]
 
 $ lake env lean examples/Correspondence.lean
-Exit code 0, 1.890 s
+Exit code 0, 1.801 s
 
 $ lake env lean --run lean/CheckPlus.lean examples ../certificates-release
-Exit code 0, 11.538 s
+Exit code 0, 13.301 s
 curl: accepted 1ddb004870704672fe43f52b7af737bdc96231916ba5d875f8ab099462f227d5
 kinetic: accepted 3aab55382af49792089e1eb3a2a0dcc5fcfb61dc2f6362ad1c0470277df27008
 moments: accepted 59fe593fe14a155fa812250d6d4c2c9598ed0fd56e8daca45e2a54e413ff3db7
@@ -2735,36 +2877,36 @@ xi: excluded 8c484016bda4c9413bb015d8914467d1941dd6cceaefdb14edb3006509d2fa99
 PASS: eight fixed transcripts, typed endpoints, independent reverse replay, old-span exclusion, unseen transfer, tamper rejection and nine Lean proof exports.
 
 $ lake env leanchecker PlusCLI.Codec
-Exit code 0, 3.981 s
+Exit code 0, 4.910 s
 
 $ lake env leanchecker PlusCLI.Digest
-Exit code 0, 4.085 s
+Exit code 0, 4.561 s
 
 $ lake env leanchecker PlusCLI.Store
-Exit code 0, 4.048 s
+Exit code 0, 4.592 s
 
 九份从原始输入构造端点的独立 Lean 导出
 $ lake env lean ../certificates-release/all-degrees/Proof.lean
-Exit code 0, 1.339 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
+Exit code 0, 1.309 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
 $ lake env lean ../certificates-release/curl/Proof.lean
-Exit code 0, 1.191 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
+Exit code 0, 1.136 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
 $ lake env lean ../certificates-release/kinetic/Proof.lean
-Exit code 0, 1.213 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
+Exit code 0, 1.192 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
 $ lake env lean ../certificates-release/moments/Proof.lean
-Exit code 0, 1.652 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
+Exit code 0, 1.794 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
 $ lake env lean ../certificates-release/packets/Proof.lean
-Exit code 0, 1.446 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
+Exit code 0, 1.569 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
 $ lake env lean ../certificates-release/period/Proof.lean
-Exit code 0, 1.487 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
+Exit code 0, 1.562 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
 $ lake env lean ../certificates-release/prime/Proof.lean
-Exit code 0, 1.355 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
+Exit code 0, 1.493 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
 $ lake env lean ../certificates-release/restart/Proof.lean
-Exit code 0, 1.215 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
+Exit code 0, 1.282 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
 $ lake env lean ../certificates-release/unseen/Proof.lean
-Exit code 0, 1.171 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
+Exit code 0, 1.351 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
 
 负对照：将同一旋度证书的首项权 56 改为 55
-out/family-doc-sync/verification\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
+out/physics-family/release\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
   @decide (taskAccepts actualTask witness = true) (instDecidableEqBool (taskAccepts actualTask witness) true)
 to `true` or `false`.
 
@@ -2800,7 +2942,7 @@ Reduction got stuck at
     match decEq a b with
     | { decide := true, reflects_decide := h } => isTrue ⋯
     | { decide := false, reflects_decide := h } => isFalse ⋯
-out/family-doc-sync/verification\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
+out/physics-family/release\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
   @decide (taskHit actualTask witness = true) (instDecidableEqBool (taskHit actualTask witness) true)
 to `true` or `false`.
 
@@ -2835,8 +2977,131 @@ example : DriftModel.spins.window.accepts (fun _ => none) none = true := by deci
   DriftModel.spins.window.accepts (fun x => none) none = true
 is false
 
+物理族五项的独立正负对照
+$ python -B audit/check_physics.py --package <独立构建目录>
+Exit code 0
+FOS-06 positive checked
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+
+example : ∃ (t : Trial.sectors.window.Tape) (g : PLift Trial.sectors.window.protocolOK),
+    Trial.sectors.window.accepts t (some g) = true ∧
+    Trial.sectors.window.replay t (some g) = some
+      (Trial.sectors.schedule.coordinates Trial.sectors.schedule.profile.get) :=
+  physics_event_replay .sectors
+example : ¬ ((Trial.sectors.observe (false,false)).2 =
+      (Trial.sectors.observe (false,true)).2) := by decide
+FOS-06 negative rejected
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+
+example : (Trial.sectors.observe (false,false)).2 =
+      (Trial.sectors.observe (false,true)).2 := by decide
+<stdin>:5:51: error: Tactic `decide` proved that the proposition
+  (Trial.sectors.observe (false, false)).snd = (Trial.sectors.observe (false, true)).snd
+is false
+
+FOS-25 positive checked
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+
+example : ∃ (t : Trial.gauge.window.Tape) (g : PLift Trial.gauge.window.protocolOK),
+    Trial.gauge.window.accepts t (some g) = true ∧
+    Trial.gauge.window.replay t (some g) = some
+      (Trial.gauge.schedule.coordinates Trial.gauge.schedule.profile.get) :=
+  physics_event_replay .gauge
+example : ¬ ((1:Rat)/4 ≤ 1 - (1-2*((1:Rat)/16))) := by grind
+FOS-25 negative rejected
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+
+example : (1:Rat)/4 ≤ 1 - (1-2*((1:Rat)/16)) := by grind
+<stdin>:4:51: error: `grind` failed
+case grind
+h : ¬4⁻¹ ≤ 1 - (1 - 2 * 16⁻¹)
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ¬4⁻¹ ≤ 1 - (1 - 2 * 16⁻¹)
+    [prop] 16 * 16⁻¹ = 1
+    [prop] 4 * 4⁻¹ = 1
+  [eqc] False propositions
+    [prop] 4⁻¹ ≤ 1 - (1 - 2 * 16⁻¹)
+  [eqc] Equivalence classes
+    [eqc] {1, 4 * 4⁻¹, 16 * 16⁻¹}
+  [ring] Ring `Rat`
+    [basis] Basis
+      [_] 16 * 16⁻¹ + -1 = 0
+      [_] 4 * 4⁻¹ + -1 = 0
+
+FOS-30 positive checked
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+def diagonal : Qubit Int := ⟨4,0,0⟩
+example : ∃ (t : Trial.measurement.window.Tape) (g : PLift Trial.measurement.window.protocolOK),
+    Trial.measurement.window.accepts t (some g) = true ∧
+    Trial.measurement.window.replay t (some g) = some
+      (Trial.measurement.schedule.coordinates Trial.measurement.schedule.profile.get) :=
+  physics_event_replay .measurement
+example : ¬ (diagonal.dephase ≠ diagonal) := by decide
+FOS-30 negative rejected
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+def diagonal : Qubit Int := ⟨4,0,0⟩
+example : diagonal.dephase ≠ diagonal := by decide
+<stdin>:4:44: error: Tactic `decide` proved that the proposition
+  diagonal.dephase ≠ diagonal
+is false
+
+FOS-31 positive checked
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+def whichBit (i k : Bool) : Int := if i = k then 1 else 0
+example : ∃ (t : Trial.radiation.window.Tape) (g : PLift Trial.radiation.window.protocolOK),
+    Trial.radiation.window.accepts t (some g) = true ∧
+    Trial.radiation.window.replay t (some g) = some
+      (Trial.radiation.schedule.coordinates Trial.radiation.schedule.profile.get) :=
+  physics_event_replay .radiation
+example : ¬ (envGram [false,true] whichBit id false true = 1) := by decide
+FOS-31 negative rejected
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+def whichBit (i k : Bool) : Int := if i = k then 1 else 0
+example : envGram [false,true] whichBit id false true = 1 := by decide
+<stdin>:4:64: error: Tactic `decide` proved that the proposition
+  envGram [false, true] whichBit id false true = 1
+is false
+
+FOS-39 positive checked
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+def rot : Transfer Int := ⟨0,1,-1,0⟩
+example : ∃ (t : Trial.oscillator.window.Tape) (g : PLift Trial.oscillator.window.protocolOK),
+    Trial.oscillator.window.accepts t (some g) = true ∧
+    Trial.oscillator.window.replay t (some g) = some
+      (Trial.oscillator.schedule.coordinates Trial.oscillator.schedule.profile.get) :=
+  physics_event_replay .oscillator
+example : ¬ (rot.samples (1,0) (0,1) = rot.samples (1,0) (0,-1)) := by decide
+FOS-39 negative rejected
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+def rot : Transfer Int := ⟨0,1,-1,0⟩
+example : rot.samples (1,0) (0,1) = rot.samples (1,0) (0,-1) := by decide
+<stdin>:4:67: error: Tactic `decide` proved that the proposition
+  rot.samples (1, 0) (0, 1) = rot.samples (1, 0) (0, -1)
+is false
+
+Missing gate and missing atom checked
+import GAlgebra.PhysicsEvents
+open GAlgebra.Research GAlgebra.Research.Physics
+example (m : Trial) (t : m.window.Tape) :
+    m.window.accepts t none = false := by simp [EventWindow.accepts]
+example (m : Trial) (t : m.window.Tape) (g : Option (PLift m.window.protocolOK))
+    (i : Fin m.schedule.profile.length) (absent : t i = none) :
+    m.window.replay t g = none := missing_event_atom _ t g i absent
+
 $ python -B audit/check_mapping.py --source-dir <三份汇编目录> --design-file <chat.txt>
-6 public references, 243 TeX mappings, 528 Lean theorems, 0 main-route dependencies on finite zeta verification
+6 public references, 250 TeX mappings, 551 Lean theorems, 0 main-route dependencies on finite zeta verification
 chat.txt SHA-256 cbb83258dae432253395dadec2d8b6a260e946da411da1386727d9b6c58782b1
 G_Framework_Plus.txt SHA-256 c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b
 G_Framework_Sample.txt SHA-256 6bf23b93c55671924136ed82abf0215820421c080ba44ee661f89e8f61c757aa
@@ -2856,9 +3121,9 @@ b8880a352bf85ee627bdd8881d6898257535c6e9a1f7535ede33492b4d23f00e  GAlgebraPlus/e
 b5cb71e22f776289f86a840bbeb57444b1737d512da742937d968ef6e4428bbb  GAlgebraPlus/lake-manifest.json
 1edaf4b918184738af5959657371f2f989377e6a297c1e12900276e54ffbb77e  GAlgebraPlus/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  GAlgebraPlus/lean-toolchain
-46eb7a4fd65e8abc9c1f0819913867b6891e32d6788e39b92214ee55b892ff5e  GAlgebraPlus/lean/Audit.lean
+19110289c9a227c84ce5b822c3c81b7cf5a15a262bcde506089c323a1d2b3e97  GAlgebraPlus/lean/Audit.lean
 9d9eae9589676f3c57c3ae57b14482ffc8dad326177fa049447aa2efd43ee407  GAlgebraPlus/lean/CheckPlus.lean
-9dc9ddff16679c8aba5f656625043dd4d759daa5dddac246dd90b89f77bba2de  GAlgebraPlus/lean/GAlgebra.lean
+9a93c16bc2e5f2664d82a57b32903559620b68b1be7a775af2456c9673ef6abf  GAlgebraPlus/lean/GAlgebra.lean
 31a43fba15ad7986fb8b1c36a1fcd4ed87c78d17c386252fc18aece8acf913b6  GAlgebraPlus/lean/GAlgebra/AnalyticCertificates.lean
 bcccc18df5f1320d73e009b4ca64f24d176823450ce69d404140c45c95c89eb0  GAlgebraPlus/lean/GAlgebra/ArithmeticEnclosures.lean
 321d30cb501cba9866a6440ac5b05bf6428ec77d3a79483b5dc9de5ad28b707f  GAlgebraPlus/lean/GAlgebra/Chain.lean
@@ -2873,6 +3138,7 @@ db4f901bef9cae82e5c95c817ae0fed610c3de1e0db2f3f0b7459ca486150ff1  GAlgebraPlus/l
 d0843001696e38c2768a20e57285d08b66bf1c40957a278fe84105839be22b18  GAlgebraPlus/lean/GAlgebra/Law.lean
 df30971d063dd9271d05494907fd8aeb3be091d4237ab646244c1cca97467ae7  GAlgebraPlus/lean/GAlgebra/Operators.lean
 0e61e9f6bb19336fc01d9530e4e7a55135b3b6eba4e6a6a55576cdb7e86f6cd8  GAlgebraPlus/lean/GAlgebra/Paths.lean
+23a9148eab66707f7a775cbc8a963f133a83bcfeaa04d063173a779156bf6aa3  GAlgebraPlus/lean/GAlgebra/PhysicsEvents.lean
 df863bc0aa682571d487dcee1f7e1d5caac0d5d6bd21b5e259fb2d00fe2027d7  GAlgebraPlus/lean/GAlgebra/Plus.lean
 7981bce7a2f61cbe4af56f7ddfa83867c720a945e475a61f2e0cfe972afeaec4  GAlgebraPlus/lean/GAlgebra/PlusInputs.lean
 9be0a0398216ac26bd6b9cc2e024b1a5c8ba33dfc60bdd84ac44e59a3d480f5d  GAlgebraPlus/lean/GAlgebra/PlusSearch.lean
@@ -2882,8 +3148,9 @@ d997b7b65afadde1d9b39e6bc2b2cd7afe1cad3837854444dbd3622c6ae913db  GAlgebraPlus/l
 dd368d7c6d8d4b729ffd73d814e92455af70c037cbbda85ba76039976e4fa6ec  GAlgebraPlus/lean/GAlgebra/Repair.lean
 a1ccd21d16b3d3582eec53c4ce0b7b64a0b1f90991af843782b10c265c4e0b84  GAlgebraPlus/lean/GAlgebra/ResearchArithmetic.lean
 0ff6b8bc1764474fe5063bc79657fe91853b0ac0591e40115cccbd0ab812029d  GAlgebraPlus/lean/GAlgebra/ResearchDynamics.lean
-c121ded515136a2a499989872d19def13bf195e129724974f996671c9f34df9a  GAlgebraPlus/lean/GAlgebra/ResearchFamilies.lean
+c84ffb4f3c23644283e16f61e21e92ca1cbe8a7c63ff890d01a4ca0bb25ec584  GAlgebraPlus/lean/GAlgebra/ResearchFamilies.lean
 28630bfd1de1d4688c47f150ea8fe28a0e9d6fa26b7b2673bf9ba1254804aa09  GAlgebraPlus/lean/GAlgebra/ResearchGeometry.lean
+576daa85a2cca633bfb1a8e7d2826b5fc3d184983cceeef197960d9c57eeb3e7  GAlgebraPlus/lean/GAlgebra/ResearchPhysics.lean
 de44b96f515cd93f38cb62e5e4bf67787b45209bf4ef4277b72922b558266004  GAlgebraPlus/lean/GAlgebra/SpectralMoments.lean
 dbd05065e19584600a0bd205f17effd8588a1c70fbad88d7ef75efe8fd8f76bd  GAlgebraPlus/lean/GAlgebra/Targets.lean
 3fb7f068fdc9e22954e673c865438961def2c19f0f6740f2090547d27d35d6f5  GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean
@@ -2904,26 +3171,28 @@ ebc2e073923b05e7b5971c80d93b7d9d4be1bbf7e2344c9ff344448a9bc24fe1  GAlgebraPlus/l
 786d213fdb36640fa25352d503e80f814c0915a78cbe253154fa3425f8334d54  GAlgebraPlus/parts/internal_basis.texinc
 baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  GAlgebraPlus/parts/kinetic_limit.texinc
 1a03af7c7ffe0b62696924c8ae8f35e1817f4cbe5423d649a2dd6a499999d4b0  GAlgebraPlus/parts/law.texinc
-3eba44b92612fdf550ec33dba9ebf243095969bf64b76a64281c4d154d41b155  GAlgebraPlus/parts/mapping.texinc
+5c68437c2ae3df0fe46b5e382248680637d757cdc9e054c5038b58bb2685d2c7  GAlgebraPlus/parts/mapping.texinc
 33c4d31cf8166ef320fbd4ec2b2548a49e78af2aecbae07b8835e9b480910f2b  GAlgebraPlus/parts/plus_engine.texinc
 99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  GAlgebraPlus/parts/prime_poisson.texinc
 146e61b3d60f5e6a1a81afc58d51ff6a4ba05e832dbe71d32afe33c82020ff07  GAlgebraPlus/parts/proof_guide.texinc
 6f5e8c8434ea64132cd64aa41dec42083b45f99122a6630b29cc5a507c76f265  GAlgebraPlus/parts/repair.texinc
 8860ab5063de2e0355db462faa069d1b7f23905f50e9c1d66c70329208fe38eb  GAlgebraPlus/parts/research_arithmetic.texinc
 759cd9ba078678ee9ae0ffc3bbebb92c2c86c17aa6865246ebc740c262c42962  GAlgebraPlus/parts/research_dynamics.texinc
-079c32e30efa7206382810c87eb6c2f97f5759dac7ce586db0f46072d0d1df3d  GAlgebraPlus/parts/research_families.texinc
+d5e8807ba807acd80dcace7fd0392165bd3ecf8421f405d2a6a8cd663be73125  GAlgebraPlus/parts/research_families.texinc
 35e21bb94c923897480672f5d8a1fa71df613d6a33c86557b10185e67a698f68  GAlgebraPlus/parts/research_geometry.texinc
+7c90ce116ef3629b18e27a20f370bb92c89117d6e684a59407ad02d1ae975ba0  GAlgebraPlus/parts/research_physics.texinc
 29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  GAlgebraPlus/parts/spectral_moments.texinc
 d3972294523df668d8eaf266f33342aab168f0038dccd233279c61badfad71ef  GAlgebraPlus/parts/targets.texinc
 999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  GAlgebraPlus/parts/zeta_window.texinc
-90cb4f302688c0199e37602ddaa1aadaf79b99bea70e984e8f0c3af5a3d9facf  GAlgebraPlus/proof-index.md
-55b0d0268e85dff42cbc7c3e8438a9b0a4a33ac4e53dc8604206143005f2517c  GAlgebraPlus/proof-map.json
-db67b0c78e1a15e755e743bbc3d7a35a7e0644e0a9e9485aaecc7cb46171c381  GAlgebraPlus/sources.json
-58b64bdfa87c3e0af7af72971cd440d34e1a58a01db4ce210a15bb04766c45b8  GAlgebraPlus_lawspace_proofs.tex
-d7b94f0f19686690b685d31e29815d3d4878cde4cd9b9c6744ccdd05db07565c  audit/check_mapping.py
-4b469a73fb1656fa34798087d44795fa347aeb9dffd35b1aaaf5918b27b00b16  audit/check_obligations.py
+73f1099ecf6e08ef27f85af0a558c22f0f2cc37ddf16760b4e9f679becf34fa4  GAlgebraPlus/proof-index.md
+46e3655b159e52ed726256d1b8e6ca5ae8055e0e06167b51b211e8c6c7b78243  GAlgebraPlus/proof-map.json
+3c14ca7c54c5a625a2c526a100fe2fbdb50d0d48bd4c6efcd69acd0785ece79c  GAlgebraPlus/sources.json
+684148e98d0d6fb66eb16e39323bad970179a053a6b09442493edc892f3dcfa9  GAlgebraPlus_lawspace_proofs.tex
+599308c86ed521c914cc6892cef79cbe924a15efcab435841acb320c15de0a60  audit/check_mapping.py
+fd0a69e636768f52d6f16a027fb6c1187afd5b9fc716cb83b9fef17d08138aca  audit/check_obligations.py
+7f228e91d1cbe36d03f1f060cf5390c4d1690743af474a7a48c8efc92d65ddb8  audit/check_physics.py
 
-$ python -B audit/check_obligations.py --receipt out/family-doc-sync/verification/obligations.json
-14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 79 input hashes and 585 declarations.
-44 distinct subjects in 8 families. 26 individually scoped records in the first three families; 18 classified subjects in the other five.
-15 native event readbacks: 8 inverse, 3 drift, 4 joint. 12 original-domain equivalences, 2 exact readouts, 1 reused entry.
+$ python -B audit/check_obligations.py --receipt out/physics-family/release/obligations.json
+14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 83 input hashes and 609 declarations.
+44 distinct subjects in 8 families. 31 individually scoped records in four families; 13 classified in the other four.
+20 native event readbacks: 10 inverse, 3 drift, 6 joint, 1 feedback. 16 equivalences, 3 exact readouts, 1 reused entry.

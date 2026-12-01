@@ -105,6 +105,30 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.Research.Dissection
 #check GAlgebra.Research.Family.indices
 #check GAlgebra.Research.InvariantJet
+#check GAlgebra.Research.Physics.Trial.window
+#check GAlgebra.Research.Physics.carrier_replay_all
+#check GAlgebra.Research.Physics.common_prediction_iff
+#check GAlgebra.Research.Physics.diagonal_transfer_bound
+#check GAlgebra.Research.Physics.exterior_gram
+#check GAlgebra.Research.Physics.exterior_recovery_iff
+#check GAlgebra.Research.Physics.geometry_pointer
+#check GAlgebra.Research.Physics.luders_readback
+#check GAlgebra.Research.Physics.no_uniform_plaquette_gap
+#check GAlgebra.Research.Physics.phase_corrected_recovery_iff
+#check GAlgebra.Research.Physics.phase_pair
+#check GAlgebra.Research.Physics.physics_event_certificates
+#check GAlgebra.Research.Physics.physics_event_replay
+#check GAlgebra.Research.Physics.physics_profiles
+#check GAlgebra.Research.Physics.plaquette_gauge
+#check GAlgebra.Research.Physics.plaquette_transfer
+#check GAlgebra.Research.Physics.radiation_examples
+#check GAlgebra.Research.Physics.recurrence_exact
+#check GAlgebra.Research.Physics.sector_dynamics_iff
+#check GAlgebra.Research.Physics.sector_gluing
+#check GAlgebra.Research.Physics.spectral_cut_iff
+#check GAlgebra.Research.Physics.transfer_semigroup_descends
+#check GAlgebra.Research.Physics.two_samples_iff
+#check GAlgebra.Research.Physics.vacuum_energy_bound
 #check GAlgebra.Research.adjoint_range_functional
 #check GAlgebra.Research.artin_separation
 #check GAlgebra.Research.baker_dyadic_counts
@@ -691,6 +715,30 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.Research.Dissection
 #print axioms GAlgebra.Research.Family.indices
 #print axioms GAlgebra.Research.InvariantJet
+#print axioms GAlgebra.Research.Physics.Trial.window
+#print axioms GAlgebra.Research.Physics.carrier_replay_all
+#print axioms GAlgebra.Research.Physics.common_prediction_iff
+#print axioms GAlgebra.Research.Physics.diagonal_transfer_bound
+#print axioms GAlgebra.Research.Physics.exterior_gram
+#print axioms GAlgebra.Research.Physics.exterior_recovery_iff
+#print axioms GAlgebra.Research.Physics.geometry_pointer
+#print axioms GAlgebra.Research.Physics.luders_readback
+#print axioms GAlgebra.Research.Physics.no_uniform_plaquette_gap
+#print axioms GAlgebra.Research.Physics.phase_corrected_recovery_iff
+#print axioms GAlgebra.Research.Physics.phase_pair
+#print axioms GAlgebra.Research.Physics.physics_event_certificates
+#print axioms GAlgebra.Research.Physics.physics_event_replay
+#print axioms GAlgebra.Research.Physics.physics_profiles
+#print axioms GAlgebra.Research.Physics.plaquette_gauge
+#print axioms GAlgebra.Research.Physics.plaquette_transfer
+#print axioms GAlgebra.Research.Physics.radiation_examples
+#print axioms GAlgebra.Research.Physics.recurrence_exact
+#print axioms GAlgebra.Research.Physics.sector_dynamics_iff
+#print axioms GAlgebra.Research.Physics.sector_gluing
+#print axioms GAlgebra.Research.Physics.spectral_cut_iff
+#print axioms GAlgebra.Research.Physics.transfer_semigroup_descends
+#print axioms GAlgebra.Research.Physics.two_samples_iff
+#print axioms GAlgebra.Research.Physics.vacuum_energy_bound
 #print axioms GAlgebra.Research.adjoint_range_functional
 #print axioms GAlgebra.Research.artin_separation
 #print axioms GAlgebra.Research.baker_dyadic_counts

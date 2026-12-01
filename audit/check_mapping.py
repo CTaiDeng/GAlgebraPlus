@@ -18,6 +18,12 @@ FINITE_ZETA_PARTS = {
     "zeta_window.texinc",
 }
 FINITE_ZETA_MODULE = "GAlgebra.ZetaWindow"
+RESEARCH_PARTS = {
+    "数论族（含算术几何）": "research_arithmetic.texinc",
+    "动力学/PDE 族（含变分与统计力学）": "research_dynamics.texinc",
+    "代数、几何与函数论族": "research_geometry.texinc",
+    "物理基础与量子理论族": "research_physics.texinc",
+}
 TEX_LABEL = re.compile(r"\\label\{((?!sec:)[^{}]+)\}")
 TEX_REFERENCE = re.compile(r"\\(?:auto|eq)?ref\{([^{}]+)\}")
 TEX_CITE = re.compile(r"\\cite(?:\[[^]]*\])?\{([^{}]+)\}")
@@ -130,10 +136,10 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
     if (len({name for name, _ in families}) != 8 or [list(ids) for _, ids in families] != indices
             or sorted(i for ids in indices for i in ids) != list(range(1, 45))):
         raise ValueError("The eight manuscript families must partition the 44 Lean indices exactly")
-    wanted = [n for ids in indices[:3] for n in ids]
+    wanted = [n for family, ids in families if family in RESEARCH_PARTS for n in ids]
     registered = [row for row in mapping if "mother" in row]
-    if len(wanted) != 26 or sorted(r["mother"] for r in registered) != sorted(wanted):
-        raise ValueError("Each of the first 26 research subjects needs one acceptance entry")
+    if len(wanted) != 31 or sorted(r["mother"] for r in registered) != sorted(wanted):
+        raise ValueError("Each of the 31 subjects in the four completed research families needs one acceptance entry")
     for outcome, ending in [("原问已答", "获得肯定答案"), ("原问已答（反例）", "由反例回答")]:
         printed = re.search(r"编号\s*\\\(([\d,]+)\\\)\s*" + ending, tex)
         expected = sorted(r["mother"] for r in registered if r["acceptance"] == outcome)
@@ -142,16 +148,16 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
     if any(row["supplements"] not in wanted or not row.get("supplement")
            for row in mapping if "supplements" in row):
         raise ValueError("Supplementary theorems must refer to a registered subject")
-    schedules = {"inverse": "A", "drift": "B", "joint": "AB"}
+    schedules = {"inverse": "A", "drift": "B", "joint": "AB", "feedback": "C"}
     groups = {schedules[s]: json.loads(ids) for ids, s in
-              re.findall(r"if n ∈ (\[[\d, ]+\]) then some \.(inverse|drift|joint)", lean)}
+              re.findall(r"if n ∈ (\[[\d, ]+\]) then some \.(inverse|drift|joint|feedback)", lean)}
     printed = {s: [int(n) for n in ids.split(",")] for s, ids in
-               re.findall(r"^[ \t]*(A|B|AB)&([\d,]+)&[01]+&[01]+&[01]+(?:\\\\)?$", tex, re.M)}
+               re.findall(r"^[ \t]*(A|B|AB|C)&([\d,]+)&[01]+&[01]+&[01]+(?:\\\\)?$", tex, re.M)}
     intrinsic = {r["mother"]: r["intrinsic_readback"] for r in registered if "intrinsic_readback" in r}
     labels = {r["label"]: r for r in mapping}
-    if (len(intrinsic) != 15 or groups != printed or set(groups) != {"A", "B", "AB"}
+    if (len(intrinsic) != 20 or groups != printed or set(groups) != set(schedules.values())
             or sorted(n for ids in groups.values() for n in ids) != sorted(intrinsic)):
-        raise ValueError("Native source schedules must cover the same fifteen subjects in TeX, Lean and the index")
+        raise ValueError("Native source schedules must cover the same twenty subjects in TeX, Lean and the index")
     collection = read_json(package / "sources.json")["collections"][0]["locations"]
     for n, result in intrinsic.items():
         profile = result["type"]
@@ -159,15 +165,17 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
                 or result["kind"] not in {"双向等价", "精确读数", "沿用既有回读"} or not result["labels"]):
             raise ValueError(f"Incomplete or mismatched native readback for {n}")
         for name in result["labels"]:
-            if name not in labels or (n != 8 and labels[name].get("supplements") != n):
+            if name not in labels or (n != 8 and n not in (labels[name].get("mother"), labels[name].get("supplements"))):
                 raise ValueError(f"Missing original-domain readback for {n}: {name}")
         if not any([r["first"], r["last"]] == result["source"]
                    and r["anchor"] == f"FOS-{n:02} 唯一 {profile} 型命题"
                    and {"prop:research-event-readback", *result["labels"]} <= set(r["labels"])
                    for r in collection):
             raise ValueError(f"Missing independently located original FOS receipt for {n}")
-    parts = ["research_arithmetic.texinc", "research_dynamics.texinc", "research_geometry.texinc"]
-    for (_, ids), file in zip(families, parts):
+    for family, ids in families:
+        if family not in RESEARCH_PARTS:
+            continue
+        file = RESEARCH_PARTS[family]
         body = (package / "parts" / file).read_text(encoding="utf-8")
         for row in mapping:
             n = row.get("mother", row.get("supplements"))
@@ -445,12 +453,12 @@ def make_index(
         "研究族按母题编号登记，定理映射另列 Lean 核验的结论及正文的证明环节。"
         "声明类型和公理依赖在 Audit.lean 核验。原十四项的母体见证、回读及覆盖域见[专项进度表](README.md#原十四项证明义务进度表)。", "",
         "## 八个研究族与四十四个母题", "",
-        "母题按研究对象各设一个主归属，跨族引用沿用原编号。前三族 26 个母题有逐项验收记录，后五族 18 个母题已归类。"
+        "母题按研究对象各设一个主归属，跨族引用沿用原编号。前三族 26 项与物理族 5 项均有逐项验收记录，其余四族 13 项已归类。"
         + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",
         family_table(families), "",
-        "相对原十四项具体义务，第 8 项和第 26 项已有直接对应，前三族净增 24 个母题。"
+        "相对原十四项具体义务，第 8 项和第 26 项已有直接对应。前三族净增 24 个母题，加入物理族后累计净增 29 个。"
         "第 26 项的新残差判据计入回读结果，母题编号沿用 26。"
-        "[前三族逐项验收](#前三族逐项验收) · [十五项内蕴回读验收](#十五项内蕴回读验收)", "",
+        "[四族逐项验收](#四族逐项验收) · [物理族五项](#物理基础与量子理论族) · [二十项内蕴回读验收](#二十项内蕴回读验收)", "",
         "## 正文引用位置", "",
         "| 正文调用处 | 公开文献或内化附录 | Lean 声明 |", "| --- | --- | --- |",
     ]
@@ -458,11 +466,12 @@ def make_index(
     proof_map = {item["label"]: item for item in mapping}
     lines.extend(reference_index(locations, publications, proof_map, declarations))
     subjects = {row["mother"]: row for row in mapping if "mother" in row}
-    lines.extend(["", "## 前三族逐项验收", "",
+    lines.extend(["", '<a id="前三族逐项验收"></a>', "", "## 四族逐项验收", "",
                   "每个母题登记一次。原问指本行明确指定的数学题面。指定域记录实际取得见证的输入。"
                   "依赖的经典定理与 Lean 的核验范围见正文及下方映射。",
                   "原有十四项结果及硬球联合极限的补充见[专项进度表](README.md#原十四项证明义务进度表)。"])
-    for family, ids in families[:3]:
+    completed = [(family, ids) for family, ids in families if family in RESEARCH_PARTS]
+    for family, ids in completed:
         lines.extend(["", f"### {family}", "",
                       "| 编号与母题 | 验收结论 | 已取得的见证与适用域 | 原问题的其余范围 |",
                       "| --- | --- | --- | --- |"])
@@ -472,13 +481,14 @@ def make_index(
             links.extend(manuscript_link(*locations[r["label"]], r["supplement"])
                          for r in mapping if r.get("supplements") == n)
             lines.append(f"| {n} {' · '.join(links)} | {row['acceptance']} | {row['scope']} | {row['boundary']} |")
-    lines.extend(["", "## 十五项内蕴回读验收", "",
-                  "八项 A 型、三项 B 型和四项 AB 型的事件证明采用同一逐叶定理。每行另列原数学对象的回读及其实际前提。"
-                  "三个 B 型母题各有一份由原始四态输入计算的完整 Lean 回执。"
-                  + manuscript_link(*locations["prop:research-event-readback"], "逐叶定理与三份实际回执"), "",
+    lines.extend(["", '<a id="十五项内蕴回读验收"></a>', "", "## 二十项内蕴回读验收", "",
+                  "十项 A 型、三项 B 型、六项 AB 型和一项 C 型采用同一逐叶定理。每行另列原对象的回读及其实际前提。"
+                  "三个 B 型母题和五个物理母题均有从指定模型的原输入计算的完整 Lean 回执。"
+                  + manuscript_link(*locations["prop:research-event-readback"], "逐叶定理") + " · "
+                  + manuscript_link(*locations["prop:research-physics-events"], "物理五项的实际回放"), "",
                   "| 母题 | 汇编事件与来源行 | 回读结果类型 | 母体前提 | 原对象上的结论 |",
                   "| --- | --- | --- | --- | --- |"])
-    for family, ids in families[:3]:
+    for family, ids in completed:
         for n in ids:
             result = subjects[n].get("intrinsic_readback")
             if result is None:

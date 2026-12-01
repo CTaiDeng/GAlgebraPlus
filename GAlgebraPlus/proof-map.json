@@ -1665,7 +1665,7 @@
       "GAlgebra.Research.families",
       "GAlgebra.Research.family_partition"
     ],
-    "note": "内核核验八族的编号、项数与唯一性。正文逐号列出母题名称，前三族二十六项另有专项验收记录。"
+    "note": "核验八族编号、项数与唯一性。前三族及物理族共三十一项有专项验收记录。"
   },
   {
     "label": "prop:research-event-readback",
@@ -1676,7 +1676,7 @@
       "GAlgebra.Research.event_profiles",
       "GAlgebra.Research.finite_drift_certificates"
     ],
-    "note": "内核从有来源和父证据的逐事件回执重算三坐标，证明验收的充要条件和缺叶拒绝。三种四态模型由原始矩阵生成完整凭据。"
+    "note": "从有来源和父证据的实测叶重算 A、B、AB、C 四种坐标，证明验收充要条件与缺叶拒绝；另有三个漂移模型与五项物理事件的完整回执。"
   },
   {
     "label": "thm:research-transcendence",
@@ -2566,5 +2566,164 @@
     "note": "核验有限基共同次数、Gram 零能量逐项消失及逆像给出的实际系数。正文以有界次 Chow 分支代表实现原有理上同调等式。",
     "supplements": 24,
     "supplement": "共同 Chow 次数与 Gram 满秩"
+  },
+  {
+    "label": "thm:research-physics-sectors",
+    "lean": [
+      "GAlgebra.Research.Physics.sector_gluing",
+      "GAlgebra.Research.Physics.sector_dynamics_iff"
+    ],
+    "note": "任意值域的唯一商因子、一步作用的下降及无限制长度的实验串回读。",
+    "mother": 6,
+    "subject": "物理学公理化",
+    "acceptance": "双向等价已证",
+    "scope": "任意给定物理扇区、合法接口边、动作及观测；同步变号的两扇区取得显式重建。",
+    "boundary": "实际各扇区的可检验公理、尺度极限和观察对应仍须按指定物理系统提供。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-physics-sectors"
+      ],
+      "premise": "逐边观测相等、每个动作的两端在同一商类。",
+      "conclusion": "共同商定律存在且唯一，保持任意有限实验串的读数；反向推出全部逐边条件。",
+      "source": [
+        440496,
+        440513
+      ]
+    }
+  },
+  {
+    "label": "thm:research-physics-yang-mills",
+    "lean": [
+      "GAlgebra.Research.Physics.spectral_cut_iff",
+      "GAlgebra.Research.Physics.vacuum_energy_bound",
+      "GAlgebra.Research.Physics.plaquette_gauge",
+      "GAlgebra.Research.Physics.plaquette_transfer",
+      "GAlgebra.Research.Physics.no_uniform_plaquette_gap"
+    ],
+    "note": "内核核验一般系数的逐测试极限等价、语义能量界、单方格规范化与转移谱。正文用谱定理完成连续算子回读。",
+    "mother": 25,
+    "subject": "Yang–Mills 存在性与质量缺口",
+    "acceptance": "双向等价已证",
+    "scope": "稠密源的隙内谱测试与尺度收敛。反射正核重建连续时间能量；无限维对角模型取得精确隙，单方格取得转移谱隙。",
+    "boundary": "对每个紧单规范群在四维连续时空构造所要求的非平凡理论，并取得共同正隙的全测试见证。",
+    "intrinsic_readback": {
+      "type": "AB",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-physics-yang-mills",
+        "thm:research-physics-reconstruction"
+      ],
+      "premise": "给定连续理论与尺度谱读数收敛。对每个源、隙内测试、正精度及起始尺度可取得更细的小读数。",
+      "conclusion": "固定正质量阈值下，亚隙测试条件与连续能谱开区间为空等价。",
+      "source": [
+        440826,
+        440843
+      ]
+    }
+  },
+  {
+    "label": "thm:research-physics-measurement",
+    "lean": [
+      "GAlgebra.Research.Physics.luders_readback",
+      "GAlgebra.Research.Physics.phase_pair",
+      "GAlgebra.Research.Physics.geometry_pointer"
+    ],
+    "note": "内核核验去相干、平方损伤、固定点、相反相位的不可区分性与几何读数。",
+    "mother": 30,
+    "subject": "量子引力与测量",
+    "acceptance": "精确读数已证",
+    "scope": "合法双能级密度矩阵、二值 Lüders 操作、实几何指针；给出非零相干开放邻域内的严格反事实损伤和稳定停机。",
+    "boundary": "实际量子引力理论的离散态、连续几何、动力学及可观测量对应须另行构造和验证。",
+    "intrinsic_readback": {
+      "type": "C",
+      "kind": "精确读数",
+      "labels": [
+        "thm:research-physics-measurement"
+      ],
+      "premise": "同一制备只切换测量操作，两个几何指针分支及 Born 权重给定。",
+      "conclusion": "联合几何均值为 g+(1-p)h，平方损伤为 2(c²+d²)；第二次去相干保持终态。",
+      "source": [
+        440918,
+        440937
+      ]
+    }
+  },
+  {
+    "label": "thm:research-physics-radiation",
+    "lean": [
+      "GAlgebra.Research.Physics.exterior_gram",
+      "GAlgebra.Research.Physics.exterior_recovery_iff",
+      "GAlgebra.Research.Physics.phase_corrected_recovery_iff",
+      "GAlgebra.Research.Physics.radiation_examples"
+    ],
+    "note": "内核核验振幅偏迹、含参考系的原标识及相位校正判据和两种环境。任意解码的必要性由正文的迹距离收缩给出。",
+    "mother": 31,
+    "subject": "黑洞信息",
+    "acceptance": "双向等价已证",
+    "scope": "有限等距编码、可访问辐射和任意参考系。交换编码无损，留存正交内部标签时有显式相位丢失。",
+    "boundary": "实际形成与蒸发的引力演化及其辐射边界代数、物理内积和编码对应仍须给出。",
+    "intrinsic_readback": {
+      "type": "AB",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-physics-radiation"
+      ],
+      "premise": "内部环境振幅和辐射基标识已知，允许给定对角幺正校正。",
+      "conclusion": "全部编码态连同参考系可经该校正恢复，当且仅当逐对校正后的环境 Gram 元均为一。",
+      "source": [
+        440939,
+        440955
+      ]
+    }
+  },
+  {
+    "label": "thm:research-physics-wigner",
+    "lean": [
+      "GAlgebra.Research.Physics.common_prediction_iff",
+      "GAlgebra.Research.Physics.recurrence_exact",
+      "GAlgebra.Research.Physics.two_samples_iff"
+    ],
+    "note": "内核核验不交并系统的共同行为商、二维转移的精确交织与所有实验串的两样本判据。",
+    "mother": 39,
+    "subject": "Wigner 数学有效性问题",
+    "acceptance": "双向等价已证",
+    "scope": "任意同一观测与实验接口的两个系统；二维线性转移与线性传感器取得两次采样的全时间预测见证。",
+    "boundary": "新的经验对象须取得独立的物理标定、动力学及观测误差控制。",
+    "intrinsic_readback": {
+      "type": "A",
+      "kind": "双向等价",
+      "labels": [
+        "thm:research-physics-wigner"
+      ],
+      "premise": "原动作、观测及合法实验串给定；二维实例以转移矩阵和传感器确定递推系数。",
+      "conclusion": "行为商同类等价于全部有限实验预测一致；二维模型与指定标量递推等价于两次初始采样相符。",
+      "source": [
+        441085,
+        441099
+      ]
+    }
+  },
+  {
+    "label": "prop:research-physics-events",
+    "lean": [
+      "GAlgebra.Research.Physics.Trial.window",
+      "GAlgebra.Research.Physics.carrier_replay_all",
+      "GAlgebra.Research.Physics.physics_event_certificates",
+      "GAlgebra.Research.Physics.physics_event_replay",
+      "GAlgebra.Research.Physics.physics_profiles"
+    ],
+    "note": "逐原制备反演、独立重放载体矩阵、核对反事实动作链，再从五个不同模型取得完整回执及其唯一回放值。"
+  },
+  {
+    "label": "thm:research-physics-reconstruction",
+    "lean": [
+      "GAlgebra.Research.Physics.transfer_semigroup_descends",
+      "GAlgebra.Research.Physics.diagonal_transfer_bound"
+    ],
+    "note": "内核构造时间平移的商半群、验证其唯一性及非负加权界。正文由反射正核完备化重建生成元，并给出无限维连续时间的精确谱例。",
+    "supplements": 25,
+    "supplement": "反射正核的连续时间重建"
   }
 ]

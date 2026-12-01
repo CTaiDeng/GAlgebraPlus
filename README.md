@@ -1,8 +1,10 @@
 # GAlgebraPlus
 
-GAlgebraPlus 按研究对象将障碍谱的 44 个母题归入八族，每个编号只设一个主归属。正式稿逐项登记前三族 26 个母题的证明、见证与适用域，后五族 18 个母题已列入分类总表。纯 Lean 工程核验正文明确映射的结构、有限计算和证明步骤。[八族总表](#八个研究族与四十四个母题) · [正式稿](GAlgebraPlus_lawspace_proofs.pdf) · [前三族逐项验收](GAlgebraPlus/proof-index.md#前三族逐项验收)
+GAlgebraPlus 按研究对象将障碍谱的 44 个母题归入八族，每个编号只设一个主归属。正式稿逐项登记前三族 26 个母题和物理基础与量子理论族 5 个母题，共 31 项。其余四族的 13 个母题已列入分类总表。纯 Lean 工程核验正文明确映射的结构、有限计算和证明步骤。[八族总表](#八个研究族与四十四个母题) · [正式稿](GAlgebraPlus_lawspace_proofs.pdf) · [四族逐项验收](GAlgebraPlus/proof-index.md#四族逐项验收)
 
 前三族中，11 项已回答所列原问，其中 8 项获肯定答案、3 项由反例回答。其余 15 项的内蕴回读按所列前提验收，新增 12 项双向等价、2 项精确读数，第 8 项复用既有数论定理。[十五项内蕴回读验收](GAlgebraPlus/proof-index.md#十五项内蕴回读验收)
+
+物理族第 6、25、31、39 项分别取得扇区定律拼接、连续谱隙、辐射信息恢复和预测同一性的双向判据。第 30 项给出测量损伤与几何指针的精确读数。五项均有可重放的 Lean 模型见证及各自的物理适用域。[物理族五项验收](GAlgebraPlus/proof-index.md#物理基础与量子理论族) · [证明正文](GAlgebraPlus/parts/research_physics.texinc)
 
 下列 DOI 对应继承的 GAlgebra v3.2 基线。
 
@@ -54,7 +56,7 @@ GAlgebraPlus 在同一 G 母体上组织八个研究族的原题、证据与回�
 
 ## 原两族的十四项证明义务
 
-原十四项按具体原命题及量词登记，数论和动力学各七项。按母题主归属去重，前三族的 26 个母题与原义务直接重合的是第 8 项和第 26 项，**累计新增 24 个母题**。第 26 项已有三维流体义务，新证的全时间残差判据归入同一编号。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [前三族逐项验收](GAlgebraPlus/proof-index.md#前三族逐项验收)
+原十四项按具体原命题及量词登记，数论和动力学各七项。按母题主归属去重，前三族的 26 个母题与原义务直接重合的是第 8 项和第 26 项，净增 24 个母题。物理族另增 5 个，四族**累计净增 29 个母题**。第 26 项已有三维流体义务，新证的全时间残差判据归入同一编号。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [四族逐项验收](GAlgebraPlus/proof-index.md#四族逐项验收)
 
 ### 数论族
 
@@ -133,7 +135,7 @@ $$
 ## 阅读入口
 
 - [正式稿 PDF](GAlgebraPlus_lawspace_proofs.pdf) · [TeX 主文件](GAlgebraPlus_lawspace_proofs.tex)
-- [八族的 44 个母题及其主归属](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [前三族逐项验收](GAlgebraPlus/proof-index.md#前三族逐项验收)
+- [八族的 44 个母题及其主归属](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [四族逐项验收](GAlgebraPlus/proof-index.md#四族逐项验收)
 - [跨域证明的完备性判定：求解在G母体与回读处的证毕](src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md)
 - [跨集合论的逻辑域：GAlgebra的证明世界观与方法论](src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md)
 - [GAlgebra 十四项义务的证据链审计](src/markdown/1795704572379_GAlgebra%20十四项义务的证据链审计.md)
@@ -146,7 +148,7 @@ $$
 
 ## 复核
 
-在仓库根目录使用 Python 3.11 或更高版本，可核对正式稿与 Markdown 总表中的族名、母题编号及名称，再核验原十四项结果和前三族的逐项记录。分类修订后运行 `python -B audit/check_mapping.py --write` 即可同步首页总表和证明索引。经典黎曼条目依次核对定理 7.40 的秩一限制与定理 7.12 的正向回读，定理 7.35 的窗口估计按独立 G-PDE 判据收入全稿索引。[验收脚本](audit/check_obligations.py)
+在仓库根目录使用 Python 3.11 或更高版本，可核对正式稿与 Markdown 总表中的族名、母题编号及名称，再核验原十四项结果及四族 31 个母题的逐项记录。物理族的五个模型回执和五项反例可单独运行 `python -B audit/check_physics.py` 复核。分类修订后运行 `python -B audit/check_mapping.py --write` 即可同步首页总表和证明索引。经典黎曼条目依次核对定理 7.40 的秩一限制与定理 7.12 的正向回读，定理 7.35 的窗口估计按独立 G-PDE 判据收入全稿索引。[验收脚本](audit/check_obligations.py)
 
 ```powershell
 python -B .\audit\check_mapping.py

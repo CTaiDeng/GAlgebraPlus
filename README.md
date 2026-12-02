@@ -4,7 +4,7 @@ GAlgebraPlus 将障碍谱的 44 个母题按研究对象归入八族，每个编
 
 > **法空间内蕴回读不构成经典原题的附加条件。** 从原题的数学基础与原始假设出发，证得覆盖完整量词的母体见证，再对同一实际输入施用已证的正向回读，所得就是经典原题的证明。验收止于这一次回读。[原题验收标准](GAlgebraPlus/README.md#验收标准)
 
-**44 项均已按各自的定理陈述验收。** 原十四项按具体命题和量词登记，结果为 7 项双向等价、6 项充分回读、1 项精确读数。八族按唯一母题编号登记，第 8、26 项承接原义务，另有 42 个新增母题。前三族的 26 项中，8 项对所列原问给出肯定答案，3 项给出反例，其余 15 项各有指定范围的回读与见证。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
+**障碍谱的 44 项均已按各自的定理陈述验收。** 项目另登记一项经典母命题 $P=NP$，原命题待证。按母命题计，现有 **45 项**。数理逻辑、可计算性与算法信息族由基础谱的 6 项及另列的 $P=NP$ 共 7 项组成。原十四项按具体命题和量词登记，结果为 7 项双向等价、6 项充分回读、1 项精确读数。基础障碍谱的 44 项中，第 8、26 项承接原义务，其余 42 项为新增母题。前三族的 26 项中，8 项对所列原问给出肯定答案，3 项给出反例，其余 15 项各有指定范围的回读与见证。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 
 物理族第 6、25、31、39 项分别取得扇区定律拼接、连续谱隙、辐射信息恢复和预测同一性的双向判据。第 30 项给出测量损伤与几何指针的精确读数。五项均有可重放的 Lean 模型见证及各自的物理适用域。[物理族五项验收](GAlgebraPlus/proof-index.md#物理基础与量子理论族) · [证明正文](GAlgebraPlus/parts/research_physics.texinc)
 
@@ -56,11 +56,27 @@ GAlgebraPlus 在同一 G 母体上组织八族的原题、证据与回读。第 
 4. **协变运输与反身统一闭合。** 纤维丛协变沿相容的纤维运输测试和证书，多复合反身使合法末态可用于下一次作用。统一估计须覆盖整个合法复合族。例如，在 Banach 空间中，若初始项 $h$ 和有序双线性算子 $\mathcal B$ 满足共同界 $\lVert h\rVert\le s$、$\lVert\mathcal B\rVert\le M$ 且 $4Ms<1$，则全部有序满二叉树的复合之和给出方程 $w=h+\mathcal B(w,w)$ 的解。[有序二叉复合的统一估计](GAlgebraPlus/parts/flow_periodic.texinc#L6)
 5. **跨域回读。** 将见证连同分型标签和覆盖域带回共同法状态。同一商坐标与随附证据须确定同一目标读数，保证回读与合法代表的选择无关。已证正向回读把这份见证用于原题。[联合纤维上的回读](GAlgebraPlus/parts/g_pde_chain.texinc#L32) · [共同证明链](GAlgebraPlus/parts/proof_guide.texinc#L15)
 
+### 经典母命题 P=NP 的证明义务
+
+**原命题待证。** 对每个可由非确定性多项式时间机器接受的二进制语言，须给出在所有输入上正确的确定性多项式时间判定机。仓库将 $P=NP$ 作为一项母命题登记在数理逻辑、可计算性与算法信息族。以下 3-SAT 归约、二型 G-PDE 和剩余域求解共同服务于这一项证明。[母命题与验收](GAlgebraPlus/proof-index.md#pnp)
+
+#### 经 3-SAT 归约的二型 G-PDE 证明过程
+
+Walsh 消元和变量换位在全部 3-CNF 上精确判定可满足性。活动宽度或换位块数至多按输入位长的对数增长时，已取得多项式位界。新增的匹配算法直接从原子句提取容量约束，在不交正行、负边为不交完全图的整个子域内给出满足赋值或容量不足的反证，覆盖原先的三列障碍。[消元与换位](GAlgebraPlus/proof-index.md#proof-thm-sat-orbit-readback) · [容量回读](GAlgebraPlus/proof-index.md#proof-thm-sat-capacity-matching)
+
+对每个固定预算指数，任意 3-SAT 公式都能在多项式时间内变成当前候选会超预算、且与原式等可满足的公式。因此这个候选判错的可满足公式构成 NP-完全语言。覆盖整个剩余域的统一确定性多项式判定方法仍待证，取得后即可回读 \(P=NP\)。[剩余域归约](GAlgebraPlus/proof-index.md#proof-thm-sat-residual-complete) · [纯 Lean 变换与证明](GAlgebraPlus/lean/GAlgebra/SatLift.lean)
+
+在该剩余域上，已将母命题所需的剩余域判定双向转化为一个离散 G-PDE 在多项式时间点值算法类中的唯一解问题。无约束的唯一解已求出，其值是只改动指定坐标到最近满足赋值的汉明距离，无可行赋值时返回 \(n+1\)。最小割可在蕴含和单位子句的整个子域上精确求值。同号变量的匹配端点只有对数多个时，分支求解也有统一多项式位界。奇环族使当前实现产生指数多个分支，整个剩余域的多项式求值仍待证。[唯一解与原题等价](GAlgebraPlus/proof-index.md#proof-thm-sat-eikonal-uniform) · [求解与位成本](GAlgebraPlus/proof-index.md#proof-thm-sat-eikonal-cut)
+
+三阶表记录至多三个位固定后是否有满足赋值，已证其精确确定所有后续可满足读数。一次单位更新的一格即可回读任意源公式的可满足位。已有四个模型合成的多项式更新子域，这些步骤均归入上述 $P=NP$ 母命题。[三阶表](GAlgebraPlus/proof-index.md#proof-thm-pnp-signature) · [单格归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-one-cell) · [四面更新](GAlgebraPlus/proof-index.md#proof-thm-pnp-four-faces)
+
+对于这个指定格，程序可从原始输入消去同一组变量上的仿射方程。消元后，前后两组子句只需在其共同线性读数上相容，就能拼出同一份见证。共同读数的独立位数至多按输入位长的对数增长时，肯否两端均可在多项式时间内求出。已构造一族输入，使任意子句次序都需指数多个显式表项。[仿射消元与拼接](GAlgebraPlus/proof-index.md#proof-thm-pnp-affine-join) · [显式表下界](GAlgebraPlus/proof-index.md#proof-prop-pnp-join-width)
+
+上述三部子句每条恰有一个负文字。翻转变量后，用 Horn 规则即可在多项式时间内判定这一整族及其单位约束。若输入带有由至多两个变量唯一确定的新输出，程序能从关联子句恢复其函数，消去后再逐门补回满足赋值。把这一步与显式表合在一起后，任意 3-SAT 仍可归约到给定多项式预算内返回未决的输入。[函数位消去与 Horn 求解](GAlgebraPlus/proof-index.md#proof-thm-pnp-wire-repair) · [未决域的归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-wire-residual)
+
 <a id="两族证明义务"></a>
 
-### 3-SAT 的二型 G-PDE 证明尝试
-
-对任意每个子句至多含三个文字的公式，Walsh 消元和变量换位都精确回读可满足性。按给定次序，同时出现在前后子句中的变量数至多为 \(w\)，可互换变量分成 \(b\) 块。在 \(\min(w,b)\) 至多按输入位长的对数增长的子域，已取得确定性多项式位算法。正文给出一族不可满足的公式，证明当前算法在该族上逐一检查 \(2^n\) 个代表。覆盖全部 3-SAT 的统一多项式时间见证仍待证。[数学证明与算法边界](GAlgebraPlus/parts/sat_readback.texinc) · [Lean 判定器](GAlgebraPlus/lean/GAlgebra/SatReadback.lean)
+在同一母命题下，固定一台只返回已通过原子句核验的赋值的机器。对每个可满足的 3-CNF，已证存在长度至多 $2n\log_2\rho+O(\log(N+2))$ 的成功码，其中 $n$ 是实际变量数，$N$ 是原始位长，$\rho^3=\rho+1$、$\rho>1$。确定性搜索这一字典可判定全部输入。要从固定机器回读 $P=NP$，尚须对每个肯定输入证明存在程序 $u$ 和时钟 $t$，使 $2^{|u|}t$ 受同一个关于 $N$ 的多项式控制。[固定程序与原命题](GAlgebraPlus/proof-index.md#proof-thm-pnp-witness-clock) · [全域编码界](GAlgebraPlus/proof-index.md#proof-thm-pnp-model-code)
 
 ## 原两族的十四项证明义务
 
@@ -143,6 +159,7 @@ $$
 ## 阅读入口
 
 - [正式稿 PDF](GAlgebraPlus_lawspace_proofs.pdf) · [TeX 主文件](GAlgebraPlus_lawspace_proofs.tex)
+- [经典母命题 P=NP 的证明义务](GAlgebraPlus/proof-index.md#pnp)
 - [八族的 44 个母题及其主归属](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 - [跨域证明的完备性判定：求解在G母体与回读处的证毕](src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md)
 - [跨集合论的逻辑域：GAlgebra的证明世界观与方法论](src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md)
@@ -156,7 +173,7 @@ $$
 
 ## 复核
 
-在仓库根目录使用 Python 3.11 或更高版本复核。第一条命令对照 TeX、Lean 与索引，有三份汇编时可加 `--source-dir .\res` 核验原文摘要和行段。第二条核对原十四项、八族 44 项、事件回执及构建指纹。第三条检查现行 Markdown 的本地链接、标题锚点、行号和研究文章格式。修订分类后用 `check_mapping.py --write` 同步生成首页分类表和索引。[义务验收脚本](audit/check_obligations.py) · [文档核对脚本](audit/check_documentation.py)
+在仓库根目录使用 Python 3.11 或更高版本复核。第一条命令对照 TeX、Lean 与索引，有三份汇编时可加 `--source-dir .\res` 核验原文摘要和行段。第二条核对原十四项、基础谱 44 项、另列的 $P=NP$ 母命题及其证明步骤，并核对事件回执和构建指纹。第三条检查现行 Markdown 的本地链接、标题锚点、行号和研究文章格式。修订分类后用 `check_mapping.py --write` 同步生成首页分类表和索引。[义务验收脚本](audit/check_obligations.py) · [文档核对脚本](audit/check_documentation.py)
 
 ```powershell
 python -B .\audit\check_mapping.py

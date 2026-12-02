@@ -3096,6 +3096,34 @@
     "note": "核验十五份回放、三种主动干预的碰撞、独立存档一位后的全域重建、终端稳定性及治理快照次序。"
   },
   {
+    "label": "def:p-equals-np",
+    "lean": [
+      "GAlgebra.Complexity.Machine",
+      "GAlgebra.Complexity.run",
+      "GAlgebra.Complexity.InP",
+      "GAlgebra.Complexity.InNP",
+      "GAlgebra.Complexity.PEqualsNP"
+    ],
+    "note": "经典原题登记。Lean 以有限状态、有限带字母和统一多项式时钟定义二进制语言类及其相等命题。",
+    "project_obligation": {
+      "id": "PNP",
+      "statement": "P=NP",
+      "family": "数理逻辑、可计算性与算法信息族",
+      "status": "待证",
+      "witness": "同一台确定性机器在全部合法 3-CNF 上正确判定，在原始位长的同一多项式时间内停机。"
+    }
+  },
+  {
+    "label": "prop:p-equals-np-inclusion",
+    "lean": [
+      "GAlgebra.Complexity.ignore_choice_run",
+      "GAlgebra.Complexity.p_subset_np",
+      "GAlgebra.Complexity.equality_iff_np_subset_p"
+    ],
+    "note": "Lean 证明确定性包含及原命题等价于反向包含。正文使用 Cook–Levin 完全性，由全域统一见证回读原命题。",
+    "proof_for": "PNP"
+  },
+  {
     "label": "thm:sat-walsh-readback",
     "lean": [
       "GAlgebra.SatReadback.character_mul",
@@ -3104,7 +3132,8 @@
       "GAlgebra.SatReadback.positive_iff_witness",
       "GAlgebra.SatReadback.decideByWalsh"
     ],
-    "note": "Lean 核验特征乘法、消元、有限和中提出独立因子及正计数与原见证的等价。正文证明稀疏表不变量与位成本。"
+    "note": "Lean 核验特征乘法、消元、有限和中提出独立因子及正计数与原见证的等价。正文证明稀疏表不变量与位成本。",
+    "proof_for": "PNP"
   },
   {
     "label": "thm:sat-orbit-readback",
@@ -3115,6 +3144,234 @@
       "GAlgebra.SatReadback.clash_refutes",
       "GAlgebra.SatReadback.decideCNF"
     ],
-    "note": "Lean 核验代表数、块赋值的双向回读及交叉排除的可靠性。正文证明换位识别、总位界和修复后三列输入族的指数下界。全域多项式见证待证。"
+    "note": "Lean 核验代表数、块赋值的双向回读及交叉排除的可靠性。正文证明换位识别、总位界及仅采用二行排除时三列输入族的指数下界。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:sat-capacity-matching",
+    "lean": [
+      "GAlgebra.SatReadback.Capacity.cut_refutes",
+      "GAlgebra.SatReadback.Capacity.replay_sound",
+      "GAlgebra.SatReadback.Capacity.read_sound",
+      "GAlgebra.SatReadback.normalize_models",
+      "GAlgebra.SatReadback.capacity_original_readback"
+    ],
+    "note": "Lean 证明容量不足排除全部原赋值，并将正负回执读回规范化前的同一公式。正文证明交替路的完备性、位成本以及不交正行与负团分量域的两端判定。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:sat-method-compactness",
+    "lean": [
+      "GAlgebra.SatReadback.Method.bounded_code_iff",
+      "GAlgebra.SatReadback.Method.patch_residual",
+      "GAlgebra.SatReadback.Method.orthogonal_repairs"
+    ],
+    "note": "Lean 证明固定有限候选族的全域与分长度检验等价，并核验部分方法的残差更新与不交修复的正交性。正文给出统一时钟和代码长度的量词。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "prop:sat-shadow-residual",
+    "lean": [
+      "GAlgebra.SatReadback.Method.recolor_edge",
+      "GAlgebra.SatReadback.Method.odd_shadow_cycle_refutes",
+      "GAlgebra.SatReadback.clockCandidate"
+    ],
+    "note": "Lean 核验影点改色沿奇环的矛盾，提供多项式时钟候选。正文证明偶环的满足赋值、两族容量回执失效与精确后备程序在奇环族的指数成本。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:sat-residual-complete",
+    "lean": [
+      "GAlgebra.SatReadback.Lift.intoResidual",
+      "GAlgebra.SatReadback.Lift.reduction_readback",
+      "GAlgebra.SatReadback.Lift.reduction_arity",
+      "GAlgebra.SatReadback.residualRegion",
+      "GAlgebra.SatReadback.region_default"
+    ],
+    "note": "Lean 核验任意源公式的满足赋值双向回读、合法元数和超预算域的默认判定位。正文证明所有归约像落入该域、归约的多项式位界及每个固定指数候选的误判语言为 NP-完全。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:sat-eikonal-unique",
+    "lean": [
+      "GAlgebra.SatReadback.Eikonal.unique_solution",
+      "GAlgebra.SatReadback.Eikonal.direction_comm",
+      "GAlgebra.SatReadback.Eikonal.direction_idem",
+      "GAlgebra.SatReadback.Eikonal.solve_perm",
+      "GAlgebra.SatReadback.Eikonal.solve_threshold",
+      "GAlgebra.SatReadback.Eikonal.terminal_readback"
+    ],
+    "note": "Lean 证明差分初值问题的唯一解、方向交换与幂等、所有整数阈值的翻转见证，以及原赋值回读。正文给出等价的静态障碍方程与最短路公式。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:sat-eikonal-uniform",
+    "lean": [
+      "GAlgebra.SatReadback.Eikonal.ResidualEquation",
+      "GAlgebra.SatReadback.Eikonal.residual_unique",
+      "GAlgebra.SatReadback.Eikonal.residual_root_readback"
+    ],
+    "note": "Lean 核验固定剩余域上解场的语义唯一性与终端读数。正文用阈值计数门、到同一剩余域的归约和二分，证明统一多项式点值求解与 P=NP 两向等价。该类中解的存在性待证。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:sat-eikonal-cut",
+    "lean": [
+      "GAlgebra.SatReadback.Eikonal.Cut.compiled_readback",
+      "GAlgebra.SatReadback.Eikonal.Cut.capped_penalty",
+      "GAlgebra.SatReadback.Eikonal.Cut.restrict_readback",
+      "GAlgebra.SatReadback.Eikonal.Cut.flip_sets_length",
+      "GAlgebra.SatReadback.Eikonal.Cut.pointValue"
+    ],
+    "note": "Lean 核验割弧与子句的对应、截断、固定变量后的原赋值回读及分支数，给出整数增广的可执行求值器。正文证明最小割的精确性与按同号边覆盖计的总位成本。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "prop:sat-eikonal-boundary",
+    "lean": [
+      "GAlgebra.SatReadback.Eikonal.zero_readback",
+      "GAlgebra.SatReadback.Eikonal.Cut.projected_zero_lattice",
+      "GAlgebra.SatReadback.Eikonal.Cut.triangle_orientation"
+    ],
+    "note": "Lean 核验场的零点、带辅助位的零费割投影对交并封闭，以及三角形的极性矛盾。正文证明剩余域内可解路径、顶点覆盖读数、单网络表示障碍及当前实现的指数分支族。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-signature",
+    "lean": [
+      "GAlgebra.SatReadback.Signature.signature_three",
+      "GAlgebra.SatReadback.Signature.clause_update",
+      "GAlgebra.SatReadback.Signature.pinned_threshold"
+    ],
+    "note": "Lean 核验三阶表的模型完备性、追加子句的精确更新恒等式及表项与唯一解终端阈值的双向回读。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-one-cell",
+    "lean": [
+      "GAlgebra.SatReadback.Guard.dynamic_exact",
+      "GAlgebra.SatReadback.Guard.touched_projection",
+      "GAlgebra.SatReadback.Guard.touched_vars",
+      "GAlgebra.SatReadback.Guard.source_cell"
+    ],
+    "note": "Lean 在原始 3-CNF 和实际位名上证明指定格等于任意源公式的可满足位，另证私有链和受钉行的语义。正文证明其余各格的多项式构造、剩余域覆盖及原义务的双向位归约。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-four-faces",
+    "lean": [
+      "GAlgebra.SatReadback.Signature.four_faces",
+      "GAlgebra.SatReadback.Signature.closure_iff_local",
+      "GAlgebra.SatReadback.Signature.updateExact?",
+      "GAlgebra.SatReadback.Signature.decideWithTables"
+    ],
+    "note": "Lean 证明四个模型的合成回读与局部投影保持判据，给出从原始公式计算的表更新程序。正文证明取向的二元判定、适用域、位成本和不能覆盖全域的反例。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-affine-join",
+    "lean": [
+      "GAlgebra.SatReadback.Guard.decode_child",
+      "GAlgebra.SatReadback.Guard.decode_cell_readback",
+      "GAlgebra.SatReadback.AffineJoin.four_bit_parity",
+      "GAlgebra.SatReadback.AffineJoin.feasible_iff",
+      "GAlgebra.SatReadback.AffineJoin.reduce_readback",
+      "GAlgebra.SatReadback.AffineJoin.intersection_glues",
+      "GAlgebra.SatReadback.AffineJoin.formula_glues"
+    ],
+    "note": "Lean 证明标准子公式的解码与指定格回读、四面仿射投影的奇偶判据、高斯消元与文字消元的回读，并对程序实际求出的交空间基证明两侧子句族的模型拼接。正文证明完整程序的逐步正确性及按最大交维数计的位成本。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "prop:pnp-join-width",
+    "lean": [
+      "GAlgebra.SatReadback.AffineJoin.independent_vanishes",
+      "GAlgebra.SatReadback.AffineJoin.solve",
+      "GAlgebra.SatReadback.AffineJoin.solveCell"
+    ],
+    "note": "Lean 核验独立基保留全部齐次读数约束，并提供带可选预算的公式与指定格求值器。正文证明稠密三部族在任意子句次序下都需要指数多个实际可达的显式表项。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-gate-projection",
+    "lean": [
+      "GAlgebra.SatReadback.GateRepair.gate_graph",
+      "GAlgebra.SatReadback.GateRepair.gate_readback",
+      "GAlgebra.SatReadback.GateRepair.circuit_readback",
+      "GAlgebra.SatReadback.GateRepair.open_parent",
+      "GAlgebra.SatReadback.GateRepair.parent_pairs",
+      "GAlgebra.SatReadback.GateRepair.selects_input",
+      "GAlgebra.SatReadback.GateRepair.star_projection"
+    ],
+    "note": "Lean 核验原始与或门、任意新鲜电路的原钉位回读、任意源公式的非零开关字及二位满投影。对任意元数和逐位各异的一致运算，证明具有这些门图和二位满投影时四个开关共用同一输入投影。正文给出实际六门扩展及有限复合的推论。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-wire-repair",
+    "lean": [
+      "GAlgebra.SatReadback.GateRepair.wire_graph",
+      "GAlgebra.SatReadback.GateRepair.contract_readback",
+      "GAlgebra.SatReadback.GateRepair.compile_readback",
+      "GAlgebra.SatReadback.GateRepair.saturate_spec",
+      "GAlgebra.SatReadback.GateRepair.solve_valid",
+      "GAlgebra.SatReadback.GateRepair.cell_readback"
+    ],
+    "note": "Lean 证明二输入函数位的识别、删除与原钉位的双向回读、Horn 编译及最小模型推断，核验原式和指定格上每个实际返回的肯否答案。正文证明重命名取向的完整性、以原位长计的统一多项式成本和递增新位名的无环门电路覆盖。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-wire-residual",
+    "lean": [
+      "GAlgebra.SatReadback.GateRepair.shield_readback",
+      "GAlgebra.SatReadback.GateRepair.residual_source_readback",
+      "GAlgebra.SatReadback.GateRepair.clockCell"
+    ],
+    "note": "Lean 在全部合法源公式上证明出现位复制以及添加两个独立块后的可满足性双向回读，并提供使用实际输入长度的合成程序。正文证明对每个固定预算指数，两阶段在全部归约像上返回未决，且未决肯定语言为 NP-完全。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-witness-clock",
+    "lean": [
+      "GAlgebra.SatReadback.WitnessClock.machine_code_readback",
+      "GAlgebra.SatReadback.WitnessClock.simulate_table",
+      "GAlgebra.SatReadback.WitnessClock.trial_sound",
+      "GAlgebra.SatReadback.WitnessClock.trial_mono",
+      "GAlgebra.SatReadback.WitnessClock.unique_solution",
+      "GAlgebra.SatReadback.WitnessClock.solution_hit",
+      "GAlgebra.SatReadback.WitnessClock.solution_sound",
+      "GAlgebra.SatReadback.WitnessClock.nodes_bound",
+      "GAlgebra.SatReadback.WitnessClock.full_readback"
+    ],
+    "note": "Lean 核验有限机序列化与逐步模拟、原赋值核验、预算方程的唯一解、根命中的充要条件、节点界及肯定输入覆盖后的双端回读。正文核算实际位成本并用判定到搜索的自归约证明该覆盖与 P=NP 双向等价。统一指数待证。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-model-code",
+    "lean": [
+      "GAlgebra.SatReadback.ModelCode.exists_critical_model",
+      "GAlgebra.SatReadback.ModelCode.critical_forces",
+      "GAlgebra.SatReadback.ModelCode.pack_roundtrip",
+      "GAlgebra.SatReadback.ModelCode.order_perm",
+      "GAlgebra.SatReadback.ModelCode.price_identity",
+      "GAlgebra.SatReadback.ModelCode.price_bound",
+      "GAlgebra.SatReadback.ModelCode.rank_readback",
+      "GAlgebra.SatReadback.ModelCode.candidate_of_hits",
+      "GAlgebra.SatReadback.WitnessClock.direct_readback",
+      "GAlgebra.SatReadback.ModelCode.findModel_hit",
+      "GAlgebra.SatReadback.ModelCode.candidate_sound"
+    ],
+    "note": "Lean 核验极小模型的临界行、原子句迫定、编解码恒等式、加权费用、秩回读、候选模型及实际扫描范围。正文以射影直线上的三重传递性证明总有可由四个系数指定的合适变量顺序，给出覆盖所有原输入的确定性指数位界。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "prop:pnp-witness-limit",
+    "lean": [
+      "GAlgebra.SatReadback.ModelCode.pairs_model",
+      "GAlgebra.SatReadback.ModelCode.pairs_unforced",
+      "GAlgebra.SatReadback.ModelCode.candidate_first_rank",
+      "GAlgebra.SatReadback.WitnessClock.paired_program"
+    ],
+    "note": "Lean 核验成对公式的唯一原模型、首位未被迫定时的字典秩下界和整族共用的一步程序。正文用词数递推得出所有顺序下直接码的最短长度具有线性主项。该下界限于直接编码分支。",
+    "proof_for": "PNP"
   }
 ]

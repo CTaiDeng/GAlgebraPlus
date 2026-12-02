@@ -1,0 +1,142 @@
+\subsubsection{从原公式的满足赋值读取唯一解}
+
+在母命题~\ref{def:p-equals-np} 的证明中，固定一台能够重读肯定见证的机器，
+把仍需证明的统一性写成它收到的描述长度与运行时间的联合界。
+这里的码可以随公式变化，搜索程序和验收的位模型对所有输入一致。
+
+\begin{theorem}[固定验证程序的唯一解与全输入回读]\label{thm:pnp-witness-clock}
+记 \(Y_3\) 为可满足的合法 3-CNF，\(N\) 为原始输入位长。
+下面的固定程序 \(T(F,u,t)\) 只返回通过 \(F\) 的原变量赋值，或者返回空值。
+对每个 \(F\)、前缀 \(u\) 与整数预算 \(B\)，其预算差分方程有唯一解 \(S_F(u,B)\)。
+根返回模型恰当且仅当存在位串 \(v\) 与正整数 \(t\)，
+满足 \(2^{|v|}t\leq B\) 且 \(T(F,v,t)\) 返回模型。具体地，
+\[
+  \mathrm P=\mathrm{NP}\quad\Longleftrightarrow\quad
+  \exists d\in\mathbb N\ \forall F\in Y_3\ \exists v\in\{0,1\}^{*},\ t\geq1,\qquad
+  2^{|v|}t\leq(N+2)^d,\quad T(F,v,t)\ne\bot .
+\]
+\end{theorem}
+\begin{proof}
+时钟为零或码为空时返回 \(\bot\)。首位为零时，把余串作小端自然数，按定理~\ref{thm:pnp-model-code}
+的取序和字典解码。首位为一时，从余串读取有限的确定性转移表，剩余位作为参数。
+表的行数、每行的三条指令和目标状态号都有可判定的边界，截断的表返回空值。
+对每个实际出现的二进制变量名 \(i\)，交给该表自分隔编码的 \(F,i\) 及同一参数，
+在至多 \(t\) 次转移中读取它对第 \(i\) 位的答复。任一查询超时即无输出。
+两条路径都对所得真变量表重读原式的每条子句，成功才交回赋值。
+核验见 \lean{SatReadback.WitnessClock.machine_code_readback}、
+\lean{SatReadback.WitnessClock.simulate_table}、\lean{SatReadback.WitnessClock.trial_sound}、
+\lean{SatReadback.WitnessClock.trial_mono}。这里 \(t\) 计被模拟机的转移数；
+实际时间还计入逐位查询、解码和原式核验。
+
+以 \(\triangleright\) 表示取左起第一个非空结果。差分方程为
+\[
+ \begin{split}
+ S_F(u,0)&=\bot,\\
+ S_F(u,B)&=T(F,u,B)\triangleright S_F(u0,\lfloor B/2\rfloor)
+                       \triangleright S_F(u1,\lfloor B/2\rfloor),\qquad B>0 .
+ \end{split}
+\]
+沿预算的良基归纳同时确定每个点的返回值与赋值的选择。深度 \(\ell\) 的节点收到
+\(\lfloor B/2^\ell\rfloor\)。延长时钟保留已经过核验的输出，故在以 \(u\) 为根的子树内命中，
+恰当且仅当某个后缀 \(w\) 及正整数 \(t\) 满足 \(2^{|w|}t\le B\) 且 \(T(F,uw,t)\ne\bot\)。
+正预算节点至多 \(2B-1\) 个（\(B\ge1\)）；它们的零预算子节点最多再加 \(2B\) 个。
+相关内核证明见 \lean{SatReadback.WitnessClock.unique_solution}、
+\lean{SatReadback.WitnessClock.solution_hit}、\lean{SatReadback.WitnessClock.solution_sound}、
+\lean{SatReadback.WitnessClock.nodes_bound}。
+每个节点的表与参数长 \(O(\log(B+2))\)，每次模拟只访问初始带外至多 \(t\) 个新格。
+顺序扫描表、带、子句及实际名字的位成本对 \(N+B+2\) 有固定多项式界。
+直接解码的位界见下条证明。因此取 \(B=(N+2)^d\) 时，求根值由同一确定性多项式时间机器完成。
+
+若所示覆盖成立，根在每个肯定输入上找到模型，在每个否定输入上返回空值。非法编码直接拒绝。
+\lean{SatReadback.WitnessClock.full_readback} 核验同一 \(d\) 下肯定覆盖与两端正确性的等价。
+再用命题~\ref{prop:p-equals-np-inclusion} 即得原命题。反向设两类相等，固定一台
+3-SAT 多项式判定机。按原式的实际变量顺序依次试钉零；保留已钉前缀，能延伸则取零，
+否则取一。在肯定输入上至多做 \(n\) 次决定即可输出同一个满足模型的任意指定位。
+各次只添加原变量上的单位子句，所有调用的位长和总时间都对 \(N\) 多项式有界。
+即使原接受机以超时表示拒绝，也可由外层时钟产生显式否定答复。
+这个逐位程序的有限表编码固定、参数可空，故存在一个 \(d\) 吸收其常数码长与时间多项式。
+遍历有预算的描述采用 \href{https://www.mathnet.ru/eng/ppi914}{Levin 的通用顺序搜索}思路。
+\end{proof}
+
+\begin{theorem}[每个可满足三文字公式的确定性编码界]\label{thm:pnp-model-code}
+设 \(n\) 为原式实际出现的变量数，\(\rho>1\) 满足 \(\rho^3=\rho+1\)。
+对每个 \(F\in Y_3\)，上条定理的直接解码分支都有 \(t=1\) 的成功码，长度至多
+\[
+          2n\log_2\rho+O(\log(N+2)).
+\]
+同一直接解码器可以在 \((N+2)^{O(1)}\rho^{2n}\) 位时间、\(N+2\) 的多项式空间内
+确定性判定全部合法 3-CNF，并在肯定时返回原赋值。
+\end{theorem}
+\begin{proof}
+选取真位数最少的模型 \(x\)，记其真位数为 \(w\)。只把一个真位 \(v\) 改为零必使某条原子句失效。
+该行以 \(v\) 的正文字为唯一种类的真文字，且不含 \(v\) 的负文字。为每个真位固定一条这样的行，
+其余互异变量至多两个。给定变量顺序，以 \(x\) 的前缀处理第 \(v\) 位。
+只要有一条包含正文字 \(v\) 的子句，其余文字均已固定为假，解码器就置真。
+否则读一个参数位。读到末尾须恰好耗完参数。实际通过此规则的模型可编码并逐位复原。
+\lean{SatReadback.ModelCode.exists_critical_model}、\lean{SatReadback.ModelCode.critical_forces}、
+\lean{SatReadback.ModelCode.pack_roundtrip} 核验临界子句与该读法。按顺序访问变量并跳过
+已由子句迫定的位借鉴 \href{https://cseweb.ucsd.edu/~paturi/myPapers/pubs/PaturiPudlakZane_1997_focs.pdf}
+{Paturi、Pudlák 与 Zane 的可满足性编码引理}。
+
+在整数区间 \([h,2h]\) 中取最小素数 \(p\)，其中 \(h=\max(2,n)\)。其存在性由伯特兰定理保证，
+逐个试除即可在 \(n+2\) 的多项式时间内找到。把实际变量名紧排到 \(0,\ldots,n-1\)，对
+\(\mathbb F_p\cup\{\infty\}\) 上的可逆分式线性变换 \(z\mapsto(az+b)/(cz+d)\)，
+按其像的位置排序，\(\infty\) 排在最后。任意两个有序互异三元组间恰有一个射影变换。
+具体而言，首两点的齐次代表构成基，第三点的两个系数都非零。前两点像的方向给定后，
+第三点的像唯一确定两个缩放因子之比。每个变换又恰有 \(p-1\) 个可逆矩阵代表。
+所以每组三个变量出现的六种相对顺序等频，二元和一元的结论由同一作用得到。
+在 \(v\) 与其所选子句的其他变量中，\(v\) 最后出现的概率至少 \(1/3\)。
+此时所有其他文字已定为假，解码器必迫定 \(v\)。对 \(w\) 个指示量求和，
+有限族中至少有一个顺序能迫定 \(f_x\ge w/3\) 个真位。重复文字只按互异变量计数。
+实际程序遍历所有 \(p^4\) 个系数组，含奇异矩阵时也只得到一个待验顺序。
+排序后仍遍历原来的全部变量，见 \lean{SatReadback.ModelCode.order_perm}。
+
+给实际传输的零位计费二、真位计费三。迫定的都是模型中的真位，故传输的零、真位个数
+分别为 \(n-w,w-f_x\)。总费用为 \(2n+w-3f_x\le2n\)。
+\lean{SatReadback.ModelCode.price_identity} 和 \lean{SatReadback.ModelCode.price_bound} 给出这个恒等式与界。
+费用不超过 \(k\) 的词数记作 \(A_k\)，其中 \(A_0=A_1=1,\ A_2=2\)，且
+\[
+                 A_k=1+A_{k-2}+A_{k-3}\qquad(k\ge3).
+\]
+空词在前，零、真开头的子树依次排列，按秩 \(0\le j<A_{2n}\) 唯一解码。
+\(A_k+1\) 满足相应的齐次递推，把 \(k=0,1,2\) 时与 \(\rho^k\) 的比取最小、最大即得
+\(A_k+1=\Theta(\rho^k)\)。用小端二进制写
+\[
+           j p^4+a+pb+p^2c+p^3d .
+\]
+计入首标签后共需至多 \(2n\log_2\rho+O(\log(N+2))\) 位。
+秩、原变量复原及混合进制解码见 \lean{SatReadback.ModelCode.rank_readback}、
+\lean{SatReadback.ModelCode.candidate_of_hits}、\lean{SatReadback.WitnessClock.direct_readback}。
+计算一个 \(A_k\) 需要 \(O(k+1)\) 次对 \(O(k+1)\) 位数的加法，解码一个秩至多读 \(n\) 个传输位。
+扫描每条子句、按原名维护前缀和查有限域逆元都花多项式位成本。所有系数和秩用有限计数器
+逐个遍历，处理完一个候选即可复用工作带，至多试 \(p^4 A_{2n}\) 次。
+\lean{SatReadback.ModelCode.findModel_hit} 核验该扫描的确切范围，
+\lean{SatReadback.ModelCode.candidate_sound} 核验交回的每份原赋值。
+上面的临界子句计数保证所有肯定输入至少命中一次，无解时全程都无命中。
+\end{proof}
+
+\begin{proposition}[直接编码的长度下界及同族的常长程序]\label{prop:pnp-witness-limit}
+对任意 \(m\ge1\)，有一个 \(n=2m\) 个实际变量的合法公式，
+使直接分支的每个成功码都至少长 \(2n\log_2\rho-O(1)\) 位。
+同一族全部公式在通用分支共用一段定长程序，每个变量仅需一步转移。
+\end{proposition}
+\begin{proof}
+对第 \(i\) 对变量 \(a_i,b_i\)，取三个子句
+\[
+ (\neg a_i\lor b_i),\qquad(a_i\lor\neg b_i),\qquad(a_i\lor b_i).
+\]
+首两行令二位相等，第三行要求至少一位真。不同对互不共享变量，故唯一原模型是全真。
+在任意变量顺序下，第一位尚无正单位可读，而满公式的模型要求把它取真。
+因此每个成功词都以真开头，字典中的秩严格大于 \(A_{2n-2}\)，它之前包含整棵零子树。
+变量名取 \(2i,2i+1\)，原位长为 \(O(n\log(n+2))\)。
+由上条的双侧词数估计和混合进制得长度下界。
+\lean{SatReadback.ModelCode.pairs_model}、\lean{SatReadback.ModelCode.pairs_unforced} 和
+\lean{SatReadback.ModelCode.candidate_first_rank} 核验原公式及任意合法首位的字典下界。
+另一方面，只有一行、对三种扫描符号都立即返回真的程序，在每个出现位上均答真，
+整个模型随后在原式上验证通过。
+\lean{SatReadback.WitnessClock.paired_program} 对所有 \(m\) 固定同一份程序。
+由此直接编码在这族上的最短长度具有线性主项，通用程序在同族上的联合费用有常数上界。
+一般公式的已证长度界仍为 \(2n\log_2\rho+O(\log(N+2))\)。
+母命题~\ref{def:p-equals-np} 要求定理~\ref{thm:pnp-witness-clock} 的同一指数覆盖全部 \(Y_3\)；
+该全称界待证，取得时直接回读原命题。
+\end{proof}

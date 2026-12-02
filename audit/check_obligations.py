@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 
-parser = ArgumentParser(description="Check the fourteen original results and the 44 subjects in eight families against the manuscript and build evidence.")
+parser = ArgumentParser(description="Check the fourteen original results, the 44 source subjects and the separate P=NP obligation against the manuscript and build evidence.")
 parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument("--receipt", type=Path)
 args = parser.parse_args()
@@ -241,7 +241,11 @@ kinetic_proof = next(b[0] for b in checker.PROOF_BLOCK.finditer(kinetic_text)
                      if r"\label{thm:research-kinetic-entropy}" in b[0])
 assert all(term in kinetic_proof for term in
            (r"\epsilon_\delta=o(\delta)", r"\beta<1/2", r"\lambda b_a/\delta", "零场", "生成树", "硬球相流", "质量亏损"))
+registered = list(maps.values())
+pnp, pnp_steps = checker.pnp_obligation(registered, checker.manuscript_locations(registered, project), project)
 result = {"baseline": baseline[1],
+          "project_obligations": [{**pnp, "steps": [r["label"] for r in pnp_steps]}],
+          "mother_count": len(subjects) + 1,
           "acceptance": (checker.READBACK_PRINCIPLE + "在原题的基础和假设内证得覆盖完整量词的母体见证 π，"
                          "在同一输入上施用已证正向回读 D，原命题即在 D(π) 处证毕。"
                          "双向等价按两个方向的证明结项，充分回读按所证蕴含结项，精确读数按适用域内的等式结项。"),
@@ -264,6 +268,8 @@ if args.receipt:
 print(f"14 manuscript entries: {counts[eq]} equivalences, {counts[impl]} implications, {counts[exact]} exact readout. Verified {len(checksums)} input hashes and {len(decls)} declarations.")
 print(f"{len(research)} individually scoped subjects in all {len(families)} research families; "
       f"{len(subjects.keys() - {8, 26})} additional subject IDs relative to the original fourteen obligations.")
+print(f"PNP: {pnp['statement']}, {pnp['status']}; {len(pnp_steps)} derivation steps under one parent. "
+      f"{len(subjects)} source subjects plus one project obligation.")
 print(f"{len(native)} subjects with {native_types.total()} native event registrations: "
       f"{native_types['A']} inverse, {native_types['B']} drift, {native_types['AB']} joint, {native_types['C']} feedback.")
 print(f"{model_count} finite model receipts across {len(models)} subjects; "

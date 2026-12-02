@@ -1,0 +1,40 @@
+\subsection{经典母命题 \texorpdfstring{\(\mathrm P=\mathrm{NP}\)}{P=NP} 的证明义务}
+\label{sec:p-equals-np}
+\begin{definition}[经典复杂度类相等的原命题]\label{def:p-equals-np}
+在数理逻辑、可计算性与算法信息族中，项目另登记一项经典母命题，标识为 PNP。
+取全部有限二进制串上的语言。确定性多项式时间可判定的语言构成 \(\mathrm P\)，
+非确定性多项式时间可接受的语言构成 \(\mathrm{NP}\)。本项要证
+\[
+    \mathrm P=\mathrm{NP}, \qquad
+    \forall L\subseteq\{0,1\}^{*},\quad L\in\mathrm{NP}\Longrightarrow L\in\mathrm P .
+\]
+两种写法的等价见命题~\ref{prop:p-equals-np-inclusion}。基础障碍谱收录四十四个编号母题，
+项目另列本项，合计四十五项母命题。下文经 3-SAT 归约建立二型 G-PDE、求唯一解、
+更新三阶表、拼接局部模型及搜索可核验的原赋值，均为 PNP 名下的证明步骤。下列各节的定理按其实际量词验收，母命题计数始终为一项。
+\end{definition}
+
+\begin{proposition}[确定性包含与原命题的正向回读]\label{prop:p-equals-np-inclusion}
+\(\mathrm P\subseteq\mathrm{NP}\)。一台在全部合法 3-CNF 上正确判定、在原始位长 \(N\)
+的同一多项式时间内停机的确定性机器，即给出本项母体见证。由该见证可直接推出上述类相等。
+\end{proposition}
+\begin{proof}
+用有限控制、双向无限单带、空白及两种位符号的图灵机。一次转移只读写一个带格并至多移动一格。
+确定型每步有唯一指令，非确定型每步由一位选择指令。取时钟 \((|w|+2)^d\)，其中
+机器及 \(d\) 在语言固定后、输入 \(w\) 给出前选定。接受须在时钟内停机并返回真；
+超时分支按拒绝处理。对时钟计数、对其他固定有限字母表或多带机作通常单带模拟，
+均只增加多项式位开销。确定机的每条指令在两种选择下取同一值，故任意选择串均重放同一运行。
+Lean 的 \lean{Complexity.PEqualsNP} 是两个语言类本身相等，\lean{Complexity.p_subset_np}
+及 \lean{Complexity.equality_iff_np_subset_p} 核验上述包含和等价。
+
+对任意 \(L\in\mathrm{NP}\)，以它的固定机器及时钟作 Cook--Levin 归约，并将电路各门
+以等可满足的三文字子句编码。计算归约的时间和输出位长对 \(|w|\) 都有多项式界。
+顺序运行归约与同一台 3-SAT 判定机，接受当且仅当 \(w\in L\)，复合时间仍为多项式。
+于是 \(\mathrm{NP}\subseteq\mathrm P\)。反向若两类相等，由 3-SAT 的赋值验证器即得相应确定机。
+见 \href{https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf}{Cook 的正式题面与完全性定理}。
+本项状态为待证。当前尚缺在原假设内取得的全输入统一多项式见证；取得后按同一回读验收原命题。
+\end{proof}
+
+\input{GAlgebraPlus/parts/sat_readback.texinc}
+\input{GAlgebraPlus/parts/sat_eikonal.texinc}
+\input{GAlgebraPlus/parts/sat_signature.texinc}
+\input{GAlgebraPlus/parts/sat_witness_clock.texinc}

@@ -186,7 +186,7 @@ theorem normalize_models (f : Formula) (x : Nat → Bool) :
     by_cases ht : c.eraseDups.any (fun (v, s) => c.eraseDups.contains (v, !s)) = true
     · exact tautology_true x c.eraseDups ht
     · exact List.all_eq_true.mp h _ (List.mem_filter.mpr
-        ⟨List.mem_map.mpr ⟨c, hc, rfl⟩, by simp [ht]⟩)
+        ⟨List.mem_map.mpr ⟨c, hc, rfl⟩, Bool.not_eq.mpr ht⟩)
   · intro c hc
     obtain ⟨mem, _⟩ := List.mem_filter.mp hc
     obtain ⟨original, ho, rfl⟩ := List.mem_map.mp mem
@@ -353,18 +353,32 @@ and the gamma code for its variable name plus one. -/
 def encodedLength (f : Formula) : Nat :=
   1 + (f.map (fun c => 2 + (c.map (fun l => 3 + 2 * (l.1 + 1).log2)).sum)).sum
 
+inductive Route where
+  | certified (answer : Bool)
+  | walsh
+  | orbits (blocks : List (List Nat))
+  | overLimit
+
+/-- Select the representation without running either exponential fallback. -/
+def selectRoute (limit : Option Nat) (f : Formula) : Route :=
+  if hasClash f then .certified false else
+    match Capacity.read? f with
+    | some answer => .certified answer
+    | none =>
+      let blocks := exchangeBlocks f
+      let profileWork := profileCount (blocks.map List.length)
+      let walshWork := 4 ^ frontierWidth f
+      if limit.any (fun bound => bound < min walshWork profileWork) then .overLimit
+      else if walshWork ≤ profileWork then .walsh else .orbits blocks
+
 def runWithLimit (limit : Option Nat) (input : Formula) : Bool :=
   if input.all (fun c => decide (c.length ≤ 3)) then
     let f := normalize input
-    if hasClash f then false else
-      match Capacity.read? f with
-      | some answer => answer
-      | none =>
-        let blocks := exchangeBlocks f
-        let profileWork := profileCount (blocks.map List.length)
-        let walshWork := 4 ^ frontierWidth f
-        if limit.any (fun bound => bound < min walshWork profileWork) then false
-        else if walshWork ≤ profileWork then decideByWalsh f else decideByOrbits f blocks
+    match selectRoute limit f with
+    | .certified answer => answer
+    | .walsh => decideByWalsh f
+    | .orbits blocks => decideByOrbits f blocks
+    | .overLimit => false
   else false
 
 /-- Exact decision. Failure to obtain a capacity receipt invokes the previous exact solver. -/
@@ -374,6 +388,18 @@ def decideCNF (input : Formula) : Bool := runWithLimit none input
 outside the budget has a residual, measured against the exact decision above. -/
 def clockCandidate (exponent : Nat) (input : Formula) : Bool :=
   runWithLimit (some ((encodedLength input + 2) ^ exponent)) input
+
+def residualRegion (e : Nat) (input : Formula) : Bool :=
+  input.all (fun c => decide (c.length ≤ 3)) &&
+    match selectRoute (some ((encodedLength input + 2) ^ e)) (normalize input) with
+    | .overLimit => true
+    | _ => false
+
+theorem region_default (e : Nat) (f : Formula) (h : residualRegion e f = true) :
+    clockCandidate e f = false := by
+  obtain ⟨arity, route⟩ := Bool.and_eq_true_iff.mp h
+  simp only [clockCandidate, runWithLimit, ite_eq_left arity]
+  cases hr : selectRoute (some ((encodedLength f + 2) ^ e)) (normalize f) <;> simp_all
 
 namespace Method
 
@@ -441,6 +467,32 @@ theorem bounded_code_iff {D X : Type} (size : X → Nat) (good : D → X → Pro
     exact fails (works x hx)
   · rintro ⟨d, hd, works⟩ n
     exact ⟨d, hd, fun x _ => works x⟩
+
+/-- The third color is the apex color. Its neighbors use one of the other two. -/
+theorem recolor_edge (a b : Option Bool) (ac bc : Bool) (ab : a ≠ b)
+    (cb : some ac ≠ b) (ad : a ≠ some bc) : a.getD ac ≠ b.getD bc := by
+  cases a <;> cases b <;> simp_all
+
+private theorem two_color_step (a b c : Bool) (h : a ≠ b) (j : b ≠ c) : a = c := by
+  cases a <;> cases b <;> cases c <;> simp_all
+
+theorem odd_shadow_cycle_refutes (k : Nat) (base : Nat → Option Bool) (shadow : Nat → Bool)
+    (closed : base (2*k+1) = base 0) (copies : shadow (2*k+1) = shadow 0)
+    (edges : ∀ i, i < 2*k+1 →
+      base i ≠ base (i+1) ∧ some (shadow i) ≠ base (i+1) ∧ base i ≠ some (shadow (i+1))) : False := by
+  let color := fun i => (base i).getD (shadow i)
+  have step (i : Nat) (hi : i < 2*k+1) : color i ≠ color (i+1) := by
+    obtain ⟨ab, cb, ad⟩ := edges i hi
+    exact recolor_edge _ _ _ _ ab cb ad
+  have even (j : Nat) (hj : j ≤ k) : color (2*j) = color 0 := by
+    induction j with
+    | zero => rfl
+    | succ j ih =>
+      have eq := two_color_step _ _ _ (step (2*j) (by omega)) (step (2*j+1) (by omega))
+      rw [show 2*(j+1) = 2*j+1+1 by omega]
+      exact eq.symm.trans (ih (by omega))
+  have wraps : color (2*k+1) = color 0 := by simp [color, closed, copies]
+  exact step (2*k) (by omega) ((even k (Nat.le_refl _)).trans wraps.symm)
 
 end Method
 

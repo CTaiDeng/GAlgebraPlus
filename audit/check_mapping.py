@@ -112,17 +112,17 @@ def verify_public_sources(source_map: dict, labels: set[str]) -> None:
         raise ValueError(f"Unmatched public citation keys: {sorted(used ^ keys)}")
 
 
-def manuscript_locations(mapping: list[dict]) -> dict[str, tuple[str, int]]:
+def manuscript_locations(mapping: list[dict], package: Path = HERE) -> dict[str, tuple[str, int]]:
     actual = {}
-    for path in sorted(PARTS.glob("*.texinc")):
-        if path == TEX_MAP:
+    for path in sorted((package / "parts").glob("*.texinc")):
+        if path.name == TEX_MAP.name:
             continue
         source = path.read_text(encoding="utf-8")
         for match in TEX_LABEL.finditer(source):
             label = match[1]
             if label in actual:
                 raise ValueError(f"Repeated TeX label {label}")
-            actual[label] = (path.relative_to(HERE).as_posix(), source.count("\n", 0, match.start()) + 1)
+            actual[label] = (path.relative_to(package).as_posix(), source.count("\n", 0, match.start()) + 1)
     mapped = {item["label"] for item in mapping}
     if len(mapped) != len(mapping) or mapped != actual.keys():
         raise ValueError(f"Unmatched manuscript labels: {actual.keys() ^ mapped}")
@@ -525,16 +525,51 @@ def public_location(publication: dict) -> str:
             f" · {publication['locator']}")
 
 
+def pnp_obligation(
+    mapping: list[dict], locations: dict[str, tuple[str, int]], package: Path = HERE
+) -> tuple[dict, list[dict]]:
+    roots = [row for row in mapping if row.get("project_obligation", {}).get("id") == "PNP"]
+    if len(roots) != 1 or roots[0]["label"] != "def:p-equals-np":
+        raise ValueError("PNP must have one original problem statement")
+    root = roots[0]
+    obligation = root["project_obligation"]
+    if (obligation["statement"] != "P=NP" or obligation["family"] != "数理逻辑、可计算性与算法信息族"
+            or obligation["status"] not in {"待证", "已证"}
+            or "GAlgebra.Complexity.PEqualsNP" not in root["lean"] or not obligation["witness"]):
+        raise ValueError("Invalid P=NP original problem registration")
+    parent_file = package / locations[root["label"]][0]
+    sections = {parent_file.name}
+    for child in re.findall(r"^\\input\{GAlgebraPlus/parts/([^/{}]+\.texinc)\}", parent_file.read_text(encoding="utf-8"), re.M):
+        sections.add(child)
+    steps = [row for row in mapping if row.get("proof_for") == "PNP"]
+    expected = {label for label, (file, _) in locations.items() if Path(file).name in sections}
+    if ({root["label"], *(row["label"] for row in steps)} != expected
+            or any("mother" in row or "supplements" in row or "project_obligation" in row for row in steps)):
+        raise ValueError("Every PNP derivation must belong to its single parent obligation")
+    return obligation, steps
+
+
 def make_index(
     declarations: dict[str, tuple[str, str, int]], mapping: list[dict],
     finite_labels: set[str], locations: dict[str, tuple[str, int]], source_map: dict,
     families: list[tuple[str, dict[int, str]]],
 ) -> str:
+    pnp, steps = pnp_obligation(mapping, locations)
     lines = [
         "# 正文与 Lean 声明索引", "",
         "按编号查母题的题面、已得见证和原问边界。定理表逐条列出正文使用的数学输入、Lean 声明及其证明范围。"
         "原十四项按具体原命题和量词登记。[十四项进度表](README.md#原十四项证明义务进度表) · "
         "[定理与核验范围](#定理构造与核验范围) · [正文引用位置](#正文引用位置)", "",
+        '<a id="pnp"></a>', "", "## 经典母命题 P=NP 的证明义务", "",
+        f"**原命题{pnp['status']}。** 项目在{pnp['family']}另登记一项经典母命题。与基础障碍谱的 44 项合计 45 项。"
+        f"本项母体见证为{pnp['witness']}3-SAT 的二型 G-PDE、三阶表、单格求值、仿射消元及满足赋值编码均属于这项母命题的证明过程。"
+        "[原题](#proof-def-p-equals-np) · [正向回读](#proof-prop-p-equals-np-inclusion) · "
+        "[三阶表](#proof-thm-pnp-signature) · [单格归约](#proof-thm-pnp-one-cell) · [四面更新](#proof-thm-pnp-four-faces) · "
+        "[仿射消元与拼接](#proof-thm-pnp-affine-join) · [显式表的宽度下界](#proof-prop-pnp-join-width) · "
+        "[任意元数的投影约束](#proof-thm-pnp-gate-projection) · [函数位消去与 Horn 求解](#proof-thm-pnp-wire-repair) · "
+        "[合成程序的未决域](#proof-thm-pnp-wire-residual) · [固定程序的全域判据](#proof-thm-pnp-witness-clock) · "
+        "[全部肯定输入的编码界](#proof-thm-pnp-model-code) · [直接编码的长度下界](#proof-prop-pnp-witness-limit)", "",
+        f"该母命题有 {len(steps)} 条中间证明映射。进度按下方各条的前提、覆盖域和实际结果登记。", "",
         "## 八个研究族与四十四个母题", "",
         "全部 44 个母题均有逐项证明和验收记录。每个编号以下列研究对象为主归属，跨族引用沿用该编号。"
         + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",

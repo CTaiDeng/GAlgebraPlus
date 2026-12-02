@@ -7,7 +7,7 @@
 
 ## 研究族与统计口径
 
-- 全仓采用八个研究族、44 个唯一母题编号。正式稿分类总表登记主归属、名称与顺序，Lean 的 `Family.indices` 核验编号分拆。跨族联系、扩展证书与补充判据沿用原编号。[八族母题总表](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题)
+- 基础障碍谱采用八个研究族、44 个唯一母题编号。项目另登记数理逻辑、可计算性与算法信息族的经典母命题 $P=NP$，标识为 PNP。按母命题共计 45 项。经 3-SAT 归约得到的二型 G-PDE、三阶表、单格求值和满足赋值搜索均在 PNP 名下登记为证明步骤。映射用 `proof_for: "PNP"` 标记这些步骤，义务总数按母命题键统计。正式稿分类总表登记主归属、名称与顺序，Lean 的 `Family.indices` 核验编号分拆。跨族联系、扩展证书与补充判据沿用原编号。[八族母题总表](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [PNP 的验收记录](GAlgebraPlus/proof-index.md#pnp)
 - 八族 44 个母题均有逐项记录。原十四项按具体命题与量词登记，直接对应的母题为第 8、26 项。按唯一编号，前三族净增 24 个、物理族增加 5 个、逻辑等四族增加 13 个，累计净增 42 个母题。第 43 项的 B、AB、C 分别属于不同事件键。汇报时按每项定理的前提、方向与实际见证计数。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [八族验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 - 引用单个母题用证明索引中的稳定锚点。例如，第 25 项的题面、见证与边界见 [fos-25](GAlgebraPlus/proof-index.md#fos-25)，同编号的事件证据见 [event-25](GAlgebraPlus/proof-index.md#event-25)。分族汇总从 Lean 模型的母题归属和事件登记生成。[各族的事件与有限模型](GAlgebraPlus/proof-index.md#各族的事件与有限模型)
 

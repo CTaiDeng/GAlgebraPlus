@@ -9,6 +9,14 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.ArithmeticObligation
 #check GAlgebra.ArithmeticObligation.goal
 #check GAlgebra.Bilinear
+#check GAlgebra.Complexity.InNP
+#check GAlgebra.Complexity.InP
+#check GAlgebra.Complexity.Machine
+#check GAlgebra.Complexity.PEqualsNP
+#check GAlgebra.Complexity.equality_iff_np_subset_p
+#check GAlgebra.Complexity.ignore_choice_run
+#check GAlgebra.Complexity.p_subset_np
+#check GAlgebra.Complexity.run
 #check GAlgebra.Derivation
 #check GAlgebra.DirectedGraph
 #check GAlgebra.DirectedGraph.Path
@@ -265,16 +273,110 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.Research.weighted_cycle_factor
 #check GAlgebra.Research.well_barrier
 #check GAlgebra.Research.well_reflection
+#check GAlgebra.SatReadback.AffineJoin.feasible_iff
+#check GAlgebra.SatReadback.AffineJoin.formula_glues
+#check GAlgebra.SatReadback.AffineJoin.four_bit_parity
+#check GAlgebra.SatReadback.AffineJoin.independent_vanishes
+#check GAlgebra.SatReadback.AffineJoin.intersection_glues
+#check GAlgebra.SatReadback.AffineJoin.reduce_readback
+#check GAlgebra.SatReadback.AffineJoin.solve
+#check GAlgebra.SatReadback.AffineJoin.solveCell
+#check GAlgebra.SatReadback.Capacity.cut_refutes
+#check GAlgebra.SatReadback.Capacity.read_sound
+#check GAlgebra.SatReadback.Capacity.replay_sound
+#check GAlgebra.SatReadback.Eikonal.Cut.capped_penalty
+#check GAlgebra.SatReadback.Eikonal.Cut.compiled_readback
+#check GAlgebra.SatReadback.Eikonal.Cut.flip_sets_length
+#check GAlgebra.SatReadback.Eikonal.Cut.pointValue
+#check GAlgebra.SatReadback.Eikonal.Cut.projected_zero_lattice
+#check GAlgebra.SatReadback.Eikonal.Cut.restrict_readback
+#check GAlgebra.SatReadback.Eikonal.Cut.triangle_orientation
+#check GAlgebra.SatReadback.Eikonal.ResidualEquation
+#check GAlgebra.SatReadback.Eikonal.direction_comm
+#check GAlgebra.SatReadback.Eikonal.direction_idem
+#check GAlgebra.SatReadback.Eikonal.residual_root_readback
+#check GAlgebra.SatReadback.Eikonal.residual_unique
+#check GAlgebra.SatReadback.Eikonal.solve_perm
+#check GAlgebra.SatReadback.Eikonal.solve_threshold
+#check GAlgebra.SatReadback.Eikonal.terminal_readback
+#check GAlgebra.SatReadback.Eikonal.unique_solution
+#check GAlgebra.SatReadback.Eikonal.zero_readback
+#check GAlgebra.SatReadback.GateRepair.cell_readback
+#check GAlgebra.SatReadback.GateRepair.circuit_readback
+#check GAlgebra.SatReadback.GateRepair.clockCell
+#check GAlgebra.SatReadback.GateRepair.compile_readback
+#check GAlgebra.SatReadback.GateRepair.contract_readback
+#check GAlgebra.SatReadback.GateRepair.gate_graph
+#check GAlgebra.SatReadback.GateRepair.gate_readback
+#check GAlgebra.SatReadback.GateRepair.open_parent
+#check GAlgebra.SatReadback.GateRepair.parent_pairs
+#check GAlgebra.SatReadback.GateRepair.residual_source_readback
+#check GAlgebra.SatReadback.GateRepair.saturate_spec
+#check GAlgebra.SatReadback.GateRepair.selects_input
+#check GAlgebra.SatReadback.GateRepair.shield_readback
+#check GAlgebra.SatReadback.GateRepair.solve_valid
+#check GAlgebra.SatReadback.GateRepair.star_projection
+#check GAlgebra.SatReadback.GateRepair.wire_graph
+#check GAlgebra.SatReadback.Guard.decode_cell_readback
+#check GAlgebra.SatReadback.Guard.decode_child
+#check GAlgebra.SatReadback.Guard.dynamic_exact
+#check GAlgebra.SatReadback.Guard.source_cell
+#check GAlgebra.SatReadback.Guard.touched_projection
+#check GAlgebra.SatReadback.Guard.touched_vars
+#check GAlgebra.SatReadback.Lift.intoResidual
+#check GAlgebra.SatReadback.Lift.reduction_arity
+#check GAlgebra.SatReadback.Lift.reduction_readback
+#check GAlgebra.SatReadback.Method.bounded_code_iff
+#check GAlgebra.SatReadback.Method.odd_shadow_cycle_refutes
+#check GAlgebra.SatReadback.Method.orthogonal_repairs
+#check GAlgebra.SatReadback.Method.patch_residual
+#check GAlgebra.SatReadback.Method.recolor_edge
+#check GAlgebra.SatReadback.ModelCode.candidate_first_rank
+#check GAlgebra.SatReadback.ModelCode.candidate_of_hits
+#check GAlgebra.SatReadback.ModelCode.candidate_sound
+#check GAlgebra.SatReadback.ModelCode.critical_forces
+#check GAlgebra.SatReadback.ModelCode.exists_critical_model
+#check GAlgebra.SatReadback.ModelCode.findModel_hit
+#check GAlgebra.SatReadback.ModelCode.order_perm
+#check GAlgebra.SatReadback.ModelCode.pack_roundtrip
+#check GAlgebra.SatReadback.ModelCode.pairs_model
+#check GAlgebra.SatReadback.ModelCode.pairs_unforced
+#check GAlgebra.SatReadback.ModelCode.price_bound
+#check GAlgebra.SatReadback.ModelCode.price_identity
+#check GAlgebra.SatReadback.ModelCode.rank_readback
+#check GAlgebra.SatReadback.Signature.clause_update
+#check GAlgebra.SatReadback.Signature.closure_iff_local
+#check GAlgebra.SatReadback.Signature.decideWithTables
+#check GAlgebra.SatReadback.Signature.four_faces
+#check GAlgebra.SatReadback.Signature.pinned_threshold
+#check GAlgebra.SatReadback.Signature.signature_three
+#check GAlgebra.SatReadback.Signature.updateExact?
+#check GAlgebra.SatReadback.WitnessClock.direct_readback
+#check GAlgebra.SatReadback.WitnessClock.full_readback
+#check GAlgebra.SatReadback.WitnessClock.machine_code_readback
+#check GAlgebra.SatReadback.WitnessClock.nodes_bound
+#check GAlgebra.SatReadback.WitnessClock.paired_program
+#check GAlgebra.SatReadback.WitnessClock.simulate_table
+#check GAlgebra.SatReadback.WitnessClock.solution_hit
+#check GAlgebra.SatReadback.WitnessClock.solution_sound
+#check GAlgebra.SatReadback.WitnessClock.trial_mono
+#check GAlgebra.SatReadback.WitnessClock.trial_sound
+#check GAlgebra.SatReadback.WitnessClock.unique_solution
 #check GAlgebra.SatReadback.block_assignment_readback
+#check GAlgebra.SatReadback.capacity_original_readback
 #check GAlgebra.SatReadback.character_mul
 #check GAlgebra.SatReadback.character_sum_out
 #check GAlgebra.SatReadback.clash_refutes
+#check GAlgebra.SatReadback.clockCandidate
 #check GAlgebra.SatReadback.decideByWalsh
 #check GAlgebra.SatReadback.decideCNF
 #check GAlgebra.SatReadback.marginal_continuation
+#check GAlgebra.SatReadback.normalize_models
 #check GAlgebra.SatReadback.positive_iff_witness
 #check GAlgebra.SatReadback.profile_readback
 #check GAlgebra.SatReadback.profiles_length
+#check GAlgebra.SatReadback.region_default
+#check GAlgebra.SatReadback.residualRegion
 #check GAlgebra.ScalarGeometry.Frame
 #check GAlgebra.ScalarGeometry.frame_splitting
 #check GAlgebra.ScalarGeometry.ontoFrame_agrees_on_basis
@@ -665,6 +767,14 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.ArithmeticObligation
 #print axioms GAlgebra.ArithmeticObligation.goal
 #print axioms GAlgebra.Bilinear
+#print axioms GAlgebra.Complexity.InNP
+#print axioms GAlgebra.Complexity.InP
+#print axioms GAlgebra.Complexity.Machine
+#print axioms GAlgebra.Complexity.PEqualsNP
+#print axioms GAlgebra.Complexity.equality_iff_np_subset_p
+#print axioms GAlgebra.Complexity.ignore_choice_run
+#print axioms GAlgebra.Complexity.p_subset_np
+#print axioms GAlgebra.Complexity.run
 #print axioms GAlgebra.Derivation
 #print axioms GAlgebra.DirectedGraph
 #print axioms GAlgebra.DirectedGraph.Path
@@ -921,16 +1031,110 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.Research.weighted_cycle_factor
 #print axioms GAlgebra.Research.well_barrier
 #print axioms GAlgebra.Research.well_reflection
+#print axioms GAlgebra.SatReadback.AffineJoin.feasible_iff
+#print axioms GAlgebra.SatReadback.AffineJoin.formula_glues
+#print axioms GAlgebra.SatReadback.AffineJoin.four_bit_parity
+#print axioms GAlgebra.SatReadback.AffineJoin.independent_vanishes
+#print axioms GAlgebra.SatReadback.AffineJoin.intersection_glues
+#print axioms GAlgebra.SatReadback.AffineJoin.reduce_readback
+#print axioms GAlgebra.SatReadback.AffineJoin.solve
+#print axioms GAlgebra.SatReadback.AffineJoin.solveCell
+#print axioms GAlgebra.SatReadback.Capacity.cut_refutes
+#print axioms GAlgebra.SatReadback.Capacity.read_sound
+#print axioms GAlgebra.SatReadback.Capacity.replay_sound
+#print axioms GAlgebra.SatReadback.Eikonal.Cut.capped_penalty
+#print axioms GAlgebra.SatReadback.Eikonal.Cut.compiled_readback
+#print axioms GAlgebra.SatReadback.Eikonal.Cut.flip_sets_length
+#print axioms GAlgebra.SatReadback.Eikonal.Cut.pointValue
+#print axioms GAlgebra.SatReadback.Eikonal.Cut.projected_zero_lattice
+#print axioms GAlgebra.SatReadback.Eikonal.Cut.restrict_readback
+#print axioms GAlgebra.SatReadback.Eikonal.Cut.triangle_orientation
+#print axioms GAlgebra.SatReadback.Eikonal.ResidualEquation
+#print axioms GAlgebra.SatReadback.Eikonal.direction_comm
+#print axioms GAlgebra.SatReadback.Eikonal.direction_idem
+#print axioms GAlgebra.SatReadback.Eikonal.residual_root_readback
+#print axioms GAlgebra.SatReadback.Eikonal.residual_unique
+#print axioms GAlgebra.SatReadback.Eikonal.solve_perm
+#print axioms GAlgebra.SatReadback.Eikonal.solve_threshold
+#print axioms GAlgebra.SatReadback.Eikonal.terminal_readback
+#print axioms GAlgebra.SatReadback.Eikonal.unique_solution
+#print axioms GAlgebra.SatReadback.Eikonal.zero_readback
+#print axioms GAlgebra.SatReadback.GateRepair.cell_readback
+#print axioms GAlgebra.SatReadback.GateRepair.circuit_readback
+#print axioms GAlgebra.SatReadback.GateRepair.clockCell
+#print axioms GAlgebra.SatReadback.GateRepair.compile_readback
+#print axioms GAlgebra.SatReadback.GateRepair.contract_readback
+#print axioms GAlgebra.SatReadback.GateRepair.gate_graph
+#print axioms GAlgebra.SatReadback.GateRepair.gate_readback
+#print axioms GAlgebra.SatReadback.GateRepair.open_parent
+#print axioms GAlgebra.SatReadback.GateRepair.parent_pairs
+#print axioms GAlgebra.SatReadback.GateRepair.residual_source_readback
+#print axioms GAlgebra.SatReadback.GateRepair.saturate_spec
+#print axioms GAlgebra.SatReadback.GateRepair.selects_input
+#print axioms GAlgebra.SatReadback.GateRepair.shield_readback
+#print axioms GAlgebra.SatReadback.GateRepair.solve_valid
+#print axioms GAlgebra.SatReadback.GateRepair.star_projection
+#print axioms GAlgebra.SatReadback.GateRepair.wire_graph
+#print axioms GAlgebra.SatReadback.Guard.decode_cell_readback
+#print axioms GAlgebra.SatReadback.Guard.decode_child
+#print axioms GAlgebra.SatReadback.Guard.dynamic_exact
+#print axioms GAlgebra.SatReadback.Guard.source_cell
+#print axioms GAlgebra.SatReadback.Guard.touched_projection
+#print axioms GAlgebra.SatReadback.Guard.touched_vars
+#print axioms GAlgebra.SatReadback.Lift.intoResidual
+#print axioms GAlgebra.SatReadback.Lift.reduction_arity
+#print axioms GAlgebra.SatReadback.Lift.reduction_readback
+#print axioms GAlgebra.SatReadback.Method.bounded_code_iff
+#print axioms GAlgebra.SatReadback.Method.odd_shadow_cycle_refutes
+#print axioms GAlgebra.SatReadback.Method.orthogonal_repairs
+#print axioms GAlgebra.SatReadback.Method.patch_residual
+#print axioms GAlgebra.SatReadback.Method.recolor_edge
+#print axioms GAlgebra.SatReadback.ModelCode.candidate_first_rank
+#print axioms GAlgebra.SatReadback.ModelCode.candidate_of_hits
+#print axioms GAlgebra.SatReadback.ModelCode.candidate_sound
+#print axioms GAlgebra.SatReadback.ModelCode.critical_forces
+#print axioms GAlgebra.SatReadback.ModelCode.exists_critical_model
+#print axioms GAlgebra.SatReadback.ModelCode.findModel_hit
+#print axioms GAlgebra.SatReadback.ModelCode.order_perm
+#print axioms GAlgebra.SatReadback.ModelCode.pack_roundtrip
+#print axioms GAlgebra.SatReadback.ModelCode.pairs_model
+#print axioms GAlgebra.SatReadback.ModelCode.pairs_unforced
+#print axioms GAlgebra.SatReadback.ModelCode.price_bound
+#print axioms GAlgebra.SatReadback.ModelCode.price_identity
+#print axioms GAlgebra.SatReadback.ModelCode.rank_readback
+#print axioms GAlgebra.SatReadback.Signature.clause_update
+#print axioms GAlgebra.SatReadback.Signature.closure_iff_local
+#print axioms GAlgebra.SatReadback.Signature.decideWithTables
+#print axioms GAlgebra.SatReadback.Signature.four_faces
+#print axioms GAlgebra.SatReadback.Signature.pinned_threshold
+#print axioms GAlgebra.SatReadback.Signature.signature_three
+#print axioms GAlgebra.SatReadback.Signature.updateExact?
+#print axioms GAlgebra.SatReadback.WitnessClock.direct_readback
+#print axioms GAlgebra.SatReadback.WitnessClock.full_readback
+#print axioms GAlgebra.SatReadback.WitnessClock.machine_code_readback
+#print axioms GAlgebra.SatReadback.WitnessClock.nodes_bound
+#print axioms GAlgebra.SatReadback.WitnessClock.paired_program
+#print axioms GAlgebra.SatReadback.WitnessClock.simulate_table
+#print axioms GAlgebra.SatReadback.WitnessClock.solution_hit
+#print axioms GAlgebra.SatReadback.WitnessClock.solution_sound
+#print axioms GAlgebra.SatReadback.WitnessClock.trial_mono
+#print axioms GAlgebra.SatReadback.WitnessClock.trial_sound
+#print axioms GAlgebra.SatReadback.WitnessClock.unique_solution
 #print axioms GAlgebra.SatReadback.block_assignment_readback
+#print axioms GAlgebra.SatReadback.capacity_original_readback
 #print axioms GAlgebra.SatReadback.character_mul
 #print axioms GAlgebra.SatReadback.character_sum_out
 #print axioms GAlgebra.SatReadback.clash_refutes
+#print axioms GAlgebra.SatReadback.clockCandidate
 #print axioms GAlgebra.SatReadback.decideByWalsh
 #print axioms GAlgebra.SatReadback.decideCNF
 #print axioms GAlgebra.SatReadback.marginal_continuation
+#print axioms GAlgebra.SatReadback.normalize_models
 #print axioms GAlgebra.SatReadback.positive_iff_witness
 #print axioms GAlgebra.SatReadback.profile_readback
 #print axioms GAlgebra.SatReadback.profiles_length
+#print axioms GAlgebra.SatReadback.region_default
+#print axioms GAlgebra.SatReadback.residualRegion
 #print axioms GAlgebra.ScalarGeometry.Frame
 #print axioms GAlgebra.ScalarGeometry.frame_splitting
 #print axioms GAlgebra.ScalarGeometry.ontoFrame_agrees_on_basis

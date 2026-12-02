@@ -1,6 +1,6 @@
 # GAlgebraPlus
 
-《GAlgebraPlus 研究族的法空间证明与回读》将 44 个母题按研究对象归入八族。每个编号有一个主归属，交叉引用和同一母题的新判据均沿用该编号。[八族母题总表](proof-index.md#八个研究族与四十四个母题) · [正式稿](../GAlgebraPlus_lawspace_proofs.pdf)
+《GAlgebraPlus 研究族的法空间证明与回读》将基础障碍谱的 44 个母题按研究对象归入八族。项目另登记一项经典母命题 $P=NP$，归入数理逻辑、可计算性与算法信息族。每个障碍谱编号有一个主归属，交叉引用和同一母题的新判据均沿用该编号。[母命题 P=NP](proof-index.md#pnp) · [八族母题总表](proof-index.md#八个研究族与四十四个母题) · [正式稿](../GAlgebraPlus_lawspace_proofs.pdf)
 [证明指引](parts/proof_guide.texinc) 给出各内核的原量词、母体前提与回读。
 [证明索引](proof-index.md) 对照正文使用处、对应公开文献或附录位置，以及 Lean 声明与实际核验范围。
 [六项公开文献](sources.json) 按指定版本登记作者、年份、题名和 DOI。[附录基础](parts/internal_basis.texinc) 给出有限路径、支持因子化和各题的解析输入。
@@ -11,7 +11,7 @@
 
 物理基础与量子理论族的 5 项已按范围验收。第 6、25、31、39 项为双向判据，第 30 项为精确读数，每项有独立的 Lean 事件回执。[物理族五项](proof-index.md#物理基础与量子理论族) · [物理专题](parts/research_physics.texinc)
 
-逻辑 6 项给出相对独立性、相容性、不可判定性和描述长度界。生命 2 项给出路径最优性与宏观转移判据。信息 3 项刻画接地、解码和自适应报告的辨识范围。治理 2 项证明有限选民下的 Arrow 定理及硬约束的最大可行域。全仓 **44/44 个母题已按所列陈述验收**。例如，第 10 项由可计算归约和经典表示定理取得原题的否定答案。第 39 项对一般系统比较全部实验串，其两次采样判据另要求候选序列服从同一二阶递推。[第 10 项](proof-index.md#fos-10) · [第 39 项](proof-index.md#fos-39) · [全部验收记录](proof-index.md#八族逐项验收) · [八族逐项证据链](../src/markdown/1795704572379_GAlgebraPlus%20所有证明义务的证据链审计.md#3-八个研究族的四十四项母题)
+逻辑 6 项给出相对独立性、相容性、不可判定性和描述长度界。生命 2 项给出路径最优性与宏观转移判据。信息 3 项刻画接地、解码和自适应报告的辨识范围。治理 2 项证明有限选民下的 Arrow 定理及硬约束的最大可行域。基础障碍谱 **44/44 个母题已按所列陈述验收**。另列的 $P=NP$ 原命题待证。例如，第 10 项由可计算归约和经典表示定理取得原题的否定答案。第 39 项对一般系统比较全部实验串，其两次采样判据另要求候选序列服从同一二阶递推。[第 10 项](proof-index.md#fos-10) · [第 39 项](proof-index.md#fos-39) · [全部验收记录](proof-index.md#八族逐项验收) · [八族逐项证据链](../src/markdown/1795704572379_GAlgebraPlus%20所有证明义务的证据链审计.md#3-八个研究族的四十四项母题)
 
 33 个母题另有 35 条 A、B、AB、C 事件登记。三个漂移模型、五个物理模型以及逻辑等四族的十五个模型，共从原始有限输入构造 23 份完整回执，覆盖 21 个母题。其余 12 条使用通用事件定理，实际回放的输入包括协议、原子断言和来源。每一行都能分别定位事件回执与原对象的数学回读。[分族统计](proof-index.md#各族的事件与有限模型) · [事件、母体前提与原对象结论](proof-index.md#三十三项内蕴回读验收)
 
@@ -40,7 +40,7 @@ $$
 
 ## 原十四项证明义务进度表
 
-核对日期 **2026-12-02**。全稿有 **266 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-12-03**。全稿有 **287 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量、Maxwell 平衡及所列零场扰动子域的联合极限，均按已取得见证的范围登记。
 
@@ -63,9 +63,20 @@ $$
 
 各行的覆盖范围以所链接定理的假设、定义域和量词为准。带外力爆破题面的紧支条件施加于外力，速度统一紧支是附加题面条件。[爆破题面的适用范围](parts/targets.texinc#L157)
 
+## 经典母命题 P=NP 的证明义务
+
+**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 22 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
+
+- **经 3-SAT 归约的二型回读。** 已证正交消元、换位代表和不交容量模型上的多项式判据。多项式容量回执结清原三列障碍。对每个固定指数，当前候选仍有可满足的误判输入，其误判语言与 3-SAT 具有相同的多项式判定难度。正式稿给出任意 3-CNF 到该域的统一变换与位界，Lean 证明该变换双向保持可满足性。全域多项式时间见证仍待证。在包目录运行 `lake env lean --run examples/SatReadback.lean` 可复验容量、反例与全输入变换的实例。[正式证明](parts/sat_readback.texinc) · [归约与回读](lean/GAlgebra/SatLift.lean) · [可执行对照](examples/SatReadback.lean)
+- **剩余域的唯一解 G-PDE。** 已证原公式生成的差分初值问题有唯一解，并给出所有点值的最小翻转公式。在统一确定性多项式时间类中，该解的存在性与 \(P=NP\) 等价。整数最小割精确求解蕴含子域，按同号文字覆盖分支可求解一般输入并给出位界。整个剩余域的多项式求值仍待证。上述示例同时检验方程、最小割和受限赋值的独立距离。[正式证明](parts/sat_eikonal.texinc) · [Lean 唯一解](lean/GAlgebra/SatEikonal.lean) · [纯 Lean 点值求解器](lean/GAlgebra/SatEikonalCut.lean)
+- **三阶表与指定格。** 三阶投影确定原公式的全部模型。一次单位子句更新后，指定的一格读出任意源公式的可满足位。对共用同一逐坐标合成运算的子句，可从空合取的全真表逐条多项式更新。覆盖所有源公式的统一多项式时间求值器待证。[单格归约](proof-index.md#proof-thm-pnp-one-cell) · [四面更新](proof-index.md#proof-thm-pnp-four-faces)
+- **指定格的仿射消元与拼接。** 从原始子句提取局部奇偶方程，消元后在前后两侧共同的线性读数上拼接模型。共同读数的最大独立位数为 $q$ 时，求值成本为 $(N+2)^{O(1)}4^q$。对数交维数覆盖肯否两端。三部子句族在任意次序下均需指数多个显式读数。[求值定理](proof-index.md#proof-thm-pnp-affine-join) · [表示下界](proof-index.md#proof-prop-pnp-join-width)
+- **从原子句回算辅助位。** 对三部公式改用变量翻转和 Horn 最小模型，可判定整族及任意单位约束。无环电路以递增新位名引入至多二输入的函数位时，可从实际子句逐位消去，再补回完整模型。在四个开关上加入六个与或门，任意元数的逐坐标一致运算只会共同选择一个输入。程序结合两种求值后，固定预算的未决肯定语言仍为 NP-完全。[四位投影约束](proof-index.md#proof-thm-pnp-gate-projection) · [修复与适用域](proof-index.md#proof-thm-pnp-wire-repair) · [未决域](proof-index.md#proof-thm-pnp-wire-residual)
+
+- **原赋值的确定性编码。** 固定程序按预算读取描述并逐条验证原公式，方程的根唯一。对有 $n$ 个变量、位长为 $N$ 的任意可满足输入，已得 $2n\log_2\rho+O(\log(N+2))$ 位的直接描述，其中 $\rho>1$ 满足 $\rho^3=\rho+1$。独立变量对给出直接描述的匹配下界，同一族另有定长程序逐位输出全真模型。一般输入上，全部可满足公式的统一多项式预算仍待证。[预算方程](proof-index.md#proof-thm-pnp-witness-clock) · [确定性编码](proof-index.md#proof-thm-pnp-model-code) · [适用边界](proof-index.md#proof-prop-pnp-witness-limit)
+
 ## 已证的补充核验
 
-- **3-SAT 的二型回读。** 从原子句计算前后共用的变量以及保留子句集合的换位。已证判定正确性和指定子域的多项式位界，并给出使当前判定器枚举全部代表的否定输入族。全域的 \(P=NP\) 母体见证尚未取得。在包目录运行 `lake env lean --run examples/SatReadback.lean` 可复验正负两端、正交系数与代表数量。[证明与适用域](parts/sat_readback.texinc) · [Lean 对照](examples/SatReadback.lean)
 - **原命题取得新见证的范围。** 二元哥德巴赫和勒让德的精确计数在每个充分大的二倍尺度上各有正比例的输入达到显式量级。无外力三维周期流对沿一个坐标平移不变的任意光滑三分量初值有全局解。硬球制备在零宏观场、相对 Maxwell 的扰动以一致范数为 $o(\delta)$ 时，对任意固定 $\kappa,T>0$，在原题的 $0<\beta<1$ 中恰当且仅当 $\beta<1/2$ 有实际联合极限，允许空间非均匀。[素数正比例见证](parts/research_arithmetic.texinc#L25) · [三分量流体](parts/research_dynamics.texinc#L130) · [非平衡硬球制备](parts/research_dynamics.texinc#L148)
 - **前三族。** 26 个母题中，8 项对所列原问给出肯定答案，3 项由反例回答，15 项取得所列回读或指定域内的证明。第 4 项覆盖连续射影距离。第 15 项给出含退化和过量相交的枚举基础。第 16 项分别登记代数曲线和极限环的范围。[第 4 项](proof-index.md#fos-04) · [第 15 项](proof-index.md#fos-15) · [第 16 项](proof-index.md#fos-16)
 - **前三族的十五项事件。** 8 项 A、3 项 B、4 项 AB。三个 B 型各有四态模型的完整回执。十五个母题在原对象上取得 12 项双向等价、2 项精确读数，第 8 项沿用已有回读。BSD 的尺度条件逐条椭圆曲线取见证，三维周期流逐个初值取全时间残差见证，Hodge 在固定簇、嵌入、余维后对全部类共用一个有限次数上界。[BSD](proof-index.md#event-27) · [周期流](proof-index.md#event-26) · [Hodge](proof-index.md#event-24)
@@ -83,7 +94,7 @@ $$
 配套索引按实际声明类型标明 Lean 核验的结论及正文承担的实复分析、Hilbert 完备和连续 PDE 论证。[证明索引](proof-index.md)
 
 在仓库根目录运行 `python -B audit/check_mapping.py`，可核对正式稿、首页与索引的 44 个编号、逐项锚点、模型覆盖数，以及正文引文、Lean 传递导入和映射。加 `--write` 可同步生成首页分类表、索引和附录。持有三份汇编时加 `--source-dir .\res`，或指定它们的实际目录，脚本会核验文件摘要、原稿成员及引用行段。
-在仓库根目录运行 `python -B audit/check_obligations.py`，可核对本页十四行与判定文章的结项类型、八族 44 项、35 条事件登记、23 份模型回执及构建输入指纹。运行 `python -B audit/check_documentation.py --check-archive` 可另外比对发布时的文档审计指纹。日常校对链接与文章格式时，运行同一命令并省略 `--check-archive`。[原十四项汇总](../src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md#35-汇总) · [义务验收](../audit/check_obligations.py) · [文档复核](../audit/check_documentation.py)
+在仓库根目录运行 `python -B audit/check_obligations.py`，可核对本页十四行与判定文章的结项类型、基础谱 44 项、另列的 $P=NP$ 母命题及其证明步骤、35 条事件登记、23 份模型回执及构建输入指纹。运行 `python -B audit/check_documentation.py --check-archive` 可另外比对发布时的文档审计指纹。日常校对链接与文章格式时，运行同一命令并省略 `--check-archive`。[原十四项汇总](../src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md#35-汇总) · [义务验收](../audit/check_obligations.py) · [文档复核](../audit/check_documentation.py)
 
 在 Lean 包完成构建后，从仓库根目录运行 `python -B audit/check_physics.py` 重放五份物理回执，运行 `python -B audit/check_remaining.py` 重放逻辑等四族的十五份回执。两者均验证相反断言被拒绝，可用 `--package` 指定独立副本。[物理复核](../audit/check_physics.py) · [十三个母题的复核](../audit/check_remaining.py)
 以下命令在本页所在的 Lake 包根目录运行。独立复核可将 `lean/`、`examples/`、`lean-toolchain`、`lakefile.toml` 与 `lake-manifest.json` 复制到 `out/` 下的新目录再执行。

@@ -34,6 +34,25 @@ def prose(path: Path):
             yield number, line
 
 
+def check_pnp_headings(path: Path) -> None:
+    parents = {}
+    for number, line in prose(path):
+        heading = re.match(r"^(#{1,6})\s+(.+)", line)
+        if not heading:
+            continue
+        level = len(heading[1])
+        title = re.sub(r"[\s*$`{}]|\\(?:mathrm|mathbf)\b", "", heading[2])
+        parents = {n: t for n, t in parents.items() if n < level}
+        if "3-SAT" in title and "二型G-PDE" in title:
+            owns_obligation = title.endswith("证明义务") and "P=NP" not in title
+            orphan_attempt = title.endswith("证明尝试") and not any(
+                "P=NP" in t for t in [*parents.values(), title]
+            )
+            if owns_obligation or orphan_attempt:
+                raise ValueError(f"{path.relative_to(ROOT)}:{number} 3-SAT derivations belong to P=NP.")
+        parents[level] = title
+
+
 @cache
 def anchors(path: Path) -> set[str]:
     found = set()
@@ -121,6 +140,7 @@ def main() -> None:
     link_count = 0
     article_count = 0
     for path in documents:
+        check_pnp_headings(path)
         if path.parent == ROOT / "src/markdown":
             check_article(path)
             article_count += 1
@@ -149,6 +169,8 @@ def main() -> None:
     for path in (ROOT / "README.md", ROOT / "GAlgebraPlus/README.md", ROOT / "AGENTS.md", audits[0]):
         if not any(notice in line for _, line in prose(path)):
             raise SystemExit(f"Missing emphasized classical readback rule in {path.relative_to(ROOT)}.")
+        if not any("proof-index.md#pnp)" in line for _, line in prose(path)):
+            raise SystemExit(f"Missing the single P=NP parent record in {path.relative_to(ROOT)}.")
     print(f"{len(documents)} active Markdown documents, {link_count} local links and "
           f"{article_count} research article formats verified.")
     if args.fingerprints or args.check_archive:

@@ -15,3 +15,11 @@ import GAlgebra.ResearchGeometry
 import GAlgebra.PhysicsEvents
 import GAlgebra.RemainingEvents
 import GAlgebra.SatReadback
+import GAlgebra.SatLift
+import GAlgebra.SatEikonalCut
+import GAlgebra.Complexity
+import GAlgebra.SatGuard
+import GAlgebra.SatPatch
+import GAlgebra.SatAffineJoin
+import GAlgebra.SatGateRepair
+import GAlgebra.SatWitnessClock

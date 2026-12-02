@@ -25,16 +25,18 @@
 
 ## 法空间回读的验收标准
 
-原命题的验收采用蕴含消去规则（modus ponens）。商坐标与随附证据须确定同一目标读数。设 \(\pi_\sigma:M_\sigma\) 是覆盖原量词的母体证明，\(D_\sigma:M_\sigma\Rightarrow P_\sigma\) 是保留原假设、定义域和完整量词的已证正向回读。原命题的证明由同一推导给出。
+**法空间内蕴回读不构成经典原题的附加条件。** 经典原题按蕴含消去规则（modus ponens）验收。商坐标与随附证据须确定同一目标读数。在原题认可的数学基础和原始假设 \(\Gamma_0\) 内，证得覆盖原量词的母体见证 \(\pi_\sigma:M_\sigma\) 以及保留同一输入、定义域与量词的正向回读 \(D_\sigma:M_\sigma\Rightarrow P_\sigma\)，即有
 
 $$
-\boxed{\frac{\pi_\sigma:M_\sigma\qquad D_\sigma:M_\sigma\Rightarrow P_\sigma}
-{D_\sigma(\pi_\sigma):P_\sigma}}.
+\boxed{\frac{\Gamma_0\vdash\pi_\sigma:M_\sigma\qquad\Gamma_0\vdash D_\sigma:(M_\sigma\Rightarrow P_\sigma)}
+{\Gamma_0\vdash D_\sigma(\pi_\sigma):P_\sigma}}.
 $$
 
 汇报十四项义务的完成情况，以进度表“已证结果类型”一栏为准。双向等价以两个方向均已证明结项。在所列母体前提 \(M_\sigma\) 下推得 \(P_\sigma\)，即证毕充分回读定理 \(M_\sigma\Rightarrow P_\sigma\)，按该蕴含结项。精确读数按适用域内的等式结项。逐项注明所用母体前提、实际取得的见证及其覆盖域。
 
 原命题的验收止于 \(D_\sigma(\pi_\sigma)\)。存在性按这份推导所得的存在性结论验收。原命题明确要求显式构造时，构造随同一回读交付。[README 验收标准](GAlgebraPlus/README.md#验收标准)
+
+汇报经典原题的“仍需”或“待证”时，写明哪项内部论证尚未完成，以及哪些原量词仍需覆盖。在 \(\Gamma_0\) 中证成的母体命题按已证引理登记。全秩黎曼的矩不等式要覆盖所有合法秩、实际纤维与实多项式。四维 Yang–Mills 的存在性与正谱隙属于原题结论，谱隙按每个规范群各自的理论取值。[第 8 项](GAlgebraPlus/proof-index.md#fos-08) · [第 25 项](GAlgebraPlus/proof-index.md#fos-25)
 
 经典黎曼猜想按有理数域上全秩大黎曼猜想的秩一平凡特例登记。正文以局部一致收敛给出导子 \(1\)、零虚平移的实际算术系数极限。Lean 从该输入证明 \(\mathcal L_{\mathbf1}(q)=2\mathcal L(q)\)，覆盖每个实多项式。给定全秩矩见证，在 \(q=tp^2,p^2\) 特化并约去 \(2\)，所得 \(\pi_\zeta\) 经 \(D_\zeta\) 完成同一次回读。[正文推导](GAlgebraPlus/parts/grand_riemann.texinc#L231) · [秩一系数与回读](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean)
 

@@ -9,7 +9,7 @@ import subprocess
 import unicodedata
 from urllib.parse import unquote, urlsplit
 
-from check_mapping import read_json, research_families
+from check_mapping import READBACK_PRINCIPLE, read_json, research_families
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\]\((?:<([^>\n]+)>|((?:\\.|[^()\s]|\([^()\s]*\))+))\)")
@@ -145,6 +145,10 @@ def main() -> None:
     if len(audits) != 1:
         raise SystemExit("Expected exactly one repository-wide proof obligation article.")
     check_obligation_article(audits[0])
+    notice = f"**{READBACK_PRINCIPLE}**"
+    for path in (ROOT / "README.md", ROOT / "GAlgebraPlus/README.md", ROOT / "AGENTS.md", audits[0]):
+        if not any(notice in line for _, line in prose(path)):
+            raise SystemExit(f"Missing emphasized classical readback rule in {path.relative_to(ROOT)}.")
     print(f"{len(documents)} active Markdown documents, {link_count} local links and "
           f"{article_count} research article formats verified.")
     if args.fingerprints or args.check_archive:

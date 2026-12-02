@@ -1,10 +1,10 @@
 GAlgebraPlus 纯 Lean 工程的独立核验
 核验日期 2026-12-02（北京时间）
-Git 基线 GAlgebraPlus，提交 915ae94311433ef381bd6b7ac6c9c2b9f8a6fc42
-核验对象为该基线上的工作树，归档 93 项输入。
-输入集合 SHA-256 44235d5cdfecae2aa6ed04418cc06dc67a3b70680142e3f7449f2b04937d2792
+Git 基线 GAlgebraPlus，提交 c9f8152a8ebda71119e9a35c69a631cc39dff07f
+本版文稿与映射在上述工作树复核，共 93 项输入。下列独立 Lean 构建记录来自 915ae94311433ef381bd6b7ac6c9c2b9f8a6fc42 的工作树。
+输入集合 SHA-256 c414d1808c1e5f0d0d44e2ceffe36530af04923a9c6888c0d20902c8834ebcd0
 摘要按仓库相对路径升序对全部“SHA-256、两个空格、路径、LF”的 UTF-8 字节计算。
-配套正式稿 PDF 224 页，SHA-256 e5ed90a40b019c4cf933e93187751f20b5a01bcc29e53667499a0a33e1458830（单独列示）。
+配套正式稿 PDF 224 页，SHA-256 0613b46dac89a524c64dc0b9dd9fa3bd037132bed44f70c305ae69e12766cb5c（单独列示）。
 独立副本的 48 项 Lean 源码及构建输入、八份 JSON 实例及一份直接 Lean 表达示例与工作树逐字节相同。
 映射共 264 行，包含 645 个不同声明。每个声明的公理输出在下文归档一次。
 
@@ -3389,30 +3389,30 @@ baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  GAlgebraPlus/p
 48227d7c0ee613b179a58456c8da107d9b2ca1ad38adc2691d844c3b994c9476  GAlgebraPlus/parts/mapping.texinc
 33c4d31cf8166ef320fbd4ec2b2548a49e78af2aecbae07b8835e9b480910f2b  GAlgebraPlus/parts/plus_engine.texinc
 99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  GAlgebraPlus/parts/prime_poisson.texinc
-02e6743b1a061f31e0a9e4db60ef7d6aa2b94796c674e394fb811044d4db09f8  GAlgebraPlus/parts/proof_guide.texinc
+c2dec926b58bbb5ed5608619c17ffa12600b01cde91458159df9c0e65905845a  GAlgebraPlus/parts/proof_guide.texinc
 6f5e8c8434ea64132cd64aa41dec42083b45f99122a6630b29cc5a507c76f265  GAlgebraPlus/parts/repair.texinc
-8860ab5063de2e0355db462faa069d1b7f23905f50e9c1d66c70329208fe38eb  GAlgebraPlus/parts/research_arithmetic.texinc
+47a0dd1a46294686dcb4e4d887bf1eae60624fb78e08769ec7961ed71bab4483  GAlgebraPlus/parts/research_arithmetic.texinc
 759cd9ba078678ee9ae0ffc3bbebb92c2c86c17aa6865246ebc740c262c42962  GAlgebraPlus/parts/research_dynamics.texinc
-f655274969f91de3d5d1221a06c5892cc658e6f2a14bdece0ba13e0b12ba9c57  GAlgebraPlus/parts/research_families.texinc
+ff76e6dd30d985f00f8d271388955efede6cbffaa4e2a54acef672275f42256f  GAlgebraPlus/parts/research_families.texinc
 34ed8adbdbb0f65b84d796ebea29d17bc71bc330ecaa0f71bfc4503af825e699  GAlgebraPlus/parts/research_geometry.texinc
 deea8113013ca75be6cab6e9e2b21d8adeefcae7a254bfe5c8f3c6847b807574  GAlgebraPlus/parts/research_governance.texinc
 7bcfc7f21cc21b12fad20db96ba83047932fada0221fed85b50f5ba73abcb529  GAlgebraPlus/parts/research_information.texinc
 360874e5910562d7bf9584b2d45bd0bcf67e5b9646c7746a959e7b8c727b0350  GAlgebraPlus/parts/research_life.texinc
 387a2b217b77aca369b297d09efbfa561bfb7755f74ee9277a11f9c82603fab0  GAlgebraPlus/parts/research_logic.texinc
-2764866c85f8a1fd25ed9eed62e36d7b0161453d28f26e02f9f7ec212a1482f7  GAlgebraPlus/parts/research_physics.texinc
+507263cd93f002933dbfd92eaa901eb7e936becace63e948b7b4bb1e9c12a6d8  GAlgebraPlus/parts/research_physics.texinc
 29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  GAlgebraPlus/parts/spectral_moments.texinc
 d3972294523df668d8eaf266f33342aab168f0038dccd233279c61badfad71ef  GAlgebraPlus/parts/targets.texinc
 999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  GAlgebraPlus/parts/zeta_window.texinc
-31ef0a31e048b005fbca2935f608c4c5602b036a6dc9f268251925eba5bddeb6  GAlgebraPlus/proof-index.md
-8737957d838ce4500dec62b94312a323b7465d6463ee5fc0b22a54f0e5459328  GAlgebraPlus/proof-map.json
+1849c9f0d4a5b1f6b716f4217518e2435db0fbfa83c3e0175d667da5ae3e0d22  GAlgebraPlus/proof-index.md
+e66dfadc72510d29bbfd138a88e38ad0459117f1fad659f9099b940b5923d1f5  GAlgebraPlus/proof-map.json
 7b231a0a40a13c3e3d55e8b2c49f6a308e279a2b0b3e306b13b6e6cfc37eae00  GAlgebraPlus/sources.json
-7873d639cff8f7de40c2441a90950f55c65b109b55581ac19cab46395e06c150  GAlgebraPlus_lawspace_proofs.tex
-9476e102250ded640c1067abee3ef94b01b52e2e3ef705f1535c720fb417017d  audit/check_mapping.py
-a7fa205789013b17748f3a2c9baabc4492f1d1eba6b8b0a825fe79044cf51453  audit/check_obligations.py
+7912c1a9c41973780d71d61705f29b2b991b352004b440a96bcb54b9cea2648a  GAlgebraPlus_lawspace_proofs.tex
+bceec441b856b330d797b9893ab8dab97a47dc2c5823c80a3822b550498f8afa  audit/check_mapping.py
+dda2f726b6185518c70d9b9436f28d5bbd0049f1604e2fcd46373e42dc44ae9c  audit/check_obligations.py
 7f228e91d1cbe36d03f1f060cf5390c4d1690743af474a7a48c8efc92d65ddb8  audit/check_physics.py
 d4ac289aaa5c6de2fd2f241e2758d8a9e45e6c7a0e44028f740fddef5bd5348e  audit/check_remaining.py
 
-$ python -B audit/check_obligations.py --receipt out/documentation-audit/release/obligations.json
+$ python -B audit/check_obligations.py --receipt out/intrinsic-readback/obligations.json
 14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 93 input hashes and 645 declarations.
 44 individually scoped subjects in all 8 research families; 42 additional subject IDs relative to the original fourteen obligations.
 33 subjects with 35 native event registrations: 18 inverse, 5 drift, 8 joint, 4 feedback.
@@ -3420,17 +3420,74 @@ $ python -B audit/check_obligations.py --receipt out/documentation-audit/release
 
 $ python -B audit/check_documentation.py --fingerprints
 44 subject evidence chains, 38 supplementary theorem links and 33 event links verified.
-12 active Markdown documents, 2398 local links and 6 research article formats verified.
-DOC 88c8b5e90a83dda9ec80a25de83cd4c62d7a1fdd1c591f359bd5955e8cb4b29b  AGENTS.md
-DOC 8cde7e91f876cdca0ea488922914184a93d8bc2990af5078e12f93fd040316b2  GAlgebraPlus/README.md
-DOC 31ef0a31e048b005fbca2935f608c4c5602b036a6dc9f268251925eba5bddeb6  GAlgebraPlus/proof-index.md
-DOC 587d2a4fd9f8e91e4303deef07ee7384205a9c624a2e55181d7cf526ea8280c3  LEAN_BUILD_REPORT.md
-DOC 3109f854c66f44d9125e697a4971eb0da5a5b1b95106b56ddadce6a360d9bfc8  README.md
-DOC 0fd65d66540902dcde2a6c8d3b8b757c9bbefac94e5e1c8e781f07a13b6469db  audit/check_documentation.py
+12 active Markdown documents, 2409 local links and 6 research article formats verified.
+DOC a715e31c7051c9a210704db68889bf0be97395595f2029f7dd91dc6e521002b6  AGENTS.md
+DOC 6fca6339f5ed95e451d6e3586055858c4c9b4e0e95b5a791cc61dd6dd9a89c5d  GAlgebraPlus/README.md
+DOC 1849c9f0d4a5b1f6b716f4217518e2435db0fbfa83c3e0175d667da5ae3e0d22  GAlgebraPlus/proof-index.md
+DOC 89c361029904009f604c5e42bddadeff91a77607131ec49a649963b2fcabc13e  LEAN_BUILD_REPORT.md
+DOC 12fc4e921230b4e8b4895fdf99439b11def42d8fa906adaf26550e2f94a0dce1  README.md
+DOC bd430da8f8f13c8e508153817cb3d8a5b5bdc37d9c7a8125be0d76a5e82bdf81  audit/check_documentation.py
 DOC 12e091eb9f27fa109dacf2d0523eb32b04de726cbe0274d365838524353e7597  scripts/pycache_customize/README.md
 DOC 1f1db22fa17db02dc65ea1eb873f0e47951ff77fb0c246363364db5c81a44348  src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md
 DOC 1e72c927a6bbf76d0e6153d9d29a534d82f42df69ff6446c22792be8d40958e9  src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md
-DOC 3c63d24a58296006d16d9e0c945d2bfc2a6d4d57656094b112db3c13846ba3f6  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
+DOC 93e95098991657bc186130829b1347bd99f00917a2f309e667167436cde2c359  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
 DOC 24f913f212b7ff314fb36ba8836243a15f4fcabc141f33a431f0673253cc4e66  src/markdown/1795785591720_法空间内蕴证明与经典原命题的无条件证明.md
 DOC 0916127a271221db7d1240f998e7bfcb56eaea6e651e33b9010061e7156b445d  src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱.md
 DOC b9a39a53f3f4ac735db007519ba29d77e81e2b226a783db89b320fd387dc3921  src/markdown/1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值.md
+
+验收规则的 Lean 专项复核
+$ lake env lean --stdin
+输入
+import GAlgebra
+
+#check GAlgebra.discharge_open_hypotheses
+#check GAlgebra.grand_riemann_fiber_equivalence
+#check GAlgebra.grh_trivial_xi_readback
+#check GAlgebra.Research.Physics.spectral_cut_iff
+
+example {I : Type} {M P : I → Prop}
+    (witness : ∀ i, M i) (readback : ∀ i, M i → P i) : ∀ i, P i := by
+  intro i
+  exact readback i (witness i)
+
+example : ¬ (∀ M P : Prop, (M → P) → P) := by
+  intro rule
+  exact rule False False id
+输出
+GAlgebra.discharge_open_hypotheses.{u_1} {P : Type u_1} {base fresh : P → Prop} {R : List P → P → Prop}
+  (filled : ∀ (p : P), fresh p → GAlgebra.Derivation base R p) {p : P}
+  (d : GAlgebra.Derivation (fun q => base q ∨ fresh q) R p) : GAlgebra.Derivation base R p
+GAlgebra.grand_riemann_fiber_equivalence.{u, v, w} {Rep : Nat → Type u} {Z : (n : Nat) → Rep n → Type v} {K : Type w}
+  (firstRank : Nat) (fibers : (n : Nat) → (π : Rep n) → GAlgebra.ZeroLineSpec (Z n π) K)
+  (certificate : (n : Nat) → Rep n → Prop)
+  (localReadback :
+    ∀ (n : Nat) (π : Rep (n + firstRank)), certificate (n + firstRank) π ↔ (fibers (n + firstRank) π).goal) :
+  GAlgebra.grandRiemannGoal firstRank fibers ↔ ∀ (n : Nat) (π : Rep (n + firstRank)), certificate (n + firstRank) π
+GAlgebra.grh_trivial_xi_readback.{u_1, u_2, u_3} {K : Type u_3} [Lean.Grind.Field K] [LE K] [LT K] [Std.IsLinearOrder K]
+  [Std.LawfulOrderLT K] [Lean.Grind.OrderedRing K] (zeta : GAlgebra.XiTaylorGerm fun x => 1)
+  (standard : GAlgebra.XiTaylorGerm GAlgebra.XiArithmetic.trivialWeight)
+  (dual : GAlgebra.XiTaylorGerm fun n => (GAlgebra.XiArithmetic.trivialWeight n)⁻¹) {Z : Type u_1}
+  {Rep : Nat → Type u_2} (target : GAlgebra.ZeroLineSpec Z K) (family : (n : Nat) → Rep n → GAlgebra.TaylorSeries K)
+  (trivial : Rep 1) (atTrivial : family 1 trivial = standard.coeff.product dual.coeff)
+  (familyWitness :
+    ∀ (k : Nat) (π : Rep (k + 1)) (p : List (Nat × K)),
+      have r := (family (k + 1) π).resolvent;
+      0 ≤ r.moment (GAlgebra.xiSquareTest 1 p) ∧
+        r.moment (GAlgebra.xiSquareTest 1 p) ≤ 4 / 9 * r.moment (GAlgebra.xiSquareTest 0 p))
+  (readback :
+    (∀ (p : List (Nat × K)),
+        0 ≤ zeta.coeff.resolvent.moment (GAlgebra.xiSquareTest 1 p) ∧
+          zeta.coeff.resolvent.moment (GAlgebra.xiSquareTest 1 p) ≤
+            4 / 9 * zeta.coeff.resolvent.moment (GAlgebra.xiSquareTest 0 p)) →
+      target.goal) :
+  target.goal
+GAlgebra.Research.Physics.spectral_cut_iff.{u_1, u_2} {R : Type u_2} [Lean.Grind.CommRing R] [LE R] [LT R]
+  [Std.IsLinearOrder R] [Std.LawfulOrderLT R] [Lean.Grind.OrderedRing R] {T : Type u_1} (test : T → Prop) (mass : T → R)
+  (lattice : Nat → T → R) (positive : ∀ (t : T), test t → 0 ≤ mass t)
+  (subdivide : ∀ (x : R), 0 < x → ∃ e, 0 < e ∧ e + e < x)
+  (converges :
+    ∀ (t : T),
+      test t → ∀ (e : R), 0 < e → ∃ k, ∀ (n : Nat), k ≤ n → lattice n t < mass t + e ∧ mass t < lattice n t + e) :
+  (∀ (t : T), test t → mass t = 0) ↔
+    ∀ (t : T), test t → ∀ (e : R), 0 < e → ∀ (start : Nat), ∃ n, start ≤ n ∧ lattice n t < e
+Exit code 0

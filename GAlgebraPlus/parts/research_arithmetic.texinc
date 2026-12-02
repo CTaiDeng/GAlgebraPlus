@@ -16,11 +16,11 @@
 此处使用的是已证的多对数定理；Lean 核验两种依赖关系的排除步骤。
 \end{proof}
 
-\paragraph{8，素数分布与黎曼型零点。}
+\begin{samepage}\paragraph{8，素数分布与黎曼型零点。}
 定理~\ref{thm:xi-moment-readback}、\ref{thm:grh-family-readback} 和
 命题~\ref{prop:prime-additive-readback} 已给出零点矩和四种素数读数的双向回读。
-全秩实际自守纤维的全称局部化矩见证仍是该路线的原题义务；
-秩一限制从同一见证取值。有限零点、单个偏移或有限次数的证书各按原覆盖域使用。
+\par\noindent\textbf{全秩黎曼路线的内部待证义务}是从原题的算术数据证出局部化矩不等式，覆盖每个合法秩、每个实际自守纤维及每个实多项式。
+取得这份全称见证，已证正向回读即交付全秩零点结论。秩一限制取其相应分量。有限零点、单个偏移和有限次数的证书各按原覆盖域验收。\par\end{samepage}
 
 \begin{theorem}[8，两个素数读数的正比例子域]\label{thm:research-prime-density}
 存在绝对常数 \(c>0\)，使每个充分大整数 \(X\) 都有以下两项实际见证。

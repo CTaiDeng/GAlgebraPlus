@@ -23,16 +23,18 @@
 
 ## 验收标准
 
-**进度表以“已证结果类型”一栏登记结项。** 双向等价以两个方向均已证明结项。充分回读以所列母体前提 \(M_\sigma\) 下推出 \(P_\sigma\) 的证明结项。精确读数按适用域内的等式结项。
+> **法空间内蕴回读不构成经典原题的附加条件。** 记 \(\Gamma_0\) 为原题认可的数学基础与原始假设。在 \(\Gamma_0\) 中取得覆盖原量词的见证 \(\pi_\sigma:M_\sigma\) 后，\(M_\sigma\) 就是证明中的已证引理。
 
-**原命题的验收采用蕴含消去规则（modus ponens）。** 设 \(\pi_\sigma:M_\sigma\) 是覆盖原量词的母体证明，\(D_\sigma:M_\sigma\Rightarrow P_\sigma\) 是保留原假设、定义域和完整量词的已证正向回读。将回读应用于母体证明，得到
+正向回读 \(D_\sigma\) 保持同一实际输入、定义域和完整量词。对它应用蕴含消去规则（modus ponens），得到
 
 $$
-\boxed{\frac{\pi_\sigma:M_\sigma\qquad D_\sigma:M_\sigma\Rightarrow P_\sigma}
-{D_\sigma(\pi_\sigma):P_\sigma}}.
+\boxed{\frac{\Gamma_0\vdash\pi_\sigma:M_\sigma\qquad\Gamma_0\vdash D_\sigma:(M_\sigma\Rightarrow P_\sigma)}
+{\Gamma_0\vdash D_\sigma(\pi_\sigma):P_\sigma}}.
 $$
 
-所得推导 \(D_\sigma(\pi_\sigma)\) 即为原命题的证明，验收止于同一回读。原命题要求存在性时，以回读所得的存在性结论验收。原命题要求显式构造时，构造随同一推导交付。[共同回读与证明指引](parts/proof_guide.texinc#L32) · [Lean 官方文档《命题与证明》](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
+**经典原命题在这一次回读处证毕。** 最终推导的开放假设全部属于 \(\Gamma_0\)。原题要求存在性时，按回读所得的存在性结论验收。原题明确要求显式构造时，构造随同一推导交付。[共同回读与证明指引](parts/proof_guide.texinc#L32) · [前提消去的 Lean 声明](lean/GAlgebra/Proof.lean#L40)
+
+进度表以“已证结果类型”登记定理。两向均证登记为双向等价，从 \(M_\sigma\) 推出 \(P_\sigma\) 登记为充分回读，读数等式按适用域结项。全域见证尚未取得时，注明该路线内部待证的内容及已有见证的覆盖域。[原十四项进度表](#原十四项证明义务进度表) · [Lean 官方文档《命题与证明》](https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/)
 
 <a id="整体证明义务完成进度表"></a>
 

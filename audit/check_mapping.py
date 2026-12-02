@@ -9,6 +9,7 @@ import re
 import tomllib
 
 HERE = Path(__file__).resolve().parents[1] / "GAlgebraPlus"
+READBACK_PRINCIPLE = "法空间内蕴回读不构成经典原题的附加条件。"
 PARTS = HERE / "parts"
 MANUSCRIPT = HERE.parent / "GAlgebraPlus_lawspace_proofs.tex"
 LEAN = HERE / "lean"
@@ -562,8 +563,9 @@ def make_index(
                   f"{len(conditional)} 项在各自的登记窗上使用通用充要定理，实际回放须给齐协议与逐叶凭据。"
                   + "、".join(f"[{n}](#event-{n:02})" for n in conditional) + "。"])
     lines.extend(["", '<a id="前三族逐项验收"></a>', '<a id="四族逐项验收"></a>', "", "## 八族逐项验收", "",
+                  f"**{READBACK_PRINCIPLE}** 在原题假设内证得覆盖原量词的母体见证并施用已证正向回读，原题即在同一次回读处证毕。"
                   "每个母题登记一次。原问指本行明确指定的数学题面。指定域记录实际取得见证的输入。"
-                  "依赖的经典定理与 Lean 的核验范围见正文及下方映射。",
+                  "依赖的经典定理与 Lean 的核验范围见正文及下方映射。[原题验收标准](README.md#验收标准)",
                   "原有十四项结果及硬球联合极限的补充见[专项进度表](README.md#原十四项证明义务进度表)。"])
     completed = [(family, ids) for family, ids in families if family in RESEARCH_PARTS]
     for family, ids in completed:
@@ -580,11 +582,11 @@ def make_index(
                          f"{row['acceptance']} | {row['scope']} | {row['boundary']} |")
     lines.extend(["", '<a id="十五项内蕴回读验收"></a>', '<a id="二十项内蕴回读验收"></a>', "", "## 三十三项内蕴回读验收", "",
                   "35 个事件登记包含 18 个 A、5 个 B、8 个 AB、4 个 C。第 43 项的三个事件键分别取 0、1、2，母题计一次。"
-                  "事件类型刻画指定实验窗。原对象的结论另依本行所列的母体前提和回读。"
+                  "事件类型刻画指定实验窗。下表列出原对象回读定理的前件及结论。在原题假设内证成前件，即可在同一输入上施用回读。"
                   + manuscript_link(*locations["prop:research-event-readback"], "逐叶定理") + " · "
                   + manuscript_link(*locations["prop:research-physics-events"], "物理五项的实际回放") + " · "
                   + manuscript_link(*locations["prop:research-remaining-events"], "十三项的十五份回放"), "",
-                  "| 母题 | 汇编事件与来源行 | 事件回执的依据 | 原对象回读类型 | 母体前提 | 原对象上的结论 |",
+                  "| 母题 | 汇编事件与来源行 | 事件回执的依据 | 原对象回读类型 | 回读定理的前件 | 原对象上的结论 |",
                   "| --- | --- | --- | --- | --- | --- |"])
     generic = lean_links(declarations, ["GAlgebra.Research.certified_event_iff"])
     for family, ids in completed:

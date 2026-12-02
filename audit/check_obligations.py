@@ -242,7 +242,9 @@ kinetic_proof = next(b[0] for b in checker.PROOF_BLOCK.finditer(kinetic_text)
 assert all(term in kinetic_proof for term in
            (r"\epsilon_\delta=o(\delta)", r"\beta<1/2", r"\lambda b_a/\delta", "零场", "生成树", "硬球相流", "质量亏损"))
 result = {"baseline": baseline[1],
-          "acceptance": "双向等价以两个方向均已证明结项。充分回读以所列母体前提下推出原结论的证明结项。精确读数按适用域内的等式结项。覆盖原量词的母体见证 π 经已证正向回读，原命题即在 D(π) 处证毕。",
+          "acceptance": (checker.READBACK_PRINCIPLE + "在原题的基础和假设内证得覆盖完整量词的母体见证 π，"
+                         "在同一输入上施用已证正向回读 D，原命题即在 D(π) 处证毕。"
+                         "双向等价按两个方向的证明结项，充分回读按所证蕴含结项，精确读数按适用域内的等式结项。"),
           "counts": dict(counts), "mappings": len(maps), "declarations": len(decls),
           "verified_input_hashes": len(checksums), "pdf_sha256": digest, "rows": out_rows,
           "family_catalog": [{"family": family, "subjects": [

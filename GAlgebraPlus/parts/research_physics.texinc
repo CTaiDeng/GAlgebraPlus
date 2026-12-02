@@ -62,8 +62,8 @@
 反过来，对任意 \(\eta>0\) 可取 \(0<p\le1/4\) 且 \(2p<\eta\)，逐格正性本身给出的统一下界为零。
 上述规范轨道、特征模式和反例族均已核验。\lean{Research.Physics.plaquette_gauge}，
 \lean{Research.Physics.plaquette_transfer}，\lean{Research.Physics.no_uniform_plaquette_gap}。
-对每个紧单规范群 \(G\)，在 \(\RR^4\) 构造符合要求的非平凡量子场，并为该理论取得某个 \(m_G>0\) 的全测试见证，
-仍是\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten 原题}的输入义务。
+\par\noindent\textbf{四维原题的待证结论}是对每个紧单规范群 \(G\)，在 \(\RR^4\) 上存在符合公理的非平凡 Yang--Mills 理论，且该理论有某个正谱隙 \(m_G>0\)。
+沿本判据证明时，同一理论的全部隙内测试共用这个 \(m_G\)。在原假设内回读出上述存在性和谱隙，即完成\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten 原题}的证明。
 \end{proof}
 
 \begin{theorem}[25，反射正核的连续时间转移空间重建]\label{thm:research-physics-reconstruction}
@@ -104,8 +104,8 @@
 有限测试的平方范数是各通道合并振幅的模平方和。在零时刻，每个通道都有单位基向量，
 故完备化为 \(\ell^2(\NN_0)\)，第 \(j\) 通道能量为 \(jm\)，精确质量阈值为 \(m\)。
 \lean{Research.Physics.diagonal_transfer_bound} 核验了非负权的有限谱和继承一致上界的有理算术步骤。
-本构造产生连续时间能量与真实正交激发。对四维 Yang--Mills 原题，还需从指定规范群的实际
-欧氏关联取得这些输入、全部时空与局域场公理、非平凡性及严格的统一估计。
+本构造产生连续时间能量与真实正交激发。将这条路线用于四维原题，其内部证明要从每个指定规范群的实际欧氏关联
+建立重建数据、全部时空与局域场公理、非平凡性以及同一理论全部测试所需的谱隙估计。
 \end{proof}
 
 \subsection{测量反馈与几何指针}

@@ -3094,5 +3094,27 @@
       "GAlgebra.Research.Remaining.governance_routes"
     ],
     "note": "核验十五份回放、三种主动干预的碰撞、独立存档一位后的全域重建、终端稳定性及治理快照次序。"
+  },
+  {
+    "label": "thm:sat-walsh-readback",
+    "lean": [
+      "GAlgebra.SatReadback.character_mul",
+      "GAlgebra.SatReadback.character_sum_out",
+      "GAlgebra.SatReadback.marginal_continuation",
+      "GAlgebra.SatReadback.positive_iff_witness",
+      "GAlgebra.SatReadback.decideByWalsh"
+    ],
+    "note": "Lean 核验特征乘法、消元、有限和中提出独立因子及正计数与原见证的等价。正文证明稀疏表不变量与位成本。"
+  },
+  {
+    "label": "thm:sat-orbit-readback",
+    "lean": [
+      "GAlgebra.SatReadback.profiles_length",
+      "GAlgebra.SatReadback.profile_readback",
+      "GAlgebra.SatReadback.block_assignment_readback",
+      "GAlgebra.SatReadback.clash_refutes",
+      "GAlgebra.SatReadback.decideCNF"
+    ],
+    "note": "Lean 核验代表数、块赋值的双向回读及交叉排除的可靠性。正文证明换位识别、总位界和修复后三列输入族的指数下界。全域多项式见证待证。"
   }
 ]

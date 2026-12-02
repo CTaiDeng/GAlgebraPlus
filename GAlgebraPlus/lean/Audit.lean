@@ -265,6 +265,16 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.Research.weighted_cycle_factor
 #check GAlgebra.Research.well_barrier
 #check GAlgebra.Research.well_reflection
+#check GAlgebra.SatReadback.block_assignment_readback
+#check GAlgebra.SatReadback.character_mul
+#check GAlgebra.SatReadback.character_sum_out
+#check GAlgebra.SatReadback.clash_refutes
+#check GAlgebra.SatReadback.decideByWalsh
+#check GAlgebra.SatReadback.decideCNF
+#check GAlgebra.SatReadback.marginal_continuation
+#check GAlgebra.SatReadback.positive_iff_witness
+#check GAlgebra.SatReadback.profile_readback
+#check GAlgebra.SatReadback.profiles_length
 #check GAlgebra.ScalarGeometry.Frame
 #check GAlgebra.ScalarGeometry.frame_splitting
 #check GAlgebra.ScalarGeometry.ontoFrame_agrees_on_basis
@@ -911,6 +921,16 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.Research.weighted_cycle_factor
 #print axioms GAlgebra.Research.well_barrier
 #print axioms GAlgebra.Research.well_reflection
+#print axioms GAlgebra.SatReadback.block_assignment_readback
+#print axioms GAlgebra.SatReadback.character_mul
+#print axioms GAlgebra.SatReadback.character_sum_out
+#print axioms GAlgebra.SatReadback.clash_refutes
+#print axioms GAlgebra.SatReadback.decideByWalsh
+#print axioms GAlgebra.SatReadback.decideCNF
+#print axioms GAlgebra.SatReadback.marginal_continuation
+#print axioms GAlgebra.SatReadback.positive_iff_witness
+#print axioms GAlgebra.SatReadback.profile_readback
+#print axioms GAlgebra.SatReadback.profiles_length
 #print axioms GAlgebra.ScalarGeometry.Frame
 #print axioms GAlgebra.ScalarGeometry.frame_splitting
 #print axioms GAlgebra.ScalarGeometry.ontoFrame_agrees_on_basis

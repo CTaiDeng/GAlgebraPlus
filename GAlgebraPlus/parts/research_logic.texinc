@@ -95,3 +95,5 @@ Lean 的 \lean{Research.Logic.arithmetic_sound} 和 \lean{Research.Logic.arithme
 见 \lean{Research.Logic.proof_search_ceiling} 和 \href{https://www.cs.ox.ac.uk/activities/ieg/e-library/sources/ieee74.pdf}{Chaitin 的原始论证}。
 该上界依赖于证明系统和编码；计数论证给出存在性，并未给出选出各长度不可压缩字的算法。
 \end{proof}
+
+\input{GAlgebraPlus/parts/sat_readback.texinc}

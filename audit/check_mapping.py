@@ -562,14 +562,18 @@ def make_index(
         "[定理与核验范围](#定理构造与核验范围) · [正文引用位置](#正文引用位置)", "",
         '<a id="pnp"></a>', "", "## 经典母命题 P=NP 的证明义务", "",
         f"**原命题{pnp['status']}。** 项目在{pnp['family']}另登记一项经典母命题。与基础障碍谱的 44 项合计 45 项。"
-        f"本项母体见证为{pnp['witness']}3-SAT 的二型 G-PDE、三阶表、单格求值、仿射消元及满足赋值编码均属于这项母命题的证明过程。"
-        "[原题](#proof-def-p-equals-np) · [正向回读](#proof-prop-p-equals-np-inclusion) · "
+        f"本项母体见证为{pnp['witness']}[原题](#proof-def-p-equals-np) · [正向回读](#proof-prop-p-equals-np-inclusion)", "",
+        f"**母命题下的证明过程（{len(steps)} 条映射）。** 3-SAT 的二型 G-PDE 及以下各步均沿用 PNP 的母命题标识。"
         "[三阶表](#proof-thm-pnp-signature) · [单格归约](#proof-thm-pnp-one-cell) · [四面更新](#proof-thm-pnp-four-faces) · "
         "[仿射消元与拼接](#proof-thm-pnp-affine-join) · [显式表的宽度下界](#proof-prop-pnp-join-width) · "
         "[任意元数的投影约束](#proof-thm-pnp-gate-projection) · [函数位消去与 Horn 求解](#proof-thm-pnp-wire-repair) · "
         "[合成程序的未决域](#proof-thm-pnp-wire-residual) · [固定程序的全域判据](#proof-thm-pnp-witness-clock) · "
-        "[全部肯定输入的编码界](#proof-thm-pnp-model-code) · [直接编码的长度下界](#proof-prop-pnp-witness-limit)", "",
-        f"该母命题有 {len(steps)} 条中间证明映射。进度按下方各条的前提、覆盖域和实际结果登记。", "",
+        "[全部肯定输入的编码界](#proof-thm-pnp-model-code) · [直接编码的长度下界](#proof-prop-pnp-witness-limit) · "
+        "[汉明球全域时间界](#proof-thm-pnp-hamming-cover) · [正交方向选择](#proof-thm-pnp-direction-choice) · "
+        "[子句计数规则的误判域](#proof-prop-pnp-direction-score) · [原模型与仿射计数](#proof-thm-pnp-affine-face-count) · "
+        "[截断证书的数量界](#proof-thm-pnp-bonferroni-limit) · [互异支撑归约](#proof-prop-pnp-free-cubic) · "
+        "[低阶矩相同的奇偶环](#proof-thm-pnp-cycle-moments) · [原子句窗口的仿射闭合](#proof-thm-pnp-window-hull) · "
+        "[可见坐标计数](#proof-thm-pnp-observed-rank) · [局部仿射闭合的未决域](#proof-thm-pnp-window-obstruction)", "",
         "## 八个研究族与四十四个母题", "",
         "全部 44 个母题均有逐项证明和验收记录。每个编号以下列研究对象为主归属，跨族引用沿用该编号。"
         + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",

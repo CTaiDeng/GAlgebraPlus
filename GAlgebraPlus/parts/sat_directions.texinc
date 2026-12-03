@@ -1,0 +1,152 @@
+\subsubsection{母命题证明中的汉明球覆盖与正交方向选择}
+
+继续对定理~\ref{thm:pnp-witness-clock} 的同一台机器求解。记 \(N\) 为原始位长，
+\(n\) 为子句中实际出现的互异变量数。先给出一个对所有输入有效的固定程序，
+再考察能否从多项式大小的正交方向表中选出足以恢复模型的方向。
+
+\begin{theorem}[汉明球覆盖给出的全输入时钟界]\label{thm:pnp-hamming-cover}
+有一台固定确定性机器，在每个合法三文字公式上判定可满足性，肯定时返回原变量模型。
+它使用多项式空间，位时间上界为
+\[
+ (N+2)^{O(1)}(3/2)^n\,
+ 2^{O\left(n\log\log(n+3)/\log(n+2)\right)} .
+\]
+因而同一上界控制每个肯定输入在通用分支的最小联合费用 \(2^{|v|}t\)。
+\end{theorem}
+\begin{proof}
+从中心赋值 \(x\) 出发，先验证原子句。验证成功即返回原名列表。
+若验证失败且半径 \(r>0\)，取第一条为假的子句，分别翻转其中一个变量并递减半径。
+若球内有模型 \(y\)，这条子句至少有一个文字在 \(y\) 下为真，翻转该位使到 \(y\) 的距离减少一。
+空子句没有可继续的分支。反之，递归实际交回的每份赋值都通过原式验证。
+见 \lean{SatReadback.Hamming.ball_sound}、\lean{SatReadback.Hamming.ball_complete}。
+
+令 \(b=\max(1,\lfloor\log_2(n+1)\rfloor)\)，\(h=\lfloor n/b\rfloor\)，
+\(s=n-hb\)，\(r=\lfloor b/4\rfloor\)。将出现变量按首次出现的次序分成 \(h\) 块和长 \(s\) 的尾部。
+在 \(b\) 位立方体上，每步选取覆盖剩余点最多的半径 \(r\) 球。若尚余 \(u>0\) 点，记
+\(V=\sum_{j=0}^{r}\binom bj\)。对全部 \(2^b\) 个中心求和，覆盖对数正好是 \(uV\)。
+实际选出的球至少消去 \(uV/2^b\) 点，也至少消去一个点。因此程序给定的 \(2^b\) 次循环够用。
+用 \(1-z\le e^{-z}\) 界定剩余点数，所取中心数满足
+\[
+  K_b\le 1+\left\lceil b(\ln 2)\,2^b/V\right\rceil.
+\]
+每个模型的各块分别落在某个球内。按深度优先次序访问 \(K_b^h 2^s\) 个中心组合，
+尾块精确匹配，整词与某个已访问中心的距离至多 \(hr\)。球内搜索至多访问
+\(1+3+\cdots+3^{hr}\) 个节点。覆盖表及拼接后的正反回读见
+\lean{SatReadback.Hamming.block_cover}、\lean{SatReadback.Hamming.solve_readback}。
+
+记 \(H(p)=-p\log_2 p-(1-p)\log_2(1-p)\)。对 \(p=r/b\)，二项分布的众数之一为 \(r\)，
+故其该项概率至少为 \(1/(b+1)\)，给出 \(\binom br\ge 2^{bH(p)}/(b+1)\)。
+\(b\ge8\) 时 \(H\) 在 \(p\) 与 \(1/4\) 之间有有界导数，更小的 \(b\) 并入常数。
+于是 \(\log_2 K_b\le b(1-H(1/4))+O(\log(b+1))\)。利用
+\[
+ 1-H(1/4)+\tfrac14\log_2 3=\log_2(3/2)
+\]
+即得时间界。块表只在 \(2^b=O(n+1)\) 个点上构造。组合按需生成。
+每条路径保存至多线性个赋值、变量名表和分支位置，每项的原始编码位长受 \(N\) 的多项式控制。
+单带机逐节点扫描这些数据的费用仍为多项式。空公式和空子句按上述首步处理。
+通用分支使用一段固定程序，可在每次位查询时重算同一确定性模型并返回指定变量值，
+原式验证和至多 \(n\) 次调用只带来多项式因子。
+
+这种覆盖搜索沿用 Dantsin 等人的确定性局部搜索方法。
+作为独立的文献上界，对每个固定 \(\eta>0\)，还可在通用分支取一段固定程序，
+把联合费用界改为 \((N+2)^{O_\eta(1)}(4/3+\eta)^n\)。
+具体地，取 Moser--Scheder 定理 4 的球内程序，其每个半径单位的时间因子可取
+\(a=2+\epsilon\)，其中 \(\epsilon>0\) 固定。把上述块半径改取 \(\lfloor b/(a+1)\rfloor\)，
+同一覆盖计算的主指数即 \(\log_2(2a/(a+1))\)。原论文算法 2 的子句组大小仅依赖
+\(\epsilon\)，分支可按深度优先访问，各层存原公式的限制、赋值与有界计数器，
+在多项式空间内能逐节点模拟。去掉重言式、合并重复文字可在原始位长的多项式内完成。
+如只返回判定位，可依次钉住原变量并调至多 \(n+1\) 次，变量数始终至多 \(n\)。
+先固定足够小的 \(\epsilon\)，再把块覆盖的次线性项吸收到 \(\eta\) 的余量，
+即得该界。上文的纯 Lean 求解器使用三分支球内搜索。
+\href{https://doi.org/10.1016/S0304-3975(01)00174-8}{Dantsin 等的原论文}，
+\href{https://arxiv.org/pdf/1008.4067}{Moser--Scheder 的定理 4、5 与算法 2}。
+\end{proof}
+
+\begin{theorem}[从原公式选择一个正交方向的等价条件]\label{thm:pnp-direction-choice}
+给定 \(n\ge 1\) 位，可确定性地在多项式时间内列出至多 \(4n\) 个带符号 Walsh 方向。
+每个目标赋值都与其中某一行至少在 \((n+\sqrt n)/2\) 位上一致。
+对三文字公式 \(F\) 和其中任意出现位 \(v\)，作下述规定的等值复制。以下两项等价。
+\begin{enumerate}
+\item \(\mathrm P=\mathrm{NP}\)。
+\item 有同一台总的确定性多项式时间机器，输入复制后的公式、有序变量表和阶数，
+输出该表的一个带符号方向 \(z\)。当原式可满足时，存在复制后的模型 \(y\)，
+使 \(2\,\#\{i:z_i=y_i\}>q+n\)，其中 \(q\) 为复制后的位数、\(n\) 为复制前的位数。
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+取 \(q=2^k\) 为首个不小于 \(n\) 的二次幂，在 \(q\) 个坐标上使用
+\(h_r(j)=(-1)^{r\cdot j}\)，点积在二元域取值。行与其相反数共 \(2q\) 个。
+把原目标的位写成 \(\pm1\)，其余位置取零，得到向量 \(u\)。逐位求和给出
+\[
+  \sum_r \langle h_r,u\rangle^2=q\sum_j u_j^2=qn .
+\]
+某个内积的平方至少为 \(n\)，改取符号即得到正的 \(\sqrt n\) 优势。
+\lean{SatReadback.Hamming.words_card}、\lean{SatReadback.Hamming.transform_readback}、
+\lean{SatReadback.Hamming.parseval} 与 \lean{SatReadback.Hamming.large_direction}
+核验任意整数权重的恒等式和这一界。
+\lean{SatReadback.Hamming.positive_direction} 核验全长布尔目标的符号选择。
+行表可由二进制内积直接生成。
+
+对含 \(m\) 条子句的当前公式，另取 \(q=4^j\) 为满足
+\(q\ge T=\max((n+1)^2,\,2(m+n+1))\) 的最小的四的整数次幂，故 \(q<4T\)。
+在 \(v\) 之外新设 \(q-n\) 个互异变量，各以一对二文字子句迫使它等于 \(v\)。
+表的前 \(n\) 位为原变量，后接新增变量。新变量从原式最大名字的后继起编号。
+整个输入的位长受原位长的一个固定多项式控制。模型可双向限制和扩张，
+见 \lean{SatReadback.Direction.amplify_readback}、\lean{SatReadback.Direction.amplify_extends}。
+实际上 \(q\ge(n+1)^2>3n\)。
+对任何复制模型，取其 \(v\) 值的常值行，至少有 \(q-n\) 位一致。
+相反的常值行至多有 \(n\) 位一致。两个常值行中，能对某个模型越过阈值的那些行，其行值恰好是原式允许的 \(v\) 值，
+见 \lean{SatReadback.Direction.constant_direction}。一般的正交表保证每个模型都有一行达到 \(2\,\#\mathrm{agree}-q\ge\sqrt q>n\)。
+
+若 \(\mathrm P=\mathrm{NP}\)，由一次确定性自归约求出复制公式的模型，扫描所有行，
+取与该模型一致位最多者。在无模型或非法输入上给固定输出即可，总时间多项式。
+反向给定第二项的机器，原来的 \(n\) 个位置至多贡献 \(n\) 次一致，故新增的 \(q-n\) 位中
+严格超过半数同意 \(y(v)\)。读取新增位的多数并把该值作为单位子句加回复制\emph{前}的公式。
+由此保留至少一个满足前缀的模型。各次可选用不同模型，最后所得完整前缀本身就是原模型。
+至多作 \(n\) 次复制与调用，每次只累积原变量的单位子句。输出前验证原式，
+无模型时保证判否。空变量域和非法原始编码可直接判定。这给出覆盖两端的统一算法，
+经母命题~\ref{def:p-equals-np} 的回读即得原命题。见
+\lean{SatReadback.Direction.vote_readback}、\lean{SatReadback.Direction.trace_feasible}、
+\lean{SatReadback.Direction.recover_sound}、\lean{SatReadback.Direction.selection_readback}。
+这里的复制与多数恢复采用 Sheldon--Young 的见证近似放大法，本项将输出限制到明确的正交表，
+且只要求在具体复制查询上取得优势。
+\href{https://arxiv.org/pdf/1208.0257}{Sheldon--Young，定理 4.2}。
+\end{proof}
+
+\begin{proposition}[以违反原子句数选择方向的误判域]\label{prop:pnp-direction-score}
+在上述每次复制查询中，扫描带符号方向，选违反子句数最少的一行，平局保留最先的行，
+起始行为全零。用该行的复制位多数钉住下一位，最后验证原式。
+这台确定性多项式机器误判的可满足三文字公式构成 NP-完全语言。
+\end{proposition}
+\begin{proof}
+设 \(C(F,x)\) 是 \(x\) 违反的原子句数。对复制位集合 \(J\)，实算的代价正好是
+\[
+  C(F',x)=C(F,x)+\#\{j\in J:x_j\ne x_v\}.
+\]
+非恒定 Walsh 行恰有 \(q/2\) 个零与 \(q/2\) 个一，改取其相反数仍平衡。
+不论 \(x_v\) 取何值，至少 \(q/2-n>m\) 个复制位与它相反。两个常值行均只违反至多 \(m\) 条，
+故本次选择为真，当且仅当原式上全真代价严格小于全假代价。
+\lean{SatReadback.Hamming.row_balance}、\lean{SatReadback.Direction.amplify_cost}、
+\lean{SatReadback.Direction.balanced_cost} 核验平衡及费用比较。
+\lean{SatReadback.Direction.indexed_cost} 对照实际索引读数与原名子句，
+程序 \lean{SatReadback.Direction.fewestMisses} 在相同代价时保留先前的选择。
+
+对任意原公式 \(G\)，记 \(m=|G|\) 为子句数。用 \(B(v,d)\) 表示在一对专用变量 \(a,b\) 上
+列全四种符号所得的四条子句 \((\ell_d(v)\lor\ell_s(a)\lor\ell_t(b))\)，
+其中 \(\ell_1(v)=v,\ \ell_0(v)=\neg v\)。它恰好迫使 \(v=d\)，取错时正好违反一条。
+新式先放 \(B(z,0)\)，再用互不相交的新变量放 \(m+2\) 份 \(B(v_i,1)\)，最后接入移名的 \(G\)。
+第一出现位为 \(z\)。新式与 \(G\) 等可满足，各模型必有 \(z=0\)。
+全真至多违反 \(m+1\) 条，全假至少违反 \(m+2\) 条。
+所以程序第一位必选真，任何后续选择均无法通过整式核验。构造保持三文字宽度，
+新增 \(O(m+1)\) 个名字和子句，移名以及完整写出的位长均为多项式。无效源串可送固定否定实例。
+故任意 3-SAT 可归约到这台机器的误判语言。反向可猜原模型，验证后再运行该多项式机器检查其判否，故属于 NP。
+见 \lean{SatReadback.Direction.force_model}、\lean{SatReadback.Direction.guarded_readback}、
+\lean{SatReadback.Direction.guarded_constants}、\lean{SatReadback.Direction.guarded_wrong}
+及 \lean{SatReadback.Direction.guarded_rejected}。
+
+若在每一步把表中所有可能的复制位多数都作为分支，两个常值行已给出零和一，故未经筛选的树
+包含所有钉位前缀。正交恒等式给出的存在行与从原式选出可行方向有不同量词。
+沿二型 G-PDE 的共同分支费用核算，尚缺的是定理~\ref{thm:pnp-direction-choice}
+第二项的统一选择见证。按定理~\ref{thm:pnp-witness-clock} 或这一等价式取得全域见证，
+即可用同一内蕴回读验收母命题~\ref{def:p-equals-np}。
+\end{proof}

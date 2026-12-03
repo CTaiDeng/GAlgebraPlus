@@ -23,3 +23,9 @@ import GAlgebra.SatPatch
 import GAlgebra.SatAffineJoin
 import GAlgebra.SatGateRepair
 import GAlgebra.SatWitnessClock
+import GAlgebra.SatDirection
+import GAlgebra.SatBonferroni
+import GAlgebra.SatCubicLift
+import GAlgebra.SatMomentCycle
+import GAlgebra.SatWindowCount
+import GAlgebra.SatWindowObstruction

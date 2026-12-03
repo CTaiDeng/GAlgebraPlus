@@ -34,24 +34,37 @@ def prose(path: Path):
             yield number, line
 
 
-def check_pnp_headings(path: Path) -> None:
+def check_pnp_hierarchy(path: Path) -> None:
     parents = {}
+    obligation_column = False
     for number, line in prose(path):
         heading = re.match(r"^(#{1,6})\s+(.+)", line)
-        if not heading:
+        cell = re.match(r"^\s*\|\s*([^|]+)\|", line)
+        bullet = re.match(r"^\s*(?:[-*+]|\d+[.)])\s+(.+)", line)
+        if not cell:
+            obligation_column = False
+        if heading:
+            level = len(heading[1])
+            parents = {n: t for n, t in parents.items() if n < level}
+            label = heading[2]
+        elif cell or bullet:
+            label = (cell or bullet)[1]
+        else:
             continue
-        level = len(heading[1])
-        title = re.sub(r"[\s*$`{}]|\\(?:mathrm|mathbf)\b", "", heading[2])
-        parents = {n: t for n, t in parents.items() if n < level}
+        label = re.sub(r"\[([^]]+)\]\([^)]*\)", r"\1", label)
+        title = re.sub(r"[\s*$\x60{}]|\\(?:mathrm|mathbf)\b", "", label)
+        if cell and title in {"证明义务", "母命题", "一级母题"}:
+            obligation_column = True
         if "3-SAT" in title and "二型G-PDE" in title:
-            owns_obligation = title.endswith("证明义务") and "P=NP" not in title
-            orphan_attempt = title.endswith("证明尝试") and not any(
-                "P=NP" in t for t in [*parents.values(), title]
-            )
-            if owns_obligation or orphan_attempt:
+            named = "P=NP" in title
+            scoped = named or any("P=NP" in t for t in parents.values())
+            process = "证明尝试" in title or "证明过程" in title
+            standalone = (bool(cell) and obligation_column) or "证明义务" in title
+            listed_under_obligations = any("证明义务" in t for t in parents.values())
+            if (standalone and not named) or (not scoped and (process or listed_under_obligations)):
                 raise ValueError(f"{path.relative_to(ROOT)}:{number} 3-SAT derivations belong to P=NP.")
-        parents[level] = title
-
+        if heading:
+            parents[level] = title
 
 @cache
 def anchors(path: Path) -> set[str]:
@@ -84,8 +97,39 @@ def check_article(path: Path) -> None:
         raise ValueError(f"Research article format: {path.relative_to(ROOT)}")
 
 
+def check_mapping_totals(path: Path, mapping: list[dict]) -> None:
+    subjects = sum("mother" in row for row in mapping)
+    supplements = sum("supplements" in row for row in mapping)
+    other = len(mapping) - subjects - supplements
+    rows = lines(path)
+    summary = next((row for row in rows if row.startswith("按映射文件逐条计数")), "")
+    if [int(n) for n in re.findall(r"\d+", summary)[:4]] != [subjects, supplements, other, len(mapping)]:
+        raise ValueError(f"{path.name}: mapping totals differ from proof-map.json")
+
+    index = "../../GAlgebraPlus/proof-index.md#"
+    expected = Counter(index + "proof-" + row["label"].replace(":", "-")
+                       for row in mapping if row.get("proof_for") == "PNP")
+    expected[index + "pnp"] = sum(row.get("project_obligation", {}).get("id") == "PNP" for row in mapping)
+    start = next(i for i, row in enumerate(rows) if row.startswith("| 其余映射的来源 |"))
+    covered = Counter()
+    total = 0
+    for row in rows[start + 2:]:
+        if not row.startswith("|"):
+            break
+        label, count, evidence = (cell.strip() for cell in row.strip("|").split(" | "))
+        total += int(count)
+        if "$P=NP$" in label:
+            links = [m[1] or m[2] for m in LINK.finditer(evidence)]
+            if len(links) != int(count):
+                raise ValueError(f"{path.name}: incorrect mapping count for {label}")
+            covered.update(links)
+    if total != other or covered != expected:
+        raise ValueError(f"{path.name}: mapping inventory or P=NP derivations differ from proof-map.json")
+
+
 def check_obligation_article(path: Path) -> None:
     mapping = read_json(ROOT / "GAlgebraPlus/proof-map.json")
+    check_mapping_totals(path, mapping)
     families = dict(research_families(mapping))
     subjects = {r["mother"]: r for r in mapping if "mother" in r}
     supplements = defaultdict(list)
@@ -140,7 +184,7 @@ def main() -> None:
     link_count = 0
     article_count = 0
     for path in documents:
-        check_pnp_headings(path)
+        check_pnp_hierarchy(path)
         if path.parent == ROOT / "src/markdown":
             check_article(path)
             article_count += 1

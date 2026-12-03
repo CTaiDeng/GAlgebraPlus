@@ -5,6 +5,12 @@ import GAlgebra.SatPatch
 import GAlgebra.SatAffineJoin
 import GAlgebra.SatGateRepair
 import GAlgebra.SatWitnessClock
+import GAlgebra.SatDirection
+import GAlgebra.SatBonferroni
+import GAlgebra.SatCubicLift
+import GAlgebra.SatMomentCycle
+import GAlgebra.SatWindowCount
+import GAlgebra.SatWindowObstruction
 
 open GAlgebra.SatReadback
 
@@ -318,6 +324,217 @@ def checkWitnessClock (small triples : List Formula) : IO Unit := do
     (List.range 512).all (fun j => WitnessClock.value (WitnessClock.bits j) == j))
     "original sparse variables recovered; binary ranks round-trip"
 
+def checkDirections (small triples : List Formula) : IO Unit := do
+  check ((small++triples).all fun f =>
+    let result := Hamming.solve f
+    result.isSome == truthTable f && result.all (fun xs => f.all (evalClause xs.contains)))
+    "Hamming solver: 768 original formulas checked against independent truth and raw names"
+  let units : Formula := (List.range 4).map (fun i => [(2^96+i,true)])
+  check ((Hamming.ball units (variables units) 3 (fun _ => false)).isNone &&
+    (Hamming.ball units (variables units) 4 (fun _ => false)).any (fun xs => xs == variables units) &&
+    (Hamming.solve (units++[[]])).isNone)
+    "radius boundary: exact four flips on sparse names and empty-clause rejection"
+  check ([4,5,6,7].all fun b =>
+    let table := Hamming.blockTable b
+    table.length < 2^b && (words b).all (fun w => table.any (fun c => Hamming.wordDist w c ≤ b/4)))
+    "greedy block covers independently cover every target for four nonzero radii cases"
+  check ([2,3].all fun k =>
+    let q := 2^k
+    let table := Hamming.centers k
+    table.length == 2*q && (words q).all (fun w =>
+      table.any fun c => let d := Hamming.wordDist w c
+                         2*d ≤ q && q ≤ (q-2*d)^2))
+    "signed Walsh directions: every four-bit and eight-bit word has the predicted advantage"
+  check ((words 5).all fun w => (Hamming.centers 3).any fun c =>
+    let d := Hamming.wordDist w (c.take 5)
+    2*d ≤ 5 && 5 ≤ (5-2*d)^2)
+    "zero-weight padding preserves the original five-bit advantage"
+  let tests : List Formula := [[],[[]],[[(17,true)]],[[(17,false)]],
+    [[(3,false),(2^96,true)],[(3,true)]],[[(7,false)],[(7,true)]]]
+  check (tests.all fun f => (variables f).all (fun v =>
+    Direction.chooseBit Direction.fewestMisses f v == Direction.scoreBit f v))
+    "raw Walsh minimization agrees with the two constant scores on small amplified inputs"
+  let oracle := fun (g : Formula) (v : Nat) =>
+    ((subsets (variables g)).find? (fun xs => g.all (evalClause xs.contains))).any (fun xs => xs.contains v)
+  check (tests.all (fun f =>
+    let result := Direction.recover oracle f
+    result.isSome == truthTable f && result.all (fun xs => f.all (evalClause xs.contains))) &&
+    !Direction.vote [3,7,11,15] ([3,11].contains) && Direction.vote [3,7,11,15] ([3,7,11].contains))
+    "pinned recovery preserves feasibility, verifies the original clauses and resolves strict majorities"
+  check (tests.all (fun f =>
+    let g := Direction.guardedSource f
+    let offset := 3+3*(f.length+2)
+    let extend := fun (xs : List Nat) (i : Nat) =>
+      if i=0 then false else if i<offset then true else xs.contains (i-offset)
+    ((subsets (variables f)).any (fun xs => g.all (evalClause (extend xs)))) == truthTable f &&
+    Direction.scoreBit g 0 && (Direction.recover Direction.scoreBit g).isNone) &&
+    Direction.chooseBit Direction.fewestMisses (Direction.guardedSource []) 0)
+    "arbitrary-source guard: both truth values preserved, score first bit wrong even on the empty yes source"
+
+private def directMass (f : Formula) (p : List Literal) : Int :=
+  Int.ofNat ((subsets (variables f)).filter (fun xs =>
+    f.all (evalClause xs.contains) && p.all (fun l => xs.contains l.1 == l.2))).length
+
+def checkAffineCounts (small triples : List Formula) : IO Unit := do
+  check ((small++triples).all fun f =>
+    let g := AffineCount.compile f
+    let queries := [] :: (variables f).flatMap (fun v => [[(v,false)],[(v,true)],[(v,false),(v,true)]])
+    queries.all fun p => AffineCount.count g p == directMass f p)
+    "affine face counts: 768 raw formulas, both pivot values and contradictory pins"
+  let sources : List Formula := [[],[[]],[[(2^96,true)],[(2^96,false)]],
+    [[(2^96,false),(2^96,true)],[(13,true),(13,true)]],
+    [[(3,false),(7,true),(8,false)],[(3,true),(7,false)]],
+    [[(2,true),(3,false),(4,true)],[(2,true),(3,false),(4,true)]]]
+  check (sources.all fun f =>
+    let h := Direction.guardedSource f
+    let g := AffineCount.compile h
+    let result := Direction.recover AffineCount.choose h
+    let expected := directMass f []
+    g.clauses.length == (AffineCount.compile f).clauses.length &&
+    AffineCount.count g [] == 4^(f.length+3)*expected && AffineCount.count g [(0,true)] == 0 &&
+    result.isSome == decide (0 < expected) && result.all (fun xs => h.all (evalClause xs.contains)))
+    "four-clause force blocks: no residual growth, exact multiplicities and the original pivot repaired"
+  let frame := AffineCount.compile CubicLift.frame
+  check (frame.clauses.length == 9 && AffineCount.count frame [] == 2 &&
+    AffineCount.count frame [(0,true)] == 0 && AffineCount.count frame [(4,true)] == 1 &&
+    (subsets (List.range 6)).filter (fun xs => CubicLift.frame.all (evalClause xs.contains)) == [[4],[3,5]])
+    "nine distinct ternary supports: full affine projection and two original models"
+  check (sources.all fun f =>
+    let body := CubicLift.image f 1
+    let g := AffineCount.compile body
+    let cols := Polynomial.highTerms body
+    let vs := variables body
+    let rows := body.map (fun c => (c,Polynomial.coefficients vs cols c))
+    let scopes := body.map (fun c => (c.map Prod.fst).mergeSort)
+    let raw := subsets (variables f)
+    let rs := CubicLift.rows f 1
+    let ext := raw.any (fun xs => body.all (evalClause (CubicLift.extend rs xs.contains)))
+    Polynomial.privateColumns cols.length rows && g.clauses.length == body.length &&
+    scopes.eraseDups.length == body.length && scopes.all (fun t => t.eraseDups.length == 3) &&
+    ext == truthTable f)
+    "distinct-support reduction: private columns for six arbitrary sources including both outcomes"
+  let sample := ((List.range 128).map fun k => (List.range 4).map (fun j =>
+    ((k*7+j*11+j*k)%16, (k+3*j)%3 == 0)))
+  check (sample.all fun rs =>
+    let num := (List.range 16).filter fun i =>
+      let x := Polynomial.bitsOf 4 (fun j => i.testBit j)
+      AffineCount.linearOK 4 x rs
+    AffineCount.gauss 4 rs == Int.ofNat num.length)
+    "Gaussian cardinalities: 128 binary systems checked independently"
+  let disjoint := fun (n : Nat) => (List.range n).map
+    (fun i => [(3*i,true),(3*i+1,true),(3*i+2,true)])
+  let seven := AffineCount.compile (disjoint 7)
+  let eight := AffineCount.compile (disjoint 8)
+  check (Bonferroni.partialFaces seven.names seven.clauses 1 seven.linear > 0 &&
+    Bonferroni.partialFaces eight.names eight.clauses 1 eight.linear == 0 &&
+    AffineCount.count eight [] == 7^8)
+    "first moment boundary: seven independent faces certify, eight give zero with 7^8 models"
+  check ((small.take 32 ++ triples.take 32).all fun f =>
+    let vs := variables f
+    let raw := subsets vs
+    (List.range 6).all fun d =>
+      let estimate := Bonferroni.partialFaces vs f d []
+      let ref := (raw.map fun xs => Bonferroni.point d (Bonferroni.misses f xs.contains)).sum
+      estimate == ref && (if d%2==0 then directMass f [] ≤ estimate else estimate ≤ directMass f []))
+    "384 truncated counts agree with independent pointwise sums and sign bounds"
+
+/-- Binomial moments of an edge, enumerated from its twenty original clauses. -/
+private def edgeMoments (e a b : Bool) (degree : Nat) : List Int := Id.run do
+  let cs := MomentCycle.edge 0 1 e
+  let mut hist := Array.replicate 21 (0 : Nat)
+  for bits in List.range 4096 do
+    let x := fun v => if v=0 then a else if v=13 then b else bits.testBit (v-1)
+    let fails := Bonferroni.misses cs x
+    hist := hist.modify fails (· + 1)
+  return (List.range (degree+1)).map (fun j => Int.ofNat <|
+    ((List.range 21).map fun t => hist[t]! * Bonferroni.binom t j).sum)
+
+private def convolution (p q : List Int) (degree : Nat) : List Int :=
+  (List.range (degree+1)).map (fun j => ((List.range (j+1)).map
+    fun k => p[k]! * q[j-k]!).sum)
+
+private def cyclicMoment (n degree : Nat) (charged : Bool) (a b : List Int) : List Int :=
+  let weights := (List.range (2^n)).map fun boundary =>
+    (List.range n).foldl (fun acc i =>
+      let error := (boundary.testBit i ^^ boundary.testBit ((i+1)%n)) ^^ (charged && i==0)
+      convolution acc (if error then b else a) degree)
+      (1 :: List.replicate degree 0)
+  (List.range (degree+1)).map fun j => (weights.map fun w => w[j]!).sum
+
+def checkMomentCycles : IO Unit := do
+  let n := 4
+  let a := edgeMoments false false false n
+  let b := edgeMoments false false true n
+  for e in [false,true] do
+    for x in [false,true] do
+      for y in [false,true] do
+        checkSilent (edgeMoments e x y n == if (x ^^ y)==e then a else b)
+  for len in [3,4] do
+    let pos := cyclicMoment len len false a b
+    let neg := cyclicMoment len len true a b
+    checkSilent (pos.take len == neg.take len &&
+      pos[len]! - neg[len]! == 2 * (-2048 : Int)^len)
+  check true "raw cycle edge histograms: equal moments below cycle length, first differences at orders three and four"
+  let charges := (List.range 5).flatMap fun k =>
+    (List.range (2^(k+3))).map fun bits => (List.range (k+3)).map bits.testBit
+  check (charges.all fun cs =>
+    let body := MomentCycle.wheel cs
+    MomentCycle.recognize body == some (cs.count true % 2 == 0) &&
+      (MomentCycle.recognize (body.drop 1)).isNone)
+    "cycle parity recovered from all 248 raw charge strings of lengths three through seven"
+  let body := MomentCycle.wheel [false,false,true]
+  let changed := body.set 2 []
+  check ((MomentCycle.recognize changed).isNone &&
+    (AffineCount.compile body).clauses.length == 60 && (variables body).length == 39)
+    "cycle core retains all 60 faces on 39 names and rejects a malformed private block"
+
+/-- Signed graph equations encoded with independent raw frames at every end of
+every edge. Boundary names and private names deliberately use unrelated orders. -/
+private def graphBody (n : Nat) (edges : List (Nat × Nat × Bool)) : Formula :=
+  edges.zipIdx.flatMap fun ((i,j,e),k) => (MomentCycle.edge 0 1 e).map fun c =>
+    c.map fun (v,b) => (if v=0 then i else if v=13 then j else n+12*k+v-1,b)
+
+private def disguise (f : Formula) : Formula := f.reverse.map fun c =>
+  c.reverse.map fun (v,b) => (2^80+7*v,b ^^ (v%3==1))
+
+private def graphCheck (n : Nat) (es : List (Nat × Nat × Bool)) : Bool :=
+  let f := disguise (graphBody n es)
+  let g := WindowHull.refineCore f (WindowHull.windows f 6)
+  let assignments := (List.range (2^n)).filter (fun w => es.all
+    (fun (i,j,e) => (w.testBit i ^^ w.testBit j) == e))
+  g.clauses.isEmpty && WindowCount.count g [] == Int.ofNat (assignments.length * 4^es.length)
+
+def checkWindowHulls (small triples : List Formula) : IO Unit := do
+  check ((small ++ triples).all fun f =>
+    let g := WindowHull.refineCore f (WindowHull.windows f 6)
+    let cases := [[]] ++ ((variables f).flatMap (fun v => [[(v,false)],[(v,true)],[(v,true),(v,false)]]))
+    cases.all fun p => WindowCount.count g p == directMass f p)
+    "affine windows and projected counts: 768 original formulas with both pin values and contradictions"
+  let words := WindowHull.table [0,1,2] [0,1] [] [(5,false),(6,true)]
+  check (words == [[false,true],[true,false]])
+    "the affine projection uses an outside coordinate even when no original clause lies inside the window"
+  let tree := [(0,1,true),(0,2,true),(0,3,false)]
+  let chord := tree ++ [(1,2,false),(2,3,true)]
+  let separate := [(0,1,false),(1,2,false),(2,0,false),(3,4,true)]
+  check (graphCheck 4 tree && graphCheck 4 chord && graphCheck 4 (tree ++ [(1,2,true)]) &&
+    graphCheck 5 separate && graphCheck 5 [(0,1,false),(1,2,true),(2,0,false),(3,4,true)])
+    "renamed signed graphs: trees, chords, disconnected components, and inconsistent cycles read without a shape parser"
+  let cs := (List.range 6).flatMap fun i => (List.range i).flatMap fun j =>
+    (List.range j).map fun k => [(i,true),(j,true),(k,true)]
+  let free := (List.range 64).map fun v => [(v+6,true),(v+6,false)]
+  let g := WindowHull.refineCore (cs++free) (WindowHull.windows (cs++free) 3)
+  check (g.names.length == 70 && g.clauses.length == 20 &&
+    WindowCount.kernelSize g.names (variables g.clauses) g.linear == (2 : Int)^64 &&
+    WindowCount.count g [] == 22*(2 : Int)^64)
+    "twenty residual faces on seventy names reduce to six observed bits with 22 times 2^64 models"
+  let bad := WindowObstruction.steiner.take 139
+  let good := bad.map fun c => c.map fun (v,_) => (v,true)
+  check (WindowHull.read? bad 6 == none && WindowHull.read? good 6 == none &&
+    good.all (evalClause (fun _ => true)) &&
+    (WindowObstruction.steiner.take 138).all (evalClause (fun v => (390085576 : Nat).testBit v)) &&
+    WindowObstruction.replay 31 bad)
+    "139 Steiner clauses: both signs remain unresolved by windows; a verified finite refutation separates the negative input"
+
 end SatReadbackExample
 
 open SatReadbackExample
@@ -397,3 +614,7 @@ def main : IO Unit := do
   checkAffineJoin small tests
   checkGateRepair small tests
   checkWitnessClock small tests
+  checkDirections small tests
+  checkAffineCounts small tests
+  checkMomentCycles
+  checkWindowHulls small tests

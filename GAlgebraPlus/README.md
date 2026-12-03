@@ -40,7 +40,7 @@ $$
 
 ## 原十四项证明义务进度表
 
-核对日期 **2026-12-03**。全稿有 **287 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-12-03**。全稿有 **297 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量、Maxwell 平衡及所列零场扰动子域的联合极限，均按已取得见证的范围登记。
 
@@ -65,7 +65,7 @@ $$
 
 ## 经典母命题 P=NP 的证明义务
 
-**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 22 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
+**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 32 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
 
 - **经 3-SAT 归约的二型回读。** 已证正交消元、换位代表和不交容量模型上的多项式判据。多项式容量回执结清原三列障碍。对每个固定指数，当前候选仍有可满足的误判输入，其误判语言与 3-SAT 具有相同的多项式判定难度。正式稿给出任意 3-CNF 到该域的统一变换与位界，Lean 证明该变换双向保持可满足性。全域多项式时间见证仍待证。在包目录运行 `lake env lean --run examples/SatReadback.lean` 可复验容量、反例与全输入变换的实例。[正式证明](parts/sat_readback.texinc) · [归约与回读](lean/GAlgebra/SatLift.lean) · [可执行对照](examples/SatReadback.lean)
 - **剩余域的唯一解 G-PDE。** 已证原公式生成的差分初值问题有唯一解，并给出所有点值的最小翻转公式。在统一确定性多项式时间类中，该解的存在性与 \(P=NP\) 等价。整数最小割精确求解蕴含子域，按同号文字覆盖分支可求解一般输入并给出位界。整个剩余域的多项式求值仍待证。上述示例同时检验方程、最小割和受限赋值的独立距离。[正式证明](parts/sat_eikonal.texinc) · [Lean 唯一解](lean/GAlgebra/SatEikonal.lean) · [纯 Lean 点值求解器](lean/GAlgebra/SatEikonalCut.lean)
@@ -74,6 +74,12 @@ $$
 - **从原子句回算辅助位。** 对三部公式改用变量翻转和 Horn 最小模型，可判定整族及任意单位约束。无环电路以递增新位名引入至多二输入的函数位时，可从实际子句逐位消去，再补回完整模型。在四个开关上加入六个与或门，任意元数的逐坐标一致运算只会共同选择一个输入。程序结合两种求值后，固定预算的未决肯定语言仍为 NP-完全。[四位投影约束](proof-index.md#proof-thm-pnp-gate-projection) · [修复与适用域](proof-index.md#proof-thm-pnp-wire-repair) · [未决域](proof-index.md#proof-thm-pnp-wire-residual)
 
 - **原赋值的确定性编码。** 固定程序按预算读取描述并逐条验证原公式，方程的根唯一。对有 $n$ 个变量、位长为 $N$ 的任意可满足输入，已得 $2n\log_2\rho+O(\log(N+2))$ 位的直接描述，其中 $\rho>1$ 满足 $\rho^3=\rho+1$。独立变量对给出直接描述的匹配下界，同一族另有定长程序逐位输出全真模型。一般输入上，全部可满足公式的统一多项式预算仍待证。[预算方程](proof-index.md#proof-thm-pnp-witness-clock) · [确定性编码](proof-index.md#proof-thm-pnp-model-code) · [适用边界](proof-index.md#proof-prop-pnp-witness-limit)
+
+- **汉明球求解与正交方向。** 对全部肯定与否定输入，确定性程序的位时间为 $(N+2)^{O(1)}(3/2)^{n+o(n)}$，$N$ 为原位长，$n$ 为实际变量数。放大一个原变量后，选中一行与某个模型的相同位比不同位多出超过 $n$ 位，即可按复制位的多数钉住原变量。每次能在统一多项式时间内做到这一点，等价于原命题。按未满足子句数选择会在任意源公式的归约像上钉错首位。[汉明球程序](lean/GAlgebra/SatHamming.lean) · [选择与原名回读](lean/GAlgebra/SatDirection.lean) · [母命题下的方向判据](proof-index.md#proof-thm-pnp-direction-choice)
+
+- **可行选位的精确计数。** 从原始子句消元得到仿射方程，保留仍可违反的 $s$ 条子句。对任意原位钉值，计算其延拓数的成本为 $2^s\operatorname{poly}(N+|p|)$。它在 $s$ 为对数时给出两端多项式判定，并消去前述强制位反例的全部附加子句。固定阶相交和有严格适用界。对一对大小相同、答案相反的环，前 $L-1$ 阶违反数矩完全相同，第 $L$ 阶才有差异。读回原式边电荷的奇偶性可在多项式时间内判定这两类环。[计数与钉位](proof-index.md#proof-thm-pnp-affine-face-count) · [截断界](proof-index.md#proof-thm-pnp-bonferroni-limit) · [任意源公式的归约](proof-index.md#proof-prop-pnp-free-cubic) · [奇偶环](proof-index.md#proof-thm-pnp-cycle-moments)
+
+- **窗口中的奇偶方程与可见坐标。** 直接从原子句提取小窗口，加入窗口投影共有的线性约束，并保留全部原模型及钉位计数。六变量窗口足以判定用九子句框架编码的任意简单符号图。一般输入可在逐子句容斥与逐可见坐标计数之间选择，固定宽度下时间为 $2^{\min(s,r)}\operatorname{poly}(N+|p|)$。$s$ 是剩余子句数，$r$ 是它们在全局仿射解空间上实际读到的维数。局部判读的固定宽度未决肯定语言为 NP-完全，完整计数程序有指数时间反例。[原名窗口](proof-index.md#proof-thm-pnp-window-hull) · [投影计数](proof-index.md#proof-thm-pnp-observed-rank) · [局部与全局的边界](proof-index.md#proof-thm-pnp-window-obstruction)
 
 ## 已证的补充核验
 

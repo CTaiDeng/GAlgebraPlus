@@ -3373,5 +3373,152 @@
     ],
     "note": "Lean 核验成对公式的唯一原模型、首位未被迫定时的字典秩下界和整族共用的一步程序。正文用词数递推得出所有顺序下直接码的最短长度具有线性主项。该下界限于直接编码分支。",
     "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-hamming-cover",
+    "lean": [
+      "GAlgebra.SatReadback.Hamming.ball_sound",
+      "GAlgebra.SatReadback.Hamming.ball_complete",
+      "GAlgebra.SatReadback.Hamming.block_cover",
+      "GAlgebra.SatReadback.Hamming.solve_readback"
+    ],
+    "note": "Lean 核验汉明球搜索的可靠性、球内有模型时的完备性、块表覆盖及全域的原赋值回读。正文对实际变量和原始位长核算本程序的确定性时间与空间，并另列采用 Moser–Scheder 球内算法的文献界。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-direction-choice",
+    "lean": [
+      "GAlgebra.SatReadback.Hamming.words_card",
+      "GAlgebra.SatReadback.Hamming.transform_readback",
+      "GAlgebra.SatReadback.Hamming.parseval",
+      "GAlgebra.SatReadback.Hamming.large_direction",
+      "GAlgebra.SatReadback.Hamming.positive_direction",
+      "GAlgebra.SatReadback.Direction.amplify_readback",
+      "GAlgebra.SatReadback.Direction.amplify_extends",
+      "GAlgebra.SatReadback.Direction.constant_direction",
+      "GAlgebra.SatReadback.Direction.vote_readback",
+      "GAlgebra.SatReadback.Direction.trace_feasible",
+      "GAlgebra.SatReadback.Direction.recover_sound",
+      "GAlgebra.SatReadback.Direction.selection_readback"
+    ],
+    "note": "Lean 核验 Walsh 正交能量、带符号方向的优势、复制变量的模型双向变换、常值行与原位的对应以及选中优势行后的全程回读。正文核算输入放大及机器选择的位成本，给出与 P=NP 的双向等价。全域多项式选择器待证。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "prop:pnp-direction-score",
+    "lean": [
+      "GAlgebra.SatReadback.Hamming.row_balance",
+      "GAlgebra.SatReadback.Direction.amplify_cost",
+      "GAlgebra.SatReadback.Direction.balanced_cost",
+      "GAlgebra.SatReadback.Direction.indexed_cost",
+      "GAlgebra.SatReadback.Direction.fewestMisses",
+      "GAlgebra.SatReadback.Direction.force_model",
+      "GAlgebra.SatReadback.Direction.guarded_readback",
+      "GAlgebra.SatReadback.Direction.guarded_constants",
+      "GAlgebra.SatReadback.Direction.guarded_wrong",
+      "GAlgebra.SatReadback.Direction.guarded_rejected"
+    ],
+    "note": "Lean 核验非恒定方向平衡、原名与索引的违反计数相等、复制位的精确代价及两个常值的比较。对任意源公式，核验强制位、模型双向回读和钉错第一位后被拒绝。正文证明具体扫描归结为常值比较以及该程序误判语言的 NP-完全性。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-affine-face-count",
+    "lean": [
+      "GAlgebra.SatReadback.Polynomial.clause_readback",
+      "GAlgebra.SatReadback.Polynomial.row_readback",
+      "GAlgebra.SatReadback.Polynomial.prepare_readback",
+      "GAlgebra.SatReadback.Polynomial.relaxation_projection",
+      "GAlgebra.SatReadback.AffineCount.trim_readback",
+      "GAlgebra.SatReadback.AffineCount.gauss_exact",
+      "GAlgebra.SatReadback.AffineCount.subtraction_exact",
+      "GAlgebra.SatReadback.AffineCount.count_exact",
+      "GAlgebra.SatReadback.AffineCount.count_positive",
+      "GAlgebra.SatReadback.AffineCount.choose_feasible",
+      "GAlgebra.SatReadback.AffineCount.model_readback",
+      "GAlgebra.SatReadback.Polynomial.forced_bit"
+    ],
+    "note": "Lean 核验违反多项式、消元后的原模型与仿射投影、强制位、仿射计数、逐位延拓及最终原名模型。正文给出按保留原子句数的位成本，证明强制块的删减与模型重数。全域多项式正性判定待证。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-bonferroni-limit",
+    "lean": [
+      "GAlgebra.SatReadback.Bonferroni.partial_exact",
+      "GAlgebra.SatReadback.Bonferroni.point_formula",
+      "GAlgebra.SatReadback.Bonferroni.odd_point_bound",
+      "GAlgebra.SatReadback.Bonferroni.even_point_bound",
+      "GAlgebra.SatReadback.Bonferroni.odd_barrier",
+      "GAlgebra.SatReadback.Bonferroni.even_barrier"
+    ],
+    "note": "Lean 核验截断相交和的逐点公式和奇偶阶数量界。正文由非空违反面的余维至多三给出入射计数，推出符号证书的适用范围，并给出七条与八条独立子句的边界。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "prop:pnp-free-cubic",
+    "lean": [
+      "GAlgebra.SatReadback.CubicLift.frame_models",
+      "GAlgebra.SatReadback.CubicLift.original_readback",
+      "GAlgebra.SatReadback.Polynomial.private_projection"
+    ],
+    "note": "Lean 核验独占高次列的仿射投影、固定九子句的两个模型，以及任意合法源公式到三文字链的双向回读。正文证明三元支撑互异、全部子句留在根节点和固定截断未决域的 NP-完全性。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-cycle-moments",
+    "lean": [
+      "GAlgebra.SatReadback.MomentCycle.edge_readback",
+      "GAlgebra.SatReadback.MomentCycle.closed_iff",
+      "GAlgebra.SatReadback.MomentCycle.wheel_readback",
+      "GAlgebra.SatReadback.MomentCycle.recognize_sound",
+      "GAlgebra.SatReadback.MomentCycle.transfer_difference",
+      "GAlgebra.SatReadback.MomentCycle.frame_difference"
+    ],
+    "note": "Lean 核验原子句的边约束、环的奇偶闭合与判定器的回读，以及整数转移的差值因式。正文计算局部违反数生成函数、两种模型数和首个不同的二项矩，并给出规范原式的解码成本。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-window-hull",
+    "lean": [
+      "GAlgebra.SatReadback.WindowHull.table_projection",
+      "GAlgebra.SatReadback.WindowHull.mask_read",
+      "GAlgebra.SatReadback.WindowHull.equations_hold",
+      "GAlgebra.SatReadback.WindowHull.add_readback",
+      "GAlgebra.SatReadback.WindowHull.closure_readback",
+      "GAlgebra.SatReadback.WindowHull.core_readback",
+      "GAlgebra.SatReadback.WindowHull.count_unchanged",
+      "GAlgebra.SatReadback.WindowHull.certify_sound",
+      "GAlgebra.SatReadback.WindowHull.windows"
+    ],
+    "note": "Lean 核验窗口的全局仿射投影、掩码读数、线性约束的写回和钉位模型数逐个保持，以及终端判读的可靠性。正文证明闭合秩界、位成本，以及六变量窗口从任意简单符号图的重命名原式恢复全部奇偶约束。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-observed-rank",
+    "lean": [
+      "GAlgebra.SatReadback.WindowCount.split_mass",
+      "GAlgebra.SatReadback.WindowCount.coordinates_exact",
+      "GAlgebra.SatReadback.WindowCount.count_readback",
+      "GAlgebra.SatReadback.WindowCount.positive_readback",
+      "GAlgebra.SatReadback.WindowCount.solve_readback"
+    ],
+    "note": "Lean 核验固定一位后的模型数分拆、任意坐标顺序的计数、两种求值选择和原式正性判读。正文以投影核的纤维重数核算判别及全部节点，得到指数为剩余子句数和可见维数较小者的全域位界。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-window-obstruction",
+    "lean": [
+      "GAlgebra.SatReadback.WindowObstruction.free_coordinate",
+      "GAlgebra.SatReadback.WindowObstruction.toggle_parity",
+      "GAlgebra.SatReadback.WindowObstruction.no_affine_equation",
+      "GAlgebra.SatReadback.WindowObstruction.piece_projects",
+      "GAlgebra.SatReadback.WindowObstruction.source_readback",
+      "GAlgebra.SatReadback.WindowObstruction.steiner",
+      "GAlgebra.SatReadback.WindowObstruction.prefix_model",
+      "GAlgebra.SatReadback.WindowObstruction.replay_refutes",
+      "GAlgebra.SatReadback.WindowObstruction.prefix_refuted",
+      "GAlgebra.SatReadback.WindowObstruction.prefix_locks"
+    ],
+    "note": "Lean 核验不同代表给出的可翻转模型、仿射结论的限制、强制端口模板的任意源公式归约，以及一个 31 变量实例的肯否见证与端口值。正文给出稀疏支撑的存在性证明、固定宽度未决语言的 NP-完全性和固定坐标程序的指数节点下界。全输入统一多项式见证待证。",
+    "proof_for": "PNP"
   }
 ]

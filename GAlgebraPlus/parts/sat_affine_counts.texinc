@@ -1,0 +1,168 @@
+\subsubsection{从原子句的仿射方程与相交数恢复可行选位}
+
+在同一母命题 PNP 的证明过程中，正交方向选择需要区分可以延拓成原模型的位值。
+以下直接计算原变量的延拓数，再检验低阶相交统计保留了多少判定信息。
+记 \(F\) 为原始三文字合取范式，每个子句至多有三个文字，允许重复文字、空子句及空公式。
+\(N\) 为输入位长，\(X\) 为实际出现的变量集，\(n=|X|\)，\(m\) 为子句数。
+
+\begin{theorem}[仿射消元后的原模型计数与逐位回读]\label{thm:pnp-affine-face-count}
+从 \(F\) 可在多项式位时间内构造 \(X\) 上的仿射方程组及一列保留的原子句 \(B\)。
+设其解空间为 \(V\)，\(s=|B|\)。对于在 \(X\) 上给出的任意钉位列表 \(p\)，以 \(|p|\) 记其编码位长，令
+\(V_p=\{x\in V:x\models p\}\)，\(H_C=\{x:C(x)=0\}\)。则
+\[
+ Q(F,p)=\sum_{J\subseteq B}(-1)^{|J|}
+       \left|V_p\cap\bigcap_{C\in J}H_C\right|
+       =\#\{x\in\{0,1\}^X:x\models F,\ x\models p\}.
+\]
+子集按保留的子句位置选取。存在确定性程序在 \(2^s\operatorname{poly}(N+|p|)\) 位时间、
+多项式空间内计算此数。对每个固定 \(c\)，在 \(s\le c\log_2(N+2)\) 的原式上，
+同一程序可在多项式位时间内判定两端，并在肯定时恢复原模型。
+\end{theorem}
+\begin{proof}
+在 \(\mathbb F_2[x_v:v\in X]/(x_v^2-x_v:v\in X)\) 中，子句 \(C\) 的违反指示为
+\(\prod_{\ell\in C}(1+\ell(x))\)。真实值为 \(x_v\) 的正文字贡献因子 \(1+x_v\)，
+负文字贡献 \(x_v\)。每条子句至多展开八个单项式，按原变量名排序、令重复因子幂等、相同项模二相消。
+收集出现的二、三次单项式，记它们的值向量为 \(z(x)\)，长度最多 \(8m\)。
+每一行写为 \(h_C z+\ell_C(x)=0\)，其中 \(\ell_C\) 仿射。记 \(H\) 为各行 \(h_C\) 组成的矩阵。
+可用二进制位掩码表示行，大小由实际出现的名字和单项式数控制。
+这种用高次单项式作独立列的消元方法见
+\href{https://infoscience.epfl.ch/entities/publication/af0c6044-08bc-4fea-9fb6-8b3682f7fdb2}{Courtois、Sepehrdad、Sušil、Vaudenay 的线性消元方法}。
+子句及系数的逐赋值恒等式见
+\lean{SatReadback.Polynomial.clause_readback}、\lean{SatReadback.Polynomial.row_readback}。
+
+只对 \(h_C\) 作高斯消元，同时对 \(\ell_C\) 作同样的异或行运算。
+每次取主元都保留其原子句标签。已保留的原子句成立时，任一当前行与它指向的原行有相同违反值，
+因为二者之差是先前主元行的线性组合。消去全部高次列，所得仿射方程给出 \(V\)，
+主元标签共有 \(\operatorname{rank}H\) 个。由消元可逆性，原赋值满足 \(F\)
+当且仅当它在 \(V\) 中且通过全部主元原子句。另外，若允许 \(z\) 自由，逐主元反代可得
+\[
+ x\in V\quad\Longleftrightarrow\quad \exists z\ \forall C,\quad h_Cz+\ell_C(x)=0 .
+\]
+见 \lean{SatReadback.Polynomial.prepare_readback}、\lean{SatReadback.Polynomial.relaxation_projection}。
+子句失效是至多三个单位方程同时成立。用二元消元删除所有 \(V\cap H_C=\varnothing\) 的主元子句，
+即得 \(B\) 和 \(s\le\operatorname{rank}H\)。见 \lean{SatReadback.AffineCount.trim_readback}。
+
+在 \(V_p\) 上展开 \(\prod_{C\in B}(1-\mathbf 1_{H_C})\) 后逐点求和，即得公式。
+每个叶项只需再作一次二元消元。有矛盾时其值为零，否则为 \(2^{n-r}\)，其中 \(r\) 为系数矩阵的秩。
+深度优先逐项相减得到 \(2^s\) 个叶项，过程中整数的绝对值不超过 \(2^{n+s}\)。
+见 \lean{SatReadback.AffineCount.gauss_exact}、\lean{SatReadback.AffineCount.subtraction_exact}、
+\lean{SatReadback.AffineCount.count_exact}。在 \(p\) 后试钉 \(x_v=1\)，若计数为正即选 \(1\)，
+否则在父节点可延拓时选 \(0\)。两种位值的计数之和等于父节点计数。重复或矛盾钉位仍服从同一恒等式。
+整个求解器可复用原 \(V,B\)。逐步把单位子句加入原式也只会收紧 \(V\)，
+其高次行恒零，原主元的选择及相对次序保持。至多 \(n\) 次钉位，末端核验原子句。
+见 \lean{SatReadback.AffineCount.count_positive}、\lean{SatReadback.AffineCount.choose_feasible}、
+\lean{SatReadback.AffineCount.model_readback}。
+
+对于命题~\ref{prop:pnp-direction-score} 的任意源公式 \(G\)，每个强制块有四条原子句。
+四个违反多项式之和恰为目标单位文字的违反指示，这个恒等式逐列成立，所以其位值已在 \(V\) 中被强制。
+见 \lean{SatReadback.Polynomial.forced_bit}。该块的四个子句均在删减中消失。
+反之，在强制位取目标值时，两辅助位的每种取值都给出这个块的原模型，故其仿射投影正是相应超平面。
+各块与平移后的源公式使用不交的高次列和变量，消元在每个块中的相对选主元顺序保持，
+故 \(s(\mathrm{guardedSource}(G))=s(G)\)。若 \(G\) 有 \(m_G\) 条子句，
+这 \(m_G+3\) 个块把模型数乘以 \(4^{m_G+3}\)。在所有有解的归约像上，
+首位的可延拓值恒为 \(0\)，用上式可以正确读出。
+\end{proof}
+
+\begin{theorem}[截断相交和的证书与数量界]\label{thm:pnp-bonferroni-limit}
+固定 \(d\ge0\)，在上式中仅保留 \(|J|\le d\) 的项，记所得为 \(T_d\)。
+偶数阶给出上界，奇数阶给出下界。设 \(V_p\) 非空，先删除在 \(V_p\) 中不能违反的子句，
+以 \(s_p\) 记余下的子句数。若奇数 \(d\) 满足 \(T_d>0\)，则 \(s_p<8d\)。
+若偶数 \(d\ge2\) 满足 \(T_d=0\)，则 \(s_p\le8d\)。
+\end{theorem}
+\begin{proof}
+记 \(t(x)\) 为 \(x\in V_p\) 违反的余下子句数。逐点展开得 \(T_d=\sum_{x\in V_p}b_d(t(x))\)，
+其中 \(b_d(0)=1\)。由 Pascal 恒等式望远镜相消，对 \(t>0\) 有
+\[
+ b_d(t)=\sum_{j=0}^d(-1)^j\binom tj=(-1)^d\binom{t-1}d .
+\]
+这也给出上下界的方向。固定 \(d\) 时以至多 \(\sum_{j=0}^d\binom{s_p}j\) 次仿射计数求得截断值，
+在原位长下为多项式时间。正的奇数阶下界保证存在原模型。把同一截断和按一个原变量分为两个互斥钉位时，
+两项之和仍等于原截断和，故至少一项为正，可持续求出完整模型。
+见 \lean{SatReadback.Bonferroni.partial_exact}、\lean{SatReadback.Bonferroni.point_formula}。
+
+对 \(d\ge1\)、\(t>d\)，在 \(t-1\) 个元素中固定 \(d-1\) 个，再任取一个元素，得
+\(\binom{t-1}d\ge t-d\)。因此对奇数 \(d\) 有 \(t+b_d(t)\le d\)，
+对偶数 \(d\ge2\) 有 \(t\le d+b_d(t)\)，包括 \(t=0\)。
+每个存活子句的违反集由至多三个单位方程截出，是 \(V_p\) 中余维至多三的非空仿射子空间。
+双计数给出 \(s_p|V_p|\le8\sum_{x\in V_p}t(x)\)。
+对相应逐点界求和即得两项必要条件。\(d=0\) 时上界就是 \(|V_p|\)。
+见 \lean{SatReadback.Bonferroni.odd_point_bound}、\lean{SatReadback.Bonferroni.even_point_bound}、
+\lean{SatReadback.Bonferroni.odd_barrier}、\lean{SatReadback.Bonferroni.even_barrier}。
+例如 \(s\) 个变量互不相交的正三子句给出 \(T_1=2^{3s}(1-s/8)\)。
+取七条时下界为正，取八条恰为零，而八条原式有 \(7^8\) 个模型。
+\end{proof}
+
+\begin{proposition}[高次列行满秩且所有固定阶符号检验未决的归约像]\label{prop:pnp-free-cubic}
+给定常数 \(D\ge0\)，每个合法 3-SAT 实例都可多项式变换为等可满足的原始三文字公式，
+使所有子句的三元支撑互异、\(V=\{0,1\}^X\)，且 \(s=m>8D\)。
+在根节点，阶数至多 \(D\) 的奇阶正下界和偶阶零上界判据均不能给出判定。
+\end{proposition}
+\begin{proof}
+取 \lean{SatReadback.CubicLift.frame_models} 的六变量九子句公式。其九个三元支撑互异，
+恰有两种满足赋值，取真的坐标集分别为 \(\{4\}\) 和 \(\{3,5\}\)，故其中两个坐标 \(z_0,z_1\) 恒为假。
+把非空短子句的末文字重复至三位。空子句换成互相矛盾的两组三重单位文字。
+按原构造加入一条重言行，再补 \(8D+1\) 条重言行。把每行 \((a,b,c)\) 换成
+\[
+ (a\vee u_i\vee z_0),\qquad (\neg u_i\vee b\vee w_i),\qquad
+ (\neg w_i\vee c\vee z_1).
+\]
+\(a,b,c\) 分别代表原文字。\(u_i,w_i\) 对每行独占，全部原名整体作注入重命名。
+在源行成立时选 \(u_i=\neg a,\ w_i=\neg a\land\neg b\) 即得延拓。
+反向若三文字均假，则三条依次迫使 \(u_i,w_i,\neg w_i\)。见 \lean{SatReadback.CubicLift.original_readback}。
+
+每条新子句含三个互异的变量。中间一条同时含两根独占线，另两条各含一根且使用不同的强制位，
+故各无序支撑互异。固定九子句与新行的支撑也不重合。每行因此有一个仅在该行系数为一的三次单项式。
+高次系数矩阵有一个单位子矩阵。对任一原赋值，都能用这些独占列补齐松弛方程。
+\lean{SatReadback.Polynomial.private_projection} 给出逐行构造。于是 \(V\) 是整立方体，全部行成为主元，
+每条三子句都可违反。定理~\ref{thm:pnp-bonferroni-limit} 给出所述未决性。
+显式相减程序在这些输入上访问恰好 \(2^m\) 个仿射叶项。对任意固定 \(D\)，
+从原式可多项式检验所有这些根节点符号判据均未决，未决域内的肯定语言属于 NP。
+上面的保持两端的归约给出该语言的 NP-完全性。
+\end{proof}
+
+\begin{theorem}[同低阶违反数矩、异可满足位的奇偶环]\label{thm:pnp-cycle-moments}
+对每个 \(L\ge3\)，存在两份各含 \(13L\) 个变量、\(20L\) 个子句的原始三文字公式。
+二者均有满行秩高次列，所有子句都通过仿射删减。一份恰有 \(2^{2L+1}\) 个模型，另一份无解。
+在全赋值空间上的违反数二项矩 \(\sum_x\binom{t(x)}j\) 对所有 \(0\le j<L\) 逐阶相等，
+第 \(L\) 阶的差恰为 \(2(-1)^L 2048^L\)。在该族的原式编码上，一台确定性多项式时间机器可判定两端。
+\end{theorem}
+\begin{proof}
+在环上放置 \(L\) 个边界位 \(x_i\)，以 \(e_i\in\{0,1\}\) 指定方程 \(x_{i+1}=x_i\mathbin\oplus e_i\)，
+下标模 \(L\) 计算。每条边的 \(q=0,1\) 各有一份独占的九子句公式，标记位 \(z_{i,q}\) 取其坐标零。
+令 \([x=b]\) 表示在 \(x=b\) 时为真的文字。添加两个连接子句
+\[
+ [x_i\ne q]\ \vee\ [x_{i+1}=q\mathbin\oplus e_i]\ \vee\ z_{i,q},
+ \qquad q=0,1 .
+\]
+每条边使用十二个辅助位。两个连接子句使用不同的独占标记，各九子句支撑互异，每行仍有独占三次列。
+所有满足赋值的标记均为假，因此顶点必须沿环传播。选定 \(x_0\) 后，
+闭合的充要条件为 \(\bigoplus_i e_i=0\)。偶时有两个边界解，每份九子句公式可独立选两种模型。
+见 \lean{SatReadback.MomentCycle.edge_readback}、\lean{SatReadback.MomentCycle.closed_iff}、
+\lean{SatReadback.MomentCycle.wheel_readback}。对规范原式，读取每二十条中首条的第二个文字，
+恢复 \(e_i\)，重建全部原子句以核对形状，最后取异或。核对和异或都只需多项式位时间。
+核对成功后的双向判读见 \lean{SatReadback.MomentCycle.recognize_sound}。
+
+令 \(K_b(T)\) 为固定标记值 \(b\) 时，单份九子句公式按违反数赋权 \(T^t\) 的和，\(K=K_0+K_1\)。
+对给定的一对边界位，若其异或等于 \(e_i\)，两个连接子句都真，边权为 \(A=K^2\)。
+异或不符时，恰有一个连接子句可能违反，它在自身的标记为零时多贡献一个违反，故边权为
+\(B=K(TK_0+K_1)\)。给定边界赋值，边误差串的奇偶性恰为 \(\bigoplus_i e_i\)。
+反之每个相应奇偶性的误差串都恰有两个边界原像。设 \(Z_e(T)=\sum_xT^{t(x)}\)，
+偶、奇分别取总电荷为偶、奇的任一原式。按误差串展开二项式，得
+\[
+  Z_{\mathrm{even}}(T)-Z_{\mathrm{odd}}(T)
+    =2(A-B)^L=2(1-T)^L[K(T)K_0(T)]^L .
+\]
+按添加一条边作偶奇递推及整数求值的因式恒等式见
+\lean{SatReadback.MomentCycle.transfer_difference}、\lean{SatReadback.MomentCycle.frame_difference}。
+将 \(T=1+h\) 代入，\(h^j\) 系数恰为相应二项矩。单个框架有六位，其中一位固定，
+故 \(K(1)=64,\ K_0(1)=32\)。由此读出首个不同阶及其精确差值。普通幂矩由二项矩三角变换得到。
+所以，即使允许对同一组汇总矩作任意后处理，固定阶数及规模 \((n,s)\) 也无法区分全部原式。
+在这些环上，原子句保留了可直接读取的奇偶关系。
+\end{proof}
+
+对于一般输入，此路线所需的全域见证可写为一台在原式及钉位的总位长内
+以同一多项式成本判定 \(Q(F,p)>0\) 的确定机。
+取空钉位即得 3-SAT 判定。反向把钉位作为单位子句并入原式即可使用任何全域 3-SAT 确定机。
+因而正性判定已经具有完整的原题量词，精确计算模型总数是上面构造所用的充分途径。
+本节的全域时间界为 \(2^s\operatorname{poly}(N+|p|)\)，
+在原式全域上的统一多项式正性判定仍待取得。取得后即由命题~\ref{prop:p-equals-np-inclusion} 回读母命题。

@@ -46,7 +46,7 @@ abbrev eliminate := eliminateWith Bool.xor
 
 def feasible (n : Nat) (rs : List Row) : Bool := (eliminate n rs).2.all (fun r => !r.2)
 
-private theorem clear_iff (n : Nat) (x : Bits n) (b : Bool) (p r : Row)
+theorem clear_iff (n : Nat) (x : Bits n) (b : Bool) (p r : Row)
     (pivot : p.1.testBit n = true) (hit : Holds (n+1) (b,x) p) :
     Holds n x (clear n p r) ↔ Holds (n+1) (b,x) r := by
   simp only [Holds,dot,pivot,Bool.and_true] at hit

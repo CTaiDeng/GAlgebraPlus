@@ -41,3 +41,9 @@ Lean 的 \lean{Complexity.PEqualsNP} 是两个语言类本身相等，\lean{Comp
 \input{GAlgebraPlus/parts/sat_directions.texinc}
 \input{GAlgebraPlus/parts/sat_affine_counts.texinc}
 \input{GAlgebraPlus/parts/sat_window_hulls.texinc}
+\input{GAlgebraPlus/parts/sat_syndrome.texinc}
+\input{GAlgebraPlus/parts/sat_parity_frame.texinc}
+\input{GAlgebraPlus/parts/sat_cut_parents.texinc}
+\input{GAlgebraPlus/parts/sat_boundary_fixings.texinc}
+\input{GAlgebraPlus/parts/sat_translation_quotients.texinc}
+\input{GAlgebraPlus/parts/sat_affine_fibres.texinc}

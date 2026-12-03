@@ -98,7 +98,9 @@ for h, relative in checksums:
 inputs = "".join(f"{h}  {name}\n" for h, name in sorted(checksums, key=lambda row: row[1]))
 assert "输入集合 SHA-256 " + sha256(inputs.encode()).hexdigest() in evidence
 decls = {n for r in maps.values() for n in r["lean"]}
-audit_names = re.findall(r"^'(GAlgebra\.[^']+)' (?:does not depend on any axioms|depends on axioms: \[[^\n]*\])$", evidence, re.M)
+audit_names = re.findall(
+    r"^'(GAlgebra\.[^'\r\n]+)' (?:does not depend on any axioms|depends on axioms:\s*"
+    r"\[[\w.]+(?:,\s*[\w.]+)*\])$", evidence, re.M)
 assert len(decls) == len(audit_names) and set(audit_names) == decls
 rank_one = {"GAlgebra." + name for name in (
     "XiArithmetic.completionApprox", "grh_trivial_xi_arithmetic", "grh_trivial_xi_limit",

@@ -29,3 +29,6 @@ import GAlgebra.SatCubicLift
 import GAlgebra.SatMomentCycle
 import GAlgebra.SatWindowCount
 import GAlgebra.SatWindowObstruction
+import GAlgebra.SatSyndromeFusion
+import GAlgebra.SatSyndromeGraph
+import GAlgebra.SatWitnessSpan

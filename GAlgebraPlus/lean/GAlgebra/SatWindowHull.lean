@@ -9,7 +9,7 @@ abbrev Model := ModelCode.Model
 def readWord (scope : List Nat) (word : List Bool) (v : Nat) : Bool :=
   word[scope.idxOf v]?.getD false
 
-private theorem read_map (scope : List Nat) (y : Assignment) (v : Nat) (h : v ∈ scope) :
+theorem read_map (scope : List Nat) (y : Assignment) (v : Nat) (h : v ∈ scope) :
     readWord scope (scope.map y) v = y v := by
   simp [readWord,List.getElem?_eq_getElem (by simpa using List.idxOf_lt_length_of_mem h),List.getElem_idxOf]
 
@@ -108,7 +108,7 @@ theorem mask_read (vs : List Nat) (x : Bits vs.length) (sel : List Nat) :
   | nil => exact Polynomial.dot_zero ..
   | cons v t ih => simp only [mask,dot_xor,xorOn,← ih,named]
 
-private theorem xor_congr (x y : Assignment) (s : List Nat) (same : ∀ v ∈ s, x v = y v) :
+theorem xor_congr (x y : Assignment) (s : List Nat) (same : ∀ v ∈ s, x v = y v) :
     xorOn x s = xorOn y s := by
   induction s with
   | nil => rfl

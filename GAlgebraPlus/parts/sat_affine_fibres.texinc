@@ -1,0 +1,227 @@
+\subsubsection{仿射纤维的独立代表与父法的多项式回代}
+
+\begin{theorem}[从原子句检验同时固定位的逐纤维回读]\label{thm:pnp-affine-fibre}
+给定原始三文字公式 \(F\)，可以在确定性多项式位成本内写成逐赋值等价的
+\(A\land\bigwedge_{i\in I} C_i\)，其中 \(A\) 是二元域上的仿射方程组。
+给定一组原文字 \(P\)，令 \(K\) 为未被 \(P\) 命中的子句中出现的全部名字，\(A_P=A\land\bigwedge P\)。
+可以在同一类位成本内检验 \(\pi_K A=\pi_K A_P\)。若成立，对每个 \(u\in\{0,1\}^K\) 都有
+\[
+ \exists x\,(F(x)=1,\ x|_K=u)
+ \quad\Longleftrightarrow\quad
+ u\in\pi_K A_P\ \land\ \bigwedge_{i:C_i\cap P=\varnothing}C_i(u).
+\]
+\end{theorem}
+\begin{proof}
+先删永真行与重项，按相同的变量集合分组。在至多三位的局部真值表上列出所有在允许字上恒定的奇偶式，
+将所得方程的全部解与原表的全部允许字逐一核对。相等时写入 \(A\)，否则保留原组的子句。
+空允许集写成 \(0=1\)。每组最多八个字，原名字只用来查表。逐赋值恒等见
+\lean{SatReadback.AffineFibre.packet_readback} 与 \lean{SatReadback.AffineFibre.compile_readback}。
+
+将名字稠密编号，先消去 \(K\) 以外的列。剩下的行描述恰可延拓的外部取值。
+逐字回读见 \lean{SatReadback.AffineFibre.pack_read} 和 \lean{SatReadback.AffineFibre.project_readback}。
+已有 \(\pi_K A_P\subseteq\pi_K A\)。对后一投影逐条加入前一投影某一行的否定，用高斯消元检查矛盾，
+全部矛盾恰好给出反向包含。这一判据包括空投影和矛盾钉位，见
+\lean{SatReadback.AffineFibre.implies_readback}。
+任一原模型的外部值由投影相等得到一个满足全部钉位的延拓。反向取这样的延拓，保留行逐字不变，
+删除行各有一个钉实的真文字。两方向见 \lean{SatReadback.AffineFibre.cut_fibre}、
+\lean{SatReadback.AffineFibre.cut_readback}。例如 \(A=(x=y)\)，保留变量 \(y\) 时固定位 \(x=1\) 会丢掉 \(y=0\)，
+实现据此拒绝。行数、列数、消元次数和各行的实际位长都有原输入位长 \(N\) 与显式 \(P\) 总位长的固定多项式界。
+\end{proof}
+
+\begin{theorem}[仿射方向上的独立代表及唯一最小剩余子族]\label{thm:pnp-affine-transversal}
+设 \(A\) 非空。在 \(A\) 的自由参数上，变量 \(v\) 有线性部分 \(g_v\) 和常数项。
+对每个子族 \(J\subseteq I\)，令
+\[
+ r(J)=\dim\langle g_v:\text{\(v\) 出现在 \(J\) 中}\rangle,\qquad
+ d=\max_{J\subseteq I}(|J|-r(J)).
+\]
+存在唯一按包含关系最小的最大化子族 \(C\)。可以从原式在确定性多项式位成本内求出 \(C\)，
+并为 \(I\setminus C\) 的每个子句选一个原文字，使这些文字在 \(C\) 的方向空间取商后线性无关。
+对 \(C\) 所有可延拓的外部取值，能同时实现这些代表的任意符号。特别地，全取真可删除 \(I\setminus C\)。
+\end{theorem}
+\begin{proof}
+对单位坐标沿 \(A\) 的消元行约化即得各 \(g_v\)。维护来自不同行的一组独立代表 \(B\)。
+给代表附上标识其行号的单位位串，与系数同步消元。由所有未匹配行出发做广度优先搜索。
+若某行的候选向量在 \(B\) 张成空间外，得到增广终点。若在内部，其唯一表示的系数串给出全部可交换的已匹配行，
+记录导向这些行的候选文字。此为线性拟阵独立代表的增广构造。经典独立代表定理见
+\href{https://doi.org/10.1093/qmath/os-13.1.83}{Rado 的原文}。
+仿射子句上从未匹配行生成满秩核并延拓解的已有构造，见
+\href{https://airaxiv.com/papers/pdf/2611.0031/?t=1795383815&v=1}{OpenAI Codex 与 Yichuan Wang 预印本引理 2}。
+
+取找到的一条最短路径 \(i_0,\ldots,i_s\)。保留路径外的旧代表，将每个 \(i_j\) 换成导向下一行的候选，
+在 \(i_s\) 使用空间外的向量。前 \(s\) 个新向量在被替换的旧坐标 \(i_1,\ldots,i_s\) 上给出单位对角的三角矩阵。
+若第 \(j\) 个候选涉及 \(i_k\)、\(k>j+1\)，该边将缩短路径。因此这次替换保住原秩并额外增加一维。
+最多增广 \(|I|\) 次。每次至多搜索每行一次，枚举实际文字并对稠密位串做消元或逐位检查。
+代表的标识只有 \(|I|\) 位。构造见 \lean{SatReadback.AffineTransversal.matching}。
+
+最后一次搜索没有增广终点。令 \(C\) 为所有已到达的行，\(u=|I|-|B|\)。
+每个子族 \(J\) 至少含 \(|J|-u\) 个独立已匹配代表。对 \(C\)，全部候选只涉及 \(C\) 内的旧代表，
+且 \(C\) 含全部未匹配行。因此 \(r(C)=|C|-u\)，得到 \(d=u\)。
+若 \(J\) 也达到 \(d\)，它必须包含全部未匹配行，其方向空间恰由 \(J\) 中的旧代表张成。
+从这些起点沿任一交换边仍在 \(J\) 内，故 \(C\subseteq J\)。
+余下的代表模 \(\langle g_v:v\text{ 在 }C\text{ 中}\rangle\) 独立。
+在任何给定可行外部值的平移空间上，它们的联合读数因而满射到全部符号串，加上固定的仿射常数仍满射。
+当 \(A\) 矛盾时直接判否。原程序仍在实际投影上复验所选原文字。
+\lean{SatReadback.AffineTransversal.view_readback}、
+\lean{SatReadback.AffineFibre.View.finish_sound}、
+\lean{SatReadback.AffineTransversal.decide_sound} 与
+\lean{SatReadback.AffineTransversal.solve_readback} 给出截面、限额完成与总程序的原题回读。
+独立程序在 \(1212\) 份线性实例上逐项计算了全部 \(48832\) 个子族，并逐一比对 \(6453\) 个带指定符号的延拓。
+\end{proof}
+
+\begin{theorem}[恢复零平移编码的源问题]\label{thm:pnp-affine-ring}
+在定理~\ref{thm:pnp-rigid-parity} 的环编码中，独立代表程序能在多项式位成本内去掉全部额外的析取行。
+将每个附加行改为 \(r_i\lor\neg r_{i+1}\lor y_i\) 也成立，其中环长至少三。
+结论容许稀疏改名、各位独立换号及任意行序。
+\end{theorem}
+\begin{proof}
+源支撑的仿射方程只作用于 \(y\)。两组环方程给出
+\(s_i=y_i+r_i,\ t_i=s_i+r_{i+1}\)。在源仿射部分非空时，所有 \(r_i\) 仍可在任意源外部值上独立指定。
+每一条附加析取行都可选 \(r_i\)，其方向在所有源方向张成的空间外相互独立。
+源核再加上这些代表构成原问题的一组部分独立代表，其未匹配数等于源问题的最大亏数。
+反向取达到该数的源子族，它在扩张中的秩不变，仍达到原问题的最大亏数。
+前一定理的唯一最小子族遂完全包含在源行中。源式的每一份解可沿 \(r_i=1\) 延拓，反向读原数据位，
+源仿射部分矛盾时两端都空。原环的升降见 \lean{SatReadback.RigidParity.block_extends} 与
+\lean{SatReadback.RigidParity.image_readback}，实际截面依 \lean{SatReadback.AffineFibre.cut_fibre} 回放。
+
+正反源例均有 \(139\) 个不同的 Steiner 三元支撑和 \(31\) 个名字。正例将第 \(139\) 行的一个符号改为与
+前 \(138\) 行的已证模型一致，负例沿用原符号。每个名字在源中出现至少四次，删去 \(h>0\) 行最多损失
+\(3h/4<h\) 个名字，故全体源行是唯一的亏数最大化子族。两种环形式各得正反两份 \(418\) 行、
+\(124\) 名字的原式。程序从每份各找出 \(31\) 个相容固定位，余下 \(139\) 行与改名换号后的原源式逐行相同，
+外部仿射方程为空，四次均在原预算内判对。第二种环中每个 \(r_i\) 在附加行内已经正负兼有。
+\end{proof}
+
+\begin{theorem}[三角仿射选择与一个末端析取的精确回代]\label{thm:pnp-affine-cascade}
+从满足初始仿射方程的坐标出发。每一步加入一位 \(z_i\)，在显式列出的若干旧坐标仿射函数中任选一个作为其值。
+末端询问能否使一个给定析取中的至少一个仿射测试取一。全部选择及两端答案均可在输入位长的固定多项式内处理。
+\end{theorem}
+\begin{proof}
+将常数收入固定为一的初始位。设一个测试的系数为 \(t\)。若其新位系数为一，对允许的右端 \(p\)
+以 \(t+p\) 的旧坐标部分代替该测试。若为零，沿用旧坐标部分。这是仿射代入的恒等式，
+见 \lean{SatReadback.AffineCascade.pull_read}。
+从末端往回，在每一层取所有右端与当前测试的代入像，再用高斯消元只留一组线性基。
+对每一个旧坐标字，一族测试同时消失当且仅当它们的基同时消失。所以任一测试可取一的判定位逐层精确保留。
+\lean{SatReadback.AffineCascade.any_basis} 和
+\lean{SatReadback.AffineCascade.compress_readback} 在任意初始字上核验。
+最后逐个检查基元素取一与初始方程能否共存，见 \lean{SatReadback.AffineCascade.decide_readback}。
+若整图有 \(k\) 个坐标，每轮至多保留 \(k\) 个独立测试。生成的候选数还需乘该步实际右端数，各次高斯消元的位串长度均为 \(O(k)\)。
+
+图可从原式检出。选定留到末端的子句，对其余子句求满独立代表。将这些代表的线性部分补成对偶基，
+以它们的值作为主元，补充坐标作为自由初值。将每个备选文字用消元写在新坐标中。
+要求每行每个备选文字的自身主元系数为一，由取真方程解出该主元。给其余主元依赖建有向图。
+若无环，按依赖先后排序即得上述步骤。基坐标间是可逆线性变换，仿射偏移照原符号写入，
+每个源模型都可选择各行中的一个真文字，反向每次选中的文字都真，故两端解的存在性一致。
+这项检验连同一次匹配和拓扑排序都是多项式成本。一个末端行未知时可逐一尝试原行。
+在独立对照中，连续 \(96\) 次选取任意一位并各复制一次，生成 \(2^{96}\) 个不同末端点。
+末端读全部 \(192\) 位之奇偶，两个仿射偏移分别判否和判是。两次最大的回代基秩均为一。
+\end{proof}
+
+\begin{theorem}[多个末端子句的平方自由乘积与限额父法]\label{thm:pnp-boolean-pullback}
+给定前述三角图与 \(q\) 个末端析取，可以同时精确判断全部子句能否成立。
+在 \(k\) 个非常数坐标上，次数至多 \(q\) 的平方自由单项式空间维数为
+\[
+ D(k,q)=\sum_{j=0}^{\min(k,q)}\binom{k}{j}.
+\]
+对任意固定 \(q\) 得到确定性多项式位时界。对未限制的 \(q\)，在每个已完成的步骤上同时限制基的行数和每行单项式数，
+即得可于多项式预算内返回确证答案的部分程序。没有三角步骤时同一回读直接适用于任意原始 CNF。
+\end{theorem}
+\begin{proof}
+在满足 \(x_i^2=x_i\) 的二元布尔多项式环内，用一张测试表表示“至少有一项在该点非零”。
+从表 \(\{1\}\) 开始。每并入一个析取行，将原表中的多项式分别乘上该行各个文字的真假函数，
+再把所得表换成其系数矩阵的行基。一个点能使更新后的某项非零，等价于原表和新行在同一点各有一项非零。
+线性组合的全体在某点同时为零，等价于任意一组基在该点同时为零。
+实现只对出现过的单项式稠密编号。第 \(i\) 个变量的位置和单项式在字典中的编号分别处理。
+\lean{SatReadback.BooleanPullback.normal_read}、
+\lean{SatReadback.BooleanPullback.multiply_read}、
+\lean{SatReadback.BooleanPullback.basis_read} 与
+\lean{SatReadback.BooleanPullback.products_read} 逐点核验这些更新。
+
+逐层向前代入每个允许的右端，再次取基，覆盖全部合法选择。
+仿射代入不增加次数。一般多项式右端也满足代入恒等式，其增长按实际项数计价。
+见 \lean{SatReadback.BooleanPullback.substitute_read} 和 \lean{SatReadback.BooleanPullback.backward_read}。
+在自由坐标上，约去偶数重项。如果还有一项，按掩码数值取最小项 \(t\)，恰将 \(t\) 中各位置一。
+其他可在此字上取一的项都必须是 \(t\) 的子集，故掩码至多为 \(t\)，与最小性及去重矛盾。
+这给出具体非零取值，见 \lean{SatReadback.BooleanPullback.minimum_model}、
+\lean{SatReadback.BooleanPullback.nonzero_read} 与 \lean{SatReadback.BooleanPullback.decide_readback}。
+一般初始仿射平面先经消元参数化，矛盾时直接返回否。
+
+每次高斯压缩后至多保留 \(D(k,q)\) 行，每行至多 \(D(k,q)\) 个不同项。
+每并入一条三文字子句，候选数至多为旧行数的三倍。每次回代乘该层右端数。
+每个单项式只占 \(O(k+1)\) 位，约去重项、构造稠密字典及对字典上的向量消元都在
+\(N+D(k,q)\) 的固定多项式内完成，其中 \(N\) 包括实际图和原输入。
+不必先列举全部 \(3^q\) 种末端文字选择。随机原式中自动检出的 \(448\) 份图与原始 SAT 逐一相符，
+另在 \(1000\) 份小图上对照全部可达点。例 \(a\in\{0,1\},\ b\in\{0,a\}\) 可分别满足
+\(b=1\) 与 \(a=0\)，联合测试准确判否。
+
+受限程序每一步先从上一张满足限额的表生成候选，再对压缩结果检验限额 \(B\)。正规化的单项式抹去重因子，
+每个原文字至多两项。对原三文字公式，选择 \(B=1+\) 文字出现数时，连同首次超限的那一步，
+候选行数、单行乘法、归约及消元的位成本都有 \(N\) 的固定多项式界。
+\lean{SatReadback.BooleanPullback.solve_readback} 将无步骤图的自由坐标还原为实际名字。
+\lean{SatReadback.BooleanPullback.backward_exact} 和 \lean{SatReadback.BooleanPullback.paid_sound} 核验限额内的结果。
+依次尝试独立代表和该限额程序，只有两者均未判定时进入既有总算法。
+\lean{SatReadback.BooleanPullback.combined_sound} 与 \lean{SatReadback.BooleanPullback.total_readback} 核验两端回读。
+对 \(q\) 个变量互异的 \(a_i\lor b_i\)，直接的乘积表含 \(2^q\) 个不同且线性无关的单项式。
+这族输入可以由独立代表立即判真。要使上述联合程序在全部原输入上满足同一多项式位时界，
+仍须控制两种修复都未完成时的判定，或证明可在同一预算内找到足够的其他表示。
+\end{proof}
+
+\begin{theorem}[满秩子族的乘积空间维数与共同文字修复]\label{thm:pnp-witness-span}
+在定理~\ref{thm:pnp-affine-transversal} 的最小剩余子族上，取其方向空间的 \(r\) 个独立坐标。
+令 \(W\) 为每行选一个原文字的真假函数相乘所张成的二元函数空间。则
+\[
+ \begin{aligned}
+ W&=\{h:\mathbb F_2^r\longrightarrow\mathbb F_2\mid
+       h(y)=0\text{ 对每个不满足剩余子族的 }y\},\\
+ \dim W&=\#\{y\in\mathbb F_2^r:y\text{ 满足剩余子族}\}.
+ \end{aligned}
+\]
+该维数可以在连通原式上呈指数增长。只用独立代表及限额乘积表的两项程序都有可能转交，
+此共同转交域仍可编码任意 3-SAT。另行搜索经过仿射投影检验的单个原文字，可以从下述整类编码中还原其源问题。
+\end{theorem}
+\begin{proof}
+每个生成积在违反某一行的点上为零。对任一模型 \(y\)，在每条已匹配行内取一个在 \(y\) 处为一的文字 \(v\)。
+保留其他在该点为一的文字，对每个在该点为零的文字 \(u\) 加入行内线性组合 \(u+v\)。
+这样得到的全是真值为一的仿射函数，且它们的线性部分仍张成该行原来的方向空间。
+任取若干匹配行，其方向秩至少等于行数。独立代表定理遂给出 \(r\) 个在 \(y\) 为一的线性组合，
+线性部分满秩，它们同时取一的点只有 \(y\)。余下各行任选一个在 \(y\) 为一的文字。
+所有因子的积便是点指示函数 \(\mathbf1_{\{y\}}\)。按行分配乘法展开，它属于 \(W\)。
+此逐点隔离构造见
+\href{https://airaxiv.com/papers/pdf/2611.0031/?t=1795383815&v=1}{OpenAI Codex 与 Yichuan Wang 预印本引理 3}。
+所有模型的点指示函数线性无关并张成所示函数空间，维数等式随之成立。
+原文另给出按最大亏数参数化的随机判定界。这里使用逐点隔离恒等式计算确定性回代表的实际秩。
+
+平方自由单项式在布尔立方上独立，可由定理~\ref{thm:pnp-boolean-pullback} 的最小项赋值直接验证。
+逐层取基保留所有系数线性泛函的共同零性，因此最终所存基的行数恰为 \(\dim W\)。
+\lean{SatReadback.BooleanPullback.normal_functional} 和
+\lean{SatReadback.BooleanPullback.basis_functional} 核验任意系数泛函。
+\lean{SatReadback.WitnessSpan.product_functional} 与
+\lean{SatReadback.WitnessSpan.products_functional} 核验逐行压缩与全部文字选择在每个此类泛函上的等价。
+独立程序在 \(640\) 个带符号的仿射系统上，分别由布尔乘积空间与直接枚举投影模型计算维数，逐例相同。
+
+设 \(n\ge5\)，取门 \(g\) 与环上的 \(x_i\)。对每个 \(i\) 和 \(d\in\{1,2\}\) 加入
+\[
+                 g\lor x_i\lor\neg x_{i+d}\qquad(i\ \text{按模 }n\text{ 计算}).
+\]
+每个支撑只出现一次且非仿射，每个名字至少出现四次。若删除 \(h>0\) 行，行数减少 \(h\)，
+至多损失 \(3h/4\) 个变量方向，所以全体是唯一的最大亏数子族。取 \(g=1\) 时有 \(2^n\) 个模型。
+取 \(g=0\) 时，相邻单向蕴含绕环迫使所有 \(x_i\) 相同，有两个模型。
+最终基秩精确为 \(2^n+2\)。在 \(n=5,6,7,8\) 时分别得到 \(34,66,130,258\)。
+
+对任意三文字源式，给每次文字出现一个新副本。将同一源变量的副本排成有向环，
+用 \(\neg a\lor b\) 连接相邻副本，不足三个时补到三个。因此副本取值必定相同，所有二元支撑各异，
+且复制后的源三元支撑互不相交。取全部副本并按需补充自由位，作为上述 \(x_i\)。
+把门的 \(2n\) 行放在原输入的尾部。两类支撑不重合，源部至多有 \(3n\) 次文字出现。
+取 \(g=1\) 即可延拓每份源模型，反向限制到副本环即得源模型。全体仍是唯一最大亏数子族，
+无单位行或仿射行。取 \(n\) 充分大，名字数超过对数余式限额，独立代表程序不能判定。
+限额程序从尾部开始合成，若能完成整个尾部，其基秩应为 \(2^n+2>1+9n\)，必有一步超限。
+归约的名字与行数均线性增长，实际位长为多项式。受限判定仍在 NP 内，故这两项程序共同转交的承诺域为 NP 完全。
+
+同一原输入的门文字 \(g=1\) 却可以直接通过定理~\ref{thm:pnp-affine-fibre} 的投影检验。
+程序遍历实际出现的全部不同文字，并在通过者中选剩余子句最少者。门文字命中 \(2n\) 行，
+任一其他文字在环和源部总共至多出现七次，故这里必能选中门并还原复制后的全部源子句。
+这一搜索只作线性次候选检验，见 \lean{SatReadback.WitnessSpan.singleton_readback}、
+\lean{SatReadback.WitnessSpan.signed_sound} 与 \lean{SatReadback.WitnessSpan.decide_sound}。
+在没有源部的 \(49\) 变量实例上，该步直接判真。对一般源部还须判定其余式。
+即使满秩子族只有一个模型，其点指示函数在某些坐标下也可含 \(2^r\) 个单项式，例如全零点的
+\(\prod_{j=1}^r(1+x_j)\)。据此可分别定位需要修复的基行数与行内表示成本。
+\end{proof}

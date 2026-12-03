@@ -83,7 +83,19 @@ Walsh 消元和变量换位在全部 3-CNF 上精确判定可满足性。活动�
 
 从实际子句共享的变量可以识别六变量窗口。把窗口内所有赋值共有的奇偶方程加入全局系统，同一程序可读回任意简单符号图，允许变量重命名、极性翻转及子句重排。对于一般公式，设剩余子句数为 $s$，其坐标在仿射空间中只有 $r$ 个独立读数，固定窗口宽度下的精确计数时间改进为 $2^{\min(s,r)}\operatorname{poly}(N)$。已有无解输入使这一具体程序在任何固定坐标次序下实际访问指数多个节点。[窗口与符号图](GAlgebraPlus/proof-index.md#proof-thm-pnp-window-hull) · [投影计数](GAlgebraPlus/proof-index.md#proof-thm-pnp-observed-rank) · [全域下界与固定宽度归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-window-obstruction)
 
+将全部子句同时写成非零双位读数，可得到一个全局奇偶校验方程。其唯一解的终值为正，当且仅当原式有模型。对有 $k$ 条独立校验的输入，精确求值使用 $2^k\operatorname{poly}(N)$ 位时间。子空间合并可以在多项式时间内判定整族相交平面。若每条子句恰含三个不同变量，且每个变量至少出现在三条子句中，上述字符求和程序会展开 $2^{3m-n}$ 项，$m$ 为子句数，$n$ 为变量数。[方程与唯一解](GAlgebraPlus/proof-index.md#proof-thm-pnp-syndrome-spectrum) · [实际程序的求和边界](GAlgebraPlus/proof-index.md#proof-thm-pnp-syndrome-raw-domain)
+
+判定终值是否为正也可直接使用完美匹配。互补门可以同时写回，若所得父公式要求每行恰选一条边名，且每个名字连接两个行位置，单次一般图匹配即可判定。每份原赋值还对应一个精确的自旋能量下界，最小能量超过基线的量等于违反子句数的两倍。若从原输入取得的可定向嵌入亏格为 $g$，求值的位成本为 $4^g\operatorname{poly}(N)$。全域统一多项式见证待证。[匹配回读](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-matching) · [自旋能量](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-spin) · [互补门与父公式](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-parent)
+
+判定父公式时可以给原子句的违反事件加正权。若权重固定后存在使能量次模的坐标翻转，一次最小割即可区分可满足与不可满足。在零损失时，剩余网络还给出原变量上的全部模型。可把多个这样的子句块各自写成二文字约束，再求合取。已有到联合修复剩余域的任意源公式归约，其中每个否定像仍使当前程序试验全部 $2^n$ 个奇偶向量，$n$ 为像中的变量数。[最小割判定](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-energy) · [原模型投影](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-projection) · [实际程序的剩余域](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-residual)
+
 <a id="两族证明义务"></a>
+
+对数规模的私有块可用精确边界表消去。原变量图连成单个双连通块时，程序还可从原行求出指定邻域内的最大自足支集。两份各含 465 个变量、1,255 个子句的原式均在预算内判对。任意 3-SAT 仍可编码成另一类双连通原式，使任何非空自足修复都必须覆盖全部变量。[预算内的求值](GAlgebraPlus/proof-index.md#proof-thm-pnp-scoped-fixing) · [任意源公式的归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-fixing-support)
+
+另可从原子句的符号模式求出共同平移群，并从一类任意两位都可自由指定的三文字编码恢复源公式。两份各含 62,272 个子句的输入均恢复出原来的 139 个子句。新构造同时给出零平移的 NP 完全剩余域。[无标签恢复](GAlgebraPlus/proof-index.md#proof-thm-pnp-share-inverse) · [联合程序的剩余域](GAlgebraPlus/proof-index.md#proof-thm-pnp-rigid-parity)
+
+仿射独立代表进一步消去两类环编码的全部附加析取，在 124 个稀疏名字上恢复 31 名字的正反源式。对三角仿射选择，末端布尔多项式可按系数取基并一起回代。[仿射投影与钉位](GAlgebraPlus/proof-index.md#proof-thm-pnp-affine-fibre) · [独立代表及最小核心](GAlgebraPlus/proof-index.md#proof-thm-pnp-affine-transversal) · [环编码的原式恢复](GAlgebraPlus/proof-index.md#proof-thm-pnp-affine-ring) · [三角选择的回代](GAlgebraPlus/proof-index.md#proof-thm-pnp-affine-cascade) · [多子句联合回代](GAlgebraPlus/proof-index.md#proof-thm-pnp-boolean-pullback) · [满秩核心的模型数](GAlgebraPlus/proof-index.md#proof-thm-pnp-witness-span)
 
 ## 原两族的十四项证明义务
 

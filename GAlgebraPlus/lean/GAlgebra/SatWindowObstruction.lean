@@ -142,7 +142,7 @@ private theorem fits_block (g : Pin) (rs : List Guard.SourceRow) (x : Assignment
   obtain ⟨l,hl,hit⟩ := List.any_eq_true.mp (List.all_eq_true.mp g.accepted c hc)
   exact List.any_eq_true.mpr ⟨l,hl,by simpa only [port_bit g rs x k l.1 (g.bounded c hc l hl)] using hit⟩
 
-private theorem piece_extends (g : Pin) (rs : List Guard.SourceRow) (x : Assignment)
+theorem piece_extends (g : Pin) (rs : List Guard.SourceRow) (x : Assignment)
     (r : Guard.SourceRow) (i : Nat) (idx : rs[i]?=some r) (hit : evalClause x (Guard.clause r)=true) :
     Model (piece g r i) (extend g rs x) := by
   let y := extend g rs x

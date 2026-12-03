@@ -11,6 +11,9 @@ import GAlgebra.SatCubicLift
 import GAlgebra.SatMomentCycle
 import GAlgebra.SatWindowCount
 import GAlgebra.SatWindowObstruction
+import GAlgebra.SatSyndromeFusion
+import GAlgebra.SatSyndromeGraph
+import GAlgebra.SatWitnessSpan
 
 open GAlgebra.SatReadback
 
@@ -535,6 +538,490 @@ def checkWindowHulls (small triples : List Formula) : IO Unit := do
     WindowObstruction.replay 31 bad)
     "139 Steiner clauses: both signs remain unresolved by windows; a verified finite refutation separates the negative input"
 
+private def pairCount (q : Nat) (rs : List AffineJoin.Row) : Nat :=
+  ((List.range (4^q)).filter fun w =>
+    (List.range q).all (fun i => w.testBit (2*i) || w.testBit (2*i+1)) &&
+    rs.all (fun (m,b) => ((List.range (2*q)).countP (fun i => w.testBit i && m.testBit i))%2 == b.toNat)).length
+
+private def fourForms (p d : Syndrome.PairForm) : List Syndrome.PairForm :=
+  [p,Syndrome.pairPlus p d,Syndrome.pairPlus p (Syndrome.omegaForm d),
+    Syndrome.pairPlus (Syndrome.pairPlus p d) (Syndrome.omegaForm d)]
+
+def checkSyndromes (small triples : List Formula) : IO Unit := do
+  let raw := (small++triples).filter (fun f => f.length ≤ 2)
+  check (raw.length == 83 && raw.all (fun f =>
+    let expected := truthTable f
+    Syndrome.solve f == expected && Syndrome.repairedSolve f == expected && Syndrome.fusedSolve f == expected) &&
+    Syndrome.fusedSolve [[(2^82+5,true)],[(7,false),(2^82+5,false)]] &&
+    !(Syndrome.fusedSolve [[(2^82+5,true)],[(2^82+5,false)]]))
+    "global syndrome: 83 raw formulas and sparse names, both signs checked against truth"
+  let spectral := (List.range 4).all fun q => (List.range 96).all fun salt =>
+    let rs := (List.range (salt%5)).map fun i =>
+      (((salt+13)*(i+3)^2+7*i)%(4^q),salt.testBit i)
+    let expected := pairCount q rs
+    let compressed := Syndrome.fusion? q rs
+    Syndrome.walk q rs == (expected:Int) &&
+      Syndrome.numerator q rs 0 false == (2:Int)^rs.length*(expected:Int) &&
+      compressed.all (· == decide (0<expected))
+  check spectral "384 signed systems: syndrome walk, character sum and every compressed verdict match direct counting"
+  let q := 40
+  let chain := (List.range q).map fun i => Syndrome.fromColumns (q+1) (2^i) (2^(i+1))
+  let reduced := Syndrome.fuse (q+1) chain.length chain
+  let hole := 2^q-2
+  check (reduced.length == 1 && (reduced.head?).any (fun p => p.hole == some hole) &&
+    Syndrome.direct? (q+1) reduced hole == some false &&
+    (List.range (q+1)).all (fun i => Syndrome.direct? (q+1) reduced (hole ^^^ 2^i) == some true))
+    "forty overlapping planes: one missing 41-bit syndrome and every one-bit neighbor is reachable"
+  let cs : List Syndrome.PairForm := [((1,false),(0,false)),((1,true),(0,false))]
+  let lifted := (fourForms cs[0]! ((2,false),(4,false)) ++
+    fourForms cs[1]! ((8,false),(16,false))).reverse.rotateLeft 3
+  let yes := (fourForms cs[0]! ((2,false),(4,false))).reverse
+  let checkLine (n : Nat) (fs : List Syndrome.PairForm) (truth : Bool) (limit : Nat) :=
+    let fix := Syndrome.repair n fs
+    let table := Syndrome.checksWith n fix.equations fix.pairs
+    !fix.equations.isEmpty && fix.pairs.length ≤ limit &&
+      decide (0 < Syndrome.numerator fix.pairs.length table 0 false) == truth &&
+      (List.range (2^n)).all (fun i =>
+        let x := Polynomial.bitsOf n i.testBit
+        fs.all (Syndrome.liveForm x) ==
+        (AffineCount.linearOK n x fix.equations && fix.pairs.all (Syndrome.liveForm x)))
+  check (checkLine 5 lifted false 2 && checkLine 3 yes true 1)
+    "four-point repair finds hidden zero slopes on reordered yes and no instances"
+  let zero : Syndrome.PairForm := ((0,false),(0,false))
+  let one : Syndrome.PairForm := ((0,true),(0,false))
+  let hidden := [zero,one].map fun p =>
+    let fs := Syndrome.hide Syndrome.port23 0 [p]
+    let rs := Syndrome.checks 138 fs
+    let dirs := (Syndrome.columns fs.length rs).flatMap fun (a,b) => [a,b,a ^^^ b]
+    (fs.length,rs.length,(Syndrome.locks fs).isEmpty,dirs.length == dirs.eraseDups.length && !dirs.contains 0)
+  check (hidden == [(213,294,true,true),(213,294,true,true)])
+    "23-vertex port: both endpoints have 213 pairs, 294 parity checks and pairwise disjoint planes"
+  let dense (f : Formula) :=
+    let src := Syndrome.sourceRows f
+    let n := (Syndrome.names src).length
+    let ps := Syndrome.forms src
+    let rs := Syndrome.checks (n+src.length) ps
+    let minThree := (variables f).all fun v => 3 ≤ f.countP (fun c => (c.map Prod.fst).contains v)
+    (n,src.length,rs.length,minThree,(Syndrome.locks ps).isEmpty)
+  let hard := WindowObstruction.steiner.take 139
+  let planted := hard.map fun c => c.map fun l => (l.1,true)
+  let smallCore := Syndrome.occurrenceBlock 0
+  let src := Syndrome.sourceRows smallCore
+  let checks := Syndrome.checks ((Syndrome.names src).length+src.length) (Syndrome.forms src)
+  check (dense hard == (31,139,386,true,true) && dense planted == dense hard &&
+    dense smallCore == (4,4,8,true,true) && (Syndrome.fusion? 8 checks).isNone &&
+    Syndrome.fusedSolve smallCore)
+    "raw source obstruction: both 139-row signs leave 386 independent checks; the four-row control takes the fallback"
+
+private def prismEdges (s : Nat) : List (Nat × Nat) :=
+  (List.range s).flatMap fun i => [(i,(i+1)%s),(s+i,s+(i+1)%s),(i,s+i)]
+
+private def blockedEdges : List (Nat × Nat) :=
+  (List.range 3).flatMap fun i =>
+    let b := 1+5*i
+    [(0,b+4),(b,b+4),(b+4,b+1),(b,b+2),(b,b+3),(b+1,b+2),(b+1,b+3),(b+2,b+3)]
+
+private def incident (n : Nat) (es : List (Nat × Nat)) : List (List Nat) :=
+  (List.range n).map fun i => (es.zipIdx.filter fun (edge,_) => edge.1 == i || edge.2 == i).map Prod.snd
+
+private def gatedGraph (rows : List (List Nat)) : Formula :=
+  let gate := rows.flatten.foldl max 0 + 1
+  (ParityFrame.exactRows rows).flatMap fun c =>
+    match c with
+    | [a,b] => [[a,(gate,true),b],[(gate,false),b,a]]
+    | _ => [c]
+
+private def brutePairs : Nat → List Nat → ParityFrame.Graph → Bool
+  | 0, rest, _ => rest.isEmpty
+  | _+1, [], _ => true
+  | fuel+1, i::rest, g =>
+    rest.any fun j => g[i]!.contains j && brutePairs fuel (rest.erase j) g
+
+private def mulByte (x y : Nat) : Nat := Id.run do
+  let mut v := x
+  let mut z := 0
+  for i in [:8] do
+    if y.testBit i then z := z ^^^ v
+    v := (v*2)%256 ^^^ (if v.testBit 7 then 27 else 0)
+  return z
+
+def checkParityFrames (small triples : List Formula) : IO Unit := do
+  let raw := (small++triples).filter fun f => f.length ≤ 2
+  check (raw.length == 83 && raw.all fun f => ParityFrame.solve f == truthTable f)
+    "parent parity solver: 83 raw formulas agree with direct truth"
+  let spinInputs := [[] , [[]], [[], []]] ++ raw
+  check (spinInputs.all fun f =>
+    let rows := Syndrome.sourceRows f
+    (subsets (0 :: variables f).eraseDups).all fun ones =>
+      let x := ones.contains
+      let minimum := 2*rows.length + 2*f.countP (fun c => !(evalClause x c))
+      ParityFrame.energy x rows (ParityFrame.bestBits x rows) == minimum &&
+        (words rows.length).all (fun ts => decide (minimum ≤ ParityFrame.energy x rows ts)))
+    "signed spin minima: 86 raw formulas, every original and private assignment"
+  check ((List.range 4).all fun q => (List.range 96).all fun salt =>
+    let rs := (List.range (salt%5)).map fun i =>
+      (((salt+13)*(i+3)^2+7*i)%(4^q),salt.testBit i)
+    ParityFrame.readSyndrome q rs == decide (pairCount q rs > 0))
+    "384 terminal signs agree with independent counting after affine parity matching"
+  let checkGraphs (n : Nat) :=
+    let edges := (List.range n).flatMap fun j => (List.range j).map fun i => (i,j)
+    (List.range (2^edges.length)).all fun mask =>
+      let g := ParityFrame.graph (incident n ((edges.zipIdx.filter (fun (_,i) => mask.testBit i)).map Prod.fst))
+      ParityFrame.hasPerfect g == brutePairs n (List.range n) g
+  check ((List.range 7).all checkGraphs)
+    "33868 simple graphs through six vertices: blossom and direct pairing agree"
+  for (es,truth) in [(prismEdges 8,true),(blockedEdges,false)] do
+    let rows := incident 16 es
+    let f := (gatedGraph rows).reverse
+    let parent := ParityFrame.writeBack f
+    let read := ParityFrame.matchingRows? parent
+    let (_,rs) := ParityFrame.rawChecks f
+    check (f.length == 112 && (f.flatMap (List.map Prod.fst)).eraseDups.length == 25 &&
+      parent.length == 64 && read.isSome && rs.length == 311 && ParityFrame.solve f == truth)
+      s!"112 gated ternary clauses, 311 raw checks: polynomial parent matching returns {truth}"
+  let spread := (List.range 32).flatMap fun t => (List.range 4).map fun i =>
+    let a := 2^(2*i)
+    let b := 2*a
+    (a+256*mulByte t a,b+256*mulByte t b)
+  let dirs := spread.flatMap fun (a,b) => [a,b,a ^^^ b]
+  check (spread.length == 128 && dirs.eraseDups.length == 384 &&
+    ParityFrame.spanningSupport 16 spread && ParityFrame.spanningSupport 16 spread.reverse &&
+    !(ParityFrame.spanningSupport 17 spread))
+    "128 disjoint planes span sixteen checks in batches; an extra uncovered bit is rejected"
+  let fano : List (Nat × Nat) := [(1,2),(1,4),(1,6)]
+  let fs := fano.map fun (a,b) => [a,b,a ^^^ b]
+  let fallback := ParityFrame.neutralChart fano
+  check ((ParityFrame.coordinateChart? 3 fs).isNone && (fs.flatten.eraseDups.length == 7) &&
+    (List.range 8).all (fun target =>
+      let oracle := ([1,2,3] : List Nat).any (fun a => ([1,4,5] : List Nat).any (fun b =>
+        ([1,6,7] : List Nat).any (fun c => (a ^^^ b ^^^ c) == target)))
+      ParityFrame.readProfile fallback (ParityFrame.profile 3 target fallback) == oracle))
+    "seven Fano directions: affine parity fibers recover all eight target verdicts"
+
+private def exactCurvature (f : Formula) (phase : Nat) : Bool :=
+  let count (y : Nat) := f.countP (fun c => !(evalClause (fun v => (y ^^^ phase).testBit v) c))
+  (List.range 3).all fun j => (List.range j).all fun i =>
+    (List.range 8).all fun base => base.testBit i || base.testBit j ||
+      decide (count base + count (base+2^i+2^j) ≤ count (base+2^i) + count (base+2^j))
+
+private def localCutRows (h a b : Nat) (phase : Bool) : Formula :=
+  let names := [h,a,b]
+  let parity := (List.range 8).filterMap fun w =>
+    if (w.testBit 0 ^^ w.testBit 1 ^^ w.testBit 2) then
+      some (names.zipIdx.map fun (v,i) => (v,!w.testBit i))
+    else none
+  let order : Formula := [[(h,false),(a,true)],[(h,false),(b,true)],[(a,false),(b,true)]]
+  CutEnergy.switched (fun v => v==b && phase) (parity++order)
+
+private def hasTransversal : List (List Nat) → List Nat → Bool
+  | [], _ => true
+  | r::rs, available => available.any fun v => r.contains v && hasTransversal rs (available.erase v)
+
+def checkCutParents (small triples : List Formula) : IO Unit := do
+  check ((small++triples).all (fun f => CutEnergy.solve f == truthTable f))
+    "cut parent solver: 768 original formulas agree with direct witnesses"
+  check (triples.all fun f =>
+    let weighted := CutEnergy.unitWeights f
+    let oracle := (List.range 8).any (exactCurvature f)
+    let profile := CutEnergy.profile? weighted
+    profile.isSome == oracle &&
+      (profile.all (fun p =>
+        let costs := (List.range 8).map (fun m => f.countP fun c => !(evalClause m.testBit c))
+        p.minimum == (costs.min?.getD 0 : Int) &&
+          (List.range 8).all (fun m => (CutEnergy.exportClauses p).all (evalClause m.testBit) ==
+            f.all (evalClause m.testBit)))))
+    "256 truth functions: switch recognition, minimum loss and every projected model agree"
+  check ((List.range 160).all fun seed =>
+    let n := 2+seed%5
+    let scale := if seed%7==0 then 2^85 else 1
+    let g := ((List.range n).map (fun i => ((List.range n).map (fun j =>
+      if i==j then 0 else scale*((seed*11+3*i+7*j+i*j*(seed+1))%9))).toArray)).toArray
+    let candidates := (List.range (2^n)).filter (fun s => s.testBit 0 && !s.testBit 1)
+    let capacity (s : Nat) := (List.range n).foldl (fun total i => total +
+      (if s.testBit i then ((List.range n).filter (fun j => !s.testBit j)).foldl
+        (fun a j => a+g[i]![j]!) 0 else 0)) 0
+    let optimum := (candidates.map capacity).min?.getD 0
+    (CutEnergy.maximumFlow? g).any (fun answer => answer.value==optimum && candidates.all (fun s =>
+      let closed := (List.range n).all (fun i => !s.testBit i || (List.range n).all
+        (fun j => s.testBit j || answer.residual[i]![j]! == 0))
+      closed == (capacity s == optimum))))
+    "160 capacitated networks: maximum flow and every minimum cut agree with enumeration"
+  let sparse := 2^95+17
+  let f := localCutRows sparse (sparse+10) (sparse+100) true
+  let weighted := CutEnergy.profile? (CutEnergy.binaryWeights f)
+  check ((CutEnergy.profile? (CutEnergy.unitWeights f)).isNone && weighted.isSome &&
+    (weighted.all fun p => (subsets (variables f)).all (fun ones =>
+      (CutEnergy.exportClauses p).all (evalClause ones.contains) == f.all (evalClause ones.contains))))
+    "binary reweighting repairs a mixed curvature on 96-bit names without losing an assignment"
+  let tail : Clause := [(1,true),(2,false),(3,true)]
+  let projected := CutEnergy.applyWeights? (f++[tail]) (((CutEnergy.binaryWeights f).map Prod.snd)++[0])
+  check (projected.any fun rows => rows.contains tail && (subsets (variables (f++[tail]))).all
+    (fun ones => rows.all (evalClause ones.contains) == (f++[tail]).all (evalClause ones.contains)))
+    "a zero-weight ternary row survives projection on all 64 original assignments"
+  for odd in [false,true] do
+    let cycle := (List.range 12).flatMap fun i => localCutRows (100+i) i ((i+1)%12) (odd && i==0)
+    let remainder := CutEnergy.reduceBundles cycle
+    check (cycle.length==84 && (remainder.all fun c => c.length≤2) &&
+      (CutEnergy.binaryClosure remainder).any List.isEmpty == odd && CutEnergy.solve cycle == !odd)
+      s!"twelve overlapping cut bundles preserve the signed cycle, contradiction={odd}"
+  check ((List.range 512).all fun seed =>
+    let board := (List.range 3).map fun i => (List.range 3).filter fun v => seed.testBit (3*i+v)
+    let input := board.map fun r => r.map fun v => (v,(seed+v).testBit 0)
+    let fix := CutEnergy.matchingFix input
+    let allNames := variables input
+    let valid := (subsets allNames).filter fun u =>
+      hasTransversal (board.filter fun row => row.any u.contains) u
+    CutEnergy.accepted fix input && allNames.all (fun v =>
+      fix.names.contains v == valid.any (fun u => u.contains v)))
+    "512 incidence boards: matching fixes exactly the largest admissible variable set"
+  let pinned : Formula := [[(0,true)],[(0,false)]]
+  let planted := CutEnergy.padded pinned
+  let fixing := CutEnergy.fromAssignment planted (CutEnergy.plurality planted)
+  check (fixing.names.length==14 && CutEnergy.accepted fixing planted &&
+    (CutEnergy.peel planted fixing).length==2 && !CutEnergy.solve planted)
+    "mixed-sign private spins are recovered by the source vote on a refuted parent"
+  let sample := CutEnergy.balancedImage [[(0,true),(1,true),(2,true)]]
+  let (q,rs) := ParityFrame.rawChecks sample
+  let cols := Syndrome.columns q rs
+  let chart := ParityFrame.neutralChart cols
+  let free := (ParityFrame.profile rs.length (Syndrome.pack Prod.snd rs) chart).free.length
+  check (sample.length==106 && (variables sample).length==45 && CutEnergy.pairPrivate sample &&
+    CutEnergy.residual sample == sample && rs.length==273 && free==45 &&
+    (ParityFrame.coordinateChart? rs.length (cols.map fun (a,b) => [a,b,a ^^^ b])).isNone)
+    "106 raw ternary clauses: 273 independent checks leave exactly 45 free matching bits"
+  for polarity in [false,true] do
+    let base := WindowObstruction.steiner.take 139
+    let source := if polarity then base.map (fun c => c.map fun l => (l.1,true)) else base
+    let hard := CutEnergy.balancedImage source
+    check (hard.length==1224 && (variables hard).length==465 && CutEnergy.pairPrivate hard &&
+      CutEnergy.denseIncidence hard && CutEnergy.residual hard == hard)
+      s!"1224 raw rows retain all 465 names after source repairs, positive control={polarity}"
+
+private def reachesWithin (edges : List (Nat × Nat)) (set : List Nat) : Bool := Id.run do
+  let some first := set.head? | return true
+  let mut seen := [first]
+  for _ in [:set.length] do
+    seen := set.filter fun v => seen.contains v || seen.any fun w =>
+      edges.contains (min v w,max v w)
+  return seen.length==set.length
+
+private def verifyBlocks (mask : Nat) := Id.run do
+  let names := List.range 5
+  let possible := names.flatMap fun a => (names.filter fun b => a<b).map fun b => (a,b)
+  let edges := possible.zipIdx.filterMap fun (e,i) => if mask.testBit i then some e else none
+  let graph : Formula := (edges.map (fun (a,b) => [(a,false),(b,true)])) ++
+    names.map (fun v => [(v,true)])
+  let connected := (subsets names).filter fun vs => vs.length≥2 && reachesWithin edges vs &&
+    vs.all (fun v => reachesWithin edges (vs.erase v))
+  let maximal := connected.filter fun vs => !connected.any (fun other =>
+    vs.length<other.length && vs.all other.contains)
+  let sets := (Boundary.blocks graph).map (fun bag => (bag.port::bag.privateNames).mergeSort)
+  return sets.length==maximal.length && maximal.all (fun vs => sets.contains vs.mergeSort)
+
+def checkBoundary (small triples : List Formula) : IO Unit := do
+  check ((small++triples).all (fun f => Boundary.solve f == truthTable f))
+    "boundary solver: 768 original formulas agree with direct truth at both endpoints"
+  check ((List.range 1024).all verifyBlocks)
+    "1024 labelled graphs: DFS blocks agree with all vertex deletion tests"
+  let edges : Formula := [[(1,false),(10,true)],[(1,true),(10,false)],
+    [(10,false),(2,true)],[(10,true),(2,false)],[(1,true),(2,true),(70,true)]]
+  check ((Boundary.transfer? 4 edges [10]).any (fun rows =>
+    (subsets [1,2,70]).all fun outer =>
+      rows.all (evalClause outer.contains) == [false,true].any (fun b =>
+        edges.all (evalClause (fun v => if v==10 then b else outer.contains v)))))
+    "two shared names: every visible assignment agrees with the original extension query"
+  for truth in [true,false] do
+    let seed := WindowObstruction.steiner.take 139
+    let source := if truth then seed.map (fun c => c.map (fun l => (l.1,true))) else seed
+    let raw := CutEnergy.balancedImage source
+    let f := if truth then raw else (CutEnergy.rename raw (fun v => 2^94 + 5*v)).reverse.map List.reverse
+    let bags := Boundary.blocks f
+    let remainder := Boundary.residual f
+    check (bags.length==32 && (bags.countP (fun b => b.privateNames.length==14))==31 &&
+      (bags.countP (fun b => b.privateNames.length==30))==1 &&
+      Boundary.units? remainder == some truth && Boundary.solve f == truth)
+      s!"1224 raw clauses: 31 private blocks and the 31-name core decide the original endpoint={truth}"
+    let hard := Boundary.coupled source
+    let locked := Boundary.blocks hard
+    check (hard.length == 1255 && (variables hard).length == 465 && CutEnergy.pairPrivate hard &&
+      locked.length == 1 && locked.head?.any (fun b => b.privateNames.length == 464) &&
+      Boundary.budget hard < 464 && Boundary.residual hard == hard)
+      s!"1255 raw clauses: a single biconnected block outlives the paid boundary algorithm, endpoint={truth}"
+    let joined := if truth then hard else
+      (CutEnergy.rename hard (fun v => 2^94+5*v)).reverse.map List.reverse
+    let scopes := ScopedFixing.scopes joined
+    let stripped := ScopedFixing.sweep scopes joined
+    check (scopes.length==124 && (scopes.map List.length).eraseDups == [15,17] &&
+      stripped.length == (if truth then 0 else 139) &&
+      (variables stripped).length == (if truth then 0 else 31) &&
+      ScopedFixing.finish? (Boundary.budget joined) (Boundary.residual stripped) == some truth)
+      s!"1255 raw clauses: certified local fixings and the paid core give the original answer {truth}"
+
+private def allFixings : List Nat → List CutEnergy.Fixing
+  | [] => [⟨[],[]⟩]
+  | v::rest => (allFixings rest).flatMap fun g =>
+      [g,⟨v::g.names,g.ones⟩,⟨v::g.names,v::g.ones⟩]
+
+def checkScoped (small triples : List Formula) : IO Unit := do
+  let samples := small++triples
+  check (samples.all fun f => ScopedFixing.solve f == truthTable f)
+    "768 source formulas agree with the total scoped solver"
+  check (samples.all fun f => (subsets (variables f)).all fun u =>
+    let feasible := (allFixings u).filter (fun g => CutEnergy.accepted g f)
+    let found := ScopedFixing.greatest f u
+    CutEnergy.accepted found f && u.all (fun v => found.names.contains v ==
+      feasible.any (fun g => g.names.contains v)))
+    "all scopes of 768 formulas: greatest support agrees with independent ternary enumeration"
+  let v := 2^91+13
+  for f in ([[],[[]],[[(v,true)]],[[(v,true)],[(v,false)]]] : List Formula) do
+    let g := FixingSupport.image f
+    let names := FixingSupport.coordinates f
+    let nonempty := (allFixings names).filter (fun a => !a.names.isEmpty && CutEnergy.accepted a g)
+    check (((!nonempty.isEmpty)==truthTable f) && nonempty.all (fun a => a.names.length==names.length))
+      s!"finite certificates on {names.length} physical names recover the unmodified source, answer {truthTable f}"
+  for truth in [true,false] do
+    let positive : Formula := (List.range 24).map (fun v => [(v,true)])
+    let source := if truth then positive else [(0,false)]::positive
+    let locked := FixingSupport.image source
+    let n := (variables locked).length
+    let bags := Boundary.blocks locked
+    check (n==72 && bags.length==1 && bags.head?.any (fun b => b.privateNames.length+1==n) &&
+      Boundary.budget locked+1<n && ScopedFixing.residual locked==locked &&
+      (ScopedFixing.decide? locked).isNone)
+      s!"72 physical names: the joined locked source survives the entire paid front end, endpoint={truth}"
+
+def checkImplications (small triples : List Formula) : IO Unit := do
+  let samples := small++triples
+  check (samples.all fun f =>
+    let c := ImplicationQuotient.chart f
+    (subsets (variables f)).all fun ones =>
+      let x := ones.contains
+      let lifted := fun v => ImplicationQuotient.read x (ImplicationQuotient.replacement c v)
+      let fixed := (variables f).all fun v => lifted v==x v
+      let reduced := (ImplicationQuotient.substitute c f).all (evalClause x)
+      reduced == f.all (evalClause lifted) && f.all (evalClause x) == (fixed && reduced))
+    "all assignments of 768 formulas preserve and lift the signed substitutions"
+  check (samples.all fun f => ImplicationQuotient.solve (FixingSupport.image f) == truthTable f)
+    "signed quotient solver recovers both endpoints on all 768 images"
+  for truth in [true,false] do
+    let seed := CutEnergy.rename (WindowObstruction.steiner.take 139) (fun v => v-1)
+    let source := if truth then seed.map (fun c => c.map (fun l => (l.1,true))) else seed
+    let raw := FixingSupport.image source
+    let f := (CutEnergy.rename raw (fun v => 2^103+103*(100-v))).reverse.map List.reverse
+    let first := ImplicationQuotient.stage (ImplicationQuotient.clean f)
+    let second := ImplicationQuotient.stage first
+    check (raw.length==383 && (variables f).length==93 && (variables first).length==62 &&
+      (variables second).length==31 && second.length==139 && ImplicationQuotient.reduce f == second &&
+      ImplicationQuotient.decide? f == some truth)
+      s!"383 raw clauses: two signed quotients recover 139 clauses on 31 names and the paid verdict {truth}"
+
+def checkTranslations (small triples : List Formula) : IO Unit := do
+  let samples := small++triples
+  check (samples.all fun f =>
+    let c := TranslationQuotient.canonical f
+    let ns := (variables c).mergeSort
+    let gens := (TranslationQuotient.generators ns c).map Prod.snd
+    let span := (subsets gens).map (List.foldl Nat.xor 0)
+    (List.range (2^ns.length)).all (fun d =>
+      span.contains d == TranslationQuotient.verifies (TranslationQuotient.toggle ns d) c))
+    "768 formulas: Gaussian generators span exactly the verified translations"
+  check (samples.all fun f =>
+    let x := PrivateResolution.contract f
+    truthTable x == truthTable f && TranslationQuotient.solve f == truthTable f &&
+      (variables f).all fun v =>
+        (PrivateResolution.step? v f).all fun g =>
+          (subsets (variables f)).all fun ones =>
+            g.all (evalClause ones.contains) == [false,true].any (fun b =>
+              f.all (evalClause (PrivateResolution.pin ones.contains v b))))
+    "all external assignments of 768 formulas recover the private resolution query and the final verdict"
+  let clause : Clause := [(1004,false),(13,true),(6,true)]
+  let allRows := [false,true].flatMap (fun a => [false,true].flatMap (fun b =>
+    [false,true].map (fun c => [(1004,a),(13,b),(6,c)])))
+  for truth in [true,false] do
+    let src := if truth then [clause] else allRows
+    let raw := ParityShares.encoded src
+    let table := (variables raw).mergeSort
+    let n := table.length
+    let ren (v : Nat) := 2^105+101*(n-table.idxOf v)
+    let f := (CutEnergy.rename raw ren).reverse.map List.reverse
+    let wide := PrivateResolution.contract f
+    let g := TranslationQuotient.quotient wide
+    check (raw.length==448*src.length && (variables f).length==9+384*src.length &&
+      f.all (fun row => row.length==3 && (row.map Prod.fst).eraseDups.length==3) &&
+      wide.length==64*src.length && wide.all (fun row => row.length==9) &&
+      (variables wide).length==9 && g.length==1 && (variables g).length==(if truth then 3 else 0) &&
+      ScopedFixing.finish? (Boundary.budget f) g == some truth)
+      s!"private chains and translations: {raw.length} sparse ternary clauses reduce to one row, paid verdict {truth}"
+  for truth in [true,false] do
+    let base := WindowObstruction.steiner.take 139
+    let src := if truth then base.map (fun c => c.map (fun l => (l.1,true))) else base
+    let raw := RigidParity.image src
+    let canonical := TranslationQuotient.canonical raw
+    let ns := (variables canonical).mergeSort
+    let blocks := Boundary.blocks canonical
+    check (raw.length==418 && ns.length==124 && (TranslationQuotient.generators ns canonical).isEmpty &&
+      ImplicationQuotient.reduce raw == raw && PrivateResolution.contract raw == raw &&
+      blocks.length==1 && TranslationQuotient.residual raw == canonical &&
+      (TranslationQuotient.decide? raw).isNone)
+      s!"418 raw clauses: all 124 names survive the combined paid program, source answer {truth}"
+
+def checkAffineFibres (small ternary : List Formula) : IO Unit := do
+  let tests := small++ternary
+  check (tests.all fun f => AffineTransversal.decide? f == some (truthTable f))
+    "768 raw signed formulas: certified affine sections and the paid original decision both agree"
+  let constrained : AffineFibre.Mixed := ⟨[([0,1],false)],[[(0,true)],[(1,false)]]⟩
+  check ((AffineFibre.cut? constrained [(0,true)]).isNone)
+    "pin proposal rejected: fixing a correlated bit would erase an external affine fibre"
+  for cyclic in [false,true] do
+    for truth in [false,true] do
+      let src := if truth then WindowObstruction.steiner.take 138 ++ [[(13,false),(23,false),(26,false)]]
+        else WindowObstruction.steiner.take 139
+      let source := CutEnergy.rename src RigidParity.dataBit
+      let raw := if cyclic then source ++ (List.range 31).flatMap (fun j =>
+        let v := j+1
+        let w := (j+1)%31+1
+        RigidParity.packet (RigidParity.dataBit v) (RigidParity.rBit v) (RigidParity.sBit v) ++
+        RigidParity.packet (RigidParity.sBit v) (RigidParity.rBit w) (RigidParity.tBit v) ++
+        [[(RigidParity.rBit v,true),(RigidParity.rBit w,false),(RigidParity.dataBit v,true)]])
+        else RigidParity.image src
+      let name := fun j => 2^117+349*j
+      let twist := fun c : Clause => c.reverse.map (fun (v,s) => (name v,s ^^ (v%7<3)))
+      let f := raw.reverse.map twist
+      let expected := TranslationQuotient.canonical (source.map twist)
+      let some view := AffineTransversal.view? f | throw (IO.userError "affine section rejected")
+      check (view.linear.isEmpty && view.clauses.length==139 && (variables view.clauses).length==31 &&
+        view.clauses.all expected.contains && view.finish? (Boundary.budget f)==some truth)
+        s!"418 raw rows: signed transversal recovers the 139 original rows, cyclic={cyclic}, verdict={truth}"
+  let depth := 48
+  let steps := (List.range depth).flatMap (fun i => [[0,1],[2^(2*i+1)]])
+  let parity := 2^(2*depth+1)-2
+  for off in [false,true] do
+    let t := if off then parity+1 else parity
+    check (AffineCascade.decide 1 [(1,true)] steps [t] == off)
+      s!"96 triangular stages with 2^48 reachable points: signed affine pullback gives {off}"
+  let deferred := tests.filter (fun f => (BooleanPullback.paid? f).isNone)
+  let negUnits : Formula := [[(0,false)],[(1,false)]]
+  check (tests.all (fun f => BooleanPullback.solve f==truthTable f &&
+    !(BooleanPullback.paid? f).any (· != truthTable f)) &&
+    deferred==[negUnits,[]::negUnits] && deferred.all (fun f => BooleanPullback.combined? f==some (truthTable f)))
+    "768 actual CNFs: joint polynomial pullback agrees, 766 direct budget answers and two verified deferrals"
+  let branches : List BooleanPullback.Stage := [(1,[[],[0]]),(2,[[],[2]])]
+  check (!BooleanPullback.decide branches [[[4]],[[0,2]]] &&
+    BooleanPullback.decide branches [[[4]],[[2]]])
+    "two joint terminal clauses: the missing reachable point is excluded"
+  let independentPairs := (List.range 4).map (fun i => [(2*i,true),(2*i+1,true)])
+  check ((BooleanPullback.products (BooleanPullback.rawRows independentPairs)).length==16 &&
+    (BooleanPullback.paid? independentPairs).isNone && AffineTransversal.decide? independentPairs==some true)
+    "four disjoint terminal pairs: 16 independent products exceed the raw cap and matching decides the source"
+  let guarded := fun n => (List.range n).flatMap (fun i => [1,2].map
+    (fun d => [(0,true),(i+1,true),((i+d)%n+1,false)]))
+  let smallRing := guarded 5
+  let bigRing := guarded 48
+  check ((BooleanPullback.products (BooleanPullback.rawRows smallRing)).length==34 &&
+    (BooleanPullback.paid? smallRing).isNone && (AffineTransversal.decide? bigRing).isNone &&
+    WitnessSpan.decide? bigRing==some true)
+    "connected guard: rank 34 on six names, a single certified cut handles the 49-name source"
+
 end SatReadbackExample
 
 open SatReadbackExample
@@ -618,3 +1105,11 @@ def main : IO Unit := do
   checkAffineCounts small tests
   checkMomentCycles
   checkWindowHulls small tests
+  checkSyndromes small tests
+  checkParityFrames small tests
+  checkCutParents small tests
+  checkBoundary small tests
+  checkScoped small tests
+  checkImplications small tests
+  checkTranslations small tests
+  checkAffineFibres small tests

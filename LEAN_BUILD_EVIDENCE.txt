@@ -1,127 +1,160 @@
 GAlgebraPlus 纯 Lean 工程的独立核验
 核验日期 2026-12-03（北京时间）
-Git 基线 GAlgebraPlus，提交 8211ebf26276ed80d7868b0f8d0764a42e96d660
-核验对象为该基线上的工作树，归档 125 项输入。
-输入集合 SHA-256 c164ac49c8671e3b937e898f7aa0b63206845e95c3e406449473076d3ec3c55a
+Git 基线 GAlgebraPlus，提交 b0be6c9b1cf6e4c8178c89874a5e78ee8e3fa933
+核验对象为该基线上的工作树，归档 164 项输入。
+输入集合 SHA-256 ece4006c0d381b82ecf80109ee9a6cc7530ad332cfaee0b81bf94a731d923d4c
 摘要按仓库相对路径升序对全部“SHA-256、两个空格、路径、LF”的 UTF-8 字节计算。
-配套正式稿 PDF 254 页，SHA-256 9f7c63b60faca1e62642e93f6012b097b4ec1c25a0d7eee22a880e5dbf9da273（单独列示）。
-独立副本的 71 项 Lean 源码及构建输入、八份 JSON 实例及两份 Lean 示例与工作树逐字节相同。
-映射共 297 行，包含 834 个不同声明。每个声明的公理输出在下文归档一次。
+配套正式稿 PDF 280 页，SHA-256 a132689f635c1d9854d4c8c7b43e5be64626fa6bfaabd0a28acc2d13bb0ffdec（单独列示）。
+独立副本的 104 项 Lean 源码及构建输入、八份 JSON 实例及两份 Lean 示例与工作树逐字节相同。
+映射共 328 行，包含 1009 个不同声明。每个声明的公理输出在下文归档一次。
 
 $ lean --version
-Exit code 0, 0.133 s
+Exit code 0, 0.141 s
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 $ lake --version
-Exit code 0, 0.137 s
+Exit code 0, 0.133 s
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 
 $ lake build
-Exit code 0, 114.608 s
-✔ [2/159] Built PlusCLI.Digest (4.5s)
-✔ [4/159] Built PlusCLI.Digest:c.o (568ms)
-✔ [5/159] Built GAlgebra.Core (5.8s)
-✔ [7/159] Built GAlgebra.SpectralMoments (5.9s)
-✔ [9/159] Built GAlgebra.ResearchFamilies (5.8s)
-✔ [11/159] Built GAlgebra.SatCapacity (5.8s)
-✔ [13/159] Built GAlgebra.Complexity (5.8s)
-✔ [15/159] Built GAlgebra.SpectralMoments:c.o (405ms)
-✔ [16/159] Built GAlgebra.ResearchLogic (3.9s)
-✔ [18/159] Built GAlgebra.ResearchGovernance (3.9s)
-✔ [20/159] Built GAlgebra.Proof (4.1s)
-✔ [22/159] Built GAlgebra.ResearchArithmetic (4.0s)
-✔ [24/159] Built GAlgebra.SatReadback (4.2s)
-✔ [26/159] Built GAlgebra.Law (4.4s)
-✔ [28/159] Built GAlgebra.Repair (6.1s)
-✔ [30/159] Built GAlgebra.Chain (6.1s)
-✔ [32/159] Built GAlgebra.IntervalSequence (6.1s)
-✔ [34/159] Built GAlgebra.Core:c.o (6.1s)
-✔ [35/159] Built GAlgebra.Paths (6.2s)
-✔ [37/159] Built GAlgebra.ResearchPhysics (2.0s)
-✔ [39/159] Built GAlgebra.ResearchLife (2.9s)
-✔ [41/159] Built GAlgebra.ResearchInformation (2.9s)
-✔ [43/159] Built GAlgebra.SatLift (3.5s)
-✔ [45/159] Built GAlgebra.SatEikonal (3.6s)
-✔ [47/159] Built GAlgebra.Paths:c.o (2.2s)
-✔ [48/159] Built GAlgebra.Coverage (2.8s)
-✔ [50/159] Built GAlgebra.Chain:c.o (2.7s)
-✔ [51/159] Built GAlgebra.Operators (3.9s)
-✔ [53/159] Built GAlgebra.Repair:c.o (3.8s)
-✔ [54/159] Built GAlgebra.IntervalSequence:c.o (3.8s)
-✔ [55/159] Built GAlgebra.ArithmeticEnclosures (3.9s)
-✔ [57/159] Built GAlgebra.SatSignature (2.9s)
-✔ [59/159] Built GAlgebra.SatEikonalCut (2.0s)
-✔ [61/159] Built GAlgebra.ArithmeticEnclosures:c.o (682ms)
-✔ [62/159] Built GAlgebra.PhysicsEvents (4.0s)
-✔ [63/159] Built GAlgebra.Targets (2.9s)
-✔ [64/159] Built GAlgebra.FiniteGeometry (4.2s)
-✔ [67/159] Built GAlgebra.ResearchDynamics (4.2s)
-✔ [70/159] Built GAlgebra.Coverage:c.o (4.2s)
-✔ [71/159] Built GAlgebra.ResearchGeometry (4.3s)
-✔ [72/159] Built GAlgebra.FiniteGeometry:c.o (709ms)
-✔ [73/159] Built GAlgebra.Targets:c.o (703ms)
-✔ [74/159] Built GAlgebra.HomotopyAlgebra (4.2s)
-✔ [77/159] Built GAlgebra.Operators:c.o (4.2s)
-✔ [78/159] Built GAlgebra.KineticLimit (4.4s)
-✔ [80/159] Built GAlgebra.KineticLimit:c.o (483ms)
-✔ [81/159] Built GAlgebra.SatPatch (3.7s)
-✔ [83/159] Built GAlgebra.RemainingEvents (9.2s)
-✔ [85/159] Built GAlgebra.SatModelCode (5.2s)
-✔ [87/159] Built GAlgebra.PrimePoisson (3.6s)
-✔ [89/159] Built GAlgebra.AnalyticCertificates (3.1s)
-✔ [91/159] Built GAlgebra.GrandRiemann (3.5s)
-✔ [93/159] Built GAlgebra.PrimePoisson:c.o (568ms)
-✔ [94/159] Built GAlgebra.SatGuard (6.1s)
-✔ [96/159] Built GAlgebra.SatWitnessClock (4.1s)
-✔ [98/159] Built GAlgebra.SatAffineJoin (3.3s)
-✔ [100/159] Built GAlgebra.GrandRiemann:c.o (5.1s)
-✔ [101/159] Built GAlgebra.TrivialFiber (5.2s)
-✔ [103/159] Built GAlgebra.ZetaWindow (12s)
-✔ [105/159] Built GAlgebra.TrivialFiber:c.o (1.0s)
-✔ [106/159] Built GAlgebra.SatHamming (3.8s)
-✔ [108/159] Built GAlgebra.FlowGluing (11s)
-✔ [110/159] Built GAlgebra.FlowGluing:c.o (2.3s)
-✔ [111/159] Built GAlgebra.Plus (2.4s)
-✔ [113/159] Built GAlgebra.SatDirection (3.2s)
-✔ [115/159] Built GAlgebra.SatPolynomial (2.1s)
-✔ [117/159] Built GAlgebra.PlusInputs (2.8s)
-✔ [119/159] Built GAlgebra.Plus:c.o (2.7s)
-✔ [120/159] Built GAlgebra.SatAffineCount (1.8s)
-✔ [122/159] Built GAlgebra.SatCubicLift (1.8s)
-✔ [124/159] Built GAlgebra.PlusSearch (3.0s)
-✔ [126/159] Built GAlgebra.SatWindowHull (2.1s)
-✔ [128/159] Built GAlgebra.SatBonferroni (2.2s)
-✔ [130/159] Built GAlgebra.SatGateRepair (12s)
-✔ [132/159] Built PlusCLI.Codec (2.9s)
-✔ [134/159] Built GAlgebra.PlusInputs:c.o (5.0s)
-✔ [135/159] Built GAlgebra.PlusTheory (3.0s)
-✔ [137/159] Built GAlgebra.SatMomentCycle (2.0s)
-✔ [139/159] Built GAlgebra.PlusSearch:c.o (4.2s)
-✔ [140/159] Built PlusCLI.Store (1.7s)
-✔ [142/159] Built GAlgebra.PlusTheory:c.o (1.6s)
-✔ [143/159] Built PlusCLI.Codec:c.o (2.5s)
-✔ [144/159] Built PlusCLI (1.4s)
-✔ [146/159] Built PlusCLI.Store:c.o (1.3s)
-✔ [147/159] Built PlusCLI:c.o (608ms)
-✔ [148/159] Built gplus:exe (2.5s)
-✔ [149/159] Built GAlgebra.SatWindowCount (70s)
-✔ [151/159] Built GAlgebra.SatWindowObstruction (70s)
-✔ [153/159] Built GAlgebra (836ms)
-✔ [155/159] Built GAlgebraPlus (2.5s)
-ℹ [157/159] Built Audit (2.5s)
-Build completed successfully (159 jobs).
+Exit code 0, 164.991 s
+✔ [2/225] Built GAlgebra.Core (6.3s)
+✔ [4/225] Built GAlgebra.ResearchFamilies (6.3s)
+✔ [6/225] Built GAlgebra.SatCapacity (6.3s)
+✔ [8/225] Built GAlgebra.Complexity (6.3s)
+✔ [10/225] Built PlusCLI.Digest (6.3s)
+✔ [12/225] Built GAlgebra.SpectralMoments (6.4s)
+✔ [14/225] Built GAlgebra.Core:c.o (545ms)
+✔ [15/225] Built GAlgebra.SpectralMoments:c.o (376ms)
+✔ [16/225] Built GAlgebra.IntervalSequence (3.4s)
+✔ [18/225] Built GAlgebra.ResearchLogic (3.4s)
+✔ [20/225] Built GAlgebra.ResearchGovernance (3.5s)
+✔ [22/225] Built GAlgebra.ResearchArithmetic (3.7s)
+✔ [24/225] Built GAlgebra.Law (3.9s)
+✔ [26/225] Built GAlgebra.Chain (4.0s)
+✔ [28/225] Built GAlgebra.SatReadback (4.1s)
+✔ [30/225] Built PlusCLI.Digest:c.o (3.0s)
+✔ [31/225] Built GAlgebra.Chain:c.o (488ms)
+✔ [32/225] Built GAlgebra.Proof (6.5s)
+✔ [34/225] Built GAlgebra.Repair (6.5s)
+✔ [36/225] Built GAlgebra.Paths (6.6s)
+✔ [38/225] Built GAlgebra.ArithmeticEnclosures (3.9s)
+✔ [40/225] Built GAlgebra.IntervalSequence:c.o (3.8s)
+✔ [41/225] Built GAlgebra.ResearchPhysics (3.5s)
+✔ [43/225] Built GAlgebra.ResearchLife (3.4s)
+✔ [45/225] Built GAlgebra.ResearchInformation (3.4s)
+✔ [47/225] Built GAlgebra.SatLift (3.9s)
+✔ [49/225] Built GAlgebra.SatEikonal (3.0s)
+✔ [51/225] Built GAlgebra.Paths:c.o (1.0s)
+✔ [52/225] Built GAlgebra.Operators (2.5s)
+✔ [54/225] Built GAlgebra.Repair:c.o (2.5s)
+✔ [55/225] Built GAlgebra.Coverage (2.6s)
+✔ [57/225] Built GAlgebra.SatSignature (2.7s)
+✔ [58/225] Built GAlgebra.SatEikonalCut (2.8s)
+✔ [59/225] Built GAlgebra.PhysicsEvents (4.4s)
+✔ [63/225] Built GAlgebra.HomotopyAlgebra (3.5s)
+✔ [65/225] Built GAlgebra.Targets (3.5s)
+✔ [67/225] Built GAlgebra.Operators:c.o (3.5s)
+✔ [68/225] Built GAlgebra.KineticLimit (3.6s)
+✔ [70/225] Built GAlgebra.KineticLimit:c.o (316ms)
+✔ [71/225] Built GAlgebra.ResearchGeometry (3.9s)
+✔ [73/225] Built GAlgebra.Coverage:c.o (3.8s)
+✔ [74/225] Built GAlgebra.FiniteGeometry (3.3s)
+✔ [76/225] Built GAlgebra.ResearchDynamics (4.5s)
+✔ [78/225] Built GAlgebra.RemainingEvents (8.8s)
+✔ [80/225] Built GAlgebra.SatModelCode (4.6s)
+✔ [82/225] Built GAlgebra.AnalyticCertificates (2.8s)
+✔ [84/225] Built GAlgebra.GrandRiemann (2.6s)
+✔ [86/225] Built GAlgebra.SatPatch (5.3s)
+✔ [88/225] Built GAlgebra.Targets:c.o (5.3s)
+✔ [89/225] Built GAlgebra.SatGuard (5.4s)
+✔ [91/225] Built GAlgebra.ArithmeticEnclosures:c.o (11s)
+✔ [92/225] Built GAlgebra.ZetaWindow (11s)
+✔ [94/225] Built GAlgebra.SatWitnessClock (3.8s)
+✔ [96/225] Built GAlgebra.SatAffineJoin (3.1s)
+✔ [98/225] Built GAlgebra.TrivialFiber (4.4s)
+✔ [100/225] Built GAlgebra.GrandRiemann:c.o (4.3s)
+✔ [101/225] Built GAlgebra.TrivialFiber:c.o (677ms)
+✔ [102/225] Built GAlgebra.SatHamming (3.6s)
+✔ [104/225] Built GAlgebra.PrimePoisson (10s)
+✔ [106/225] Built GAlgebra.FiniteGeometry:c.o (10s)
+✔ [107/225] Built GAlgebra.FlowGluing (10s)
+✔ [109/225] Built GAlgebra.PrimePoisson:c.o (409ms)
+✔ [110/225] Built GAlgebra.SatDirection (2.8s)
+✔ [112/225] Built GAlgebra.Plus (2.3s)
+✔ [114/225] Built GAlgebra.FlowGluing:c.o (2.2s)
+✔ [115/225] Built GAlgebra.SatPolynomial (2.2s)
+✔ [117/225] Built GAlgebra.Plus:c.o (2.8s)
+✔ [118/225] Built GAlgebra.PlusInputs (2.8s)
+✔ [120/225] Built GAlgebra.SatAffineCount (1.9s)
+✔ [122/225] Built GAlgebra.SatCubicLift (1.8s)
+✔ [124/225] Built GAlgebra.SatGateRepair (11s)
+✔ [126/225] Built GAlgebra.SatBonferroni (2.4s)
+✔ [128/225] Built GAlgebra.SatWindowHull (2.3s)
+✔ [130/225] Built GAlgebra.SatSyndrome (2.3s)
+✔ [132/225] Built GAlgebra.PlusSearch (3.4s)
+✔ [134/225] Built GAlgebra.PlusInputs:c.o (6.4s)
+✔ [135/225] Built PlusCLI.Codec (3.3s)
+✔ [137/225] Built GAlgebra.PlusTheory (3.3s)
+✔ [139/225] Built GAlgebra.SatMomentCycle (3.3s)
+✔ [141/225] Built GAlgebra.PlusSearch:c.o (4.4s)
+✔ [142/225] Built GAlgebra.PlusTheory:c.o (1.6s)
+✔ [143/225] Built PlusCLI.Store (1.6s)
+✔ [145/225] Built PlusCLI.Codec:c.o (2.5s)
+✔ [146/225] Built PlusCLI (1.4s)
+✔ [148/225] Built PlusCLI.Store:c.o (1.3s)
+✔ [149/225] Built PlusCLI:c.o (704ms)
+✔ [150/225] Built gplus:exe (2.5s)
+✔ [151/225] Built GAlgebra.SatWindowCount (69s)
+✔ [153/225] Built GAlgebra.SatSyndromeFourier (69s)
+✔ [155/225] Built GAlgebra.SatWindowObstruction (69s)
+✔ [157/225] Built GAlgebra.SatSyndromeRepair (3.0s)
+✔ [159/225] Built GAlgebra.SatSyndromeFusion (1.5s)
+✔ [161/225] Built GAlgebra.SatSyndromeGraph (1.6s)
+✔ [163/225] Built GAlgebra.SatParityFrame (1.2s)
+✔ [165/225] Built GAlgebra.SatParityMatching (1.1s)
+✔ [167/225] Built GAlgebra.SatParitySource (1.0s)
+✔ [169/225] Built GAlgebra.SatParitySpan (949ms)
+✔ [171/225] Built GAlgebra.SatParitySolve (1.2s)
+✔ [173/225] Built GAlgebra.SatParityGate (1.2s)
+✔ [175/225] Built GAlgebra.SatParitySpin (1.1s)
+✔ [177/225] Built GAlgebra.SatCutEnergy (1.4s)
+✔ [179/225] Built GAlgebra.SatCutProjection (1.1s)
+✔ [181/225] Built GAlgebra.SatCutNetwork (1.2s)
+✔ [183/225] Built GAlgebra.SatCutRepair (1.4s)
+✔ [185/225] Built GAlgebra.SatCutSolver (1.1s)
+✔ [187/225] Built GAlgebra.SatCutObstruction (7.5s)
+✔ [189/225] Built GAlgebra.SatBoundary (1.1s)
+✔ [191/225] Built GAlgebra.SatBoundarySolve (3.8s)
+✔ [193/225] Built GAlgebra.SatBoundaryCore (1.7s)
+✔ [195/225] Built GAlgebra.SatScopedFixing (2.3s)
+✔ [197/225] Built GAlgebra.SatFixingSupport (3.7s)
+✔ [199/225] Built GAlgebra.SatImplicationQuotient (2.4s)
+✔ [201/225] Built GAlgebra.SatPrivateResolution (1.1s)
+✔ [203/225] Built GAlgebra.SatTranslationQuotient (1.1s)
+✔ [205/225] Built GAlgebra.SatParityShares (1.1s)
+✔ [207/225] Built GAlgebra.SatRigidParity (1.6s)
+✔ [209/225] Built GAlgebra.SatAffineFibre (1.5s)
+✔ [211/225] Built GAlgebra.SatAffineTransversal (1.0s)
+✔ [213/225] Built GAlgebra.SatAffineCascade (962ms)
+✔ [215/225] Built GAlgebra.SatBooleanPullback (1.2s)
+✔ [217/225] Built GAlgebra.SatWitnessSpan (1.1s)
+✔ [219/225] Built GAlgebra (784ms)
+✔ [221/225] Built GAlgebraPlus (2.7s)
+ℹ [223/225] Built Audit (2.7s)
+Build completed successfully (225 jobs).
 
 $ lake env leanchecker GAlgebra
-Exit code 0, 51.047 s
+Exit code 0, 59.634 s
 
 $ lake env leanchecker GAlgebraPlus
-Exit code 0, 5.943 s
+Exit code 0, 6.149 s
 
 $ lake env leanchecker Audit
-Exit code 0, 5.977 s
+Exit code 0, 6.271 s
 
 $ lake env lean lean/Audit.lean
-Exit code 0, 5.883 s
+Exit code 0, 7.502 s
 GAlgebra.AdjointPair.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
   [GAlgebra.Abelian U] [GAlgebra.Abelian V] (P : GAlgebra.Pairing K U) (Q : GAlgebra.Pairing K V) : Type (max u_2 u_3)
 GAlgebra.AdjointPair.gram_energy.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
@@ -1011,6 +1044,22 @@ GAlgebra.Research.well_barrier.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] [LE 
   (energy : p * p + 2 * (q * q - 1) ^ 2 = 2 * e) (low : e < 1) : q ≠ 0
 GAlgebra.Research.well_reflection.{u_1} {R : Type u_1} [Lean.Grind.CommRing R] (p q : R) :
   -p * -p + 2 * (-q * -q - 1) ^ 2 = p * p + 2 * (q * q - 1) ^ 2
+GAlgebra.SatReadback.AffineCascade.any_basis (n : Nat) (x : GAlgebra.SatReadback.AffineJoin.Bits n) (tests : List Nat) :
+  (∃ t, t ∈ GAlgebra.SatReadback.AffineJoin.independent n tests ∧ GAlgebra.SatReadback.AffineJoin.dot n x t = true) ↔
+    ∃ t, t ∈ tests ∧ GAlgebra.SatReadback.AffineJoin.dot n x t = true
+GAlgebra.SatReadback.AffineCascade.compress_readback (n : Nat) (x : GAlgebra.SatReadback.AffineJoin.Bits n)
+  (steps : List (List Nat)) (tests : List Nat) :
+  (∃ t,
+      t ∈ GAlgebra.SatReadback.AffineCascade.compress n steps tests ∧
+        GAlgebra.SatReadback.AffineJoin.dot n x t = true) ↔
+    GAlgebra.SatReadback.AffineCascade.reaches x steps tests
+GAlgebra.SatReadback.AffineCascade.decide_readback (n : Nat) (base : List GAlgebra.SatReadback.AffineJoin.Row)
+  (steps : List (List Nat)) (tests : List Nat) :
+  GAlgebra.SatReadback.AffineCascade.decide n base steps tests = true ↔
+    ∃ x, GAlgebra.SatReadback.AffineJoin.Models n x base ∧ GAlgebra.SatReadback.AffineCascade.reaches x steps tests
+GAlgebra.SatReadback.AffineCascade.pull_read (n : Nat) (x : GAlgebra.SatReadback.AffineJoin.Bits n) (rhs test : Nat) :
+  GAlgebra.SatReadback.AffineJoin.dot (n + 1) (GAlgebra.SatReadback.AffineJoin.dot n x rhs, x) test =
+    GAlgebra.SatReadback.AffineJoin.dot n x (GAlgebra.SatReadback.AffineCascade.pull n rhs test)
 GAlgebra.SatReadback.AffineCount.choose_feasible (f : GAlgebra.SatReadback.Formula) (v : Nat)
   (hv : v ∈ GAlgebra.SatReadback.variables f) (sat : ∃ y, GAlgebra.SatReadback.ModelCode.Model f y) :
   GAlgebra.SatReadback.Direction.Feasible f v (GAlgebra.SatReadback.AffineCount.choose f v)
@@ -1047,6 +1096,52 @@ GAlgebra.SatReadback.AffineCount.trim_readback (vs : List Nat) (x : GAlgebra.Sat
   List.all (GAlgebra.SatReadback.AffineCount.trim vs base cs)
       (GAlgebra.SatReadback.evalClause (GAlgebra.SatReadback.Polynomial.named vs x)) =
     List.all cs (GAlgebra.SatReadback.evalClause (GAlgebra.SatReadback.Polynomial.named vs x))
+GAlgebra.SatReadback.AffineFibre.View.finish_sound (cap : Nat) (v : GAlgebra.SatReadback.AffineFibre.View) {b : Bool}
+  (done : GAlgebra.SatReadback.AffineFibre.View.finish? cap v = some b) : b = true ↔ v.yes
+GAlgebra.SatReadback.AffineFibre.compile_readback (f : GAlgebra.SatReadback.Formula)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  (GAlgebra.SatReadback.AffineFibre.compile f).valid x ↔ GAlgebra.SatReadback.ModelCode.Model f x
+GAlgebra.SatReadback.AffineFibre.cut_fibre (g : GAlgebra.SatReadback.AffineFibre.Mixed)
+  (pins : List GAlgebra.SatReadback.Literal)
+  (x :
+    GAlgebra.SatReadback.AffineJoin.Bits
+      (GAlgebra.SatReadback.variables (GAlgebra.SatReadback.AffineFibre.pending pins g.clauses)).length)
+  (ok :
+    GAlgebra.SatReadback.AffineFibre.implies
+        (GAlgebra.SatReadback.variables (GAlgebra.SatReadback.AffineFibre.pending pins g.clauses)).length
+        (GAlgebra.SatReadback.AffineFibre.project
+          (GAlgebra.SatReadback.variables (GAlgebra.SatReadback.AffineFibre.pending pins g.clauses)) g.equations)
+        (GAlgebra.SatReadback.AffineFibre.project
+          (GAlgebra.SatReadback.variables (GAlgebra.SatReadback.AffineFibre.pending pins g.clauses))
+          (g.equations ++ List.map GAlgebra.SatReadback.AffineFibre.pinEq pins)) =
+      true) :
+  let f := GAlgebra.SatReadback.AffineFibre.pending pins g.clauses;
+  let k := GAlgebra.SatReadback.variables f;
+  GAlgebra.SatReadback.ModelCode.Model f (GAlgebra.SatReadback.Polynomial.named k x) ∧
+      GAlgebra.SatReadback.AffineJoin.Models k.length x
+        (GAlgebra.SatReadback.AffineFibre.project k
+          (g.equations ++ List.map GAlgebra.SatReadback.AffineFibre.pinEq pins)) ↔
+    ∃ y, g.valid y ∧ ∀ (v : Nat), v ∈ k → y v = GAlgebra.SatReadback.Polynomial.named k x v
+GAlgebra.SatReadback.AffineFibre.cut_readback (g : GAlgebra.SatReadback.AffineFibre.Mixed)
+  (pins : List GAlgebra.SatReadback.Literal) (v : GAlgebra.SatReadback.AffineFibre.View)
+  (done : GAlgebra.SatReadback.AffineFibre.cut? g pins = some v) : v.yes ↔ ∃ y, g.valid y
+GAlgebra.SatReadback.AffineFibre.implies_readback (n : Nat) (a b : List GAlgebra.SatReadback.AffineJoin.Row) :
+  GAlgebra.SatReadback.AffineFibre.implies n a b = true ↔
+    ∀ (x : GAlgebra.SatReadback.AffineJoin.Bits n),
+      GAlgebra.SatReadback.AffineJoin.Models n x a → GAlgebra.SatReadback.AffineJoin.Models n x b
+GAlgebra.SatReadback.AffineFibre.pack_read (names : List Nat) (x : GAlgebra.SatReadback.AffineJoin.Bits names.length)
+  (es : List GAlgebra.SatReadback.AffineFibre.Equation) :
+  GAlgebra.SatReadback.AffineJoin.Models names.length x (List.map (GAlgebra.SatReadback.AffineFibre.pack names) es) ↔
+    es.all (GAlgebra.SatReadback.AffineFibre.accepts (GAlgebra.SatReadback.Polynomial.named names x)) = true
+GAlgebra.SatReadback.AffineFibre.packet_readback (f : GAlgebra.SatReadback.Formula)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  (GAlgebra.SatReadback.AffineFibre.packet f).valid x ↔ GAlgebra.SatReadback.ModelCode.Model f x
+GAlgebra.SatReadback.AffineFibre.project_readback (keep : List Nat)
+  (es : List GAlgebra.SatReadback.AffineFibre.Equation) (x : GAlgebra.SatReadback.AffineJoin.Bits keep.length) :
+  GAlgebra.SatReadback.AffineJoin.Models keep.length x (GAlgebra.SatReadback.AffineFibre.project keep es) ↔
+    ∃ y,
+      es.all (GAlgebra.SatReadback.AffineFibre.accepts y) = true ∧
+        ∀ (v : Nat), v ∈ keep → y v = GAlgebra.SatReadback.Polynomial.named keep x v
 GAlgebra.SatReadback.AffineJoin.feasible_iff (n : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row) :
   GAlgebra.SatReadback.AffineJoin.feasible n rs = true ↔ ∃ x, GAlgebra.SatReadback.AffineJoin.Models n x rs
 GAlgebra.SatReadback.AffineJoin.formula_glues (n : Nat)
@@ -1077,6 +1172,16 @@ GAlgebra.SatReadback.AffineJoin.reduce_readback (basis : List GAlgebra.SatReadba
     GAlgebra.SatReadback.AffineJoin.Holds n x r
 GAlgebra.SatReadback.AffineJoin.solve (limit : Option Nat) (f : GAlgebra.SatReadback.Formula) : Option Bool
 GAlgebra.SatReadback.AffineJoin.solveCell (limit : Option Nat) (h : GAlgebra.SatReadback.Formula) : Option Bool
+GAlgebra.SatReadback.AffineTransversal.decide_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (done : GAlgebra.SatReadback.AffineTransversal.decide? f = some b) :
+  b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.AffineTransversal.matching (width : Nat) (b : GAlgebra.SatReadback.AffineTransversal.Board) :
+  GAlgebra.SatReadback.AffineTransversal.Matching × Array Bool
+GAlgebra.SatReadback.AffineTransversal.solve_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.AffineTransversal.solve f = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.AffineTransversal.view_readback (f : GAlgebra.SatReadback.Formula)
+  (v : GAlgebra.SatReadback.AffineFibre.View) (done : GAlgebra.SatReadback.AffineTransversal.view? f = some v) :
+  v.yes ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
 GAlgebra.SatReadback.Bonferroni.even_barrier (k rows : Nat) (pos : 0 < k) (bad : List Nat) (nonempty : 0 < bad.length)
   (incidences : rows * bad.length ≤ 8 * bad.sum)
   (vanishes : (List.map (GAlgebra.SatReadback.Bonferroni.point (2 * k)) bad).sum = 0) : rows ≤ 8 * (2 * k)
@@ -1098,6 +1203,113 @@ GAlgebra.SatReadback.Bonferroni.partial_exact (vs : List Nat) (f : GAlgebra.SatR
 GAlgebra.SatReadback.Bonferroni.point_formula (d bad : Nat) :
   GAlgebra.SatReadback.Bonferroni.point d (bad + 1) =
     GAlgebra.SatReadback.Bonferroni.sign d * ↑(GAlgebra.SatReadback.Bonferroni.binom bad d)
+GAlgebra.SatReadback.BooleanPullback.backward_exact (cap : Nat)
+  (steps : List GAlgebra.SatReadback.BooleanPullback.Stage)
+  (rows : List (List GAlgebra.SatReadback.BooleanPullback.Poly)) (b : List GAlgebra.SatReadback.BooleanPullback.Poly)
+  (done : GAlgebra.SatReadback.BooleanPullback.backward? cap steps rows = some b) :
+  b = GAlgebra.SatReadback.BooleanPullback.backward steps rows
+GAlgebra.SatReadback.BooleanPullback.backward_read (w : Nat) (stages : List GAlgebra.SatReadback.BooleanPullback.Stage)
+  (endRows : List (List GAlgebra.SatReadback.BooleanPullback.Poly)) :
+  GAlgebra.SatReadback.BooleanPullback.seen w (GAlgebra.SatReadback.BooleanPullback.backward stages endRows) ↔
+    GAlgebra.SatReadback.BooleanPullback.reaches w stages endRows
+GAlgebra.SatReadback.BooleanPullback.basis_functional (y : GAlgebra.SatReadback.Eikonal.Assignment)
+  (ps : List GAlgebra.SatReadback.BooleanPullback.Poly) :
+  (∃ p, p ∈ GAlgebra.SatReadback.BooleanPullback.basis ps ∧ GAlgebra.SatReadback.WindowHull.xorOn y p = true) ↔
+    ∃ p, p ∈ ps ∧ GAlgebra.SatReadback.WindowHull.xorOn y p = true
+GAlgebra.SatReadback.BooleanPullback.basis_read (w : Nat) (ps : List GAlgebra.SatReadback.BooleanPullback.Poly) :
+  GAlgebra.SatReadback.BooleanPullback.seen w (GAlgebra.SatReadback.BooleanPullback.basis ps) ↔
+    GAlgebra.SatReadback.BooleanPullback.seen w ps
+GAlgebra.SatReadback.BooleanPullback.combined_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (h : GAlgebra.SatReadback.BooleanPullback.combined? f = some b) : b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.BooleanPullback.decide_readback (stages : List GAlgebra.SatReadback.BooleanPullback.Stage)
+  (endRows : List (List GAlgebra.SatReadback.BooleanPullback.Poly)) :
+  GAlgebra.SatReadback.BooleanPullback.decide stages endRows = true ↔
+    ∃ w, GAlgebra.SatReadback.BooleanPullback.reaches w stages endRows
+GAlgebra.SatReadback.BooleanPullback.minimum_model (p : GAlgebra.SatReadback.BooleanPullback.Poly) (t : Nat)
+  (least : List.min? (GAlgebra.SatReadback.BooleanPullback.normal p) = some t) :
+  GAlgebra.SatReadback.BooleanPullback.value t p = true
+GAlgebra.SatReadback.BooleanPullback.multiply_read (w : Nat) (a b : GAlgebra.SatReadback.BooleanPullback.Poly) :
+  GAlgebra.SatReadback.BooleanPullback.value w (GAlgebra.SatReadback.BooleanPullback.multiply a b) =
+    (GAlgebra.SatReadback.BooleanPullback.value w a && GAlgebra.SatReadback.BooleanPullback.value w b)
+GAlgebra.SatReadback.BooleanPullback.nonzero_read (p : GAlgebra.SatReadback.BooleanPullback.Poly) :
+  GAlgebra.SatReadback.BooleanPullback.nonzero p = true ↔ ∃ w, GAlgebra.SatReadback.BooleanPullback.value w p = true
+GAlgebra.SatReadback.BooleanPullback.normal_functional (y : GAlgebra.SatReadback.Eikonal.Assignment)
+  (p : GAlgebra.SatReadback.BooleanPullback.Poly) :
+  GAlgebra.SatReadback.WindowHull.xorOn y (GAlgebra.SatReadback.BooleanPullback.normal p) =
+    GAlgebra.SatReadback.WindowHull.xorOn y p
+GAlgebra.SatReadback.BooleanPullback.normal_read (w : Nat) (p : GAlgebra.SatReadback.BooleanPullback.Poly) :
+  GAlgebra.SatReadback.BooleanPullback.value w (GAlgebra.SatReadback.BooleanPullback.normal p) =
+    GAlgebra.SatReadback.BooleanPullback.value w p
+GAlgebra.SatReadback.BooleanPullback.paid_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (done : GAlgebra.SatReadback.BooleanPullback.paid? f = some b) : b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.BooleanPullback.products_read (w : Nat)
+  (rows : List (List GAlgebra.SatReadback.BooleanPullback.Poly)) :
+  GAlgebra.SatReadback.BooleanPullback.seen w (GAlgebra.SatReadback.BooleanPullback.products rows) ↔
+    ∀ (c : List GAlgebra.SatReadback.BooleanPullback.Poly), c ∈ rows → GAlgebra.SatReadback.BooleanPullback.seen w c
+GAlgebra.SatReadback.BooleanPullback.solve_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.BooleanPullback.solve f = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.BooleanPullback.substitute_read (w i : Nat) (rhs p : GAlgebra.SatReadback.BooleanPullback.Poly) :
+  GAlgebra.SatReadback.BooleanPullback.value w (GAlgebra.SatReadback.BooleanPullback.substitute i rhs p) =
+    GAlgebra.SatReadback.BooleanPullback.value
+      (GAlgebra.SatReadback.BooleanPullback.writeBit w i (GAlgebra.SatReadback.BooleanPullback.value w rhs)) p
+GAlgebra.SatReadback.BooleanPullback.total_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.BooleanPullback.total f = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.Boundary.blocks (f : GAlgebra.SatReadback.Formula) : List GAlgebra.SatReadback.Boundary.Bag
+GAlgebra.SatReadback.Boundary.coupled_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.Boundary.coupled f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.Boundary.cube_readback (f : GAlgebra.SatReadback.Formula)
+  (bits : GAlgebra.SatReadback.Eikonal.Assignment) :
+  (∃ y,
+      GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.Boundary.coupled f) y ∧
+        ∀ (k : Nat), GAlgebra.SatReadback.Boundary.exposed k = true → y k = bits k) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.Boundary.finished_readback (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (done : GAlgebra.SatReadback.Boundary.units? (GAlgebra.SatReadback.Boundary.residual f) = some b) :
+  GAlgebra.SatReadback.Boundary.solve f = b ∧ (b = true ↔ GAlgebra.SatReadback.Boundary.HasModel f)
+GAlgebra.SatReadback.Boundary.fold_readback (cap : Nat) (bags : List GAlgebra.SatReadback.Boundary.Bag)
+  (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.Boundary.HasModel (GAlgebra.SatReadback.Boundary.foldBags cap bags f) ↔
+    GAlgebra.SatReadback.Boundary.HasModel f
+GAlgebra.SatReadback.Boundary.hard_cube_readback (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) (bits : GAlgebra.SatReadback.Eikonal.Assignment) :
+  (∃ x,
+      GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.Boundary.hardCore f) x ∧
+        ∀ (v : Nat), GAlgebra.SatReadback.Boundary.exposed v = true → x v = bits v) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.Boundary.local_sound {b : Bool} (fuel : Nat) (f : GAlgebra.SatReadback.Formula)
+  (result : GAlgebra.SatReadback.Boundary.local? fuel f = some b) : b = true ↔ GAlgebra.SatReadback.Boundary.HasModel f
+GAlgebra.SatReadback.Boundary.parent_readback (f : GAlgebra.SatReadback.Formula) (u : List Nat)
+  (read : List GAlgebra.SatReadback.Literal → Bool)
+  (localRead :
+    ∀ (w : List GAlgebra.SatReadback.Literal),
+      w ∈ GAlgebra.SatReadback.Boundary.words (GAlgebra.SatReadback.Boundary.frontier f u) →
+        (read w = true ↔
+          GAlgebra.SatReadback.Boundary.HasModel
+            (GAlgebra.SatReadback.Boundary.pinned (GAlgebra.SatReadback.Boundary.inside f u) w)))
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model
+      (GAlgebra.SatReadback.Boundary.table (GAlgebra.SatReadback.Boundary.frontier f u) read ++
+        GAlgebra.SatReadback.Boundary.outside f u)
+      x ↔
+    ∃ y, GAlgebra.SatReadback.ModelCode.Model f y ∧ ∀ (v : Nat), ¬v ∈ u → y v = x v
+GAlgebra.SatReadback.Boundary.pinned_readback (f : GAlgebra.SatReadback.Formula)
+  (ls : List GAlgebra.SatReadback.Literal) :
+  GAlgebra.SatReadback.Boundary.HasModel (GAlgebra.SatReadback.Boundary.pinned f ls) ↔
+    ∃ x, GAlgebra.SatReadback.ModelCode.Model f x ∧ ∀ (l : GAlgebra.SatReadback.Literal), l ∈ ls → x l.fst = l.snd
+GAlgebra.SatReadback.Boundary.table_readback (vs : List Nat) (read : List GAlgebra.SatReadback.Literal → Bool)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.Boundary.table vs read) x ↔
+    read (GAlgebra.SatReadback.Boundary.word x vs) = true
+GAlgebra.SatReadback.Boundary.transfer_readback (cap : Nat) (f : GAlgebra.SatReadback.Formula) (u : List Nat)
+  {out : GAlgebra.SatReadback.Formula} (ok : GAlgebra.SatReadback.Boundary.transfer? cap f u = some out)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model out x ↔
+    ∃ y, GAlgebra.SatReadback.ModelCode.Model f y ∧ ∀ (v : Nat), ¬v ∈ u → y v = x v
+GAlgebra.SatReadback.Boundary.two_free :
+  (List.all GAlgebra.SatReadback.CutEnergy.balancedGuard fun c =>
+      List.any c fun l => decide (1 < l.fst ∧ l.fst < 16 ∧ l.fst ≠ 9 ∧ l.fst ≠ 14) && Nat.testBit 484 l.fst == l.snd) =
+    true
 GAlgebra.SatReadback.Capacity.cut_refutes (f : GAlgebra.SatReadback.Formula) (cut : GAlgebra.SatReadback.Capacity.Cut)
   (hc : GAlgebra.SatReadback.Capacity.validCut f cut = true) (x : Nat → Bool) :
   ¬List.all f (GAlgebra.SatReadback.evalClause x) = true
@@ -1116,6 +1328,164 @@ GAlgebra.SatReadback.CubicLift.original_readback (f : GAlgebra.SatReadback.Formu
   (legal : GAlgebra.SatReadback.Direction.Width3 f) :
   (∃ y, GAlgebra.SatReadback.CubicLift.Model (GAlgebra.SatReadback.CubicLift.image f extra) y) ↔
     ∃ x, GAlgebra.SatReadback.CubicLift.Model f x
+GAlgebra.SatReadback.CutEnergy.applyWeights? (f : GAlgebra.SatReadback.Formula) (weights : List Nat) :
+  Option GAlgebra.SatReadback.Formula
+GAlgebra.SatReadback.CutEnergy.balancedGuard : GAlgebra.SatReadback.Formula
+GAlgebra.SatReadback.CutEnergy.balanced_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.CutEnergy.balancedImage f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.CutEnergy.conserved_flux (x : GAlgebra.SatReadback.Eikonal.Assignment) (n : Nat) (size : 1 < n)
+  (es : List GAlgebra.SatReadback.CutEnergy.ArcFlow)
+  (ends : ∀ (e : GAlgebra.SatReadback.CutEnergy.ArcFlow), e ∈ es → e.tail < n ∧ e.head < n) (value : Int)
+  (source : x 0 = true) (sink : x 1 = false)
+  (conserve :
+    ∀ (v : Nat),
+      v < n →
+        GAlgebra.SatReadback.CutEnergy.imbalance v es = (if v = 0 then value else 0) - if v = 1 then value else 0) :
+  GAlgebra.SatReadback.CutEnergy.flux x es = value
+GAlgebra.SatReadback.CutEnergy.fixing_exists (g : GAlgebra.SatReadback.CutEnergy.Fixing)
+  (f : GAlgebra.SatReadback.Formula) (h : GAlgebra.SatReadback.CutEnergy.accepted g f = true) :
+  (∃ x, GAlgebra.SatReadback.ModelCode.Model f x) ↔
+    ∃ y, GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.CutEnergy.outside g f) y
+GAlgebra.SatReadback.CutEnergy.fixing_readback (g : GAlgebra.SatReadback.CutEnergy.Fixing)
+  (f : GAlgebra.SatReadback.Formula) (h : GAlgebra.SatReadback.CutEnergy.accepted g f = true)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  List.all f (GAlgebra.SatReadback.evalClause (GAlgebra.SatReadback.CutEnergy.restore g x)) =
+    (GAlgebra.SatReadback.CutEnergy.outside g f).all (GAlgebra.SatReadback.evalClause x)
+GAlgebra.SatReadback.CutEnergy.fromAssignment (f : GAlgebra.SatReadback.Formula)
+  (trial : GAlgebra.SatReadback.Eikonal.Assignment) : GAlgebra.SatReadback.CutEnergy.Fixing
+GAlgebra.SatReadback.CutEnergy.guard15 : GAlgebra.SatReadback.Formula
+GAlgebra.SatReadback.CutEnergy.guard_bias :
+  ((List.range 14).all fun j =>
+        GAlgebra.SatReadback.CutEnergy.plurality GAlgebra.SatReadback.CutEnergy.guard15 (j + 2) ==
+          Nat.testBit 484 (j + 2)) =
+      true ∧
+    List.map (List.map Prod.fst) GAlgebra.SatReadback.CutEnergy.balancedGuard =
+        List.map (List.map Prod.fst) GAlgebra.SatReadback.CutEnergy.guard15 ∧
+      ((List.range 15).all fun j =>
+            have v := j + 1;
+            List.count (v, true) (List.flatten GAlgebra.SatReadback.CutEnergy.balancedGuard) == 4 &&
+                List.count (v, false) (List.flatten GAlgebra.SatReadback.CutEnergy.balancedGuard) == 3 &&
+              [false, true].all fun b =>
+                List.any GAlgebra.SatReadback.CutEnergy.balancedGuard fun c =>
+                  List.contains c (v, b) && List.all c fun l => l.snd == b) =
+          true ∧
+        (List.all GAlgebra.SatReadback.CutEnergy.balancedGuard fun c =>
+            List.any c fun l => decide (1 < l.fst ∧ l.fst < 16) && Nat.testBit 484 l.fst == l.snd) =
+          true
+GAlgebra.SatReadback.CutEnergy.guard_geometry :
+  List.length GAlgebra.SatReadback.CutEnergy.guard15 = 35 ∧
+    (List.flatMap (fun c => GAlgebra.SatReadback.CutEnergy.termPairs (List.map Prod.fst c))
+          GAlgebra.SatReadback.CutEnergy.guard15).Nodup ∧
+      (List.all GAlgebra.SatReadback.CutEnergy.guard15 fun c =>
+            List.length c == 3 && (List.map Prod.fst c).eraseDups.length == 3) =
+          true ∧
+        ((List.range 15).all fun j =>
+            have v := j + 1;
+            List.countP (fun c => List.any c fun l => l.fst == v) GAlgebra.SatReadback.CutEnergy.guard15 == 7 &&
+              [false, true].all fun b =>
+                List.any GAlgebra.SatReadback.CutEnergy.guard15 fun c =>
+                  List.contains c (v, b) && List.all c fun l => l.snd == b) =
+          true
+GAlgebra.SatReadback.CutEnergy.guard_private :
+  (List.all GAlgebra.SatReadback.CutEnergy.guard15 fun c =>
+      List.any c fun l => decide (1 < l.fst ∧ l.fst < 16) && Nat.testBit 484 l.fst == l.snd) =
+    true
+GAlgebra.SatReadback.CutEnergy.hard_readback (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.CutEnergy.hardImage f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.CutEnergy.isolated_pair (weight : Int) (positive : 0 < weight) (b : Bool) :
+  have p := fun x y => if x = b ∧ y = b then weight else 0;
+  0 < p false false + p true true - p false true - p true false
+GAlgebra.SatReadback.CutEnergy.linear_readback (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.CutEnergy.linearImage f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.CutEnergy.matchingFix (f : GAlgebra.SatReadback.Formula) : GAlgebra.SatReadback.CutEnergy.Fixing
+GAlgebra.SatReadback.CutEnergy.maximumFlow? (g : GAlgebra.SatReadback.Eikonal.Cut.Network) :
+  Option GAlgebra.SatReadback.CutEnergy.FlowResult
+GAlgebra.SatReadback.CutEnergy.median_switch (a b c s : Bool) :
+  GAlgebra.SatReadback.CutEnergy.median (a ^^ s) (b ^^ s) (c ^^ s) = (GAlgebra.SatReadback.CutEnergy.median a b c ^^ s)
+GAlgebra.SatReadback.CutEnergy.network? (size : Nat) (terms : List GAlgebra.SatReadback.CutEnergy.Term) :
+  Option GAlgebra.SatReadback.CutEnergy.NetworkForm
+GAlgebra.SatReadback.CutEnergy.orientation? (names : List Nat) (ts : List GAlgebra.SatReadback.CutEnergy.Term) :
+  Option Nat
+GAlgebra.SatReadback.CutEnergy.padded_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.CutEnergy.padded f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.CutEnergy.pair_amalgamation (R : GAlgebra.SatReadback.Eikonal.Assignment → Prop)
+  (stable : GAlgebra.SatReadback.CutEnergy.Stable R) (seed : ∃ x, R x) (y : GAlgebra.SatReadback.Eikonal.Assignment)
+  (vs : List Nat) (pairs : ∀ (i : Nat), i ∈ vs → ∀ (j : Nat), j ∈ vs → ∃ x, R x ∧ x i = y i ∧ x j = y j) :
+  ∃ x, R x ∧ GAlgebra.SatReadback.CutEnergy.Matches vs x y
+GAlgebra.SatReadback.CutEnergy.peel_readback (f : GAlgebra.SatReadback.Formula)
+  (g : GAlgebra.SatReadback.CutEnergy.Fixing) :
+  (∃ x, GAlgebra.SatReadback.ModelCode.Model f x) ↔
+    ∃ y, GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.CutEnergy.peel f g) y
+GAlgebra.SatReadback.CutEnergy.polynomial_read (x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (rs : GAlgebra.SatReadback.CutEnergy.Bundle) :
+  GAlgebra.SatReadback.CutEnergy.readPoly x (GAlgebra.SatReadback.CutEnergy.polynomial rs) =
+    GAlgebra.SatReadback.CutEnergy.loss x rs
+GAlgebra.SatReadback.CutEnergy.projected_minimum (es : List GAlgebra.SatReadback.CutEnergy.ArcFlow)
+  (cap : ∀ (e : GAlgebra.SatReadback.CutEnergy.ArcFlow), e ∈ es → e.sent ≤ e.capacity) (visible : Nat → Prop)
+  (y : GAlgebra.SatReadback.Eikonal.Assignment) :
+  (∃ x,
+      GAlgebra.SatReadback.CutEnergy.flux x es = GAlgebra.SatReadback.CutEnergy.cutValue x es ∧
+        ∀ (i : Nat), visible i → x i = y i) ↔
+    ∀ (i : Nat),
+      visible i →
+        y i = true →
+          ∀ (j : Nat),
+            visible j →
+              GAlgebra.SatReadback.CutEnergy.Walk (GAlgebra.SatReadback.CutEnergy.residualEdge es) i j → y j = true
+GAlgebra.SatReadback.CutEnergy.projected_stable (edge : Nat → Nat → Prop) (visible : Nat → Prop) :
+  GAlgebra.SatReadback.CutEnergy.Stable fun y =>
+    ∃ x, GAlgebra.SatReadback.CutEnergy.Closed edge x ∧ ∀ (i : Nat), visible i → x i = y i
+GAlgebra.SatReadback.CutEnergy.quadratic? (names : List Nat) (ts : List GAlgebra.SatReadback.CutEnergy.Term) :
+  Option (Nat × List GAlgebra.SatReadback.CutEnergy.Term)
+GAlgebra.SatReadback.CutEnergy.reduceBundles (f : GAlgebra.SatReadback.Formula) : GAlgebra.SatReadback.Formula
+GAlgebra.SatReadback.CutEnergy.same_pair (a b c : Bool) : a = b ∨ a = c ∨ b = c
+GAlgebra.SatReadback.CutEnergy.singleton_obstruction (R : GAlgebra.SatReadback.Eikonal.Assignment → Prop)
+  (stable : GAlgebra.SatReadback.CutEnergy.Stable R) (a b c : Nat)
+  (keeps : ∀ (x : GAlgebra.SatReadback.Eikonal.Assignment), R x → (x a || x b || x c) = true)
+  (u v w : GAlgebra.SatReadback.Eikonal.Assignment) (hu : R u) (hv : R v) (hw : R w) (ua : u a = true)
+  (ub : u b = false) (uc : u c = false) (va : v a = false) (vb : v b = true) (vc : v c = false) (wa : w a = false)
+  (wb : w b = false) (wc : w c = true) : False
+GAlgebra.SatReadback.CutEnergy.slope_bounds (a : Int) (vs : List (Int × Bool)) :
+  GAlgebra.SatReadback.CutEnergy.slope (fun w x => decide (w < 0)) a vs ≤
+      GAlgebra.SatReadback.CutEnergy.slope (fun x b => b) a vs ∧
+    GAlgebra.SatReadback.CutEnergy.slope (fun x b => b) a vs ≤
+      GAlgebra.SatReadback.CutEnergy.slope (fun w x => decide (0 < w)) a vs
+GAlgebra.SatReadback.CutEnergy.solve (f : GAlgebra.SatReadback.Formula) : Bool
+GAlgebra.SatReadback.CutEnergy.source_minimum (rs : GAlgebra.SatReadback.CutEnergy.Bundle)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  have p := GAlgebra.SatReadback.CutEnergy.polynomial rs;
+  GAlgebra.SatReadback.CutEnergy.quadraticEnergy x p (List.map (GAlgebra.SatReadback.CutEnergy.bestAux x) p) =
+      GAlgebra.SatReadback.CutEnergy.loss x rs ∧
+    ∀ (ts : List Bool), GAlgebra.SatReadback.CutEnergy.loss x rs ≤ GAlgebra.SatReadback.CutEnergy.quadraticEnergy x p ts
+GAlgebra.SatReadback.CutEnergy.switch_read (g x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (c : GAlgebra.SatReadback.Clause) :
+  GAlgebra.SatReadback.evalClause x (GAlgebra.SatReadback.CutEnergy.switchClause g c) =
+    GAlgebra.SatReadback.evalClause (GAlgebra.SatReadback.CutEnergy.switch g x) c
+GAlgebra.SatReadback.CutEnergy.tight_iff_closed (x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (es : List GAlgebra.SatReadback.CutEnergy.ArcFlow)
+  (h : ∀ (e : GAlgebra.SatReadback.CutEnergy.ArcFlow), e ∈ es → e.sent ≤ e.capacity) :
+  GAlgebra.SatReadback.CutEnergy.flux x es = GAlgebra.SatReadback.CutEnergy.cutValue x es ↔
+    GAlgebra.SatReadback.CutEnergy.Closed (GAlgebra.SatReadback.CutEnergy.residualEdge es) x
+GAlgebra.SatReadback.CutEnergy.weak_cut (x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (es : List GAlgebra.SatReadback.CutEnergy.ArcFlow)
+  (h : ∀ (e : GAlgebra.SatReadback.CutEnergy.ArcFlow), e ∈ es → e.sent ≤ e.capacity) :
+  GAlgebra.SatReadback.CutEnergy.flux x es ≤ GAlgebra.SatReadback.CutEnergy.cutValue x es
+GAlgebra.SatReadback.CutEnergy.weight_projection (rs : GAlgebra.SatReadback.CutEnergy.Bundle)
+  (shadow : GAlgebra.SatReadback.Formula) (x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (exactShadow :
+    List.all shadow (GAlgebra.SatReadback.evalClause x) = true ↔ GAlgebra.SatReadback.CutEnergy.loss x rs = 0) :
+  List.all (shadow ++ GAlgebra.SatReadback.CutEnergy.unpaid rs) (GAlgebra.SatReadback.evalClause x) = true ↔
+    (List.map Prod.fst rs).all (GAlgebra.SatReadback.evalClause x) = true
+GAlgebra.SatReadback.CutEnergy.zero_readback (x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (rs : GAlgebra.SatReadback.CutEnergy.Bundle) :
+  GAlgebra.SatReadback.CutEnergy.loss x rs = 0 ↔
+    ∀ (r : GAlgebra.SatReadback.Clause × Nat), r ∈ rs → 0 < r.snd → GAlgebra.SatReadback.evalClause x r.fst = true
 GAlgebra.SatReadback.Direction.amplify_cost (f : GAlgebra.SatReadback.Formula) (v : Nat) (cs : List Nat)
   (x : GAlgebra.SatReadback.Eikonal.Assignment) :
   GAlgebra.SatReadback.Direction.cost (GAlgebra.SatReadback.Direction.amplify f v cs) x =
@@ -1254,6 +1624,25 @@ GAlgebra.SatReadback.Eikonal.zero_readback (f : GAlgebra.SatReadback.Formula) (s
   (x : GAlgebra.SatReadback.Eikonal.Assignment) :
   GAlgebra.SatReadback.Eikonal.solve (GAlgebra.SatReadback.Eikonal.obstacle f) s x = 0 ↔
     List.all f (GAlgebra.SatReadback.evalClause x) = true
+GAlgebra.SatReadback.FixingSupport.all_awake (f : GAlgebra.SatReadback.Formula)
+  (s : GAlgebra.SatReadback.FixingSupport.Partial)
+  (ok : List.all (GAlgebra.SatReadback.FixingSupport.image f) (GAlgebra.SatReadback.FixingSupport.holds s) = true)
+  (used : ∃ k, k ∈ GAlgebra.SatReadback.FixingSupport.coordinates f ∧ (s k).isSome = true) (v : Nat) :
+  v ∈ GAlgebra.SatReadback.FixingSupport.nodes f → GAlgebra.SatReadback.FixingSupport.Awake s v
+GAlgebra.SatReadback.FixingSupport.finite_fixing_readback (f : GAlgebra.SatReadback.Formula) :
+  (∃ g,
+      GAlgebra.SatReadback.CutEnergy.accepted g (GAlgebra.SatReadback.FixingSupport.image f) = true ∧
+        ∃ k, k ∈ GAlgebra.SatReadback.FixingSupport.coordinates f ∧ k ∈ g.names) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.FixingSupport.image_extends (f : GAlgebra.SatReadback.Formula)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) (yes : GAlgebra.SatReadback.ModelCode.Model f x) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.FixingSupport.image f)
+    (GAlgebra.SatReadback.FixingSupport.lift x)
+GAlgebra.SatReadback.FixingSupport.nonempty_readback (f : GAlgebra.SatReadback.Formula) :
+  (∃ s,
+      List.all (GAlgebra.SatReadback.FixingSupport.image f) (GAlgebra.SatReadback.FixingSupport.holds s) = true ∧
+        ∃ k, k ∈ GAlgebra.SatReadback.FixingSupport.coordinates f ∧ (s k).isSome = true) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
 GAlgebra.SatReadback.GateRepair.cell_readback {b : Bool} (h : GAlgebra.SatReadback.Formula)
   (got : GAlgebra.SatReadback.GateRepair.cell? h = some b) :
   b = true ↔ GAlgebra.SatReadback.Signature.Extends h GAlgebra.SatReadback.Guard.cell
@@ -1398,6 +1787,34 @@ GAlgebra.SatReadback.Hamming.transform_readback (r : GAlgebra.SatReadback.Hammin
     GAlgebra.SatReadback.Hamming.total (List.length r) fun c =>
       GAlgebra.SatReadback.Hamming.signed✝ (GAlgebra.SatReadback.Hamming.rowBit r c) (x c)
 GAlgebra.SatReadback.Hamming.words_card (k : Nat) : (GAlgebra.SatReadback.Hamming.words k).length = 2 ^ k
+GAlgebra.SatReadback.ImplicationQuotient.chart_fixes_models (f : GAlgebra.SatReadback.Formula)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) (model : GAlgebra.SatReadback.ModelCode.Model f x) (v : Nat) :
+  GAlgebra.SatReadback.ImplicationQuotient.read x
+      (GAlgebra.SatReadback.ImplicationQuotient.replacement (GAlgebra.SatReadback.ImplicationQuotient.chart f) v) =
+    x v
+GAlgebra.SatReadback.ImplicationQuotient.closure_sound (u : List GAlgebra.SatReadback.Literal)
+  (f : GAlgebra.SatReadback.Formula) (x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (model : GAlgebra.SatReadback.ModelCode.Model f x) (a b : GAlgebra.SatReadback.Literal)
+  (edge :
+    GAlgebra.SatReadback.ImplicationQuotient.seen u
+        (GAlgebra.SatReadback.ImplicationQuotient.close u u
+          (GAlgebra.SatReadback.ImplicationQuotient.seed u (List.flatMap GAlgebra.SatReadback.CutEnergy.clauseLinks f)))
+        a b =
+      true) :
+  GAlgebra.SatReadback.ImplicationQuotient.lit x a = true → GAlgebra.SatReadback.ImplicationQuotient.lit x b = true
+GAlgebra.SatReadback.ImplicationQuotient.decide_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (done : GAlgebra.SatReadback.ImplicationQuotient.decide? f = some b) :
+  b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.ImplicationQuotient.reduce_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.ImplicationQuotient.reduce f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.ImplicationQuotient.solve_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.ImplicationQuotient.solve f = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.ImplicationQuotient.substitution_readback (cs : GAlgebra.SatReadback.ImplicationQuotient.Chart)
+  (f : GAlgebra.SatReadback.Formula) (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.ImplicationQuotient.substitute cs f) x ↔
+    GAlgebra.SatReadback.ModelCode.Model f fun v =>
+      GAlgebra.SatReadback.ImplicationQuotient.read x (GAlgebra.SatReadback.ImplicationQuotient.replacement cs v)
 GAlgebra.SatReadback.Lift.intoResidual (e : Nat) (f : GAlgebra.SatReadback.Formula) : GAlgebra.SatReadback.Formula
 GAlgebra.SatReadback.Lift.reduction_arity (e : Nat) (f : GAlgebra.SatReadback.Formula)
   (h : ∀ (c : GAlgebra.SatReadback.Clause), c ∈ f → List.length c ≤ 3) (d : GAlgebra.SatReadback.Clause) :
@@ -1520,6 +1937,136 @@ GAlgebra.SatReadback.MomentCycle.transfer_difference (a b : Int) (n : Nat) :
 GAlgebra.SatReadback.MomentCycle.wheel_readback (cs : List Bool) :
   (∃ y, GAlgebra.SatReadback.MomentCycle.Model (GAlgebra.SatReadback.MomentCycle.wheel cs) y) ↔
     GAlgebra.SatReadback.MomentCycle.prefixBit cs cs.length = false
+GAlgebra.SatReadback.ParityFrame.coordinateChart? (k : Nat) (rows : List (List Nat)) :
+  Option GAlgebra.SatReadback.ParityFrame.Chart
+GAlgebra.SatReadback.ParityFrame.cut_split (a b s x y z : Bool) :
+  (x ^^ z) = (a ^^ s) ∧ (y ^^ z) = (b ^^ s) ↔ ∃ t, x = (a ^^ t) ∧ y = (b ^^ t) ∧ z = (s ^^ t)
+GAlgebra.SatReadback.ParityFrame.decode_unit (v : Nat → Nat) (n j : Nat) :
+  GAlgebra.SatReadback.ParityFrame.decode v n (GAlgebra.SatReadback.ParityFrame.unitBit j) = if j < n then v j else 0
+GAlgebra.SatReadback.ParityFrame.edge_model (rows : List (List Nat)) (x : Nat → Bool) :
+  List.all (GAlgebra.SatReadback.ParityFrame.exactRows rows) (GAlgebra.SatReadback.evalClause x) = true ↔
+    ∀ (r : List Nat), r ∈ rows → GAlgebra.SatReadback.ParityFrame.OneAt x r
+GAlgebra.SatReadback.ParityFrame.energy_minimum (x : Nat → Bool) (rs : List GAlgebra.SatReadback.Guard.SourceRow) :
+  GAlgebra.SatReadback.ParityFrame.energy x rs (GAlgebra.SatReadback.ParityFrame.bestBits x rs) =
+      2 * rs.length + 2 * GAlgebra.SatReadback.ParityFrame.missed x rs ∧
+    ∀ (ts : List Bool),
+      2 * rs.length + 2 * GAlgebra.SatReadback.ParityFrame.missed x rs ≤ GAlgebra.SatReadback.ParityFrame.energy x rs ts
+GAlgebra.SatReadback.ParityFrame.even_iff_pairable (rows : List (List Nat)) :
+  GAlgebra.SatReadback.ParityFrame.Takes GAlgebra.SatReadback.ParityFrame.unitBit rows 0 ↔
+    GAlgebra.SatReadback.ParityFrame.Pairable rows
+GAlgebra.SatReadback.ParityFrame.frame_readback (v : Nat → Nat) (n : Nat)
+  (rs : List GAlgebra.SatReadback.ParityFrame.Slot) (b : Nat) :
+  GAlgebra.SatReadback.ParityFrame.Takes id (List.map (GAlgebra.SatReadback.ParityFrame.alternatives v n) rs) b ↔
+    ∃ p,
+      GAlgebra.SatReadback.ParityFrame.Takes GAlgebra.SatReadback.ParityFrame.unitBit
+          (List.map GAlgebra.SatReadback.ParityFrame.Slot.labels rs) p ∧
+        GAlgebra.SatReadback.ParityFrame.decode v n p = b ^^^ GAlgebra.SatReadback.ParityFrame.offset rs
+GAlgebra.SatReadback.ParityFrame.leading_term (q : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row) :
+  GAlgebra.SatReadback.Syndrome.numerator q rs 0 false = 3 ^ q + (GAlgebra.SatReadback.ParityFrame.secondary q rs).sum
+GAlgebra.SatReadback.ParityFrame.matchingRows? (f : GAlgebra.SatReadback.Formula) : Option (List (List Nat))
+GAlgebra.SatReadback.ParityFrame.matching_fiber (v : Nat → Nat) (n : Nat)
+  (rs : List GAlgebra.SatReadback.ParityFrame.Slot) (b : Nat) :
+  GAlgebra.SatReadback.ParityFrame.Takes id (List.map (GAlgebra.SatReadback.ParityFrame.alternatives v n) rs) b ↔
+    ∃ js,
+      GAlgebra.SatReadback.ParityFrame.decode v n (GAlgebra.SatReadback.ParityFrame.parity js) =
+          b ^^^ GAlgebra.SatReadback.ParityFrame.offset rs ∧
+        GAlgebra.SatReadback.ParityFrame.Pairable
+          (List.map GAlgebra.SatReadback.ParityFrame.Slot.labels rs ++ List.map (fun j => [j]) js)
+GAlgebra.SatReadback.ParityFrame.matching_readback (rows : List (List Nat)) (js : List Nat) :
+  GAlgebra.SatReadback.ParityFrame.Pairable (rows ++ List.map (fun j => [j]) js) ↔
+    GAlgebra.SatReadback.ParityFrame.Takes GAlgebra.SatReadback.ParityFrame.unitBit rows
+      (GAlgebra.SatReadback.ParityFrame.parity js)
+GAlgebra.SatReadback.ParityFrame.maximumMatching (g : GAlgebra.SatReadback.ParityFrame.Graph) : Array Nat
+GAlgebra.SatReadback.ParityFrame.parent_edge_readback (f : GAlgebra.SatReadback.Formula) (rows : List (List Nat))
+  (accepted : GAlgebra.SatReadback.ParityFrame.matchingRows? (GAlgebra.SatReadback.ParityFrame.writeBack f) = some rows)
+  (x : Nat → Bool) :
+  List.all f (GAlgebra.SatReadback.evalClause x) = true ↔
+    ∀ (r : List Nat), r ∈ rows → GAlgebra.SatReadback.ParityFrame.OneAt x r
+GAlgebra.SatReadback.ParityFrame.raw_choices (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  GAlgebra.SatReadback.ParityFrame.Takes id
+      (GAlgebra.SatReadback.ParityFrame.faces (GAlgebra.SatReadback.ParityFrame.rawChecks f).fst
+        (GAlgebra.SatReadback.ParityFrame.rawChecks f).snd)
+      (GAlgebra.SatReadback.Syndrome.pack Prod.snd (GAlgebra.SatReadback.ParityFrame.rawChecks f).snd) ↔
+    ∃ x, GAlgebra.SatReadback.ModelCode.Model f x
+GAlgebra.SatReadback.ParityFrame.raw_ground (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  (∃ x ts,
+      GAlgebra.SatReadback.ParityFrame.energy x (GAlgebra.SatReadback.Syndrome.sourceRows f) ts =
+        2 * (GAlgebra.SatReadback.Syndrome.sourceRows f).length) ↔
+    ∃ x, GAlgebra.SatReadback.ModelCode.Model f x
+GAlgebra.SatReadback.ParityFrame.raw_matching (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  have data := GAlgebra.SatReadback.ParityFrame.rawChecks f;
+  have cs := (GAlgebra.SatReadback.Syndrome.columns data.fst data.snd).reverse;
+  have frame := GAlgebra.SatReadback.ParityFrame.neutralChart cs;
+  (∃ x, GAlgebra.SatReadback.ModelCode.Model f x) ↔
+    ∃ js,
+      GAlgebra.SatReadback.ParityFrame.decode (GAlgebra.SatReadback.ParityFrame.valueAt frame.values)
+            frame.values.length (GAlgebra.SatReadback.ParityFrame.parity js) =
+          GAlgebra.SatReadback.Syndrome.pack Prod.snd data.snd ^^^ GAlgebra.SatReadback.ParityFrame.offset frame.slots ∧
+        GAlgebra.SatReadback.ParityFrame.Pairable
+          (List.map GAlgebra.SatReadback.ParityFrame.Slot.labels frame.slots ++ List.map (fun j => [j]) js)
+GAlgebra.SatReadback.ParityFrame.raw_violations (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) (x : Nat → Bool) :
+  GAlgebra.SatReadback.ParityFrame.missed x (GAlgebra.SatReadback.Syndrome.sourceRows f) =
+    List.countP (fun c => !GAlgebra.SatReadback.evalClause x c) f
+GAlgebra.SatReadback.ParityFrame.readProfile (frame : GAlgebra.SatReadback.ParityFrame.Chart)
+  (p : GAlgebra.SatReadback.ParityFrame.Profile) : Bool
+GAlgebra.SatReadback.ParityFrame.row_minimum (a b c : Bool) :
+  have loss := 2 + 2 * (!(a || b || c)).toNat;
+  GAlgebra.SatReadback.ParityFrame.rowEnergy a b c (!a && !b) = loss ∧
+    ∀ (t : Bool), loss ≤ GAlgebra.SatReadback.ParityFrame.rowEnergy a b c t
+GAlgebra.SatReadback.ParityFrame.same_models (f g : GAlgebra.SatReadback.Formula)
+  (same : GAlgebra.SatReadback.ParityFrame.sameFormula f g = true) (x : Nat → Bool) :
+  List.all f (GAlgebra.SatReadback.evalClause x) = List.all g (GAlgebra.SatReadback.evalClause x)
+GAlgebra.SatReadback.ParityFrame.secondary_count (q : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row) :
+  (GAlgebra.SatReadback.ParityFrame.secondary q rs).length + 1 = 2 ^ rs.length
+GAlgebra.SatReadback.ParityFrame.solve (f : GAlgebra.SatReadback.Formula) : Bool
+GAlgebra.SatReadback.ParityFrame.spanningSupport (k : Nat) (pairs : List (Nat × Nat)) : Bool
+GAlgebra.SatReadback.ParityFrame.strict_support (q : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row) (bound : Int)
+  (small : ∀ (a : Int), a ∈ GAlgebra.SatReadback.ParityFrame.secondary q rs → -bound ≤ a)
+  (gap : ↑(GAlgebra.SatReadback.ParityFrame.secondary q rs).length * bound < 3 ^ q) :
+  0 < GAlgebra.SatReadback.Syndrome.walk q rs
+GAlgebra.SatReadback.ParityFrame.triangle_energy (u v : Bool) :
+  GAlgebra.SatReadback.ParityFrame.triangleEnergy u v = 1 + 2 * (!(u || v)).toNat
+GAlgebra.SatReadback.ParityFrame.walk_choices (q : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row) :
+  0 < GAlgebra.SatReadback.Syndrome.walk q rs ↔
+    GAlgebra.SatReadback.ParityFrame.Takes id (GAlgebra.SatReadback.ParityFrame.faces q rs)
+      (GAlgebra.SatReadback.Syndrome.pack Prod.snd rs)
+GAlgebra.SatReadback.ParityFrame.writeback_readback (f : GAlgebra.SatReadback.Formula) (x : Nat → Bool) :
+  List.all (GAlgebra.SatReadback.ParityFrame.writeBack f) (GAlgebra.SatReadback.evalClause x) =
+    List.all f (GAlgebra.SatReadback.evalClause x)
+GAlgebra.SatReadback.ParityShares.chain_model (x : GAlgebra.SatReadback.Eikonal.Assignment) (i : Nat)
+  (c : GAlgebra.SatReadback.Clause) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.ParityShares.chain i c) x ↔
+    ∀ (p : GAlgebra.SatReadback.Clause × Nat),
+      p ∈ (GAlgebra.SatReadback.ParityShares.slots c).zipIdx →
+        GAlgebra.SatReadback.Guard.step
+            (if p.snd = 0 then true else x (GAlgebra.SatReadback.ParityShares.wire i (p.snd - 1)))
+            (GAlgebra.SatReadback.evalClause x p.fst)
+            (if p.snd + 1 < (GAlgebra.SatReadback.ParityShares.slots c).length then
+              x (GAlgebra.SatReadback.ParityShares.wire i p.snd)
+            else false) =
+          true
+GAlgebra.SatReadback.ParityShares.expand_readback (c : GAlgebra.SatReadback.Clause)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.ParityShares.expand c) x ↔
+    GAlgebra.SatReadback.evalClause (GAlgebra.SatReadback.ParityShares.decode x) c = true
+GAlgebra.SatReadback.ParityShares.join_segments (s t : Bool) (a b : List Bool) :
+  GAlgebra.SatReadback.ParityShares.Bridges s t (a ++ b) ↔
+    ∃ mid, GAlgebra.SatReadback.ParityShares.Bridges s mid a ∧ GAlgebra.SatReadback.ParityShares.Bridges mid t b
+GAlgebra.SatReadback.ParityShares.prescribe_pair (p a b : Bool) :
+  (a ^^ b ^^ (p ^^ a ^^ b)) = p ∧ (a ^^ (p ^^ a ^^ b) ^^ b) = p ∧ (p ^^ a ^^ b ^^ a ^^ b) = p
+GAlgebra.SatReadback.ParityShares.segment_readback (s t h : Bool) (rest : List Bool) :
+  GAlgebra.SatReadback.ParityShares.Bridges s t (h :: rest) ↔ (!s || t || (h :: rest).any id) = true
+GAlgebra.SatReadback.ParityShares.wide_model (f : GAlgebra.SatReadback.Formula)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.ParityShares.wide f) x ↔
+    GAlgebra.SatReadback.ModelCode.Model f (GAlgebra.SatReadback.ParityShares.decode x)
+GAlgebra.SatReadback.ParityShares.wide_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.ParityShares.wide f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
 GAlgebra.SatReadback.Polynomial.clause_readback (x : GAlgebra.SatReadback.Eikonal.Assignment)
   (c : GAlgebra.SatReadback.Clause) :
   GAlgebra.SatReadback.Polynomial.parity✝ (fun t => List.all t x) (GAlgebra.SatReadback.Polynomial.terms c) =
@@ -1557,6 +2104,42 @@ GAlgebra.SatReadback.Polynomial.row_readback (f : GAlgebra.SatReadback.Formula) 
         (GAlgebra.SatReadback.Polynomial.named vs x))
       x (GAlgebra.SatReadback.Polynomial.coefficients vs (GAlgebra.SatReadback.Polynomial.highTerms f) c) =
     !GAlgebra.SatReadback.evalClause (GAlgebra.SatReadback.Polynomial.named vs x) c
+GAlgebra.SatReadback.PrivateResolution.contract_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.PrivateResolution.contract f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.PrivateResolution.projection (v : Nat) (f g : GAlgebra.SatReadback.Formula)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) (done : GAlgebra.SatReadback.PrivateResolution.step? v f = some g) :
+  GAlgebra.SatReadback.ModelCode.Model g x ↔
+    ∃ bit, GAlgebra.SatReadback.ModelCode.Model f (GAlgebra.SatReadback.PrivateResolution.pin x v bit)
+GAlgebra.SatReadback.RigidParity.block_extends (v w : Nat) (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.RigidParity.block v w)
+    (GAlgebra.SatReadback.RigidParity.extend x)
+GAlgebra.SatReadback.RigidParity.image_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.RigidParity.image f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.RigidParity.packet_model (a b c : Nat) (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.RigidParity.packet a b c) x ↔ (x a ^^ x b ^^ x c) = false
+GAlgebra.SatReadback.RigidParity.rigid_cell (y r s t : Bool)
+  (one : ∀ (i j k : Bool), (i ^^ r || j ^^ y || k ^^ t) = (i || j || k)) (even : (y ^^ r ^^ s) = false) :
+  y = false ∧ r = false ∧ s = false ∧ t = false
+GAlgebra.SatReadback.RigidParity.touched_packet (a b c : Nat) (x : GAlgebra.SatReadback.FixingSupport.Partial)
+  (ok : List.all (GAlgebra.SatReadback.RigidParity.packet a b c) (GAlgebra.SatReadback.FixingSupport.holds x) = true)
+  (used : ((x a).isSome || (x b).isSome || (x c).isSome) = true) :
+  (x a).isSome = true ∧ (x b).isSome = true ∧ (x c).isSome = true
+GAlgebra.SatReadback.ScopedFixing.decide_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (done : GAlgebra.SatReadback.ScopedFixing.decide? f = some b) : b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.ScopedFixing.encoding_readback (f : GAlgebra.SatReadback.Formula) (scope : List Nat)
+  (x : GAlgebra.SatReadback.Eikonal.Assignment) :
+  GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.ScopedFixing.encoding f scope) x ↔
+    GAlgebra.SatReadback.ModelCode.Model (List.map GAlgebra.SatReadback.ScopedFixing.permitted scope) x ∧
+      GAlgebra.SatReadback.CutEnergy.accepted (GAlgebra.SatReadback.ScopedFixing.decode scope x) f = true
+GAlgebra.SatReadback.ScopedFixing.greatest (f : GAlgebra.SatReadback.Formula) (scope : List Nat) :
+  GAlgebra.SatReadback.CutEnergy.Fixing
+GAlgebra.SatReadback.ScopedFixing.solve_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.ScopedFixing.solve f = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.ScopedFixing.sweep_readback (bags : List (List Nat)) (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.ScopedFixing.sweep bags f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
 GAlgebra.SatReadback.Signature.clause_update (f : GAlgebra.SatReadback.Formula) (c : GAlgebra.SatReadback.Clause)
   (p : List GAlgebra.SatReadback.Literal) :
   GAlgebra.SatReadback.Signature.Extends (c :: f) p ↔ ∃ l, l ∈ c ∧ GAlgebra.SatReadback.Signature.Extends f (l :: p)
@@ -1597,6 +2180,122 @@ GAlgebra.SatReadback.Signature.signature_three (f : GAlgebra.SatReadback.Formula
           GAlgebra.SatReadback.Signature.Fits x p → GAlgebra.SatReadback.Signature.Extends f p
 GAlgebra.SatReadback.Signature.updateExact? (vs : List Nat) (t : GAlgebra.SatReadback.Signature.Table)
   (c : GAlgebra.SatReadback.Clause) : Option GAlgebra.SatReadback.Signature.Table
+GAlgebra.SatReadback.Syndrome.boost_readback (f : GAlgebra.SatReadback.Formula) :
+  (∃ y, GAlgebra.SatReadback.ModelCode.Model (GAlgebra.SatReadback.Syndrome.boost f) y) ↔
+    ∃ x, GAlgebra.SatReadback.ModelCode.Model f x
+GAlgebra.SatReadback.Syndrome.checks_readback (n : Nat) (ps : List GAlgebra.SatReadback.Syndrome.PairForm)
+  (y : GAlgebra.SatReadback.AffineJoin.Bits (2 * ps.length)) :
+  GAlgebra.SatReadback.AffineJoin.Models (2 * ps.length) y (GAlgebra.SatReadback.Syndrome.checks n ps) ↔
+    ∃ x, GAlgebra.SatReadback.Syndrome.image x ps = y
+GAlgebra.SatReadback.Syndrome.checks_with_readback (n : Nat) (locks : List GAlgebra.SatReadback.AffineJoin.Row)
+  (ps : List GAlgebra.SatReadback.Syndrome.PairForm) (y : GAlgebra.SatReadback.AffineJoin.Bits (2 * ps.length)) :
+  GAlgebra.SatReadback.AffineJoin.Models (2 * ps.length) y (GAlgebra.SatReadback.Syndrome.checksWith n locks ps) ↔
+    ∃ x, GAlgebra.SatReadback.Syndrome.image x ps = y ∧ GAlgebra.SatReadback.AffineJoin.Models n x locks
+GAlgebra.SatReadback.Syndrome.coefficient_read (q k : Nat) (b : Bool) :
+  (GAlgebra.SatReadback.Syndrome.mass q fun x => GAlgebra.SatReadback.Syndrome.character✝ x k b) =
+    GAlgebra.SatReadback.Syndrome.sign✝ b * GAlgebra.SatReadback.Syndrome.coefficient q k
+GAlgebra.SatReadback.Syndrome.direct? (n : Nat) (ps : List GAlgebra.SatReadback.Syndrome.Factor) (b : Nat) : Option Bool
+GAlgebra.SatReadback.Syndrome.fuse (n : Nat) :
+  Nat → List GAlgebra.SatReadback.Syndrome.Factor → List GAlgebra.SatReadback.Syndrome.Factor
+GAlgebra.SatReadback.Syndrome.fusedSolve (f : GAlgebra.SatReadback.Formula) : Bool
+GAlgebra.SatReadback.Syndrome.graph23_refuted (c : Nat → GAlgebra.SatReadback.Syndrome.Digit) :
+  ¬GAlgebra.SatReadback.Syndrome.Proper GAlgebra.SatReadback.Syndrome.graph23 c
+GAlgebra.SatReadback.Syndrome.graph_forms_read {n : Nat} (x : GAlgebra.SatReadback.AffineJoin.Bits n)
+  (g : GAlgebra.SatReadback.Syndrome.Port) (base : Nat) (p : GAlgebra.SatReadback.Syndrome.PairForm) :
+  (GAlgebra.SatReadback.Syndrome.graphForms g base p).all (GAlgebra.SatReadback.Syndrome.liveForm x) = true ↔
+    GAlgebra.SatReadback.Syndrome.Fits g (GAlgebra.SatReadback.Syndrome.readPair x p) fun v =>
+      GAlgebra.SatReadback.Syndrome.readPair x (GAlgebra.SatReadback.Syndrome.vertex✝ base v)
+GAlgebra.SatReadback.Syndrome.graph_product (g : GAlgebra.SatReadback.Syndrome.Port) {n : Nat}
+  (x : GAlgebra.SatReadback.AffineJoin.Bits n) (ps : List GAlgebra.SatReadback.Syndrome.PairForm) :
+  (∃ cc,
+      ∀ (j : Fin ps.length) (i : Fin 3),
+        GAlgebra.SatReadback.Syndrome.Fits g (GAlgebra.SatReadback.Syndrome.readPair x ps[j]) (cc j i)) ↔
+    ps.all (GAlgebra.SatReadback.Syndrome.liveForm x) = true
+GAlgebra.SatReadback.Syndrome.line_distance (p d : GAlgebra.SatReadback.Syndrome.Digit)
+  (h : (GAlgebra.SatReadback.Syndrome.nonzero p || GAlgebra.SatReadback.Syndrome.nonzero d) = true) :
+  3 ≤ (List.filter GAlgebra.SatReadback.Syndrome.nonzero (GAlgebra.SatReadback.Syndrome.line p d)).length
+GAlgebra.SatReadback.Syndrome.line_live (p d : GAlgebra.SatReadback.Syndrome.Digit) :
+  (GAlgebra.SatReadback.Syndrome.line p d).all GAlgebra.SatReadback.Syndrome.nonzero = true ↔
+    GAlgebra.SatReadback.Syndrome.nonzero p = true ∧ d = (false, false)
+GAlgebra.SatReadback.Syndrome.line_sum (u v : GAlgebra.SatReadback.Syndrome.Space) (d : Nat) (nonzero : d ≠ 0)
+  (du : u.mem d) (dv : v.mem d) (only : ∀ (a : Nat), u.mem a → v.mem a → a = 0 ∨ a = d) (z : Nat) :
+  GAlgebra.SatReadback.Syndrome.BothNonzero u v z ↔ GAlgebra.SatReadback.Syndrome.InSum u v z ∧ z ≠ d
+GAlgebra.SatReadback.Syndrome.numerator_exact (q : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row) (k : Nat)
+  (b : Bool) :
+  GAlgebra.SatReadback.Syndrome.numerator q rs k b =
+    2 ^ rs.length * GAlgebra.SatReadback.Syndrome.mass q (GAlgebra.SatReadback.Syndrome.sample✝ rs k b)
+GAlgebra.SatReadback.Syndrome.plane_sum (u v : GAlgebra.SatReadback.Syndrome.Space) (d e : Nat) (nd : d ≠ 0)
+  (ne : e ≠ 0) (de : d ≠ e) (ud : u.mem d) (vd : v.mem d) (ue : u.mem e) (ve : v.mem e) (z : Nat) :
+  GAlgebra.SatReadback.Syndrome.BothNonzero u v z ↔ GAlgebra.SatReadback.Syndrome.InSum u v z
+GAlgebra.SatReadback.Syndrome.port23 : GAlgebra.SatReadback.Syndrome.Port
+GAlgebra.SatReadback.Syndrome.port_readback (g : GAlgebra.SatReadback.Syndrome.Port)
+  (p : GAlgebra.SatReadback.Syndrome.Digit) :
+  (∃ c, GAlgebra.SatReadback.Syndrome.Fits g p c) ↔ GAlgebra.SatReadback.Syndrome.nonzero p = true
+GAlgebra.SatReadback.Syndrome.raw_image (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  (∃ y,
+      GAlgebra.SatReadback.ModelCode.Model
+        (GAlgebra.SatReadback.Syndrome.boost (GAlgebra.SatReadback.CubicLift.image f 0)) y) ↔
+    ∃ x, GAlgebra.SatReadback.ModelCode.Model f x
+GAlgebra.SatReadback.Syndrome.repair_readback {n : Nat} (x : GAlgebra.SatReadback.AffineJoin.Bits n)
+  (ps : List GAlgebra.SatReadback.Syndrome.PairForm) :
+  ps.all (GAlgebra.SatReadback.Syndrome.liveForm x) = true ↔
+    GAlgebra.SatReadback.AffineJoin.Models n x (GAlgebra.SatReadback.Syndrome.repair n ps).equations ∧
+      (GAlgebra.SatReadback.Syndrome.repair n ps).pairs.all (GAlgebra.SatReadback.Syndrome.liveForm x) = true
+GAlgebra.SatReadback.Syndrome.repaired_solve_readback (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  GAlgebra.SatReadback.Syndrome.repairedSolve f = true ↔ ∃ y, GAlgebra.SatReadback.ModelCode.Model f y
+GAlgebra.SatReadback.Syndrome.row_projection (a b c : Bool) :
+  (∃ u, ((a ^^ b || b ^^ u) && (!u || c)) = true) ↔ (a || b || c) = true
+GAlgebra.SatReadback.Syndrome.slopes_zero {n : Nat} (x : GAlgebra.SatReadback.AffineJoin.Bits n)
+  (ps : List GAlgebra.SatReadback.Syndrome.PairForm) (ok : ps.all (GAlgebra.SatReadback.Syndrome.liveForm x) = true)
+  (d : GAlgebra.SatReadback.Syndrome.PairForm) (member : d ∈ GAlgebra.SatReadback.Syndrome.slopes ps) :
+  GAlgebra.SatReadback.Syndrome.readPair x d = (false, false)
+GAlgebra.SatReadback.Syndrome.solve_readback (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  GAlgebra.SatReadback.Syndrome.solve f = true ↔ ∃ y, GAlgebra.SatReadback.ModelCode.Model f y
+GAlgebra.SatReadback.Syndrome.source_readback (f : GAlgebra.SatReadback.Formula)
+  (legal : GAlgebra.SatReadback.Direction.Width3 f) :
+  have rs := GAlgebra.SatReadback.Syndrome.sourceRows f;
+  (∃ x, (GAlgebra.SatReadback.Syndrome.forms rs).all (GAlgebra.SatReadback.Syndrome.liveForm x) = true) ↔
+    ∃ y, GAlgebra.SatReadback.ModelCode.Model f y
+GAlgebra.SatReadback.Syndrome.walk_spectrum (q : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row) :
+  GAlgebra.SatReadback.Syndrome.numerator q rs 0 false = 2 ^ rs.length * GAlgebra.SatReadback.Syndrome.walk q rs
+GAlgebra.SatReadback.Syndrome.walk_unique (g : Nat → List GAlgebra.SatReadback.AffineJoin.Row → Int)
+  (initial :
+    ∀ (rs : List GAlgebra.SatReadback.AffineJoin.Row),
+      g 0 rs = GAlgebra.SatReadback.AffineCount.weight (rs.all fun r => !r.snd))
+  (step :
+    ∀ (q : Nat) (rs : List GAlgebra.SatReadback.AffineJoin.Row),
+      g (q + 1) rs =
+        g q (GAlgebra.SatReadback.Syndrome.shiftPair q false true rs) +
+            g q (GAlgebra.SatReadback.Syndrome.shiftPair q true false rs) +
+          g q (GAlgebra.SatReadback.Syndrome.shiftPair q true true rs)) :
+  g = GAlgebra.SatReadback.Syndrome.walk
+GAlgebra.SatReadback.TranslationQuotient.decide_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (h : GAlgebra.SatReadback.TranslationQuotient.decide? f = some b) :
+  b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.TranslationQuotient.generators (names : List Nat) (f : GAlgebra.SatReadback.Formula) :
+  List (Nat × Nat)
+GAlgebra.SatReadback.TranslationQuotient.periods_exact (a : Nat) (as : List Nat) (d : Nat) :
+  d ∈ GAlgebra.SatReadback.TranslationQuotient.periods (a :: as) ↔
+    GAlgebra.SatReadback.TranslationQuotient.isPeriod (a :: as) d = true
+GAlgebra.SatReadback.TranslationQuotient.quotient_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.CutEnergy.HasModel (GAlgebra.SatReadback.TranslationQuotient.quotient f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.TranslationQuotient.section_readback (f : GAlgebra.SatReadback.Formula)
+  (s : GAlgebra.SatReadback.Eikonal.Assignment) (v : Nat) (pivot : s v = true)
+  (accepted : GAlgebra.SatReadback.TranslationQuotient.verifies s f = true) :
+  GAlgebra.SatReadback.CutEnergy.HasModel
+      (GAlgebra.SatReadback.ImplicationQuotient.substitute (GAlgebra.SatReadback.TranslationQuotient.zeroAt v) f) ↔
+    GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.TranslationQuotient.shift_model (f : GAlgebra.SatReadback.Formula)
+  (s x : GAlgebra.SatReadback.Eikonal.Assignment)
+  (accepted : GAlgebra.SatReadback.TranslationQuotient.verifies s f = true)
+  (model : GAlgebra.SatReadback.ModelCode.Model f x) :
+  GAlgebra.SatReadback.ModelCode.Model f (GAlgebra.SatReadback.TranslationQuotient.shift s x)
+GAlgebra.SatReadback.TranslationQuotient.solve_readback (f : GAlgebra.SatReadback.Formula) :
+  GAlgebra.SatReadback.TranslationQuotient.solve f = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
 GAlgebra.SatReadback.WindowCount.coordinates_exact (vs pending : List Nat) (cs : GAlgebra.SatReadback.Formula)
   (base : List GAlgebra.SatReadback.AffineJoin.Row) :
   GAlgebra.SatReadback.WindowCount.coordinates vs pending cs base =
@@ -1755,6 +2454,21 @@ GAlgebra.SatReadback.WitnessClock.unique_solution (f : GAlgebra.SatReadback.Form
   GAlgebra.SatReadback.WitnessClock.Equation f (GAlgebra.SatReadback.WitnessClock.solve f) ∧
     ∀ (field : GAlgebra.SatReadback.WitnessClock.Word → Nat → Option (List Nat)),
       GAlgebra.SatReadback.WitnessClock.Equation f field → field = GAlgebra.SatReadback.WitnessClock.solve f
+GAlgebra.SatReadback.WitnessSpan.decide_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (h : GAlgebra.SatReadback.WitnessSpan.decide? f = some b) : b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.WitnessSpan.product_functional (y : GAlgebra.SatReadback.Eikonal.Assignment)
+  (a p : GAlgebra.SatReadback.BooleanPullback.Poly) :
+  GAlgebra.SatReadback.WindowHull.xorOn y (GAlgebra.SatReadback.BooleanPullback.multiply a p) =
+    GAlgebra.SatReadback.WindowHull.xorOn (GAlgebra.SatReadback.WitnessSpan.against y a) p
+GAlgebra.SatReadback.WitnessSpan.products_functional (rows : List (List GAlgebra.SatReadback.BooleanPullback.Poly))
+  (y : GAlgebra.SatReadback.Eikonal.Assignment) :
+  (∃ p, p ∈ GAlgebra.SatReadback.BooleanPullback.products rows ∧ GAlgebra.SatReadback.WindowHull.xorOn y p = true) ↔
+    ∃ p, p ∈ GAlgebra.SatReadback.WitnessSpan.choices rows ∧ GAlgebra.SatReadback.WindowHull.xorOn y p = true
+GAlgebra.SatReadback.WitnessSpan.signed_sound (f : GAlgebra.SatReadback.Formula) {b : Bool}
+  (h : GAlgebra.SatReadback.WitnessSpan.signed? f = some b) : b = true ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
+GAlgebra.SatReadback.WitnessSpan.singleton_readback (f : GAlgebra.SatReadback.Formula)
+  (v : GAlgebra.SatReadback.AffineFibre.View) (done : GAlgebra.SatReadback.WitnessSpan.singleton? f = some v) :
+  v.yes ↔ GAlgebra.SatReadback.CutEnergy.HasModel f
 GAlgebra.SatReadback.block_assignment_readback (ns : List Nat) (rows : List (List GAlgebra.SatReadback.Demand))
   (small :
     ∀ (r : List GAlgebra.SatReadback.Demand),
@@ -3383,6 +4097,10 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.Research.weighted_cycle_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.Research.well_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.Research.well_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineCascade.any_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineCascade.compress_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineCascade.decide_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineCascade.pull_read' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.AffineCount.choose_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.AffineCount.count_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.AffineCount.count_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3390,6 +4108,14 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.AffineCount.model_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.AffineCount.subtraction_exact' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.AffineCount.trim_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.View.finish_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.compile_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.cut_fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.cut_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.implies_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.pack_read' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.packet_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineFibre.project_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.AffineJoin.feasible_iff' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.AffineJoin.formula_glues' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.AffineJoin.four_bit_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3398,17 +4124,86 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.AffineJoin.reduce_readback' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.AffineJoin.solve' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.AffineJoin.solveCell' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.AffineTransversal.decide_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineTransversal.matching' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.AffineTransversal.solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.AffineTransversal.view_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Bonferroni.even_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Bonferroni.even_point_bound' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Bonferroni.odd_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Bonferroni.odd_point_bound' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Bonferroni.partial_exact' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Bonferroni.point_formula' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.backward_exact' depends on axioms: [propext]
+'GAlgebra.SatReadback.BooleanPullback.backward_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.basis_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.basis_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.combined_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.decide_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.minimum_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.multiply_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.nonzero_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.normal_functional' depends on axioms: [propext]
+'GAlgebra.SatReadback.BooleanPullback.normal_read' depends on axioms: [propext]
+'GAlgebra.SatReadback.BooleanPullback.paid_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.products_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.substitute_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.BooleanPullback.total_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.blocks' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Boundary.coupled_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Boundary.cube_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.finished_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.fold_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.hard_cube_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.local_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.parent_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.pinned_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Boundary.table_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Boundary.transfer_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Boundary.two_free' depends on axioms: [propext]
 'GAlgebra.SatReadback.Capacity.cut_refutes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Capacity.read_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Capacity.replay_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.CubicLift.frame_models' depends on axioms: [propext]
 'GAlgebra.SatReadback.CubicLift.original_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.applyWeights?' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.balancedGuard' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.balanced_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.conserved_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.fixing_exists' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.fixing_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.fromAssignment' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.guard15' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.guard_bias' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.guard_geometry' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.guard_private' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.hard_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.isolated_pair' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.linear_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.matchingFix' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.maximumFlow?' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.median_switch' does not depend on any axioms
+'GAlgebra.SatReadback.CutEnergy.network?' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.orientation?' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.padded_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.pair_amalgamation' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.peel_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.polynomial_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.projected_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.projected_stable' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.quadratic?' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.reduceBundles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.same_pair' does not depend on any axioms
+'GAlgebra.SatReadback.CutEnergy.singleton_obstruction' depends on axioms: [propext]
+'GAlgebra.SatReadback.CutEnergy.slope_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.source_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.switch_read' does not depend on any axioms
+'GAlgebra.SatReadback.CutEnergy.tight_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.weak_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.weight_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.CutEnergy.zero_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Direction.amplify_cost' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Direction.amplify_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Direction.amplify_readback' depends on axioms: [propext, Quot.sound]
@@ -3442,6 +4237,10 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.Eikonal.terminal_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Eikonal.unique_solution' depends on axioms: [Quot.sound]
 'GAlgebra.SatReadback.Eikonal.zero_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.FixingSupport.all_awake' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.FixingSupport.finite_fixing_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.FixingSupport.image_extends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.FixingSupport.nonempty_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.GateRepair.cell_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.GateRepair.circuit_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.GateRepair.clockCell' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3474,6 +4273,14 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.Hamming.solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Hamming.transform_readback' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Hamming.words_card' depends on axioms: [propext]
+'GAlgebra.SatReadback.ImplicationQuotient.chart_fixes_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ImplicationQuotient.closure_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ImplicationQuotient.decide_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ImplicationQuotient.reduce_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ImplicationQuotient.solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ImplicationQuotient.substitution_readback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 'GAlgebra.SatReadback.Lift.intoResidual' does not depend on any axioms
 'GAlgebra.SatReadback.Lift.reduction_arity' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Lift.reduction_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3501,12 +4308,58 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.MomentCycle.recognize_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.MomentCycle.transfer_difference' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.MomentCycle.wheel_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.coordinateChart?' depends on axioms: [propext]
+'GAlgebra.SatReadback.ParityFrame.cut_split' does not depend on any axioms
+'GAlgebra.SatReadback.ParityFrame.decode_unit' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.edge_model' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.energy_minimum' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.even_iff_pairable' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.frame_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.leading_term' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.matchingRows?' does not depend on any axioms
+'GAlgebra.SatReadback.ParityFrame.matching_fiber' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.matching_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.maximumMatching' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.parent_edge_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.raw_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.raw_ground' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.raw_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.raw_violations' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.readProfile' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.row_minimum' does not depend on any axioms
+'GAlgebra.SatReadback.ParityFrame.same_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.secondary_count' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.solve' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.spanningSupport' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.strict_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.triangle_energy' does not depend on any axioms
+'GAlgebra.SatReadback.ParityFrame.walk_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityFrame.writeback_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityShares.chain_model' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityShares.expand_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityShares.join_segments' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityShares.prescribe_pair' does not depend on any axioms
+'GAlgebra.SatReadback.ParityShares.segment_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ParityShares.wide_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ParityShares.wide_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Polynomial.clause_readback' depends on axioms: [propext]
 'GAlgebra.SatReadback.Polynomial.forced_bit' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Polynomial.prepare_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Polynomial.private_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Polynomial.relaxation_projection' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Polynomial.row_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.PrivateResolution.contract_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.PrivateResolution.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.RigidParity.block_extends' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.RigidParity.image_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.RigidParity.packet_model' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.RigidParity.rigid_cell' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.RigidParity.touched_packet' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.ScopedFixing.decide_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ScopedFixing.encoding_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ScopedFixing.greatest' depends on axioms: [propext]
+'GAlgebra.SatReadback.ScopedFixing.solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.ScopedFixing.sweep_readback' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Signature.clause_update' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Signature.closure_iff_local' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Signature.decideWithTables' depends on axioms: [propext]
@@ -3514,6 +4367,39 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.Signature.pinned_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.Signature.signature_three' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.Signature.updateExact?' depends on axioms: [propext]
+'GAlgebra.SatReadback.Syndrome.boost_readback' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.checks_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.checks_with_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.coefficient_read' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.direct?' depends on axioms: [propext]
+'GAlgebra.SatReadback.Syndrome.fuse' depends on axioms: [propext]
+'GAlgebra.SatReadback.Syndrome.fusedSolve' depends on axioms: [propext]
+'GAlgebra.SatReadback.Syndrome.graph23_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.graph_forms_read' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.graph_product' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.line_distance' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.line_live' does not depend on any axioms
+'GAlgebra.SatReadback.Syndrome.line_sum' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.numerator_exact' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.plane_sum' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.port23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.port_readback' depends on axioms: [propext]
+'GAlgebra.SatReadback.Syndrome.raw_image' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.repair_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.repaired_solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.row_projection' does not depend on any axioms
+'GAlgebra.SatReadback.Syndrome.slopes_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.source_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.walk_spectrum' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.Syndrome.walk_unique' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.TranslationQuotient.decide_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.TranslationQuotient.generators' depends on axioms: [propext]
+'GAlgebra.SatReadback.TranslationQuotient.periods_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.TranslationQuotient.quotient_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.TranslationQuotient.section_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.TranslationQuotient.shift_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.TranslationQuotient.solve_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.WindowCount.coordinates_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.WindowCount.count_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.WindowCount.positive_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3549,6 +4435,11 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.WitnessClock.trial_mono' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.WitnessClock.trial_sound' depends on axioms: [propext, Quot.sound]
 'GAlgebra.SatReadback.WitnessClock.unique_solution' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.WitnessSpan.decide_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.WitnessSpan.product_functional' depends on axioms: [propext]
+'GAlgebra.SatReadback.WitnessSpan.products_functional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.WitnessSpan.signed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.WitnessSpan.singleton_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.block_assignment_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.capacity_original_readback' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.character_mul' does not depend on any axioms
@@ -3974,7 +4865,7 @@ run_cmd do
   for n in project do logInfo m!"{n}"
 
 $ lake env lean RankOneDependencies.lean
-Exit code 0, 3.644 s
+Exit code 0, 4.738 s
 GAlgebra.TaylorSeries.moment.match_1
 GAlgebra.ZeroLineSpec.half
 GAlgebra.TaylorSeries.quotient._f
@@ -4042,7 +4933,7 @@ example : classical 1 0 = 25/36 := by decide +kernel
 example : TaylorSeries.resolvent (classical 1) 0 = 79021385345317/744635325258900 := by decide +kernel
 
 $ lake env lean RankOneSample.lean
-Exit code 0, 1.954 s
+Exit code 0, 4.326 s
 
 FiniteWindowSample 的独立复核输入
 import GAlgebra.ZetaWindow
@@ -4055,15 +4946,15 @@ open GAlgebra.RationalComplex
   zetaCriticalSignTests b.lower b.upper (b.brackets.take 1) b.cutoff b.bits : Option (List Bool))
 
 $ lake env lean FiniteWindowSample.lean
-Exit code 0, 23.835 s
+Exit code 0, 24.383 s
 some (74, 84)
 some [true]
 
 $ lake env lean examples/Correspondence.lean
-Exit code 0, 1.894 s
+Exit code 0, 3.779 s
 
 $ lake env lean --run lean/CheckPlus.lean examples ../certificates-release
-Exit code 0, 14.725 s
+Exit code 0, 17.063 s
 curl: accepted 1ddb004870704672fe43f52b7af737bdc96231916ba5d875f8ab099462f227d5
 kinetic: accepted 3aab55382af49792089e1eb3a2a0dcc5fcfb61dc2f6362ad1c0470277df27008
 moments: accepted 59fe593fe14a155fa812250d6d4c2c9598ed0fd56e8daca45e2a54e413ff3db7
@@ -4075,36 +4966,36 @@ xi: excluded 8c484016bda4c9413bb015d8914467d1941dd6cceaefdb14edb3006509d2fa99
 PASS: eight fixed transcripts, typed endpoints, independent reverse replay, old-span exclusion, unseen transfer, tamper rejection and nine Lean proof exports.
 
 $ lake env leanchecker PlusCLI.Codec
-Exit code 0, 4.018 s
+Exit code 0, 4.025 s
 
 $ lake env leanchecker PlusCLI.Digest
-Exit code 0, 4.054 s
+Exit code 0, 3.947 s
 
 $ lake env leanchecker PlusCLI.Store
-Exit code 0, 6.127 s
+Exit code 0, 3.974 s
 
 九份从原始输入构造端点的独立 Lean 导出
 $ lake env lean ../certificates-release/all-degrees/Proof.lean
-Exit code 0, 1.422 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
+Exit code 0, 1.315 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
 $ lake env lean ../certificates-release/curl/Proof.lean
-Exit code 0, 1.302 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
+Exit code 0, 1.204 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
 $ lake env lean ../certificates-release/kinetic/Proof.lean
-Exit code 0, 1.349 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
+Exit code 0, 1.236 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
 $ lake env lean ../certificates-release/moments/Proof.lean
-Exit code 0, 1.918 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
+Exit code 0, 1.582 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
 $ lake env lean ../certificates-release/packets/Proof.lean
-Exit code 0, 1.653 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
+Exit code 0, 1.423 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
 $ lake env lean ../certificates-release/period/Proof.lean
-Exit code 0, 1.718 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
+Exit code 0, 1.456 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
 $ lake env lean ../certificates-release/prime/Proof.lean
-Exit code 0, 1.732 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
+Exit code 0, 1.390 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
 $ lake env lean ../certificates-release/restart/Proof.lean
-Exit code 0, 1.511 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
+Exit code 0, 1.205 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
 $ lake env lean ../certificates-release/unseen/Proof.lean
-Exit code 0, 1.502 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
+Exit code 0, 1.198 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
 
 负对照：将同一旋度证书的首项权 56 改为 55
-out/pnp-hulls/release\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
+out/pnp-affine-fibre/final\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
   @decide (taskAccepts actualTask witness = true) (instDecidableEqBool (taskAccepts actualTask witness) true)
 to `true` or `false`.
 
@@ -4140,7 +5031,7 @@ Reduction got stuck at
     match decEq a b with
     | { decide := true, reflects_decide := h } => isTrue ⋯
     | { decide := false, reflects_decide := h } => isFalse ⋯
-out/pnp-hulls/release\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
+out/pnp-affine-fibre/final\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
   @decide (taskHit actualTask witness = true) (instDecidableEqBool (taskHit actualTask witness) true)
 to `true` or `false`.
 
@@ -4319,7 +5210,7 @@ FOS-43/revision: replay verified, opposite rejected: Trial.revision.intervene tr
 13 subjects, 15 signed event replays and 15 kernel rejections. Missing gate, missing atom and losing state verified.
 
 $ python -B audit/check_mapping.py --source-dir <三份汇编目录> --design-file <chat.txt>
-6 public references, 297 TeX mappings, 811 Lean theorems, 0 main-route dependencies on finite zeta verification
+6 public references, 328 TeX mappings, 997 Lean theorems, 0 main-route dependencies on finite zeta verification
 chat.txt SHA-256 cbb83258dae432253395dadec2d8b6a260e946da411da1386727d9b6c58782b1
 G_Framework_Plus.txt SHA-256 c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b
 G_Framework_Sample.txt SHA-256 6bf23b93c55671924136ed82abf0215820421c080ba44ee661f89e8f61c757aa
@@ -4328,7 +5219,7 @@ G_Framework.txt SHA-256 05c4c6ae3b8a15b2593461f4ab9991a6ea2067565b99f303d5dc8a5c
 本次独立复核输入的 SHA-256
 fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  GAlgebraPlus/.gitignore
 f4275b789a39e728639ac20560043a411b91fd738afadbd1c4d300c78c5c905d  GAlgebraPlus/examples/Correspondence.lean
-f9cdb2aeac89e79261adc6ddcd436ae8a3343798ccb7e9bf103f6a007fe36df1  GAlgebraPlus/examples/SatReadback.lean
+4681353f33ef6c9f5a383f2741240c0acad2109caf5d0308cf4bd35ed207a1fb  GAlgebraPlus/examples/SatReadback.lean
 3eda3a11e710d1c58339234786920e6c6ee4e8d6158e7dbdc743bc7f3b486039  GAlgebraPlus/examples/curl.json
 1a2562cd40aea54163d98b966058d340e36ede67749832e373784c33d82dd8c1  GAlgebraPlus/examples/kinetic.json
 932e505ce939f97b0e9b5467c3c09bcac026ece0a842701055ebba5794aba45f  GAlgebraPlus/examples/moments.json
@@ -4340,9 +5231,9 @@ b8880a352bf85ee627bdd8881d6898257535c6e9a1f7535ede33492b4d23f00e  GAlgebraPlus/e
 b5cb71e22f776289f86a840bbeb57444b1737d512da742937d968ef6e4428bbb  GAlgebraPlus/lake-manifest.json
 1edaf4b918184738af5959657371f2f989377e6a297c1e12900276e54ffbb77e  GAlgebraPlus/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  GAlgebraPlus/lean-toolchain
-894628e69a085cdaba6c3946b31820eabe6c05feee375cf3132a50aa717e7cd5  GAlgebraPlus/lean/Audit.lean
+9f07accbb5e260f1a0859e1de02109caa0d96e3eb312935cd2ce24c36c3761a8  GAlgebraPlus/lean/Audit.lean
 9d9eae9589676f3c57c3ae57b14482ffc8dad326177fa049447aa2efd43ee407  GAlgebraPlus/lean/CheckPlus.lean
-c33f4ac6a51c6bfdd823b4abc24d016973f55d67aa6de8a1f8dc8a67a1ce9ffd  GAlgebraPlus/lean/GAlgebra.lean
+a1746f89c6ddc26ae9b584fa2b2dde0bcd04705d4de613235f4dd3e2bbbd69ed  GAlgebraPlus/lean/GAlgebra.lean
 31a43fba15ad7986fb8b1c36a1fcd4ed87c78d17c386252fc18aece8acf913b6  GAlgebraPlus/lean/GAlgebra/AnalyticCertificates.lean
 bcccc18df5f1320d73e009b4ca64f24d176823450ce69d404140c45c95c89eb0  GAlgebraPlus/lean/GAlgebra/ArithmeticEnclosures.lean
 321d30cb501cba9866a6440ac5b05bf6428ec77d3a79483b5dc9de5ad28b707f  GAlgebraPlus/lean/GAlgebra/Chain.lean
@@ -4376,28 +5267,61 @@ f581afde6bf44f794e8adcee3dea054591d62a62120c9ccb40c0b4fde8cbeff2  GAlgebraPlus/l
 74ab974fc1aa69694c82949a8af7c4b240a31227227babc2e44d41c4996e1b52  GAlgebraPlus/lean/GAlgebra/ResearchLife.lean
 f8d981fa7485f926e09f1a1d7b9e976a2309ddded63657417e0a9ff2d148a58e  GAlgebraPlus/lean/GAlgebra/ResearchLogic.lean
 576daa85a2cca633bfb1a8e7d2826b5fc3d184983cceeef197960d9c57eeb3e7  GAlgebraPlus/lean/GAlgebra/ResearchPhysics.lean
+6bf3fbb82dc1b368fa49590fdf7140a8d4beafd2ab1e2576ef07cfffad68d02b  GAlgebraPlus/lean/GAlgebra/SatAffineCascade.lean
 1b9ecb04d9f2d001307b22084098bb8d580a981695a401837b16f9a668f7744c  GAlgebraPlus/lean/GAlgebra/SatAffineCount.lean
+93d7e448e235442026e55ee23079d71211876251f158c3eb580a83c73cbb1d81  GAlgebraPlus/lean/GAlgebra/SatAffineFibre.lean
 c8e6a544f3dfa2bf4c6442a2874c9e1a6803145d96fa3d56b19e7c4ec0691e65  GAlgebraPlus/lean/GAlgebra/SatAffineJoin.lean
+4315fadcf9faccdbf0344ae24af9698d18cb83350564e2c2b7abcfd4de35c408  GAlgebraPlus/lean/GAlgebra/SatAffineTransversal.lean
 0320b2dcb7fd27b08a5c807d13177094b5eca7409417e99ee3216815d6d770d1  GAlgebraPlus/lean/GAlgebra/SatBonferroni.lean
+a518513f1c874b75aaa0ab12455657397e8762c7974922378810ed1a615cef83  GAlgebraPlus/lean/GAlgebra/SatBooleanPullback.lean
+2701c362e9747b859b08e5042fcb29e17fc4fea6b97d6fd2457f2f1be0550fb6  GAlgebraPlus/lean/GAlgebra/SatBoundary.lean
+a2530321c013220d8576c3c6cd2311d856abd9f7d2d6e02c8c46f76a74f8ad80  GAlgebraPlus/lean/GAlgebra/SatBoundaryCore.lean
+8cd6d192af54d1c31e4b9a8308d2b8e5d2d8e00d1e25f2ca9df863c7fbb4cc28  GAlgebraPlus/lean/GAlgebra/SatBoundarySolve.lean
 b579cd75382412b8120a7a6b45e49a642323843babc7d0f420f36ad6f2b766f7  GAlgebraPlus/lean/GAlgebra/SatCapacity.lean
 5f44b4c4394e7b976161576e261ae5ccb1f9b45961e12d962a9f71cb62be0dd7  GAlgebraPlus/lean/GAlgebra/SatCubicLift.lean
+fc130dd673113b3127a2a411f9d337243c10498ead9e7ed34b4498289ef57d32  GAlgebraPlus/lean/GAlgebra/SatCutEnergy.lean
+fde9aa3dcb50b923b6a0416c29230143f15a6de63a38197f2ee53f87de0fda1d  GAlgebraPlus/lean/GAlgebra/SatCutNetwork.lean
+2fa3d147bbbf363c82529f3faf39d474546ed38d213b22ffa87e1950bf6a9f33  GAlgebraPlus/lean/GAlgebra/SatCutObstruction.lean
+f968501bd324e2c3b4f83776ccf553c622d08018a2ff21df7777527785cec556  GAlgebraPlus/lean/GAlgebra/SatCutProjection.lean
+631ca7fb43de301fb667801149b1836b4a2745ffe9305debe58d1d193cf0e47e  GAlgebraPlus/lean/GAlgebra/SatCutRepair.lean
+7b43286528260f38a7ab541dcc6c16064b91e73b942a570af454427fd5d2e6a3  GAlgebraPlus/lean/GAlgebra/SatCutSolver.lean
 9c8e1f4ba2c0be122435a6b571e979827992a2b56da96eb2faf5732992d137cf  GAlgebraPlus/lean/GAlgebra/SatDirection.lean
 19cb1ca5eee434199aaf610d0ae8674fb9862956dea935912cc4fe6d15469f66  GAlgebraPlus/lean/GAlgebra/SatEikonal.lean
-5d930835373c9747daed44d76a5d48ed9fdc8a4a6e1274ec9f5575aaf4bfb5db  GAlgebraPlus/lean/GAlgebra/SatEikonalCut.lean
+36ccdc10c0ba07a08a8e7ee09ea0cb4fd03ec3d241d6e3cbe2767a08815824f7  GAlgebraPlus/lean/GAlgebra/SatEikonalCut.lean
+9b4081032169b85fda8bfe1bfddc755bb1791aefa873743f9f7b9a2af9ce045e  GAlgebraPlus/lean/GAlgebra/SatFixingSupport.lean
 83d7b6a074c920fffcd9a8cba52e7771c658b7d29b34a313370de1253753aadf  GAlgebraPlus/lean/GAlgebra/SatGateRepair.lean
 5f0fdecaf70eb6d78e0c6d18c2af617db38abcb594b60313854e9615be74994b  GAlgebraPlus/lean/GAlgebra/SatGuard.lean
 227e992ca71565ac2e2999c19d8470ea615807814f2c58fc85abc1f261bdb8a2  GAlgebraPlus/lean/GAlgebra/SatHamming.lean
+cd822d3f5e499727e0c01414fa833033a1b968c0efb327b01f21c761a1e96b99  GAlgebraPlus/lean/GAlgebra/SatImplicationQuotient.lean
 d8dd8f672b83eb3f5dd6a15fde831747e916bec35b7b00a361782d6ee7fa0d49  GAlgebraPlus/lean/GAlgebra/SatLift.lean
 3c33cdb4006895948fbe5b79221cfd5c6cf9a4948d61b021509c1d3a3af6c38c  GAlgebraPlus/lean/GAlgebra/SatModelCode.lean
 ba019d27de592e5ba0fcfc956069bc4fe45f53f664459d825b04f0857062930b  GAlgebraPlus/lean/GAlgebra/SatMomentCycle.lean
+dc18a1f5156a4e05bfd631f7137adaa00c9d247d8551a07077d5f6e3aeb622dc  GAlgebraPlus/lean/GAlgebra/SatParityFrame.lean
+50cf21083133a124ba496c99dbb759362b3dfc704d837652b4a6a1715b50b9d8  GAlgebraPlus/lean/GAlgebra/SatParityGate.lean
+a3acad846e1cddbdeb75041595e318c3335402a27f8f9269b91d5fc6dae8c774  GAlgebraPlus/lean/GAlgebra/SatParityMatching.lean
+06bd12c7f99d8184b629bbffffaabbde87dcf2b06b86ed30e2167fc09f29f280  GAlgebraPlus/lean/GAlgebra/SatParityShares.lean
+7b17a53a5747c29cba93af35654038a556450844a92728abd8cb417a6a77e408  GAlgebraPlus/lean/GAlgebra/SatParitySolve.lean
+4f4c424cde970f36e9925e1cb1d951e08ec4dea3c526338b48e3f58c7e4d9a80  GAlgebraPlus/lean/GAlgebra/SatParitySource.lean
+de19b1eead0cd5143e829e2323284afb5cef83cc702361577c2e74f2991041ff  GAlgebraPlus/lean/GAlgebra/SatParitySpan.lean
+a385d28d23799ccf64e2d1418349978911f87f181bdc48690e406d920e17eca8  GAlgebraPlus/lean/GAlgebra/SatParitySpin.lean
 9a9bc09f15fca461704c136ee058d165be08039c596148ffdc5bd1c4c0bf316d  GAlgebraPlus/lean/GAlgebra/SatPatch.lean
 e1dc7042642bff1d49f03c0ac5684f0e1ef609c1bbe6c4e36eba04c33087cba4  GAlgebraPlus/lean/GAlgebra/SatPolynomial.lean
+b2b5506801c7dcc7ef1794c9467eedcdc7fbc1eb1b40c8d2f797ba8524aba3e2  GAlgebraPlus/lean/GAlgebra/SatPrivateResolution.lean
 aaef2978b18295c410964e1c11a8363ceeb5e565eb4aa3fbe9cce759aa324b97  GAlgebraPlus/lean/GAlgebra/SatReadback.lean
+d3f652fe6a82a82b7d7eecaf403e9eeaf3e26fbbf24cb92cb073a68d8bc042c9  GAlgebraPlus/lean/GAlgebra/SatRigidParity.lean
+7514204d02e95c7be921319c32d446cfcaa0b24385200b284279ec43f55a5571  GAlgebraPlus/lean/GAlgebra/SatScopedFixing.lean
 5a47ab8ddce2a8764000e8574ae83e0b0c0e1e99cb3aaa15c81c096cbeb7dbeb  GAlgebraPlus/lean/GAlgebra/SatSignature.lean
+c633b0bfacd15d8a9c684c3278b16f76624eaa737197a505b3880336a50e3aee  GAlgebraPlus/lean/GAlgebra/SatSyndrome.lean
+cc589ed67b9f60c3e88e951174c33d9a47eef380d551e42205d7bfdb59d5f096  GAlgebraPlus/lean/GAlgebra/SatSyndromeFourier.lean
+91f1c9230c90ae665765f5c061f82ad440aaa685583a0616b5d799fc3224934d  GAlgebraPlus/lean/GAlgebra/SatSyndromeFusion.lean
+065dabf1e0c4d4cb3ee8356ffefd90d41e2a4d469deb854714d958d11ec0f4a1  GAlgebraPlus/lean/GAlgebra/SatSyndromeGraph.lean
+f667cbb11262142f7ff13589d240f6dec4fd304cd23b81726594c421cbf97554  GAlgebraPlus/lean/GAlgebra/SatSyndromeRepair.lean
+e0026ea434feeddb0ca894446e92c5d31e8b4ffbb695354cc9abd8b41ff2bb7f  GAlgebraPlus/lean/GAlgebra/SatTranslationQuotient.lean
 c334971ee1da2341e5dc558f6f2dd67364aca5a6ece36312408898dae8729808  GAlgebraPlus/lean/GAlgebra/SatWindowCount.lean
-ce491e3c3af269b281efd0bb2c13b7a7b2276078ba5793269e914a786886cf05  GAlgebraPlus/lean/GAlgebra/SatWindowHull.lean
-8bc81f75c9144cab808d456bd1175e229095d4e09412f696a6c447c5c6976c66  GAlgebraPlus/lean/GAlgebra/SatWindowObstruction.lean
+5a0ef4f520ffb6a16183512f9b542b66327d377062325ba5d622fd0da9d09830  GAlgebraPlus/lean/GAlgebra/SatWindowHull.lean
+216f5d6a66437b80d05875635cd93dfea8a3863f7a732680e94a37821d510a1d  GAlgebraPlus/lean/GAlgebra/SatWindowObstruction.lean
 4565dc4c472b7d0ecf6445f89296f25622ad0e1cfb60a82aa01512192ffc9e09  GAlgebraPlus/lean/GAlgebra/SatWitnessClock.lean
+6d0f7be7949d772d41b0cb186f8bd70bbe01a79fe73d15738b7224ed939487cc  GAlgebraPlus/lean/GAlgebra/SatWitnessSpan.lean
 de44b96f515cd93f38cb62e5e4bf67787b45209bf4ef4277b72922b558266004  GAlgebraPlus/lean/GAlgebra/SpectralMoments.lean
 dbd05065e19584600a0bd205f17effd8588a1c70fbad88d7ef75efe8fd8f76bd  GAlgebraPlus/lean/GAlgebra/Targets.lean
 3fb7f068fdc9e22954e673c865438961def2c19f0f6740f2090547d27d35d6f5  GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean
@@ -4410,7 +5334,7 @@ ebc2e073923b05e7b5971c80d93b7d9d4be1bbf7e2344c9ff344448a9bc24fe1  GAlgebraPlus/l
 05b9a0a681f61b5ab970c32455cbe8862657923fda06f2af315f8b5544464835  GAlgebraPlus/parts/analysis.texinc
 48732742b50896aa2e2da3f298242297195f6cdb0b67d81573ba3697200ccdff  GAlgebraPlus/parts/arithmetic_enclosures.texinc
 6f4e17c093055fac7089385189fe07770fb8b2b7ea592686b8082cf247e7d26e  GAlgebraPlus/parts/chains.texinc
-cdbbd281127a68f831390062d36ff7d3453ab5f8551eac8908a3586a6eac73cd  GAlgebraPlus/parts/complexity.texinc
+a7e1d5466393b0141876d4dea7a2afb104fc8a23e6173c8cc89802e112de3ee4  GAlgebraPlus/parts/complexity.texinc
 04fa99a5ed0d67aeaf832eb9fef39bd2dfb1b2f3f81424283431ca24bd10741a  GAlgebraPlus/parts/coverage.texinc
 24e60f53b6801c92bc74604f2f218f71486e95511cd2f07af26f9a3960a241d5  GAlgebraPlus/parts/flow_core.texinc
 2554ca454c11e61bb196174faa1d0110b87f16ec2427d8b391e0407db5402b0e  GAlgebraPlus/parts/flow_periodic.texinc
@@ -4419,7 +5343,7 @@ cdbbd281127a68f831390062d36ff7d3453ab5f8551eac8908a3586a6eac73cd  GAlgebraPlus/p
 786d213fdb36640fa25352d503e80f814c0915a78cbe253154fa3425f8334d54  GAlgebraPlus/parts/internal_basis.texinc
 baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  GAlgebraPlus/parts/kinetic_limit.texinc
 1a03af7c7ffe0b62696924c8ae8f35e1817f4cbe5423d649a2dd6a499999d4b0  GAlgebraPlus/parts/law.texinc
-025ee4c05e6165402058bdd944e07c2d17b0600b43ae82e0beb710203c0f8969  GAlgebraPlus/parts/mapping.texinc
+51b6992c774a35bbff7130444e8e99e3296ffc196dd6122c069861d35b309ad1  GAlgebraPlus/parts/mapping.texinc
 33c4d31cf8166ef320fbd4ec2b2548a49e78af2aecbae07b8835e9b480910f2b  GAlgebraPlus/parts/plus_engine.texinc
 99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  GAlgebraPlus/parts/prime_poisson.texinc
 c2dec926b58bbb5ed5608619c17ffa12600b01cde91458159df9c0e65905845a  GAlgebraPlus/parts/proof_guide.texinc
@@ -4434,26 +5358,32 @@ deea8113013ca75be6cab6e9e2b21d8adeefcae7a254bfe5c8f3c6847b807574  GAlgebraPlus/p
 3fa4db48af28bead5d7df59ef1e427087fc0e12896975355ff9b2f1caeb40408  GAlgebraPlus/parts/research_logic.texinc
 507263cd93f002933dbfd92eaa901eb7e936becace63e948b7b4bb1e9c12a6d8  GAlgebraPlus/parts/research_physics.texinc
 f819ea032bd8fad6b31c62993d1910863d1d0dae91a8f9bb090f1ce686ccf7c0  GAlgebraPlus/parts/sat_affine_counts.texinc
+4eb6a1a7b01a564769f0568359aaada1872973918df572659eb7e2098c14f2c4  GAlgebraPlus/parts/sat_affine_fibres.texinc
+80ade692c4a16de4c83f1a6af50c4f45d2e8b91ae93fcdbc96827a9d0aba5cc4  GAlgebraPlus/parts/sat_boundary_fixings.texinc
+a3ebdd5ce12f7b668736707a91947fb59ab703774a6c4a3ce9459fe9a607cdf6  GAlgebraPlus/parts/sat_cut_parents.texinc
 e15c789654539e8e70eda4f5d56c3e5035c30a4433754f14e0125a10fc2d3c15  GAlgebraPlus/parts/sat_directions.texinc
 e304838c91a1f6e155e2f87939a98948fdb18bb5a67b57509df2edef7acfe5aa  GAlgebraPlus/parts/sat_eikonal.texinc
+2b4705b3850d778f276f5f5eef6b1f1f74d3d4da1b228e877d80434f9289c306  GAlgebraPlus/parts/sat_parity_frame.texinc
 7dac40e94f0dfbd3664c169ba6d454921c4a56cf3e561828f23480de7cb92f1e  GAlgebraPlus/parts/sat_readback.texinc
 c81f06db4bbff1f4114a9191ae1c07ab89afe42cd417b7b2306b859eda911f72  GAlgebraPlus/parts/sat_signature.texinc
+7507c97a033fa382e47133ecc5b4500870686ea939de4bbb824e912965f3695c  GAlgebraPlus/parts/sat_syndrome.texinc
+b5d27ba3e5305513f4e696f6b5489828a2bc473a0d85a3f74a992fd6a7bc2025  GAlgebraPlus/parts/sat_translation_quotients.texinc
 72b1c1d001630f553c55600642fed70c08169805b75083e18edb80b499776932  GAlgebraPlus/parts/sat_window_hulls.texinc
 1e3836d1d901f440c88e80af0d9140b05c5c2aaafa8ab20181823e0bbd355f8e  GAlgebraPlus/parts/sat_witness_clock.texinc
 29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  GAlgebraPlus/parts/spectral_moments.texinc
 d3972294523df668d8eaf266f33342aab168f0038dccd233279c61badfad71ef  GAlgebraPlus/parts/targets.texinc
 999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  GAlgebraPlus/parts/zeta_window.texinc
-2d36c52e09a0374d2a695414df29808affd44f98ec3fdaff14d6f174961474ee  GAlgebraPlus/proof-index.md
-6a399037021b72e13b51fecb21ddbd763e509f3b51221e0dd408f50a46688d18  GAlgebraPlus/proof-map.json
+96a3de6a975a112d72c7d4bcc517c32aa28c1b3c1a68010f7971dedb7d3c9b4f  GAlgebraPlus/proof-index.md
+2f55739adaa28fdeac68472c69ce55925dffa93471b0d1950f295eb1bfccbb26  GAlgebraPlus/proof-map.json
 7b231a0a40a13c3e3d55e8b2c49f6a308e279a2b0b3e306b13b6e6cfc37eae00  GAlgebraPlus/sources.json
-1abe17e6c99ec3c2f71e56c235e216697a97e6b710e455669f396e5c28c87e28  GAlgebraPlus_lawspace_proofs.tex
-0666d33cd7e1ad75b5e5280690486d4623d4f7bf7eb45b70004aff78e05d4586  audit/check_mapping.py
-0b8d10f681f8f7570d0dc8b9b64160cfae6187028a10f177e2f900a236c02e9c  audit/check_obligations.py
+53d813749dbad0a8a921e3e00d19c0f0ffec1836315864734f0f2a276bcb9d53  GAlgebraPlus_lawspace_proofs.tex
+7122298b604b7a7760e434e6b355f77de40f75987d5e1e3c7174098c949e5b7f  audit/check_mapping.py
+ca83a9b72ffc4459bb533eb87383e540ec7963e8be5135294f7c3f7183c331b6  audit/check_obligations.py
 7f228e91d1cbe36d03f1f060cf5390c4d1690743af474a7a48c8efc92d65ddb8  audit/check_physics.py
 d4ac289aaa5c6de2fd2f241e2758d8a9e45e6c7a0e44028f740fddef5bd5348e  audit/check_remaining.py
 
 $ lake env lean --run examples/SatReadback.lean
-Exit code 0, 36.918 s
+Exit code 0, 144.290 s
 512 two-variable CNFs agree with direct witnesses
 256 signed ternary clause families agree
 tautology, empty clause, sparse names, invalid arity
@@ -4530,6 +5460,71 @@ the affine projection uses an outside coordinate even when no original clause li
 renamed signed graphs: trees, chords, disconnected components, and inconsistent cycles read without a shape parser
 twenty residual faces on seventy names reduce to six observed bits with 22 times 2^64 models
 139 Steiner clauses: both signs remain unresolved by windows; a verified finite refutation separates the negative input
+global syndrome: 83 raw formulas and sparse names, both signs checked against truth
+384 signed systems: syndrome walk, character sum and every compressed verdict match direct counting
+forty overlapping planes: one missing 41-bit syndrome and every one-bit neighbor is reachable
+four-point repair finds hidden zero slopes on reordered yes and no instances
+23-vertex port: both endpoints have 213 pairs, 294 parity checks and pairwise disjoint planes
+raw source obstruction: both 139-row signs leave 386 independent checks; the four-row control takes the fallback
+parent parity solver: 83 raw formulas agree with direct truth
+signed spin minima: 86 raw formulas, every original and private assignment
+384 terminal signs agree with independent counting after affine parity matching
+33868 simple graphs through six vertices: blossom and direct pairing agree
+112 gated ternary clauses, 311 raw checks: polynomial parent matching returns true
+112 gated ternary clauses, 311 raw checks: polynomial parent matching returns false
+128 disjoint planes span sixteen checks in batches; an extra uncovered bit is rejected
+seven Fano directions: affine parity fibers recover all eight target verdicts
+cut parent solver: 768 original formulas agree with direct witnesses
+256 truth functions: switch recognition, minimum loss and every projected model agree
+160 capacitated networks: maximum flow and every minimum cut agree with enumeration
+binary reweighting repairs a mixed curvature on 96-bit names without losing an assignment
+a zero-weight ternary row survives projection on all 64 original assignments
+twelve overlapping cut bundles preserve the signed cycle, contradiction=false
+twelve overlapping cut bundles preserve the signed cycle, contradiction=true
+512 incidence boards: matching fixes exactly the largest admissible variable set
+mixed-sign private spins are recovered by the source vote on a refuted parent
+106 raw ternary clauses: 273 independent checks leave exactly 45 free matching bits
+1224 raw rows retain all 465 names after source repairs, positive control=false
+1224 raw rows retain all 465 names after source repairs, positive control=true
+boundary solver: 768 original formulas agree with direct truth at both endpoints
+1024 labelled graphs: DFS blocks agree with all vertex deletion tests
+two shared names: every visible assignment agrees with the original extension query
+1224 raw clauses: 31 private blocks and the 31-name core decide the original endpoint=true
+1255 raw clauses: a single biconnected block outlives the paid boundary algorithm, endpoint=true
+1255 raw clauses: certified local fixings and the paid core give the original answer true
+1224 raw clauses: 31 private blocks and the 31-name core decide the original endpoint=false
+1255 raw clauses: a single biconnected block outlives the paid boundary algorithm, endpoint=false
+1255 raw clauses: certified local fixings and the paid core give the original answer false
+768 source formulas agree with the total scoped solver
+all scopes of 768 formulas: greatest support agrees with independent ternary enumeration
+finite certificates on 3 physical names recover the unmodified source, answer true
+finite certificates on 3 physical names recover the unmodified source, answer false
+finite certificates on 6 physical names recover the unmodified source, answer true
+finite certificates on 6 physical names recover the unmodified source, answer false
+72 physical names: the joined locked source survives the entire paid front end, endpoint=true
+72 physical names: the joined locked source survives the entire paid front end, endpoint=false
+all assignments of 768 formulas preserve and lift the signed substitutions
+signed quotient solver recovers both endpoints on all 768 images
+383 raw clauses: two signed quotients recover 139 clauses on 31 names and the paid verdict true
+383 raw clauses: two signed quotients recover 139 clauses on 31 names and the paid verdict false
+768 formulas: Gaussian generators span exactly the verified translations
+all external assignments of 768 formulas recover the private resolution query and the final verdict
+private chains and translations: 448 sparse ternary clauses reduce to one row, paid verdict true
+private chains and translations: 3584 sparse ternary clauses reduce to one row, paid verdict false
+418 raw clauses: all 124 names survive the combined paid program, source answer true
+418 raw clauses: all 124 names survive the combined paid program, source answer false
+768 raw signed formulas: certified affine sections and the paid original decision both agree
+pin proposal rejected: fixing a correlated bit would erase an external affine fibre
+418 raw rows: signed transversal recovers the 139 original rows, cyclic=false, verdict=false
+418 raw rows: signed transversal recovers the 139 original rows, cyclic=false, verdict=true
+418 raw rows: signed transversal recovers the 139 original rows, cyclic=true, verdict=false
+418 raw rows: signed transversal recovers the 139 original rows, cyclic=true, verdict=true
+96 triangular stages with 2^48 reachable points: signed affine pullback gives false
+96 triangular stages with 2^48 reachable points: signed affine pullback gives true
+768 actual CNFs: joint polynomial pullback agrees, 766 direct budget answers and two verified deferrals
+two joint terminal clauses: the missing reachable point is excluded
+four disjoint terminal pairs: 16 independent products exceed the raw cap and matching decides the source
+connected guard: rank 34 on six names, a single certified cut handles the 49-name source
 
 $ python -B -
 from itertools import combinations
@@ -4558,6 +5553,990 @@ print(out)
 
 Exit code 0
 736281 six-name windows; counts by number of contained clauses: {0: 354384, 1: 310160, 2: 70776, 3: 192, 4: 769}; every nonempty clause subset has two spare neighbors.
+
+$ python -B - (syndrome ranks and graph colorings)
+from itertools import combinations
+
+def checks(forms):
+    pivots = {}
+    out = []
+    for i,(a,b) in enumerate(forms):
+        z=1 << i
+        while a:
+            v=a.bit_length()-1
+            if v not in pivots:
+                pivots[v]=(a,z,b)
+                break
+            A,Z,B=pivots[v]
+            a ^= A; z ^= Z; b ^= B
+        else:
+            assert z
+            out.append((z,b))
+    return out
+
+def span(vectors):
+    s={0}
+    for a in vectors: s |= {x ^ a for x in s}
+    return s
+
+def verify_raw(F):
+    names=sorted({v for row in F for v,_ in row})
+    index={v:i for i,v in enumerate(names)}
+    m,n=len(F),len(names)
+    assert all(sum(any(w==v for w,_ in row) for row in F)>=3 for v in names)
+    matrix=[]
+    for i,clause in enumerate(F):
+        (a,A),(b,B),(c,C)=[(1<<index[v],1-t) for v,t in clause]
+        u=1<<(n+i)
+        matrix.extend([(a^b,A^B),(b^u,B),(u,1),(c,C)])
+    R=checks(matrix); k=len(R)
+    assert k==3*m-n
+    columns=[sum(((h>>j)&1)<<i for i,(h,_) in enumerate(R)) for j in range(4*m)]
+    merged=[]
+    for i in range(m):
+        group=columns[4*i:4*i+4]
+        left,right=span(group[:2]),span(group[2:])
+        assert len(left)==len(right)==4 and len(left&right)==2
+        space=span(group)
+        assert len(space)==8
+        merged.append(space)
+    assert all(a&b=={0} for a,b in combinations(merged,2))
+    assert k<sum((len(space)-1).bit_length() for space in merged)
+    return k
+
+state=1
+F=[]
+for a in range(1,32):
+    for b in range(a+1,32):
+        c=a^b
+        if b<c:
+            state=(1664525*state+1013904223)%(1<<32)
+            s=state>>29
+            F.append([(v,(s>>i)&1) for i,v in enumerate((a,b,c))])
+F=F[:139]
+assert verify_raw(F)==verify_raw([[(v,1) for v,_ in row] for row in F])==386
+print("Both 139-row raw formulas: 139 rank-three punctured spaces after fusion; every pair has zero intersection; total rank 386.")
+
+def mycielski(n,edges):
+    return 2*n+1,edges+[(n+a,b) for a,b in edges]+[(a,n+b) for a,b in edges]+[(2*n,n+v) for v in range(n)]
+
+def coloring(n,edges):
+    adj=[set() for _ in range(n)]
+    for a,b in edges: adj[a].add(b); adj[b].add(a)
+    colors=[-1]*n
+    def solve(used):
+        left=[v for v,c in enumerate(colors) if c<0]
+        if not left: return tuple(colors)
+        v=max(left,key=lambda i:(len({colors[j] for j in adj[i] if colors[j]>=0}),len(adj[i]),i))
+        for c in range(min(4,used+1)):
+            if any(colors[j]==c for j in adj[v]): continue
+            colors[v]=c
+            witness=solve(max(used,c+1))
+            if witness: return witness
+            colors[v]=-1
+        return None
+    return solve(0)
+
+n,edges=2,[(0,1)]
+for _ in range(3): n,edges=mycielski(n,edges)
+assert n==23 and len(edges)==71 and coloring(n,edges) is None
+for i,(s,t) in enumerate(edges):
+    other=edges[:i]+edges[i+1:]
+    c=coloring(n,other)
+    assert c and c[s]==c[t] and all(c[a]!=c[b] for a,b in other)
+incidence=[(1<<a)^(1<<b) for a,b in edges]
+tested=0
+for triple in combinations(incidence,3):
+    assert len(span(triple))==8
+    tested+=1
+print(f"23-vertex graph: all 71 single-edge deletions verified by explicit four-colorings; all {tested} edge triples have full incidence rank.")
+
+Exit code 0
+Both 139-row raw formulas: 139 rank-three punctured spaces after fusion; every pair has zero intersection; total rank 386.
+23-vertex graph: all 71 single-edge deletions verified by explicit four-colorings; all 57155 edge triples have full incidence rank.
+
+$ python -B - (cographic split and signed spin polynomials)
+from collections import Counter
+from itertools import product
+
+# A signed literal is a nonzero integer. Graph spins have dense names and a
+# separate common vertex zero. Include loops and parallel edges individually.
+def compile_formula(f):
+    names = sorted({abs(l) for c in f for l in c} | {1})
+    ids = {name: i+1 for i,name in enumerate(names)}
+    rows = []
+    for c in f:
+        if c:
+            rows.append(tuple(c)+(c[-1],)*(3-len(c)))
+        else:
+            rows.extend(((1,1,1),(-1,-1,-1)))
+    edge,old,split=[],[],[]
+    private = 1+len(names)
+    split_start = private+len(rows)
+    for i,(a,b,c) in enumerate(rows):
+        A,B,C=(ids[abs(v)] for v in (a,b,c))
+        nA,nB,nC=(int(v<0) for v in (a,b,c))
+        t=private+i
+        edge += [(A,B,nA^nB),(B,t,nB),(A,t,nA),(t,0,1),(0,C,nC),(t,C,1^nC)]
+        old += [(A,B),(B,t),(t,0),(0,C)]
+        s1,s2=split_start+2*i,split_start+2*i+1
+        split += [(A,s1),(t,s1),(B,s1),(t,s2),(C,s2),(0,s2)]
+    return ids,rows,edge,old,split,split_start
+
+def cycles(edges):
+    pivots,zeros={},[]
+    for j,(u,v) in enumerate(edges):
+        col=(1<<u)^(1<<v)
+        edgeset=1<<j
+        while col:
+            k=col.bit_length()-1
+            if k not in pivots:
+                pivots[k]=(col,edgeset)
+                break
+            v,b=pivots[k]
+            col^=v
+            edgeset^=b
+        else:
+            zeros.append(edgeset)
+    return zeros
+
+def span(basis):
+    words=[0]
+    for v in basis:
+        words += [w^v for w in words]
+    return words
+
+def edgebit(s,v):
+    return (s>>v)&1
+
+def check(f):
+    ids,rows,edge,old,split,n=compile_formula(f)
+    size=len(edge)
+    # Independently recover H from the cycle space of the four old edges.
+    old_checks=cycles(old)
+    extended=[]
+    for h in old_checks:
+        new=0
+        for j in range(0,len(old),2):
+            a,b=edgebit(h,j),edgebit(h,j+1)
+            new|=(a+2*b+4*(a^b))<<(3*(j//2))
+        extended.append(new)
+    # The ranks agree: projection to the first two coordinates recovers
+    # independent old checks, and split cycles form a basis of all checks.
+    assert len(extended)==len(cycles(split))
+    for h in extended:
+        boundary=0
+        for j,(u,v) in enumerate(split):
+            if edgebit(h,j):
+                boundary^=(1<<u)^(1<<v)
+        assert boundary==0
+    dist=Counter()
+    minima={}
+    for s in range(1<<n):
+        cost=sum(1^(edgebit(s,u)^edgebit(s,v)^flip) for u,v,flip in edge)
+        dist[cost]+=1
+        if not (s&1):
+            x=s&((1<<(len(ids)+1))-1)
+            minima[x]=min(cost,minima.get(x,cost))
+    assert sum(dist.values())==2**n
+    for x,low in minima.items():
+        misses=sum(not any(edgebit(x,ids[abs(l)])==(l>0) for l in c) for c in f)
+        assert low==2*len(rows)+2*misses
+    by_size=Counter()
+    basis=cycles([(u,v) for u,v,_ in edge])
+    neg=sum((flip^1)<<j for j,(_,_,flip) in enumerate(edge))
+    for b in span(basis):
+        by_size[b.bit_count()]+=(-1)**((b&neg).bit_count()%2)
+    # Check the full degree-size polynomial at size+1 distinct integers,
+    # including the singular-looking z=1 and all loop/parallel factors.
+    for z in range(size+1):
+        direct=sum(count*z**m for m,count in dist.items())
+        even=sum(v*(1+z)**(size-i)*(1-z)**i for i,v in by_size.items())
+        assert direct*(1<<size)==even*(1<<n)
+    threshold=dist[2*len(rows)]>0
+    assert threshold==any(low==2*len(rows) for low in minima.values())
+    return len(minima),size+1
+
+clauses=[(), (1,),(-1,), (1,1),(-2,1),(2,-2),(-1,1,1),(1,-2,3),(-1,-2,3),(-3,-1,-2)]
+formulas=[()]+[(c,) for c in clauses]+[(c,d) for c,d in product(clauses,repeat=2) if c or d]
+assignments,nodes=0,0
+for f in formulas:
+    x,evaluations=check(f)
+    assignments+=x
+    nodes+=evaluations
+print(f"{len(formulas)} raw formulas: cographic split and signed even-subgraph polynomial agree")
+print(f"{assignments} fixed raw assignments have exactly twice their original clause loss above baseline")
+print(f"{nodes} exact interpolation nodes: signed spin sums agree including loops and parallel edges")
+
+Exit code 0
+110 raw formulas: cographic split and signed even-subgraph polynomial agree
+596 fixed raw assignments have exactly twice their original clause loss above baseline
+1472 exact interpolation nodes: signed spin sums agree including loops and parallel edges
+
+$ python -B - (raw cut curvature, cycle rank and majority projections)
+from collections import Counter
+from itertools import combinations, product
+
+def lines(bits):
+    return [(a,b,a^b) for a in range(1,2**bits) for b in range(a+1,2**bits) if a^b>b]
+
+def signed(vs, signs):
+    return tuple(v if (signs>>j)&1 else -v for j,v in enumerate(vs))
+
+masks = [7,0,2,6,3,3,1,6,3,0,5,4,7,7,0,7,4,3,0,7,3,6,6,7,3,7,0,5,0,4,7,5,7,5,0]
+guard = [signed(row,m) for row,m in zip(lines(4),masks,strict=True)]
+plant = {j for j in range(2,16) if (484>>j)&1}
+for clause in guard:
+    assert any(abs(l)>1 and ((l>0)==(abs(l) in plant)) for l in clause)
+occs = Counter(l for row in guard for l in row)
+assert all(occs[v]==4 and occs[-v]==3 for v in range(1,16))
+def subdivision(f):
+    pairs = {(abs(r[0]),abs(r[1])):i for i,r in enumerate(f)}
+    vias = [pairs[a,b] for a,b in product((1,2,3),(4,8,12))]
+    assert len(set(vias))==9
+subdivision(guard)
+
+def steiner(n):
+    state = 1
+    rows = []
+    for row in lines(5)[:n]:
+        state = (1664525*state+1013904223) % 2**32
+        rows.append(signed(row,state>>29))
+    return rows
+
+def sat(f):
+    while True:
+        if not f: return True
+        if any(not c for c in f): return False
+        units = {c[0] for c in f if len(c)==1}
+        if not units: break
+        if any(-l in units for l in units): return False
+        f = [tuple(l for l in c if -l not in units) for c in f if not units.intersection(c)]
+    pick = min(f,key=len)[0]
+    return sat([*f,(pick,)]) or sat([*f,(-pick,)])
+
+def padded(f):
+    counts = Counter(l for r in f for l in r)
+    vs = sorted({abs(l) for l in counts})
+    result = [tuple(l*16 if counts[abs(l)]>=counts[-abs(l)] else -l*16 for l in r) for r in f]
+    for v in vs:
+        for row in guard:
+            result.append(tuple((1 if l>0 else -1)*(16*v+abs(l)-1) for l in row))
+    return result
+
+def verify_geometry(rows):
+    counts = Counter(l for r in rows for l in r)
+    names = {abs(l) for l in counts}
+    assert all(len({abs(l) for l in row})==3 for row in rows)
+    pair_count = Counter(p for r in rows for p in combinations(sorted(map(abs,r)),2))
+    assert max(pair_count.values())==1
+    assert min(counts[v]+counts[-v] for v in names)>=7
+    assert all(counts[v]>counts[-v] for v in names)
+    for sign in (1,-1):
+        seen = {abs(l) for r in rows if all(l*sign>0 for l in r) for l in r}
+        assert seen==names
+    return names
+
+def cycle_checks(rows, names):
+    # Construct four edge incidence vectors per clause and eliminate over GF(2).
+    # Companions are edge sets recording every fundamental cycle independently.
+    size = len(names)
+    dense = {v:i+1 for i,v in enumerate(sorted(names))}
+    edges = []
+    for i,row in enumerate(rows):
+        a,b,c = (dense[abs(l)] for l in row)
+        t = 1+size+i
+        edges.extend(((a,b),(b,t),(t,0),(0,c)))
+    pivots = {}
+    cycles = []
+    for e,(a,b) in enumerate(edges):
+        v,companion = (1<<a)^(1<<b), 1<<e
+        while v:
+            j = v.bit_length()-1
+            if j not in pivots:
+                pivots[j] = v,companion
+                break
+            w,other = pivots[j]
+            v ^= w
+            companion ^= other
+        if v==0:
+            cycles.append(companion)
+    columns = [0]*len(edges)
+    for j,cycle in enumerate(cycles):
+        while cycle:
+            last = cycle & -cycle
+            columns[last.bit_length()-1] |= 1<<j
+            cycle ^= last
+    counts = Counter(columns)
+    assert 0 not in counts and len(counts)==3*len(rows)
+    assert len(pivots)==size+len(rows)
+    assert len(cycles)==3*len(rows)-size
+    for i in range(len(rows)):
+        a,b,c,d = columns[4*i:4*i+4]
+        assert a!=d and b==c and counts[a]==counts[d]==1 and counts[b]==2
+    # Append the neutral label to the palette; its coefficient is one in
+    # the connected component parity constraint and zero in every syndrome.
+    free = 1+len(counts) - (len(cycles)+1)
+    assert free==size
+    return len(cycles),len(counts),free
+
+for truth in (False,True):
+    source = steiner(139)
+    if truth:
+        source = [tuple(map(abs,c)) for c in source]
+    assert sat(source)==truth
+    rows = padded(source)
+    names = verify_geometry(rows)
+    k, distinct, free = cycle_checks(rows,names)
+    assert (len(rows),len(names),k,distinct,free)==(1224,465,3207,3672,465)
+    print(f"139 original clauses verified by DPLL, SAT={truth}; 1224 raw rows, 465 names, {k} independent checks, {distinct} distinct columns, {free} free parity bits")
+
+def median(a,b,c): return (a&b)|(a&c)|(b&c)
+stable = 0
+for mask in range(256):
+    words = [x for x in range(8) if mask>>x&1]
+    closed = all(median(a,b,c) in words for a,b,c in combinations(words,3))
+    shadow = {w for w in range(8) if all(any(((w^v)&p)==0 for v in words) for p in (3,5,6))}
+    assert closed==(set(words)==shadow)
+    stable += int(closed)
+print(f"256 ternary relations checked, {stable} majority closed and equal to their binary shadows")
+
+def loss(rows, weights, x):
+    return sum(w for r,w in zip(rows,weights,strict=True) if all(bool(x>>(abs(l)-1)&1)!=(l>0) for l in r))
+def switches(rows, weights):
+    ok = []
+    for s in range(8):
+        E = [loss(rows,weights,x^s) for x in range(8)]
+        if all(E[x]+E[x|i|j]<=E[x|i]+E[x|j] for i,j in ((1,2),(1,4),(2,4)) for x in range(8) if not x&(i|j)):
+            ok.append(s)
+    return ok
+bundle = [signed((1,2,3),7^w) for w in range(8) if w.bit_count()%2] + [(-1,2),(-1,3),(-2,3)]
+assert not switches(bundle,[1]*7) and switches(bundle,[1]*4+[8]*3)
+for s in range(8):
+    for i,row in enumerate(guard):
+        bad = [(int(l<0)^((s>>j)&1)) for j,l in enumerate(row)]
+        assert any(bad[j]==bad[k] for j,k in combinations(range(3),2))
+print("positive integer reweighting repairs the cubic control, private curvature remains for all eight local switches on every balanced guard row")
+
+Exit code 0
+139 original clauses verified by DPLL, SAT=False; 1224 raw rows, 465 names, 3207 independent checks, 3672 distinct columns, 465 free parity bits
+139 original clauses verified by DPLL, SAT=True; 1224 raw rows, 465 names, 3207 independent checks, 3672 distinct columns, 465 free parity bits
+256 ternary relations checked, 166 majority closed and equal to their binary shadows
+positive integer reweighting repairs the cubic control, private curvature remains for all eight local switches on every balanced guard row
+
+$ python -B - (signed support translations and fixed-fibre extensions)
+"""Independent raw-clause tests. Positive integers are variable names."""
+from collections import defaultdict
+from itertools import combinations, product
+
+
+def echelon(rows):
+    pivots = {}
+    for word in rows:
+        while word:
+            i = word.bit_length() - 1
+            if i not in pivots:
+                pivots[i] = word
+                break
+            word ^= pivots[i]
+    return pivots
+
+
+def kernel(width, rows):
+    pivots = echelon(rows)
+    result = []
+    for j in range(width):
+        if j in pivots:
+            continue
+        word = 1 << j
+        for i in sorted(pivots):
+            if (pivots[i] & word).bit_count() % 2:
+                word |= 1 << i
+        result.append(word)
+    return result
+
+
+def normalized(row):
+    literals = set(row)
+    if any(-t in literals for t in literals):
+        return None
+    return tuple(sorted(literals, key=abs))
+
+
+def contract(formula):
+    rows = {}
+    incident = defaultdict(set)
+
+    def insert(i, row):
+        rows[i] = row
+        for t in row:
+            incident[abs(t)].add(i)
+
+    for i, raw in enumerate(formula):
+        row = normalized(raw)
+        if row is not None:
+            insert(i, row)
+    last = len(formula)
+    for v in sorted(incident):
+        if len(incident[v]) != 2:
+            continue
+        i, j = incident[v]
+        a, b = rows[i], rows[j]
+        if (v in a) == (v in b):
+            continue
+        for k in (i, j):
+            for t in rows.pop(k):
+                incident[abs(t)].remove(k)
+        joined = normalized(t for t in (*a, *b) if abs(t) != v)
+        if joined is not None:
+            insert(last, joined)
+            last += 1
+    return set(rows.values())
+
+
+def quotient(formula):
+    tables = defaultdict(set)
+    for raw in formula:
+        row = normalized(raw)
+        if row is not None:
+            tables[tuple(map(abs, row))].add(sum((t > 0) << i for i, t in enumerate(row)))
+    names = sorted({v for scope in tables for v in scope})
+    index = {v: j for j, v in enumerate(names)}
+    checks = []
+    for scope, signs in tables.items():
+        anchor = min(signs)
+        candidates = [anchor ^ s for s in signs]
+        periods = [d for d in candidates if all((t ^ d) in signs for t in signs)]
+        for local in kernel(len(scope), periods):
+            checks.append(sum(1 << index[v] for j, v in enumerate(scope) if local & (1 << j)))
+    directions = echelon(kernel(len(names), checks))
+    for d in directions.values():
+        for scope, signs in tables.items():
+            mask = sum(((d >> index[v]) & 1) << j for j, v in enumerate(scope))
+            assert {s ^ mask for s in signs} == signs
+    zero = {names[j] for j in directions}
+    result = {tuple(t for t in row if abs(t) not in zero) for row in formula
+              if not any(t < 0 and -t in zero for t in row)}
+    return result, len(directions)
+
+
+def encode(source):
+    names = sorted({abs(t) for row in source for t in row})
+    keys = {v: tuple(3*i+j+1 for j in range(3)) for i, v in enumerate(names)}
+    owners = {bit: v for v, bits in keys.items() for bit in bits}
+    last = 3*len(names)
+    result = []
+    for row in source:
+        assert len(row) == len({abs(t) for t in row}) == 3
+        shares = [b for t in row for b in keys[abs(t)]]
+        for word in range(512):
+            if any((((word >> (3*i)) & 7).bit_count() % 2) == (t > 0) for i, t in enumerate(row)):
+                continue
+            literals = [(-v if word & (1 << i) else v) for i, v in enumerate(shares)]
+            slots = [literals[:2], *([v] for v in literals[2:7]), literals[7:]]
+            for j, hits in enumerate(slots):
+                result.append(tuple(([-last-j] if j else []) + hits + ([last+j+1] if j < 6 else [])))
+            last += 6
+    return result, owners
+
+
+def satisfies_paid(formula, cap):
+    names = {abs(t) for c in formula for t in c}
+    assert len(names) <= cap
+    def visit(rows, left):
+        if () in rows:
+            return False
+        if not rows:
+            return True
+        assert left > 0
+        clause = min(rows, key=len)
+        lit = clause[0]
+        for chosen in ((lit,) if len(clause)==1 else (lit, -lit)):
+            reduced = {tuple(t for t in c if t != -chosen) for c in rows if chosen not in c}
+            if visit(reduced, left-1):
+                return True
+        return False
+    return visit(formula, len(names))
+
+
+def steiner(positive):
+    rows = []
+    state = 1
+    for a in range(1, 32):
+        for b in range(a+1, 32):
+            c = a ^ b
+            if b >= c:
+                continue
+            state = (1664525*state+1013904223) % (2**32)
+            mask = 7 if positive else state >> 29
+            rows.append(tuple(v if (mask >> i) & 1 else -v for i, v in enumerate((a,b,c))))
+            if len(rows)==139:
+                return rows
+
+
+def large_images():
+    for positive in (True, False):
+        source = steiner(positive)
+        raw, owners = encode(source)
+        domain = {abs(t) for row in raw for t in row}
+        ren = {v: 2**113 + (65537*v+8191) % 1000003 for v in domain}
+        assert len(set(ren.values()))==len(domain)
+        renamed = [tuple(ren[t] if t>0 else -ren[-t] for t in reversed(row)) for row in reversed(raw)]
+        contracted = contract(renamed)
+        q, rank = quotient(contracted)
+        back = {ren[v]: owner for v, owner in owners.items()}
+        decoded = {normalized(back[t] if t>0 else -back[-t] for t in row) for row in q}
+        assert decoded==set(map(normalized, source))
+        variables = {abs(t) for row in q for t in row}
+        assert (len(raw),len(domain),len(contracted),rank,len(q),len(variables))==(62272,53469,8896,62,139,31)
+        cap = 4*((2+sum(map(len, renamed))).bit_length())
+        assert satisfies_paid(q,cap)==positive
+        print(f"62272 raw ternary clauses on 53469 sparse names: 8896 width-nine rows, 62 translations, 139 source rows on 31 names, paid SAT={positive}")
+
+
+def fixed_fibres():
+    # The positive source row has seven distinct satisfying source models.
+    # Each byte-sized gate word records all six private checkpoints of one chain.
+    slots = (3,4,8,16,32,64,384)
+    gate_words = range(64)
+    full = (1<<64)-1
+    gate_one = [sum(1<<w for w in gate_words if (w>>j)&1) for j in range(6)]
+    gate_value = [(full ^ yes,yes) for yes in gate_one]
+    allowed = []
+    for hits in range(512):
+        valid = full
+        for j,slot in enumerate(slots):
+            if hits & slot:
+                continue
+            incoming = full if j==0 else gate_one[j-1]
+            outgoing = 0 if j==6 else gate_one[j]
+            valid &= ~(incoming & ~outgoing)
+        allowed.append(valid)
+    parity = lambda w: sum(((((w>>(3*j))&7).bit_count())%2)<<j for j in range(3))
+    forbidden = [w for w in range(512) if parity(w)==0]
+    total = 0
+    for source in range(1,8):
+        words = [w for w in range(512) if parity(w)==source]
+        tags = [(None,k) for k in range(9)] + [(d,j) for d in forbidden for j in range(6)]
+        single = {}
+        joint = {}
+        for p,word in enumerate(words):
+            for k in range(9):
+                key = ((None,k),(word>>k)&1)
+                single[key] = single.get(key,0) | (1<<p)
+            for d in forbidden:
+                possible = allowed[word^d]
+                assert possible
+                for j,values in enumerate(gate_value):
+                    for val,states in enumerate(values):
+                        if possible & states:
+                            key = ((d,j),val)
+                            single[key] = single.get(key,0) | (1<<p)
+                for j,k in combinations(range(6),2):
+                    for a,b in product((0,1),repeat=2):
+                        if possible & gate_value[j][a] & gate_value[k][b]:
+                            joint[d,j,k,a,b] = True
+        for t,u in combinations(tags,2):
+            for a,b in product((0,1),repeat=2):
+                if t[0] is not None and t[0]==u[0]:
+                    assert joint.get((t[0],t[1],u[1],a,b))
+                else:
+                    assert single[t,a] & single[u,b]
+                total += 1
+    print(f"{total} fixed-fibre two-coordinate checks on all 393 physical names across seven original models")
+
+
+if __name__ == "__main__":
+    fixed_fibres()
+    large_images()
+
+Exit code 0
+2156784 fixed-fibre two-coordinate checks on all 393 physical names across seven original models
+62272 raw ternary clauses on 53469 sparse names: 8896 width-nine rows, 62 translations, 139 source rows on 31 names, paid SAT=True
+62272 raw ternary clauses on 53469 sparse names: 8896 width-nine rows, 62 translations, 139 source rows on 31 names, paid SAT=False
+
+$ python -B - (affine transversals and simultaneous terminal tests)
+"""Independent binary-linear and square-free Boolean checks on original signed rows."""
+from collections import deque
+from itertools import combinations, product
+from random import Random
+
+
+def bits(word):
+    while word:
+        low = word & -word
+        yield low.bit_length() - 1
+        word ^= low
+
+
+def reduce_pair(basis, word, tag=0):
+    for j in sorted(basis, reverse=True):
+        if (word >> j) & 1:
+            v, t = basis[j]
+            word ^= v
+            tag ^= t
+    return word, tag
+
+
+def eliminate(rows):
+    basis = {}
+    zero = []
+    for w, t in rows:
+        w, t = reduce_pair(basis, w, t)
+        if w:
+            basis[w.bit_length()-1] = w, t
+        else:
+            zero.append(t)
+    return basis, zero
+
+
+def normal(c):
+    signed = set(c)
+    if any(-l in signed for l in signed):
+        return None
+    return tuple(sorted(signed, key=abs))
+
+
+def compile_cnf(raw):
+    cells = {}
+    for c in raw:
+        c = normal(c)
+        if c is not None:
+            cells.setdefault(tuple(map(abs,c)), {})[sum((l<0)<<i for i,l in enumerate(c))] = c
+    names = sorted({v for cell in cells for v in cell})
+    index = {v:j for j,v in enumerate(names)}
+    equations, residual = [], []
+    for scope, rows in cells.items():
+        if len(scope) > 3:
+            residual.extend(rows.values())
+            continue
+        allowed = set(range(1<<len(scope))) - rows.keys()
+        if not allowed:
+            equations.append((0,1))
+            continue
+        a = min(allowed)
+        hull, _ = eliminate((w^a,0) for w in allowed)
+        if len(allowed) != 1 << len(hull):
+            residual.extend(rows.values())
+            continue
+        for t in range(1,1<<len(scope)):
+            signs = {(t&w).bit_count()%2 for w in allowed}
+            if len(signs)==1:
+                equations.append((sum(1<<index[scope[j]] for j in bits(t)),signs.pop()))
+    affine, contradictions = eliminate(equations)
+    forms = {v:reduce_pair(affine,1<<j) for v,j in index.items()}
+    return residual, forms, not any(contradictions)
+
+
+def transversal(board):
+    chosen = {}
+    while True:
+        basis, zero = eliminate((v,1<<i) for i,v in chosen.items())
+        assert not zero
+        front = deque(i for i in range(len(board)) if i not in chosen)
+        parent = dict.fromkeys(front)
+        path = None
+        while front and path is None:
+            i = front.popleft()
+            for v in board[i]:
+                rem, circuit = reduce_pair(basis, v)
+                if rem:
+                    path = i,v
+                    break
+                for j in bits(circuit):
+                    if j not in parent:
+                        parent[j] = i,v
+                        front.append(j)
+        if path is None:
+            return chosen, set(parent)
+        while path is not None:
+            i,v = path
+            chosen[i] = v
+            path = parent[i]
+
+
+def rank(vs):
+    return len(eliminate((v,0) for v in vs)[0])
+
+
+def audit_minmax():
+    rng = Random(242)
+    boards = [[list(bits(mask)) for mask in rows] for rows in product(range(8),repeat=3)]
+    for _ in range(700):
+        n, m = rng.randrange(1,6), rng.randrange(1,9)
+        boards.append([[rng.randrange(1<<n) for _ in range(rng.randrange(4))] for _ in range(m)])
+    subsets = fibres = 0
+    for board in boards:
+        m = len(board)
+        chosen,core = transversal(board)
+        best, common = -1, set()
+        for w in range(1<<m):
+            js = set(bits(w))
+            deficit = len(js)-rank(v for i in js for v in board[i])
+            if deficit>best:
+                best,common = deficit,js
+            elif deficit==best:
+                common &= js
+            subsets += 1
+        assert m-len(chosen)==best and common==core and rank(chosen.values())==len(chosen)
+        core_vectors = [v for i in core for v in board[i]]
+        pins = [v for i,v in chosen.items() if i not in core]
+        assert rank(core_vectors+pins)==rank(core_vectors)+len(pins)
+        width = max((v.bit_length() for row in board for v in row),default=0)
+        full = {(tuple((v&w).bit_count()%2 for v in core_vectors),
+                 tuple((v&w).bit_count()%2 for v in pins)) for w in range(1<<width)}
+        for word in {x for x,_ in full}:
+            for pin in product((0,1),repeat=len(pins)):
+                assert (word,pin) in full
+                fibres += 1
+    print(f"{len(boards)} linear boards, {subsets} subfamilies and {fibres} signed fibre lifts: maximum matching and unique least deficiency maximizer")
+
+
+def steiner(truth):
+    rows = []
+    state = 1
+    for a,b in combinations(range(1,32),2):
+        c = a^b
+        if b<c:
+            state = (1664525*state + 1013904223) % 2**32
+            rows.append(tuple(v if state>>(29+j)&1 else -v for j,v in enumerate((a,b,c))))
+            if len(rows)==139:
+                if truth:
+                    rows[-1] = (-13,-23,-26)
+                return rows
+
+
+def search(rows):
+    rows = tuple(rows)
+    if not rows:
+        return True
+    row = min(rows,key=len)
+    if not row:
+        return False
+    for lit in ((row[0],) if len(row)==1 else (row[0],-row[0])):
+        if search(tuple(tuple(t for t in c if t!=-lit) for c in rows if lit not in c)):
+            return True
+    return False
+
+
+def rigid(source, cyclic):
+    raw = [tuple((4*abs(t) if t>0 else -4*abs(t)) for t in c) for c in source]
+    original = set(map(normal,raw))
+    def parity(a,b,c):
+        return [tuple(-v if w>>j&1 else v for j,v in enumerate((a,b,c)))
+                for w in range(8) if w.bit_count()%2]
+    for i in range(1,32):
+        y,r,s,t = (4*i+j for j in range(4))
+        other = 4*(i%31+1)+1
+        raw += parity(y,r,s) + parity(s,other,t)
+        raw += [(r,-other,y) if cyclic else (r,y,t)]
+    return raw, original
+
+
+def raw_checks():
+    rng = Random(20261203)
+    for cyclic,truth in product((False,True),repeat=2):
+        raw, expected = rigid(steiner(truth),cyclic)
+        names = sorted({abs(x) for r in raw for x in r})
+        labels = [(1<<127)+331*i for i in range(len(names))]
+        rng.shuffle(labels)
+        rename = {v:u if rng.randrange(2) else -u for v,u in zip(names,labels)}
+        def renamed(c):
+            return normal(rename[abs(l)]*(1 if l>0 else -1) for l in c)
+        rows = list(map(renamed,raw))
+        rng.shuffle(rows)
+        left, forms, feasible = compile_cnf(rows)
+        assert feasible
+        board = [[forms[abs(l)][0] for l in c] for c in left]
+        chosen,core = transversal(board)
+        remain = {left[i] for i in core}
+        assert remain==set(map(renamed,expected))
+        assert len(chosen)==62 and len(chosen.keys()-core)==31
+        assert len(remain)==139 and len({abs(l) for c in remain for l in c})==31 and search(remain)==truth
+        if cyclic:
+            assert all(t in set(l for c in left for l in c) for v in range(1,32) for t in (rename[4*v+1],-rename[4*v+1]))
+        print(f"418 actual clauses, 124 sparse names, cyclic={cyclic}: 31 simultaneous signed repairs recover 139 source clauses, SAT={truth}")
+
+
+def poly_basis(polys):
+    pivots = {}
+    for p in polys:
+        p = set(p)
+        while p:
+            lead = max(p)
+            if lead not in pivots:
+                pivots[lead] = p
+                break
+            p ^= pivots[lead]
+    return list(pivots.values())
+
+
+def affine_terms(rhs):
+    return [0 if j==0 else 1<<j for j in bits(rhs)]
+
+
+def multiply(p, rhs):
+    result = set()
+    for t in p:
+        for term in affine_terms(rhs):
+            result ^= {t|term}
+    return result
+
+
+def substitute(p, i, rhs):
+    flag = 1<<i
+    return {t for t in p if not t&flag} ^ multiply((t^flag for t in p if t&flag),rhs)
+
+
+def terminal_span(terminal):
+    span = [{0}]
+    largest = 1
+    for row in terminal:
+        span = poly_basis(multiply(p,l) for p in span for l in row)
+        largest = max(largest,len(span))
+    return span, largest
+
+
+def cascade(width,steps,terminal):
+    span, largest = terminal_span(terminal)
+    for i,row in reversed(list(enumerate(steps,width))):
+        span = poly_basis(substitute(p,i,rhs) for p in span for rhs in row)
+        largest = max(largest,len(span))
+    return bool(span), largest
+
+
+def enumerate_cascade(width,steps,terminal):
+    states = set(range(1,1<<width,2))
+    for i,choices in enumerate(steps,width):
+        states = {x|(((x&r).bit_count()%2)<<i) for x in states for r in choices}
+    return any(all(any((x&r).bit_count()%2 for r in c) for c in terminal) for x in states)
+
+
+def chart(rows, forms, omitted):
+    anchor_rows = [r for i,r in enumerate(rows) if i not in omitted]
+    board = [[forms[abs(t)][0] for t in r] for r in anchor_rows]
+    chosen,_ = transversal(board)
+    if len(chosen)!=len(anchor_rows):
+        return None
+    base, _ = eliminate((v,1<<i) for i,v in chosen.items())
+    def expression(t):
+        w,off = forms[abs(t)]
+        free,dep = reduce_pair(base,w)
+        return free,dep,off^(t<0)
+    equations = [list(map(expression,c)) for c in anchor_rows]
+    terminal = [list(map(expression,rows[j])) for j in sorted(omitted)]
+    free_set = sorted({k for c in equations+terminal for w,_,_ in c for k in bits(w)})
+    coordinates = {k:j+1 for j,k in enumerate(free_set)}
+    width = 1+len(free_set)
+    dependencies = []
+    for i,terms in enumerate(equations):
+        if any(not (d>>i)&1 for _,d,_ in terms):
+            return None
+        dependencies.append({j for _,d,_ in terms for j in bits(d)}-{i})
+    order = []
+    position = {}
+    for j in range(len(equations)):
+        i = next((i for i,d in enumerate(dependencies) if i not in position and d<=position.keys()),None)
+        if i is None:
+            return None
+        order.append(i)
+        position[i] = width+j
+    def mask(w,d,b):
+        return b | sum(1<<coordinates[k] for k in bits(w)) | sum(1<<position[j] for j in bits(d))
+    steps = [[1^mask(w,d^(1<<i),b) for w,d,b in equations[i]] for i in order]
+    end = [[mask(*l) for l in c] for c in terminal]
+    return width,steps,end
+
+
+def chart_checks():
+    rng = Random(54717)
+    charts = 0
+    for _ in range(620):
+        n,m = rng.randrange(2,7),rng.randrange(1,8)
+        raw=[]
+        for _ in range(m):
+            vs=rng.sample(range(1,n+1),rng.randrange(1,min(3,n)+1))
+            if len(vs)>1 and rng.randrange(4)==0:
+                rhs=rng.randrange(2)
+                raw.extend(tuple(-v if w>>j&1 else v for j,v in enumerate(vs))
+                           for w in range(1<<len(vs)) if w.bit_count()%2!=rhs)
+            else:
+                raw.append(tuple(v if rng.randrange(2) else -v for v in vs))
+        rows,forms,ok=compile_cnf(raw)
+        truth=search(raw)
+        if not ok:
+            assert not truth
+            continue
+        for q in range(min(3,len(rows))+1):
+            chosen = chart(rows,forms,set(rng.sample(range(len(rows)),q)))
+            if chosen is not None:
+                assert cascade(*chosen)[0]==truth
+                charts+=1
+    print(f"{charts} triangular charts discovered on 620 raw signed CNFs: original SAT agrees with Boolean polynomial pullback")
+    for _ in range(1000):
+        width = rng.randrange(1,5)
+        steps = [[rng.randrange(1<<(width+i)) for _ in range(rng.randrange(4))] for i in range(rng.randrange(6))]
+        terminal = [[rng.randrange(1<<(width+len(steps))) for _ in range(rng.randrange(4))] for _ in range(rng.randrange(5))]
+        assert cascade(width,steps,terminal)[0]==enumerate_cascade(width,steps,terminal)
+    depth=96
+    # Each pair is (a_i,b_i). b_i copies a_i. All 2^96 first choices reach different points.
+    steps = [r for j in range(depth) for r in ([0,1],[1<<(1+2*j)])]
+    parity=sum(1<<j for j in range(1,2*depth+1))
+    for flip in (False,True):
+        val,size=cascade(1,steps,[[parity^flip]])
+        assert val==flip and size<=2*depth+1
+        print(f"2^96 distinct terminal points in 192 triangular stages: parity offset {flip}, SAT={val}, largest span rank {size}")
+    # All possible linear functionals agree on the hull of these three reachable points.
+    # The two terminal rows together detect the missing fourth point.
+    assert not cascade(1,[[0,1],[0,2]],[[4],[3]])[0]
+    large=cascade(1+18,[],[[1<<(2*j+1),1<<(2*j+2)] for j in range(9)])
+    assert large==(True,512)
+    print("1000 signed cascades agree with exhaustive reachable states; two joint tests exclude a missing point; nine disjoint two-choice terminals give 512 independent monomials")
+
+
+def model_space_tests():
+    rng = Random(60197)
+    nonempty = 0
+    for i in range(640):
+        n = 1+i%5
+        rows=[[(rng.randrange(1<<n)<<1)|rng.randrange(2) for _ in range(rng.randrange(4))]
+              for _ in range(1+rng.randrange(9))]
+        _, core = transversal([[a>>1 for a in row] for row in rows])
+        rows = [rows[j] for j in sorted(core)]
+        nonempty += bool(core)
+        r = rank(a>>1 for row in rows for a in row)
+        total=sum(all(any((a&((w<<1)|1)).bit_count()%2 for a in row) for row in rows) for w in range(1<<n))
+        assert total==len(terminal_span(rows)[0])*(1<<(n-r))
+    print(f"640 signed source systems ({nonempty} nonempty cores): product-space rank equals the exact number of distinct projected models")
+    for n in range(5,9):
+        rows=[[1<<1,1<<(i+2),1^(1<<((i+d)%n+2))] for i in range(n) for d in (1,2)]
+        match,core=transversal([[a>>1 for a in row] for row in rows])
+        span,_=terminal_span(rows)
+        assert len(match)==n+1 and len(core)==2*n and len(span)==(1<<n)+2
+        print(f"connected signed guard on {n+1} bits: entire transversal core, exact terminal rank {len(span)}")
+
+
+if __name__=="__main__":
+    audit_minmax()
+    raw_checks()
+    chart_checks()
+    model_space_tests()
+
+Exit code 0
+1212 linear boards, 48832 subfamilies and 6453 signed fibre lifts: maximum matching and unique least deficiency maximizer
+418 actual clauses, 124 sparse names, cyclic=False: 31 simultaneous signed repairs recover 139 source clauses, SAT=False
+418 actual clauses, 124 sparse names, cyclic=False: 31 simultaneous signed repairs recover 139 source clauses, SAT=True
+418 actual clauses, 124 sparse names, cyclic=True: 31 simultaneous signed repairs recover 139 source clauses, SAT=False
+418 actual clauses, 124 sparse names, cyclic=True: 31 simultaneous signed repairs recover 139 source clauses, SAT=True
+448 triangular charts discovered on 620 raw signed CNFs: original SAT agrees with Boolean polynomial pullback
+2^96 distinct terminal points in 192 triangular stages: parity offset False, SAT=False, largest span rank 1
+2^96 distinct terminal points in 192 triangular stages: parity offset True, SAT=True, largest span rank 1
+1000 signed cascades agree with exhaustive reachable states; two joint tests exclude a missing point; nine disjoint two-choice terminals give 512 independent monomials
+640 signed source systems (551 nonempty cores): product-space rank equals the exact number of distinct projected models
+connected signed guard on 6 bits: entire transversal core, exact terminal rank 34
+connected signed guard on 7 bits: entire transversal core, exact terminal rank 66
+connected signed guard on 8 bits: entire transversal core, exact terminal rank 130
+connected signed guard on 9 bits: entire transversal core, exact terminal rank 258
 
 $ lake env lean --stdin
 验收规则的独立复核输入
@@ -4614,26 +6593,26 @@ GAlgebra.Research.Physics.spectral_cut_iff.{u_1, u_2} {R : Type u_2} [Lean.Grind
   (∀ (t : T), test t → mass t = 0) ↔
     ∀ (t : T), test t → ∀ (e : R), 0 < e → ∀ (start : Nat), ∃ n, start ≤ n ∧ lattice n t < e
 
-$ python -B audit/check_obligations.py --receipt out/pnp-hulls/release/obligations.json
-14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 125 input hashes and 834 declarations.
+$ python -B audit/check_obligations.py --receipt out/pnp-affine-fibre/final/obligations.json
+14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 164 input hashes and 1009 declarations.
 44 individually scoped subjects in all 8 research families; 42 additional subject IDs relative to the original fourteen obligations.
-PNP: P=NP, 待证; 32 derivation steps under one parent. 44 source subjects plus one project obligation.
+PNP: P=NP, 待证; 63 derivation steps under one parent. 44 source subjects plus one project obligation.
 33 subjects with 35 native event registrations: 18 inverse, 5 drift, 8 joint, 4 feedback.
 23 finite model receipts across 21 subjects; 12 further events require the registered protocol and signed observations.
 
 $ python -B audit/check_documentation.py --fingerprints
 44 subject evidence chains, 38 supplementary theorem links and 33 event links verified.
-12 active Markdown documents, 2785 local links and 6 research article formats verified.
-DOC 749ae270d05c9fc48f7470dbb2ea854a636e0bd9c54ae3ed1d78677c4483e06a  AGENTS.md
-DOC f0f082f60055bf66de06889f54566a7c8d72810a0d8728e808d984a282b27440  GAlgebraPlus/README.md
-DOC 2d36c52e09a0374d2a695414df29808affd44f98ec3fdaff14d6f174961474ee  GAlgebraPlus/proof-index.md
-DOC dc3205ebae36d837b9f8a172b18bddd9fed33838e5f507c118f20282064b425c  LEAN_BUILD_REPORT.md
-DOC 29d6bce59d3ded25fa599962f027b224b9187fc0bab79c919134e0754c254307  README.md
+12 active Markdown documents, 3218 local links and 6 research article formats verified.
+DOC 5530b071b3b6f6571902f252cfaeae001edf5ba19894e51ffa054c348eb82f7c  AGENTS.md
+DOC 968628bf18debbfd5279a3f20c6b391dac82dc208c9517a0f2b2253161f385ef  GAlgebraPlus/README.md
+DOC 96a3de6a975a112d72c7d4bcc517c32aa28c1b3c1a68010f7971dedb7d3c9b4f  GAlgebraPlus/proof-index.md
+DOC 35746d94fcb1067fa4aed2584bbbf657b5cdf51411ac9a1445d4a940908a30ac  LEAN_BUILD_REPORT.md
+DOC c63cff30325da0eb9d5fb7e90ff54917dc2c4da6f430f468fe3469296bfc300d  README.md
 DOC 66574608a45644ff774263ccdd01f0e95db4da354ce99e84ecc38f094f7fc3ea  audit/check_documentation.py
 DOC 12e091eb9f27fa109dacf2d0523eb32b04de726cbe0274d365838524353e7597  scripts/pycache_customize/README.md
 DOC 1f1db22fa17db02dc65ea1eb873f0e47951ff77fb0c246363364db5c81a44348  src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md
 DOC 1e72c927a6bbf76d0e6153d9d29a534d82f42df69ff6446c22792be8d40958e9  src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md
-DOC 11bbcad694e27ca4acff57803a1190a52b2e87274bfe8d7f54740d686cb81276  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
+DOC 3f04b94a2b349593c35cd2d9361acba0bfbf56c174ded7d5cc7c71c60cf3a288  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
 DOC 24f913f212b7ff314fb36ba8836243a15f4fcabc141f33a431f0673253cc4e66  src/markdown/1795785591720_法空间内蕴证明与经典原命题的无条件证明.md
 DOC 0916127a271221db7d1240f998e7bfcb56eaea6e651e33b9010061e7156b445d  src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱.md
 DOC b9a39a53f3f4ac735db007519ba29d77e81e2b226a783db89b320fd387dc3921  src/markdown/1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值.md

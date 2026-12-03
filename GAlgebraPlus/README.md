@@ -40,7 +40,7 @@ $$
 
 ## 原十四项证明义务进度表
 
-核对日期 **2026-12-03**。全稿有 **297 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-12-03**。全稿有 **328 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量、Maxwell 平衡及所列零场扰动子域的联合极限，均按已取得见证的范围登记。
 
@@ -65,9 +65,11 @@ $$
 
 ## 经典母命题 P=NP 的证明义务
 
-**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 32 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
+**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 63 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
 
-- **经 3-SAT 归约的二型回读。** 已证正交消元、换位代表和不交容量模型上的多项式判据。多项式容量回执结清原三列障碍。对每个固定指数，当前候选仍有可满足的误判输入，其误判语言与 3-SAT 具有相同的多项式判定难度。正式稿给出任意 3-CNF 到该域的统一变换与位界，Lean 证明该变换双向保持可满足性。全域多项式时间见证仍待证。在包目录运行 `lake env lean --run examples/SatReadback.lean` 可复验容量、反例与全输入变换的实例。[正式证明](parts/sat_readback.texinc) · [归约与回读](lean/GAlgebra/SatLift.lean) · [可执行对照](examples/SatReadback.lean)
+### 经 3-SAT 归约的二型 G-PDE 证明过程
+
+- **消元、换位与容量回读。** 已证正交消元、换位代表和不交容量模型上的多项式判据。多项式容量回执结清原三列障碍。对每个固定指数，当前候选仍有可满足的误判输入，其误判语言与 3-SAT 具有相同的多项式判定难度。正式稿给出任意 3-CNF 到该域的统一变换与位界，Lean 证明该变换双向保持可满足性。全域多项式时间见证仍待证。在包目录运行 `lake env lean --run examples/SatReadback.lean` 可复验容量、反例与全输入变换的实例。[正式证明](parts/sat_readback.texinc) · [归约与回读](lean/GAlgebra/SatLift.lean) · [可执行对照](examples/SatReadback.lean)
 - **剩余域的唯一解 G-PDE。** 已证原公式生成的差分初值问题有唯一解，并给出所有点值的最小翻转公式。在统一确定性多项式时间类中，该解的存在性与 \(P=NP\) 等价。整数最小割精确求解蕴含子域，按同号文字覆盖分支可求解一般输入并给出位界。整个剩余域的多项式求值仍待证。上述示例同时检验方程、最小割和受限赋值的独立距离。[正式证明](parts/sat_eikonal.texinc) · [Lean 唯一解](lean/GAlgebra/SatEikonal.lean) · [纯 Lean 点值求解器](lean/GAlgebra/SatEikonalCut.lean)
 - **三阶表与指定格。** 三阶投影确定原公式的全部模型。一次单位子句更新后，指定的一格读出任意源公式的可满足位。对共用同一逐坐标合成运算的子句，可从空合取的全真表逐条多项式更新。覆盖所有源公式的统一多项式时间求值器待证。[单格归约](proof-index.md#proof-thm-pnp-one-cell) · [四面更新](proof-index.md#proof-thm-pnp-four-faces)
 - **指定格的仿射消元与拼接。** 从原始子句提取局部奇偶方程，消元后在前后两侧共同的线性读数上拼接模型。共同读数的最大独立位数为 $q$ 时，求值成本为 $(N+2)^{O(1)}4^q$。对数交维数覆盖肯否两端。三部子句族在任意次序下均需指数多个显式读数。[求值定理](proof-index.md#proof-thm-pnp-affine-join) · [表示下界](proof-index.md#proof-prop-pnp-join-width)
@@ -80,6 +82,18 @@ $$
 - **可行选位的精确计数。** 从原始子句消元得到仿射方程，保留仍可违反的 $s$ 条子句。对任意原位钉值，计算其延拓数的成本为 $2^s\operatorname{poly}(N+|p|)$。它在 $s$ 为对数时给出两端多项式判定，并消去前述强制位反例的全部附加子句。固定阶相交和有严格适用界。对一对大小相同、答案相反的环，前 $L-1$ 阶违反数矩完全相同，第 $L$ 阶才有差异。读回原式边电荷的奇偶性可在多项式时间内判定这两类环。[计数与钉位](proof-index.md#proof-thm-pnp-affine-face-count) · [截断界](proof-index.md#proof-thm-pnp-bonferroni-limit) · [任意源公式的归约](proof-index.md#proof-prop-pnp-free-cubic) · [奇偶环](proof-index.md#proof-thm-pnp-cycle-moments)
 
 - **窗口中的奇偶方程与可见坐标。** 直接从原子句提取小窗口，加入窗口投影共有的线性约束，并保留全部原模型及钉位计数。六变量窗口足以判定用九子句框架编码的任意简单符号图。一般输入可在逐子句容斥与逐可见坐标计数之间选择，固定宽度下时间为 $2^{\min(s,r)}\operatorname{poly}(N+|p|)$。$s$ 是剩余子句数，$r$ 是它们在全局仿射解空间上实际读到的维数。局部判读的固定宽度未决肯定语言为 NP-完全，完整计数程序有指数时间反例。[原名窗口](proof-index.md#proof-thm-pnp-window-hull) · [投影计数](proof-index.md#proof-thm-pnp-observed-rank) · [局部与全局的边界](proof-index.md#proof-thm-pnp-window-obstruction)
+
+- **全局校验方程。** 全部 3-SAT 输入均可从原子句化为双位非零约束。Lean 核验唯一整数解及正性回读，正式稿给出子空间合并、四点修复和实际程序的位成本。在每条子句恰含三个不同变量且每个变量至少出现在三条子句中时，此处的字符程序实际求和 $2^{3m-n}$ 项。一般校验码即使每个固定大小的局部投影都自由，正性判定仍可承载任意 3-SAT。[全局正性](proof-index.md#proof-thm-pnp-syndrome-spectrum) · [压缩](proof-index.md#proof-thm-pnp-syndrome-fusion) · [原式下界](proof-index.md#proof-thm-pnp-syndrome-raw-domain) · [受限校验码](proof-index.md#proof-thm-pnp-syndrome-code-distance)
+
+- **奇偶匹配、基态能量与父公式求值。** 指定标签奇偶向量后，终值正性等价于一次完美匹配。若线性方程剩 $d$ 个自由位，位成本为 $2^d\operatorname{poly}(N)$。无损表示对应图拟阵。原式还直接产生带符号自旋图，其基态在已付费的可定向亏格 $g$ 下可用 $4^g\operatorname{poly}(N)$ 判定。充分多的不交张成批次可证明全部校验目标为正。互补门同时写回后，边名各连接两个恰选一行的父公式可用一次匹配判定。[匹配回读](proof-index.md#proof-thm-pnp-parity-matching) · [图表示](proof-index.md#proof-thm-pnp-parity-graphic) · [自旋能量](proof-index.md#proof-thm-pnp-parity-spin) · [正性证书](proof-index.md#proof-thm-pnp-parity-support) · [父公式](proof-index.md#proof-thm-pnp-parity-parent)
+
+- **带权原子句及父公式的最小割。** 固定权重可直接检验翻转，固定翻转可在多项式位时间求出使违反能量次模的最大子句支集。最小割给出该支集全部模型的二文字投影。匹配和原符号试探可另外剥离已经满足的行。已有由任意 3-SAT 构造的同时避开这些修复的原公式，其中否定像仍触发 $2^n$ 次奇偶向量试验。[带权零损失与最小割](proof-index.md#proof-thm-pnp-cut-energy) · [最大支集及二文字投影](proof-index.md#proof-thm-pnp-cut-projection) · [多数投影的覆盖下界](proof-index.md#proof-thm-pnp-cut-majority) · [部分赋值与匹配剥离](proof-index.md#proof-thm-pnp-cut-fixing) · [联合修复的剩余域](proof-index.md#proof-thm-pnp-cut-residual)
+
+- **原公式的边界和部分赋值。** 精确的边界表保留每份外部赋值是否有延拓。闭邻域中的两位标志求出最大的自足赋值支集。一般输入还能归约成任一非空自足修复都必须覆盖全体变量的双连通公式。[边界表的逐赋值回读](proof-index.md#proof-thm-pnp-boundary-table) · [割点分解与位成本](proof-index.md#proof-thm-pnp-boundary-blocks) · [整立方体的延拓](proof-index.md#proof-thm-pnp-boundary-cube) · [局部最大支集](proof-index.md#proof-thm-pnp-scoped-fixing) · [非空修复的全支集归约](proof-index.md#proof-thm-pnp-fixing-support)
+
+- **原变量代换与共同平移。** 短子句蕴含给出强制位和有符号等价，私有变量可逐赋值归结。各组子句的符号模式给出完整共同平移群。程序能恢复一类任意双位延拓的原式，并显式得到另一类零平移的剩余域。[二文字代换](proof-index.md#proof-thm-pnp-implication-quotient) · [私有变量消元](proof-index.md#proof-thm-pnp-private-resolution) · [共同平移群](proof-index.md#proof-thm-pnp-translation-quotient) · [同纤维双位延拓](proof-index.md#proof-thm-pnp-pair-fibre) · [无标签份额商](proof-index.md#proof-thm-pnp-share-inverse) · [零平移剩余域](proof-index.md#proof-thm-pnp-rigid-parity)
+
+- **仿射纤维与联合回代。** 高斯投影逐外部取值检验同时固定的一组原文字。独立代表搜索自动生成固定值。三角仿射选择可精确回代多个末端子句，固定子句数或控制实际中间表时可计入多项式预算。[仿射投影与钉位](proof-index.md#proof-thm-pnp-affine-fibre) · [独立代表及最小核心](proof-index.md#proof-thm-pnp-affine-transversal) · [环编码的原式恢复](proof-index.md#proof-thm-pnp-affine-ring) · [三角选择的回代](proof-index.md#proof-thm-pnp-affine-cascade) · [多子句联合回代](proof-index.md#proof-thm-pnp-boolean-pullback) · [满秩核心的模型数](proof-index.md#proof-thm-pnp-witness-span)
 
 ## 已证的补充核验
 

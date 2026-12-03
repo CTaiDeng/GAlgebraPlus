@@ -122,15 +122,61 @@ theorem positive_readback (q : Nat) (rs : List Row) :
   rw [numerator_exact,unit,cancel,(positive q _).2]
   exact exists_congr fun x => and_congr_right fun _ => linear_read (2*q) x rs
 
+/-- Fix the next nonzero pair and pass the outstanding parities to the smaller equation. -/
+def shiftPair (q : Nat) (u v : Bool) (rs : List Row) : List Row :=
+  rs.map fun r => (r.1,r.2 ^^ ((u && r.1.testBit (2*q+1)) ^^ (v && r.1.testBit (2*q))))
+
+def walk : Nat → List Row → Int
+  | 0, rs => weight (rs.all fun r => !r.2)
+  | q+1, rs => walk q (shiftPair q false true rs) + walk q (shiftPair q true false rs) +
+    walk q (shiftPair q true true rs)
+
+theorem walk_unique (g : Nat → List Row → Int)
+    (initial : ∀ rs, g 0 rs = weight (rs.all fun r => !r.2))
+    (step : ∀ q rs, g (q+1) rs = g q (shiftPair q false true rs) + g q (shiftPair q true false rs)
+      + g q (shiftPair q true true rs)) : g=walk := by
+  funext q rs
+  induction q generalizing rs with
+  | zero => exact initial rs
+  | succ q ih => rw [step,walk,ih,ih,ih]
+
+private theorem shift_checks (q : Nat) (u v : Bool) (rs : List Row) (x : Bits (2*q)) :
+    linearOK (2*q+2) (u,v,x) rs = linearOK (2*q) x (shiftPair q u v rs) := by
+  simp only [linearOK,shiftPair,List.all_map]
+  apply List.all_congr rfl
+  intro r
+  change ((_ ^^ (_ ^^ dot (2*q) x r.1)) == r.2) = (dot (2*q) x r.1 == (r.2 ^^ (_ ^^ _)))
+  have scalar (a b d e : Bool) : ((a ^^ (b ^^ d)) == e) = (d == (e ^^ (a ^^ b))) := by
+    cases a <;> cases b <;> cases d <;> cases e <;> decide
+  exact scalar _ _ _ _
+
+private theorem walk_mass (q : Nat) (rs : List Row) :
+    mass q (fun x => weight (linearOK (2*q) x rs)) = walk q rs := by
+  induction q generalizing rs with
+  | zero => simp [mass,linearOK,dot,walk]
+  | succ q ih =>
+    change mass q (fun x => weight (linearOK (2*q+2) (false,true,x) rs)) +
+      mass q (fun x => weight (linearOK (2*q+2) (true,false,x) rs)) +
+      mass q (fun x => weight (linearOK (2*q+2) (true,true,x) rs)) = _
+    simp only [shift_checks,ih,walk]
+
+theorem walk_spectrum (q : Nat) (rs : List Row) :
+    numerator q rs 0 false = (2:Int)^rs.length * walk q rs := by
+  rw [numerator_exact,← walk_mass]
+  apply congrArg ((2:Int)^rs.length * ·)
+  apply congrArg (mass q)
+  funext x
+  simp [sample,character,sign,weight,Polynomial.dot_zero]
+
 /-- A single terminal positivity test for the input formula. -/
 def solve (f : Formula) : Bool :=
-  let rs := Guard.rowsOf f
+  let rs := sourceRows f
   let ps := forms rs
   decide (0 < numerator ps.length (checks ((names rs).length+rs.length) ps) 0 false)
 
 theorem solve_readback (f : Formula) (legal : Direction.Width3 f) :
     solve f = true ↔ ∃ y, ModelCode.Model f y := by
-  let rs := Guard.rowsOf f
+  let rs := sourceRows f
   let n := (names rs).length+rs.length
   let ps := forms rs
   change decide (0 < numerator ps.length (checks n ps) 0 false) = true ↔ _

@@ -351,6 +351,7 @@ def make_tex(source_map: dict, proof_map: list[dict], finite_labels: set[str]) -
 Lean 名称均在 \lean{GAlgebra} 命名空间。文件与行号见配套索引。
 所用声明的类型及公理依赖在 \lean{Audit.lean} 中检查。
 最后一列按实际声明类型标明 Lean 核验的结论及正文的证明环节。
+附在 \(\mathrm P=\mathrm{NP}\) 母命题下的各条推导均可由「PNP 证明步骤」回到原题。
 \small
 \begin{longtable}{@{}P{.09\textwidth}P{.55\textwidth}P{.29\textwidth}@{}}
 \toprule 正文 & Lean 声明 & 证明覆盖\\\midrule
@@ -364,6 +365,8 @@ Lean 名称均在 \lean{GAlgebra} 命名空间。文件与行号见配套索引�
     for row in proof_map:
         names = r"\par ".join(r"\lean{" + n.removeprefix("GAlgebra.") + "}" for n in row["lean"])
         scope = "有限核验。" if row["label"] in finite_labels else ""
+        if row.get("proof_for") == "PNP":
+            scope += r"\hyperref[def:p-equals-np]{PNP 证明步骤}。"
         proof_rows.append(rf"\ref{{{row['label']}}} & {names} & {scope}{row['note']}\\[.25em]")
     tail = r"""
 \end{longtable}
@@ -563,7 +566,14 @@ def make_index(
         '<a id="pnp"></a>', "", "## 经典母命题 P=NP 的证明义务", "",
         f"**原命题{pnp['status']}。** 项目在{pnp['family']}另登记一项经典母命题。与基础障碍谱的 44 项合计 45 项。"
         f"本项母体见证为{pnp['witness']}[原题](#proof-def-p-equals-np) · [正向回读](#proof-prop-p-equals-np-inclusion)", "",
-        f"**母命题下的证明过程（{len(steps)} 条映射）。** 3-SAT 的二型 G-PDE 及以下各步均沿用 PNP 的母命题标识。"
+        "### 经 3-SAT 归约的二型 G-PDE 证明过程", "",
+        f"本项的 {len(steps)} 条中间推导均归入母命题 PNP。其结果按各自的覆盖域验收，义务总表只计一次 $P=NP$。"
+        "[确定性包含与正向回读](#proof-prop-p-equals-np-inclusion) · [正交消元](#proof-thm-sat-walsh-readback) · "
+        "[换位修复](#proof-thm-sat-orbit-readback) · [容量回读](#proof-thm-sat-capacity-matching) · "
+        "[零残差判据](#proof-thm-sat-method-compactness) · [固定时钟反例](#proof-prop-sat-shadow-residual) · "
+        "[误判语言归约](#proof-thm-sat-residual-complete) · [障碍方程的唯一解](#proof-thm-sat-eikonal-unique) · "
+        "[多项式时间求值与原命题](#proof-thm-sat-eikonal-uniform) · [最小割求值](#proof-thm-sat-eikonal-cut) · "
+        "[剩余域的图割边界](#proof-prop-sat-eikonal-boundary) · "
         "[三阶表](#proof-thm-pnp-signature) · [单格归约](#proof-thm-pnp-one-cell) · [四面更新](#proof-thm-pnp-four-faces) · "
         "[仿射消元与拼接](#proof-thm-pnp-affine-join) · [显式表的宽度下界](#proof-prop-pnp-join-width) · "
         "[任意元数的投影约束](#proof-thm-pnp-gate-projection) · [函数位消去与 Horn 求解](#proof-thm-pnp-wire-repair) · "
@@ -573,7 +583,16 @@ def make_index(
         "[子句计数规则的误判域](#proof-prop-pnp-direction-score) · [原模型与仿射计数](#proof-thm-pnp-affine-face-count) · "
         "[截断证书的数量界](#proof-thm-pnp-bonferroni-limit) · [互异支撑归约](#proof-prop-pnp-free-cubic) · "
         "[低阶矩相同的奇偶环](#proof-thm-pnp-cycle-moments) · [原子句窗口的仿射闭合](#proof-thm-pnp-window-hull) · "
-        "[可见坐标计数](#proof-thm-pnp-observed-rank) · [局部仿射闭合的未决域](#proof-thm-pnp-window-obstruction)", "",
+        "[可见坐标计数](#proof-thm-pnp-observed-rank) · [局部仿射闭合的未决域](#proof-thm-pnp-window-obstruction) · "
+        "[校验方程与精确解](#proof-thm-pnp-syndrome-spectrum) · [子空间合并与四点修复](#proof-thm-pnp-syndrome-fusion) · "
+        "[实际原式的求和下界](#proof-thm-pnp-syndrome-raw-domain) · [局部自由的校验码](#proof-thm-pnp-syndrome-code-distance) · "
+        "[判定位与完美匹配](#proof-thm-pnp-parity-matching) · [无损图表示](#proof-thm-pnp-parity-graphic) · "
+        "[原式自旋能量](#proof-thm-pnp-parity-spin) · [全部校验值的正性](#proof-thm-pnp-parity-support) · "
+        "[互补门写回与父公式求值](#proof-thm-pnp-parity-parent) · "
+        "[带权零损失与最小割](#proof-thm-pnp-cut-energy) · [最大支集及二文字投影](#proof-thm-pnp-cut-projection) · [多数投影的覆盖下界](#proof-thm-pnp-cut-majority) · [部分赋值与匹配剥离](#proof-thm-pnp-cut-fixing) · [联合修复的剩余域](#proof-thm-pnp-cut-residual) · "
+        "[边界表的逐赋值回读](#proof-thm-pnp-boundary-table) · [割点分解与位成本](#proof-thm-pnp-boundary-blocks) · [整立方体的延拓](#proof-thm-pnp-boundary-cube) · [局部最大支集](#proof-thm-pnp-scoped-fixing) · [非空修复的全支集归约](#proof-thm-pnp-fixing-support) · "
+        "[二文字代换](#proof-thm-pnp-implication-quotient) · [私有变量消元](#proof-thm-pnp-private-resolution) · [共同平移群](#proof-thm-pnp-translation-quotient) · [同纤维双位延拓](#proof-thm-pnp-pair-fibre) · [无标签份额商](#proof-thm-pnp-share-inverse) · [零平移剩余域](#proof-thm-pnp-rigid-parity) · "
+        "[仿射投影与钉位](#proof-thm-pnp-affine-fibre) · [独立代表及最小核心](#proof-thm-pnp-affine-transversal) · [环编码的原式恢复](#proof-thm-pnp-affine-ring) · [三角选择的回代](#proof-thm-pnp-affine-cascade) · [多子句联合回代](#proof-thm-pnp-boolean-pullback) · [满秩核心的模型数](#proof-thm-pnp-witness-span)", "",
         "## 八个研究族与四十四个母题", "",
         "全部 44 个母题均有逐项证明和验收记录。每个编号以下列研究对象为主归属，跨族引用沿用该编号。"
         + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",
@@ -659,6 +678,8 @@ def make_index(
         if not sources:
             sources = "正文推导及其中指明的数学输入" if ":research-" in label else "文稿推导"
         scope = "有限核验。" if label in finite_labels else ""
+        if row.get("proof_for") == "PNP":
+            scope += "[PNP 证明步骤](#pnp)。"
         anchor = "proof-" + label.replace(":", "-")
         lines.append(f'| <a id="{anchor}"></a>{link} | {sources} | {lean_links(declarations, row["lean"])} | {scope}{row["note"]} |')
     lines.extend(["", "## Plus 内化构造的原稿定位", "",

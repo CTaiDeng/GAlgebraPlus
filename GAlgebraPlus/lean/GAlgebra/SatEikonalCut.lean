@@ -52,17 +52,17 @@ theorem capped_penalty (cap d bad : Nat) (bound : d ≤ cap) :
   | zero => simp [Nat.min_eq_right bound]
   | succ k => simp only [Nat.mul_succ, Nat.succ_ne_zero, ↓reduceIte]; omega
 
-private abbrev Network := Array (Array Nat)
+abbrev Network := Array (Array Nat)
 
 private def arcIndex (names : List Nat) : Node → Nat
   | .source => names.length
   | .variable v => names.idxOf v
   | .sink => names.length+1
 
-private def addCapacity (g : Network) (u v w : Nat) : Network :=
+def addCapacity (g : Network) (u v w : Nat) : Network :=
   g.modify u fun row => row.modify v (· + w)
 
-private def capacity (g : Network) (u v : Nat) : Nat := (g[u]?.bind (·[v]?)).getD 0
+def capacity (g : Network) (u v : Nat) : Nat := (g[u]?.bind (·[v]?)).getD 0
 
 /-- Find one simple augmenting path. Vertices are marked when enqueued. -/
 private def augmentingPath (g : Network) (source sink : Nat) : Option (List (Nat × Nat)) :=

@@ -78,11 +78,19 @@ private theorem clause_truth (r : Guard.SourceRow) (x : Assignment) :
     evalClause x (Guard.clause r) = (Guard.val x r.a || Guard.val x r.b || Guard.val x r.c) := by
   simp [evalClause, Guard.clause, Guard.val, Bool.or_assoc]
 
+def sourceRows (f : Formula) : List Guard.SourceRow := f.flatMap Guard.sourceRows
+
+private theorem source_rows (f : Formula) (legal : Direction.Width3 f) (y : Assignment) :
+    ((sourceRows f).map Guard.clause).all (evalClause y) = f.all (evalClause y) := by
+  have taut : evalClause y (Guard.clause ⟨(0,true),(0,false),(0,true)⟩)=true := by
+    cases eq : y 0 <;> simp [Guard.clause,evalClause,eq]
+  simpa only [Guard.rowsOf,sourceRows,List.map_cons,List.all_cons,taut,Bool.true_and] using Guard.rows_readback f legal y
+
 theorem source_readback (f : Formula) (legal : Direction.Width3 f) :
-    let rs := Guard.rowsOf f
+    let rs := sourceRows f
     (∃ x : Bits ((names rs).length + rs.length), (forms rs).all (liveForm x) = true) ↔
     ∃ y, ModelCode.Model f y := by
-  let rs := Guard.rowsOf f
+  let rs := sourceRows f
   let vs := names rs
   change (∃ x : Bits (vs.length+rs.length), (forms rs).all (liveForm x) = true) ↔ _
   constructor
@@ -90,7 +98,7 @@ theorem source_readback (f : Formula) (legal : Direction.Width3 f) :
     let y := decode vs x
     refine ⟨y, ?_⟩
     change f.all (evalClause y) = true
-    rw [← Guard.rows_readback f legal y]
+    rw [← source_rows f legal y]
     apply List.all_eq_true.mpr
     intro c hc
     obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hc
@@ -109,7 +117,7 @@ theorem source_readback (f : Formula) (legal : Direction.Width3 f) :
     obtain ⟨lt,eq⟩ := List.mem_zipIdx' hi
     have idx : rs[i]?=some r := by rw [List.getElem?_eq_getElem lt,← eq]
     have hr := List.mem_of_getElem? idx
-    have orig := List.all_eq_true.mp ((Guard.rows_readback f legal y).trans hy)
+    have orig := List.all_eq_true.mp ((source_rows f legal y).trans hy)
       (Guard.clause r) (List.mem_map.mpr ⟨r,hr,rfl⟩)
     rw [clause_truth] at orig
     have bit (l : Literal) (hl : l ∈ Guard.clause r) :

@@ -29,7 +29,7 @@ def omegaForm (p : PairForm) : PairForm := (p.2,plus p.1 p.2)
 
 def readPair {n : Nat} (x : Bits n) (p : PairForm) : Digit := (readForm x p.1,readForm x p.2)
 
-private theorem add_read {n : Nat} (x : Bits n) (p q : PairForm) :
+theorem add_read {n : Nat} (x : Bits n) (p q : PairForm) :
     readPair x (pairPlus p q) = addDigit (readPair x p) (readPair x q) := by
   simp [pairPlus,readPair,addDigit,read_plus]
 
@@ -39,7 +39,7 @@ private theorem omega_read {n : Nat} (x : Bits n) (p : PairForm) :
 
 private theorem add_self (p q : Digit) : addDigit p (addDigit p q)=q := by
   obtain ⟨a,b⟩ := p; obtain ⟨c,d⟩ := q
-  simp [addDigit,Bool.xor_assoc]
+  simp [addDigit]
 
 /-- Discover all four-point affine lines from the input forms, in any order. -/
 def slopes (ps : List PairForm) : List PairForm :=
@@ -113,7 +113,7 @@ private theorem agree_read {n : Nat} (x : Bits n) (eqs : List Row) (base : Model
         simp [feasibleNow] at h
     let d := pairPlus p q
     have h₁ := zero d.1 (List.all_eq_true.mp forced _ List.mem_cons_self)
-    have h₂ := zero d.2 (List.all_eq_true.mp forced _ (by simp))
+    have h₂ := zero d.2 (List.all_eq_true.mp forced _ (List.mem_cons_of_mem _ List.mem_cons_self))
     have hz : readPair x d=(false,false) := Prod.ext h₁ h₂
     rw [add_read] at hz
     exact Prod.ext (by simpa [addDigit] using congrArg Prod.fst hz)
@@ -162,14 +162,14 @@ theorem repair_readback {n : Nat} (x : Bits n) (ps : List PairForm) :
          fun ⟨base,ok⟩ => (same base).symm.trans ok⟩
 
 def repairedSolve (f : Formula) : Bool :=
-  let rs := Guard.rowsOf f
+  let rs := sourceRows f
   let n := (names rs).length+rs.length
   let g := repair n (forms rs)
   decide (0 < numerator g.pairs.length (checksWith n g.equations g.pairs) 0 false)
 
 theorem repaired_solve_readback (f : Formula) (legal : Direction.Width3 f) :
     repairedSolve f = true ↔ ∃ y, ModelCode.Model f y := by
-  let rs := Guard.rowsOf f
+  let rs := sourceRows f
   let n := (names rs).length+rs.length
   let ps := forms rs
   let g := repair n ps

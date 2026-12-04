@@ -1,5 +1,7 @@
 # GAlgebraPlus
 
+本项目的研究主线是锚定基于 G 代数法空间富结构的 G-PDE 求解能力边界。对每个任务明确能获得哪些观测、能否从原输入取得解或指定终值、要付出多少观测与计算成本。经典 $P$ 与 $NP$ 的关系是相应全域位成本结论的推论。[能力边界的定理与证明](GAlgebraPlus/parts/solver_boundary.texinc)
+
 GAlgebraPlus 将障碍谱的 44 个母题按研究对象归入八族，每个编号各有一份定理、证明和验收记录。正文列明所用前提、取得的见证和适用域，纯 Lean 工程核验所映射的声明。[八族总表](#八个研究族与四十四个母题) · [正式稿](GAlgebraPlus_lawspace_proofs.pdf) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
 
 > **法空间内蕴回读不构成经典原题的附加条件。** 从原题的数学基础与原始假设出发，证得覆盖完整量词的母体见证，再对同一实际输入施用已证的正向回读，所得就是经典原题的证明。验收止于这一次回读。[原题验收标准](GAlgebraPlus/README.md#验收标准)
@@ -134,6 +136,8 @@ Walsh 消元和变量换位在全部 3-CNF 上精确判定可满足性。活动�
 给定逐行二维场可直接回读原模型。三维六方向即能为任意原式提供精确的逐行向量场，布尔整核仍保留母命题难度。低重数平衡行与整数能隙证书给出两端的确定性求解域。[二维相反对回读](GAlgebraPlus/proof-index.md#proof-thm-pnp-gram-plane) · [六方向相等线](GAlgebraPlus/proof-index.md#proof-thm-pnp-gram-wire) · [三维整核全域等价](GAlgebraPlus/proof-index.md#proof-thm-pnp-gram-universal) · [四面识别与匹配](GAlgebraPlus/proof-index.md#proof-thm-pnp-gram-matching) · [整数最少违行](GAlgebraPlus/proof-index.md#proof-thm-pnp-gram-minimum)
 
 四个已证型上卷为肯否入口，三乙与四乙上卷为可识别余域。区间场的最优残差具有精确离散谱。无环单规则头可用两条不交路径判清，反链合并还覆盖固定超额行数，单个多规则头在一般情形仍能编码任意原式。[六型上卷与写回](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-roll) · [区间场的精确谱](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-spectrum) · [双路径完全判据](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-paths) · [避路与最大可行集](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-avoid) · [反链合并与超额行数](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-frontier) · [两种无环全域归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-universal) · [共同半整数内点](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-half)
+
+两锚的四点距离场与原区间根精确等值。近远边奇偶及两端口最短路可求含环图的精确残差。即使随附真度量具有一致正间隔、原行距离恰相加且满足全部整数权 hypermetric 不等式，统一的布尔端点求解仍与母命题等价。[四点距离场的变分等值](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-projection) · [近远边的精确半径](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-parity) · [两端口的最短路复合](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-glue) · [七状态锐间隔](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-seven) · [对径整数权不等式](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-hyper) · [真度量随附的全域归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-proper)
 
 ## 原两族的十四项证明义务
 

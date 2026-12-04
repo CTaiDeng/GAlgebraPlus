@@ -1,4 +1,7 @@
 import GAlgebra.Law
+import GAlgebra.TransportBoundary
+import GAlgebra.JointRadius
+import GAlgebra.EnergyRadius
 import GAlgebra.Paths
 import GAlgebra.Proof
 import GAlgebra.HomotopyAlgebra
@@ -50,3 +53,4 @@ import GAlgebra.SatPaletteFibre
 import GAlgebra.SatSignedInterface
 import GAlgebra.SatSpinGram
 import GAlgebra.SatIntervalField
+import GAlgebra.SatMetricField

@@ -1,0 +1,206 @@
+\subsubsection{双端距离场的精确代价、相等写回与整数权割不等式的界限}
+\label{sec:pnp-metric-field}
+
+\begin{theorem}[共同距离场与区间根的等值变分式]\label{thm:pnp-metric-projection}
+给定上节同一 \(V,s,t\) 及全部原规则，一元父集按重父处理。令 \(d\) 遍历 \(V\) 上的伪度量，
+\(D=d(s,t)>0\)。对行 \(v\gets\{a,b\}\) 置
+\[
+\begin{aligned}
+ E&=d(a,v)+d(v,b)-d(a,b),\\
+ J_k&=\big[d(a,b)+d(k,v)-\max\{d(a,v)+d(k,b),d(b,v)+d(k,a)\}\big]_+ ,\\
+ C(d)&=\frac1{2D}\max_{\text{所有行}}\{E+\max(J_s,J_t)\}.
+\end{aligned}
+\]
+空表取零。标量区间根满足 \(\rho=\min_d C(d)\)，可将 \(D\) 固定为一。
+在冻结余域 \(U_0\) 或历次写回后的余域上，三乙根等价于该最小值为零，四乙根等价于其至少为 \(1/(|V|-1)\)。
+\end{theorem}
+\begin{proof}
+投影取 \(h_i=(D+d(s,i)-d(t,i))/(2D)\)。三角不等式给出两端钉位及单位盒。
+在 \(J_s\) 的定义中，若最大项为 \(d(a,v)+d(s,b)\)，用 \(d(t,b)\le d(t,v)+d(v,b)\)，
+即得 \(2D(h_v-h_b)\le E+J_s\)。另一最大项改用 \(a\)。交换 \(s,t\) 得下界。
+故同一场的每行残差不超过 \(C(d)\)，见 \lean{SatReadback.MetricField.projected_upper}。
+反向任取标量场 \(h\)，令 \(d(i,j)=|h_i-h_j|\)。直线四点条件给出每个 \(J_k=0\)，
+且 \(E\) 等于该行残差的两倍。整数尺度的两个恒等式见
+\lean{SatReadback.MetricField.line_four} 与 \lean{SatReadback.MetricField.line_excess}。
+上节最优标量场可取公分母的有理点，故最小值达到。定理~\ref{thm:pnp-interval-spectrum}
+的位间隔、六根及定理~\ref{thm:pnp-interval-roll} 的上卷写回均保持。
+第 4 项的距离数据相容性、第 20 项的边值估计及第 43 项的共同选择器在本构造中分别对应
+完整距离矩阵、两锚的同一投影及所有行共用的场。
+\end{proof}
+
+\begin{theorem}[无向近边与双端远边的精确求值]\label{thm:pnp-metric-parity}
+固定 \(s=0,t=1\)。一元行 \(v\gets\{p\}\) 或一对
+\(v\gets\{s,p\},v\gets\{t,p\}\) 给一条近边 \(vp\)；
+一对 \(s\gets\{a,b\},t\gets\{a,b\}\) 给一条远边 \(ab\)，允许由头属于父集而自动满足的行。
+若整张原表由这些组覆盖，可在原位长的确定性多项式位时间内求出 \(\rho\) 及一个达到它的场。
+两个边集的行数、度数、环和重叠均可任意增长。
+\end{theorem}
+\begin{proof}
+在布尔层，近边要求相等，远边要求相反，连同 \(s\ne t\) 用带奇偶的并查集即可决定零值，
+见 \lean{SatReadback.MetricField.near_pair} 与 \lean{SatReadback.MetricField.far_pair}。
+未覆盖全表时，已提取边的矛盾仍推出原表无解，肯定字逐原行回验。
+在实场上，半径 \(r\) 将近边精确变为 \(|h_v-h_p|\le r\)，将远边变为
+\(\min(h_a,h_b)\le r,\ \max(h_a,h_b)\ge1-r\)。
+若存在直接连接 \(s,t\) 的近边，最优半径为一。其余情况下所有非钉点置 \(1/2\) 即有半径至多 \(1/2\)。
+
+对 \(r=1/k<1/2\)，远边两端必须分居不交的低带和高带。标记所有远边端点和 \(s,t\)，
+在两个原钉点置 \(c_i=0\)，其余标记点置 \(c_i=1\)。以 \(d_C\) 记近边图的最短路长。
+先给每条远边及 \(st\) 加异色约束，再给满足
+\[
+                     d_C(i,j)+c_i+c_j<k
+\]
+的每对标记点加同色约束。不可达取无穷。该奇偶系统相容当且仅当存在半径 \(1/k\) 的原场。
+必要性由异带距离至少 \(1-(c_i+c_j)/k\) 与近边路径的逐边界相加得到，
+见 \lean{SatReadback.MetricField.far_bands}、\lean{SatReadback.MetricField.opposite_cost}
+与 \lean{SatReadback.IntervalField.path_cost}。充分性可显式回读，令
+\[
+ k h_v=\max\bigl(\{0\}\cup\{k-c_i-d_C(i,v):i\text{ 为高带标记且可达 }v\}\bigr).
+\]
+沿近边两端的差至多一。高带点达到各自下界，在低带点 \(j\) 每一项至多为 \(c_j\)。
+原钉位因此精确保持。见 \lean{SatReadback.MetricField.cone_step} 与 \lean{SatReadback.MetricField.hull_lift}。
+在已排除零值后，只需在 \(3\le k\le |V|-1\) 上查找最大的相容阈值，没有则取 \(1/2\)。
+少于三个点时由直接近边与布尔端覆盖。位成本由源行匹配、广度搜索及单调的奇偶测试给出。
+\end{proof}
+
+\begin{theorem}[任意接口图上倒数距离的复合与原行消去]\label{thm:pnp-metric-glue}
+设每一块仅通过两命名端口同别块相接，所有内部名字互异且不作任何别块端口。
+对块 \(e\) 已求得单位端差的最小残差 \(\rho_e\)。在端口图上给该块长度
+\(L_e=1/\rho_e\)，零残差取无穷。则全表精确根为
+\[
+                   \rho_{\rm all}=1/\operatorname{dist}_L(s,t).
+\]
+有限长边不连通两端时全表根为零。若各块及其求值可在同一原位长的多项式总预算中获得，此式统一判清两个乙型并可回放原场。
+\end{theorem}
+\begin{proof}
+端值为 \(x,y\) 的一块，其最小残差为 \(|x-y|\rho_e\)。上界由平移、缩放及必要的取反得到。
+将任意可行场截到两端之间，所有行的残差均不增，再逆向缩放得下界。
+相等端值直接用常场。整数尺度的截断核验见 \lean{SatReadback.MetricField.port_clip}。
+于是每条有限边要求 \(|h_u-h_v|\le rL_e\)。沿任一端到端路相加给出下界。
+若最短路长为 \(L<\infty\)，端口取 \(\min\{d_L(s,v),L\}/L\)，不可达点取一。
+若 \(L=\infty\)，将 \(s\) 的有限边分量置零，其余置一。再逐块缩放局部最优场，即得上界。
+串联取长度之和，并联取最小值，任意含环的端口图同样适用。上一节的离散谱保证有限块长是至多块内点数减一的整数。
+
+也可直接从未标注原式做布尔写回。若同时有 \(h\gets\{u,p\},h\gets\{v,p\}\)，
+则试设 \(u\ne v\) 强制 \(h=p\)；若 \(u,v\) 都在同一父对之中，该试设强制父对相反。
+合并该试设下的全部奇偶关系，一旦矛盾，即把 \(u=v\) 写回原式，再从原行在商坐标重算。
+见 \lean{SatReadback.MetricField.guard_copy}、\lean{SatReadback.MetricField.shared_parents}
+与 \lean{SatReadback.MetricField.parity_writeback}。每次有效合并至少少一个名字。
+删去候选的一对端口后，未触及全局钉点的关联分量可独立回验。该块允许异端就允许两种取向，同端总能以常场延拓。
+若异端被排除就回写端口相等。见 \lean{SatReadback.MetricField.two_port_relation}。
+只共享一个端口的部分也可常值填回。全程保留原变量映射，内部字在逆序回放中恢复。
+\end{proof}
+
+\begin{theorem}[七状态的锐间隔与三段相等线]\label{thm:pnp-metric-seven}
+对端口 \(a,b\) 与内点 \(u,v,c,w,d\)，写 \((h;p)\) 表示两行 \(h\gets\{a,p\},h\gets\{b,p\}\)。
+取四组 \((u;c),(u;d),(v;c),(w;d)\)，并置 \(a,b\) 各属 \(\{v,w\}\)。
+这十行在布尔层精确强制 \(a=b\)，在单位异端的标量层最优残差恰为 \(1/6\)。
+\end{theorem}
+\begin{proof}
+若 \(a,b\) 异色，则 \(v=c=u=d=w\)，末两行又要求 \(v,w\) 异色。同色时取共同常字即可。
+见 \lean{SatReadback.MetricField.link_read}、\lean{SatReadback.MetricField.link_constant}。
+实场中四条近边排成 \(v,c,u,d,w\) 一路，末端远边要求差至少 \(1-2r\)，近路允许差至多 \(4r\)。
+这五个内点按次序取 \(1,2,3,4,5\) 的六分之一即取到最优值，
+见 \lean{SatReadback.MetricField.link_gap}、\lean{SatReadback.MetricField.link_attains}。
+将十六块串联，原始互补子句编码分别以两条子句表达每行，两条子句钉异色，得到 \(97\) 个名字、\(322\) 条子句。
+将中间一块的两条远端规则撤去则得 \(318\) 条子句。前者精确根为 \(1/96\)，后者为零。
+若在中段另给 \(v\) 一个新名字 \(v'\)，用一元行 \(v'\gets\{v\}\) 连接，并在两条远端规则中以 \(v'\) 代 \(v\)，
+中段近路增加一条边，其长度从四变五。由两端口复合，两份 \(98\) 名原式的精确根变为
+\(1/(15\cdot6+7)=1/97\) 与零。冻结程序对前者的 \(324\) 条及后者的 \(320\) 条原子句均返回未决。
+相等写回从前者的原行排除共同字，从后者恢复共同字，因而可分别并入已判否、已判肯入口。
+两份原编码及从否定原式回放的 \(98\) 步推论见独立核验记录。
+\end{proof}
+
+\begin{theorem}[空球型整数不等式与对径边值]\label{thm:pnp-metric-hyper}
+在 \(\mathbb Z^8\) 上令 \(Q(z)=z_0^2-\sum_{i=1}^7z_i^2\)，\(B\) 为相应对称双线性型，
+\(A=(3,1,\ldots,1)\)。在 \(B(A,p)=1,\ Q(p)=-1\) 的格点中取
+\[
+ E_i=(0,-e_i),\qquad L_{ij}=(1,e_i+e_j),\qquad A-E_i,\quad A-L_{ij}\quad(i<j\text{ 用于 }L).
+\]
+在这 \(56\) 点上 \(\Delta(p,q)=(1+B(p,q))/3\) 是直径一的平方欧氏距离，亦为度量。
+每点都在任一对径点 \(o,A-o\) 的度量区间中。对任意整数权 \((b_i)\) 及 \(k=\sum b_i\)，都有
+\[
+              \sum_{i<j} b_i b_j\Delta(p_i,p_j)\le\lfloor k^2/4\rfloor .
+\]
+在其中 \(17\) 个相异点上可选择 \(29\) 条距离恰相加的区间行，指定端口为一对对径点，而每一个满足全部行的布尔字都使端口相等。
+\end{theorem}
+\begin{proof}
+在 \(B(A,z)=k\) 的超平面上，七维柯西不等式与配方给出 \(2Q(z)\le k^2\)。
+当 \(z\) 为格点且 \(k=1\) 时，\(Q(z)\equiv k\bmod 2\)，故 \(Q(z)\le-1\)。
+见 \lean{SatReadback.MetricField.cauchy_seven}、\lean{SatReadback.MetricField.lorentz_bound}、
+\lean{SatReadback.MetricField.square_parity} 与 \lean{SatReadback.MetricField.odd_shell}。
+零次超平面上 \(-Q\) 正定，因为 \(3z_0=\sum z_i\) 蕴含 \(\sum z_i^2\ge9z_0^2/7\)。
+于是 \(\Delta(p,q)=-Q(p-q)/6\) 为平方欧氏距离。置 \(z=\sum b_i p_i\)，上述和即 \((k^2+Q(z))/6\)。
+当 \(k=2m\)，平移 \(z-mA\) 后用零次上界。当 \(k=2m+1\)，平移后用一次上界。
+得两种所示整数界，见 \lean{SatReadback.MetricField.even_energy} 与 \lean{SatReadback.MetricField.odd_energy}。
+权 \(1,1,-1\) 给三角不等式。直接代入坐标，异点距离为 \(1/3,2/3,1\)，且
+\(\Delta(o,p)+\Delta(p,A-o)=1\)。该空球构造与 Gosset 图及 hypermetric 锥的经典背景见
+Deza 与 Laurent 的 \href{https://link.springer.com/book/10.1007/978-3-642-04295-9}{《Geometry of Cuts and Metrics》}，
+以及 Dutour 与 Deza 的 \href{https://arxiv.org/abs/math/0108177}{《The hypermetric cone on seven vertices》}。
+此处的 hypermetric 不等式按上式定义。
+
+七状态依次取
+\((a,b,u,v,c,w,d)=(E_1,E_2,E_4,E_6,L_{12},L_{36},A-L_{47})\)。
+对 \(R=(1,e_i+e_j+e_k)\) 记 \(T_{ijk}(p)=p+B(p,R)R\)。
+它保持 \(B\) 和 \(A\)。第二份先置换指标 \(1\mapsto2\mapsto4\mapsto1\)，再施 \(T_{134}\)。
+第三份先后施 \(T_{245},T_{267}\)，再取 \(A-p\)。三份的端口沿
+\(E_1,E_2,L_{13},A-E_1\) 首尾相接，最后一段取反向。
+把重合的同一点登记一次，得 \(17\) 个点，重复的同一行登记一次得 \(29\) 行。
+每份仍满足七状态的布尔等值结论，常字可延拓。坐标、原行距离相加及对径链的有限核验见
+\lean{SatReadback.MetricField.antipodal_template}。
+\end{proof}
+
+\begin{theorem}[一致正间隔及全部 hypermetric 不等式下的原式全域归约]\label{thm:pnp-metric-proper}
+从任意原始三文字公式可确定性多项式构造一个等价区间系统，并随附一张真度量表 \(d\)。
+它满足 \(d(s,t)=1,\ d(s,v)+d(v,t)=1\) 对每个名字成立，每一原区间行均有距离恰相加。
+表满足上一定理的全部整数权不等式，具有平方欧氏实现，且每个异点距离至少 \(1/24\)，
+所有距离都是 \(1/768\) 的整数倍。在这些附带数据的输入上全域求布尔异端，或全域区分标量根的零与正，
+各自仍与 \(\mathrm P=\mathrm{NP}\) 等价。
+\end{theorem}
+\begin{proof}
+先用定理~\ref{thm:pnp-interval-universal} 在原量词内构造基本区间系统。
+每条旧行 \(h\gets\{a,b\}\) 另取三个不同的私有端口 \(\hat h,\hat a,\hat b\)，只在三私口上写一行。
+一元父集也用两个不同私口，分别指回同一原父。
+每一私口和对应旧名字作为一份 \(17\) 点相等线的两个对径端，所有内部名字私有。
+原字可用常值填每一线，反向由线的布尔等值将每行读回同一原式。
+见 \lean{SatReadback.MetricField.private_lift} 及 \lean{SatReadback.SpinGram.common_word}。
+
+以下从构造自身给出距离表。用独立公平位给未钉旧名字着色，两个原边界的颜色固定。
+每行用另三个独立位给两私父分别着色，再选择其中一个作为私头的颜色。
+将两色分别映到 \(o=E_1,o^*=A-E_1\)。在线上两端同色时，整线映到该端。
+异色时沿已给 \(17\) 点图册取原像坐标或其对径坐标，方向由旧名的颜色决定。
+每一次取值的拉回距离中，全部新行均紧、两端距一，每点都在两端区间中。取这些表的平均为 \(d\)。
+整数权不等式是线性的，故对同一张平均表、对所有整数权同时成立。
+有限个平方欧氏表的凸组合由带平方根权的向量直和实现。
+
+两个不同主名字（旧名或私口）取异色的概率至少 \(1/4\)。
+同一线的两个异点在线激活即两端异色时分开，激活概率 \(1/2\)。
+任一内部点与任一主名字也在该线激活时分开，因内部坐标严格区别于两个对径点。
+不同线的两个内部点，只要第一线激活、第二线未激活便分开。条件于有关旧名字取值，
+这至多指定两个不同私口的颜色。在同一原行任意两个位置的联合表都满，
+每种指定至少有八个等概率种子中的一个，见 \lean{SatReadback.MetricField.row_projections}。
+不同原行的私口独立。故后一分开事件概率至少 \(1/8\)，每次分开距离至少 \(1/3\)。
+由此得到全表统一的 \(1/24\) 下界。一个内部坐标依赖至多四个源位，
+任意两点距离的期望只需列出至多 \(2^8\) 个局部种子，保留共同种子的同一取值。
+总名字及行数线性，整表确定性构造有多项式位成本。肯定端的原字与否定端的全称排除均由同一等值线回读。
+
+对一份含线的构造，若把随附的这张表表示为非负布尔割距离之和，其每个正权割都必须在所有已紧行上取等号。
+故该割在线的两个端口总给同色，使两端的表距应为零，与真度量的下界不符。
+原任务要求存在可接受的布尔端场，肯定输入仍可有另一张满足原行与钉位的割度量。
+
+由此可将新的统一余域再下卷。记 \(\delta_S(i,j)=|1_S(i)-1_S(j)|\)，令 \(\mathrm{CUT}(V)\) 为这些割的非负锥。
+对每行给非负权 \(w_r\)，用本节首式中的三角超额 \(E_r\)，有精确的离散回读
+\[
+\min_{\substack{d\in\mathrm{CUT}(V)\\d(s,t)=1}}\frac12\sum_r w_rE_r(d)
+=\min_{\substack{x_s=0,\ x_t=1\\x\in\{0,1\}^V}}\sum_r w_r\,1_{\{x\text{ 违反 }r\}} .
+\]
+单割上每一行的半超额即该行的违约位。任意归一非负组合中，分开两钉的割的系数总和为一，
+其他割的代价非负，给出下界；最优原字的单割取等。取单位权时，三乙的根为零，四乙的根至少为一。
+
+只保留伪度量三角不等式、两钉归一、全点位于钉间及每行 \(E_r=0\)，得到多项式规模的有理线性可行问题。
+若不可行即并入已判否域，因为每个原式满足字都提供可行单割。
+若有显式多项式规模的有理 \(\ell_1\) 坐标，逐坐标在相邻层值间切割，并把每个分钉割回验全部原行。
+遇到共同字即并入已判肯域。更强地，只要 \(\sum_rE_r(d)<2d(s,t)\) 就必能找到：
+各坐标的阈值割按相邻层差加权恰好分解 \(d\)；若每个分钉割至少违一行，总半超额就至少为 \(d(s,t)\)。
+每坐标至多检验 \(|V|-1\) 个阈值。余下只保留距离条件可行而已有回读仍未裁决的原式，再求共同割。
+随附上文强距离表的全域归约表明，该表的全部整数权不等式本身并不供给这份共同割。
+\end{proof}

@@ -1,9 +1,35 @@
 # GAlgebraPlus
 
+本项目的研究主线是锚定基于 G 代数法空间富结构的 G-PDE 求解能力边界。对每个任务明确能获得哪些观测、能否从原输入取得解或指定终值、要付出多少观测与计算成本。经典 $P$ 与 $NP$ 的关系是相应全域位成本结论的推论。[观测误差、闭路输运与许可仪器](parts/solver_boundary.texinc)
+
 《GAlgebraPlus 研究族的法空间证明与回读》将基础障碍谱的 44 个母题按研究对象归入八族。项目另登记一项经典母命题 $P=NP$，归入数理逻辑、可计算性与算法信息族。每个障碍谱编号有一个主归属，交叉引用和同一母题的新判据均沿用该编号。[母命题 P=NP](proof-index.md#pnp) · [八族母题总表](proof-index.md#八个研究族与四十四个母题) · [正式稿](../GAlgebraPlus_lawspace_proofs.pdf)
 [证明指引](parts/proof_guide.texinc) 给出各内核的原量词、母体前提与回读。
 [证明索引](proof-index.md) 对照正文使用处、对应公开文献或附录位置，以及 Lean 声明与实际核验范围。
 [六项公开文献](sources.json) 按指定版本登记作者、年份、题名和 DOI。[附录基础](parts/internal_basis.texinc) 给出有限路径、支持因子化和各题的解析输入。
+
+## G-PDE 求解的能力边界
+
+含噪实标量终值的最小最坏误差等于同报告纤维目标直径上确界的一半。固定可数构形输运的长期读数可以是 1-Lipschitz 而全域不可计算。一维 Dirichlet–Poisson 方程从梯度测量回读源项范数时，单位源项球与有一阶正则界的源项球具有不同的最坏误差。有限图的双射输运由树外闭路的共同不动点判清，显式素域仿射关系的解、唯一终值或异值同观测的两份原场均可通过消元取得。[能力边界定理](parts/solver_boundary.texinc)
+
+二元仿射场的可执行入口为 `python scripts/gpde_transport.py field.json`，从仓库根目录运行。例如，两个独立状态位共用一个总奇偶目标，允许测量它们各自的值：
+
+```json
+{"names":["x","y"],"target":[["x","y"]],"probes":[["x"],["y"]],"selected":[0]}
+```
+
+输出中的 `ambiguity` 是可能终值数的二进制对数。此例为 1，读满两台原始仪器后为 0，仅读指定的第 0 台后仍为 1。若硬件允许测量其线性组合，一次读取两行之和即可。数组索引从零开始。每条 `equations` 或 `observations` 记录写为 `{"terms":["x"],"value":1}`。每条 `transports` 记录用 `source`、`target` 名字列表、二元系数矩阵 `linear` 及向量 `offset` 表达目标等于矩阵乘源加偏移。解、矛盾证书与不可分的两份原场使用这些输入的物理名字或行号。[求解与原行回放](../scripts/gpde_transport.py)
+
+有限有理观测表可从仓库根目录运行 `python scripts/gpde_observation_radius.py field.json`。例如下表中两态相距 1，误差半径 1/2 时可收到同一份报告。输出给出使两态均可能的报告、原态名字和最优误差 1/2。可选的 `allowed_reports` 限定许可报告，`received` 用于查询实际报告的最优中点估计。[观测误差求值](../scripts/gpde_observation_radius.py)
+
+```json
+{"states":[{"id":"a","q":[0],"value":0},{"id":"b","q":[1],"value":1}],"epsilon":"1/2","received":["1/2"]}
+```
+
+整场目标可用同一报告上的向量样本回读。运行 `python scripts/gpde_joint_radius.py field.json --order 2`，输入与标量表同形，把每个 `value` 改为有理坐标数组。输出 `lower_squared` 与 `upper_squared` 是联合最坏平方误差的经证明界，附共同报告、支撑原态及其权重。省略 `--order` 时按实际目标仿射维数求精确值。给定单份报告可将其作为唯一许可报告。显式有限报告表与固定观测维数的多项式精确算法由正文的凸规划定理给出。[联合误差和精度界](parts/joint_readback.texinc) · [求值程序](../scripts/gpde_joint_radius.py)
+
+从原始 DIMACS 文件运行 `python scripts/pnp_joint_poisson.py source.cnf`，可得同一 Dirichlet–Poisson 方程的两档整场平方误差。入口按原表计算费用，预算足够时交回最优原字与团。冻结未决的 320、324 行原式在相同的 2047 个物理模态上得到 511/512、510/511。[两端的等价命题及预算](parts/sat_joint_poisson.texinc) · [原公式入口](../scripts/pnp_joint_poisson.py)
+
+若要直接恢复收到报告时的整份场，在同一输入增加 `received`，运行 `python scripts/gpde_joint_radius.py field.json --local-relative 1/8`。输出 `estimate` 是可以使用的场估计，上界逐一覆盖此报告的所有相容原态，下界可由所附权重独立验算。达到给定相对误差的位成本对精度倒数和输入位长均为多项式。[估计与双侧证书](parts/joint_readback.texinc)
 
 ## 研究族与验收范围
 
@@ -40,7 +66,7 @@ $$
 
 ## 原十四项证明义务进度表
 
-核对日期 **2026-12-05**。全稿有 **437 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-12-05**。全稿有 **456 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量、Maxwell 平衡及所列零场扰动子域的联合极限，均按已取得见证的范围登记。
 
@@ -65,7 +91,7 @@ $$
 
 ## 经典母命题 P=NP 的证明义务
 
-**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 172 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
+**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 180 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
 
 ### 经 3-SAT 归约的二型 G-PDE 证明过程
 
@@ -133,6 +159,8 @@ $$
 
 四个已证型上卷为肯否入口，三乙与四乙上卷为可识别余域。区间场的最优残差具有精确离散谱。无环单规则头可用两条不交路径判清，反链合并还覆盖固定超额行数，单个多规则头在一般情形仍能编码任意原式。[六型上卷与写回](proof-index.md#proof-thm-pnp-interval-roll) · [区间场的精确谱](proof-index.md#proof-thm-pnp-interval-spectrum) · [双路径完全判据](proof-index.md#proof-thm-pnp-interval-paths) · [避路与最大可行集](proof-index.md#proof-thm-pnp-interval-avoid) · [反链合并与超额行数](proof-index.md#proof-thm-pnp-interval-frontier) · [两种无环全域归约](proof-index.md#proof-thm-pnp-interval-universal) · [共同半整数内点](proof-index.md#proof-thm-pnp-interval-half)
 
+两锚的四点距离场与原区间根精确等值。近远边奇偶及两端口最短路可求含环图的精确残差。即使随附真度量具有一致正间隔、原行距离恰相加且满足全部整数权 hypermetric 不等式，统一的布尔端点求解仍与母命题等价。[四点距离场的变分等值](proof-index.md#proof-thm-pnp-metric-projection) · [近远边的精确半径](proof-index.md#proof-thm-pnp-metric-parity) · [两端口的最短路复合](proof-index.md#proof-thm-pnp-metric-glue) · [七状态锐间隔](proof-index.md#proof-thm-pnp-metric-seven) · [对径整数权不等式](proof-index.md#proof-thm-pnp-metric-hyper) · [真度量随附的全域归约](proof-index.md#proof-thm-pnp-metric-proper)
+
 由仓库根目录运行 `python scripts/pnp_median_frame.py source.cnf --receipt receipt.json`，可从原始 DIMACS 计算共同坐标并保存肯定或否定回执。在 Lean 包目录用 `lake env lean --run examples/MedianReplay.lean ../receipt.json --gate` 核验同一原式及冻结分型。直接从原子句试整体能量写回，可在根目录运行 `python scripts/pnp_nae_energy.py source.cnf`。
 
 从原 DIMACS 运行 `python scripts/pnp_nae_ports.py source.cnf` 可执行端口和共享边界求解，在 Lean 包目录用 `lake env lean --run examples/PortReplay.lean --gate source.json` 可复验给定的原字或局部推论证书。`python scripts/pnp_pair_moments.py source.cnf --matrix moments.json` 在九度高围长适用域内输出母坐标矩阵、共同分母和原物理位的复制映射。
@@ -166,6 +194,8 @@ $$
 `python scripts/pnp_spin_gram.py source.cnf --budget 1024` 从原公式生成四项平衡方程，核验六方向场并在给定限额内求布尔整核。`--write-field chart.json` 可导出方程和整数向量。`--read-field chart.json` 逐项对照原式重建的方程并核验外部场。
 
 `python scripts/pnp_interval_field.py source.cnf --compile one-head --budget 1024 --witness` 从原公式构造区间边值系统并按预算求根。`--compile depth-one` 生成深度一的等价系统。`--radius` 计算预算内的精确最小残差。
+
+`python scripts/pnp_hypermetric_field.py source.cnf --cnf output.cnf --distances metric.json` 从原式构造带对径端口的区间系统及以 1/768 为单位的整数距离表。
 
 ## 已证的补充核验
 

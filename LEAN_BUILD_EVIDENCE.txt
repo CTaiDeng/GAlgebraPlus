@@ -1,183 +1,186 @@
 GAlgebraPlus 纯 Lean 工程的独立核验
 核验日期 2026-12-05（北京时间）
-Git 基线 GAlgebraPlus，提交 2f17d427173cc34be59ef5538b1a087045ddd025
-核验对象为该基线上的工作树，归档 254 项输入。
-输入集合 SHA-256 0e473675248f94c54fb3c0722168185493b6f1160111c6769eb8252cd9d6f0c9
+Git 基线 GAlgebraPlus，提交 092eb3447a7506dcca8a4af5b6d74a021dab616c
+核验对象为该基线上的工作树，归档 267 项输入。
+输入集合 SHA-256 27cb427fd5b9518346ab81b735bcad310584edc1c10b63cdb4dcc7c9519e385d
 摘要按仓库相对路径升序对全部“SHA-256、两个空格、路径、LF”的 UTF-8 字节计算。
-配套正式稿 PDF 360 页，SHA-256 5bb22a0baf1e0268228dd313d671374afa9a34aa2557bd7120437b96c0e7dc72（单独列示）。
-独立副本的 127 项 Lean 源码及构建输入、八份 JSON 实例及十份 Lean 示例与工作树逐字节相同。
-映射共 437 行，包含 1295 个不同声明。每个声明的公理输出在下文归档一次。
+配套正式稿 PDF 373 页，SHA-256 089ded15c5f5cb69499a0608581290cf69b05463c0bf27ea4a862af12aea1917（单独列示）。
+独立副本的 130 项 Lean 源码及构建输入、八份 JSON 实例及十份 Lean 示例与工作树逐字节相同。
+映射共 456 行，包含 1348 个不同声明。每个声明的公理输出在下文归档一次。
 
 $ lean --version
-Exit code 0, 0.124 s
+Exit code 0, 0.119 s
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 $ lake --version
-Exit code 0, 0.112 s
+Exit code 0, 0.117 s
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 
 $ lake build
-Exit code 0, 177.359 s
-✔ [2/271] Built GAlgebra.Core (4.5s)
-✔ [4/271] Built GAlgebra.SatCapacity (4.5s)
-✔ [5/271] Built GAlgebra.Complexity (4.5s)
-✔ [7/271] Built GAlgebra.SpectralMoments (4.6s)
-✔ [8/271] Built GAlgebra.ResearchFamilies (4.5s)
-✔ [11/271] Built PlusCLI.Digest (4.5s)
-✔ [14/271] Built GAlgebra.SpectralMoments:c.o (600ms)
-✔ [15/271] Built GAlgebra.Proof (3.3s)
-✔ [17/271] Built GAlgebra.Chain (3.3s)
-✔ [19/271] Built GAlgebra.ResearchArithmetic (3.2s)
-✔ [21/271] Built GAlgebra.Law (3.4s)
-✔ [23/271] Built GAlgebra.ResearchLogic (3.5s)
-✔ [25/271] Built GAlgebra.ResearchGovernance (3.5s)
-✔ [27/271] Built PlusCLI.Digest:c.o (3.5s)
-✔ [28/271] Built GAlgebra.SatReadback (3.6s)
-✔ [30/271] Built GAlgebra.Chain:c.o (446ms)
-✔ [31/271] Built GAlgebra.Repair (5.4s)
-✔ [33/271] Built GAlgebra.IntervalSequence (5.4s)
-✔ [35/271] Built GAlgebra.Core:c.o (5.3s)
-✔ [36/271] Built GAlgebra.Paths (5.4s)
-✔ [38/271] Built GAlgebra.ResearchPhysics (2.5s)
-✔ [40/271] Built GAlgebra.ResearchLife (2.5s)
-✔ [42/271] Built GAlgebra.ResearchInformation (2.5s)
-✔ [44/271] Built GAlgebra.SatLift (2.9s)
-✔ [46/271] Built GAlgebra.SatEikonal (2.9s)
-✔ [48/271] Built GAlgebra.Paths:c.o (1.7s)
-✔ [49/271] Built GAlgebra.Operators (2.0s)
-✔ [51/271] Built GAlgebra.Repair:c.o (2.4s)
-✔ [52/271] Built GAlgebra.Coverage (2.4s)
-✔ [54/271] Built GAlgebra.IntervalSequence:c.o (3.2s)
-✔ [55/271] Built GAlgebra.ArithmeticEnclosures (3.3s)
-✔ [57/271] Built GAlgebra.SatEikonalCut (2.4s)
-✔ [59/271] Built GAlgebra.SatSignature (2.4s)
-✔ [61/271] Built GAlgebra.ArithmeticEnclosures:c.o (546ms)
-✔ [62/271] Built GAlgebra.Targets (2.4s)
-✔ [63/271] Built GAlgebra.PhysicsEvents (4.2s)
-✔ [64/271] Built GAlgebra.HomotopyAlgebra (3.5s)
-✔ [67/271] Built GAlgebra.KineticLimit (3.5s)
-✔ [70/271] Built GAlgebra.Operators:c.o (3.4s)
-✔ [71/271] Built GAlgebra.Targets:c.o (338ms)
-✔ [72/271] Built GAlgebra.KineticLimit:c.o (356ms)
-✔ [73/271] Built GAlgebra.FiniteGeometry (3.4s)
-✔ [75/271] Built GAlgebra.Coverage:c.o (4.3s)
-✔ [76/271] Built GAlgebra.ResearchGeometry (4.5s)
-✔ [78/271] Built GAlgebra.ResearchDynamics (4.3s)
-✔ [80/271] Built GAlgebra.SatPatch (3.9s)
-✔ [82/271] Built GAlgebra.RemainingEvents (8.1s)
-✔ [84/271] Built GAlgebra.SatModelCode (5.1s)
-✔ [86/271] Built GAlgebra.SatGuard (5.7s)
-✔ [88/271] Built GAlgebra.SatWitnessClock (3.4s)
-✔ [90/271] Built GAlgebra.SatAffineJoin (2.6s)
-✔ [92/271] Built GAlgebra.ZetaWindow (10s)
-✔ [94/271] Built GAlgebra.SatHamming (3.1s)
-✔ [96/271] Built GAlgebra.GrandRiemann (9.6s)
-✔ [98/271] Built GAlgebra.PrimePoisson (9.6s)
-✔ [100/271] Built GAlgebra.AnalyticCertificates (9.6s)
-✔ [102/271] Built GAlgebra.FiniteGeometry:c.o (9.6s)
-✔ [103/271] Built GAlgebra.FlowGluing (9.7s)
-✔ [105/271] Built GAlgebra.FlowGluing:c.o (379ms)
-✔ [106/271] Built GAlgebra.SatDirection (2.8s)
-✔ [108/271] Built GAlgebra.TrivialFiber (3.3s)
-✔ [110/271] Built GAlgebra.GrandRiemann:c.o (3.3s)
-✔ [111/271] Built GAlgebra.PrimePoisson:c.o (3.3s)
-✔ [112/271] Built GAlgebra.SatPolynomial (2.1s)
-✔ [114/271] Built GAlgebra.TrivialFiber:c.o (1.6s)
-✔ [115/271] Built GAlgebra.Plus (1.6s)
-✔ [117/271] Built GAlgebra.SatCubicLift (1.7s)
-✔ [119/271] Built GAlgebra.SatAffineCount (1.8s)
-✔ [121/271] Built GAlgebra.SatGateRepair (10s)
-✔ [123/271] Built GAlgebra.SatWindowHull (2.0s)
-✔ [125/271] Built GAlgebra.SatBonferroni (2.1s)
-✔ [127/271] Built GAlgebra.SatSyndrome (2.1s)
-✔ [129/271] Built GAlgebra.Plus:c.o (3.4s)
-✔ [130/271] Built GAlgebra.PlusInputs (3.4s)
-✔ [132/271] Built GAlgebra.SatSyndromeFourier (2.0s)
-✔ [134/271] Built GAlgebra.SatMomentCycle (2.6s)
-✔ [136/271] Built GAlgebra.PlusSearch (2.9s)
-✔ [138/271] Built GAlgebra.PlusInputs:c.o (5.4s)
-✔ [139/271] Built PlusCLI.Codec (2.6s)
-✔ [141/271] Built GAlgebra.PlusTheory (2.6s)
-✔ [143/271] Built GAlgebra.PlusSearch:c.o (3.4s)
-✔ [144/271] Built GAlgebra.SatSyndromeRepair (4.0s)
-✔ [146/271] Built GAlgebra.PlusTheory:c.o (1.6s)
-✔ [147/271] Built PlusCLI.Store (1.6s)
-✔ [149/271] Built PlusCLI.Codec:c.o (2.6s)
-✔ [150/271] Built PlusCLI.Store:c.o (1.6s)
-✔ [151/271] Built PlusCLI (1.6s)
-✔ [153/271] Built GAlgebra.SatSyndromeFusion (2.2s)
-✔ [155/271] Built GAlgebra.SatSyndromeGraph (2.3s)
-✔ [157/271] Built PlusCLI:c.o (674ms)
-✔ [158/271] Built GAlgebra.SatParityFrame (1.4s)
-✔ [160/271] Built GAlgebra.SatParityMatching (1.2s)
-✔ [162/271] Built gplus:exe (2.6s)
-✔ [163/271] Built GAlgebra.SatParitySource (1.2s)
-✔ [165/271] Built GAlgebra.SatParitySpan (1.1s)
-✔ [167/271] Built GAlgebra.SatParitySolve (1.5s)
-✔ [169/271] Built GAlgebra.SatParityGate (1.4s)
-✔ [171/271] Built GAlgebra.SatParitySpin (1.3s)
-✔ [173/271] Built GAlgebra.SatCutEnergy (1.6s)
-✔ [175/271] Built GAlgebra.SatCutProjection (1.3s)
-✔ [177/271] Built GAlgebra.SatCutNetwork (1.4s)
-✔ [179/271] Built GAlgebra.SatCutRepair (1.6s)
-✔ [181/271] Built GAlgebra.SatCutSolver (1.3s)
-✔ [183/271] Built GAlgebra.SatWindowCount (72s)
-✔ [185/271] Built GAlgebra.SatWindowObstruction (72s)
-✔ [187/271] Built GAlgebra.SatCutObstruction (7.4s)
-✔ [189/271] Built GAlgebra.SatBoundary (1.1s)
-✔ [191/271] Built GAlgebra.SatBoundarySolve (3.3s)
-✔ [193/271] Built GAlgebra.SatBoundaryCore (1.1s)
-✔ [195/271] Built GAlgebra.SatScopedFixing (1.9s)
-✔ [197/271] Built GAlgebra.SatFixingSupport (3.2s)
-✔ [199/271] Built GAlgebra.SatImplicationQuotient (2.2s)
-✔ [201/271] Built GAlgebra.SatPrivateResolution (1.1s)
-✔ [203/271] Built GAlgebra.SatTranslationQuotient (984ms)
-✔ [205/271] Built GAlgebra.SatParityShares (1.0s)
-✔ [207/271] Built GAlgebra.SatRigidParity (1.7s)
-✔ [209/271] Built GAlgebra.SatAffineFibre (1.7s)
-✔ [211/271] Built GAlgebra.SatAffineTransversal (1.0s)
-✔ [213/271] Built GAlgebra.SatAffineCascade (933ms)
-✔ [215/271] Built GAlgebra.SatBooleanPullback (1.2s)
-✔ [217/271] Built GAlgebra.SatWitnessSpan (1.1s)
-✔ [219/271] Built GAlgebra.SatSixTypes (2.1s)
-✔ [221/271] Built GAlgebra.SatTargetFields (1.0s)
-✔ [223/271] Built GAlgebra.SatFibreDirections (1.0s)
-✔ [225/271] Built GAlgebra.SatMedianFrame (1.3s)
-✔ [227/271] Built GAlgebra.SatMedianResidual (1.0s)
-✔ [229/271] Built GAlgebra.SatPortMoments (1.0s)
-✔ [231/271] Built GAlgebra.SatAffinePorts (1.2s)
-✔ [233/271] Built GAlgebra.SatSeparatorBlocks (922ms)
-✔ [235/271] Built GAlgebra.SatBalancedCuts (3.2s)
-✔ [237/271] Built GAlgebra.SatSpinFolds (1.6s)
-✔ [239/271] Built GAlgebra.SatMajorityCells (1.0s)
-✔ [241/271] Built GAlgebra.SatExteriorFields (3.3s)
-✔ [243/271] Built GAlgebra.SatIsolatedWord (1.1s)
-✔ [245/271] Built GAlgebra.SatCubicPhase (4.2s)
-✔ [247/271] Built GAlgebra.SatQuadraticFibre (989ms)
-✔ [249/271] Built GAlgebra.SatPolarAlgebra (1.1s)
-✔ [251/271] Built GAlgebra.SatIntegerBox (1.4s)
-✔ [253/271] Built GAlgebra.SatChoiceProjection (1.0s)
-✔ [255/271] Built GAlgebra.SatRoofCuts (1.5s)
-✔ [257/271] Built GAlgebra.SatPaletteFibre (1.6s)
-✔ [259/271] Built GAlgebra.SatSignedInterface (989ms)
-✔ [261/271] Built GAlgebra.SatSpinGram (1.2s)
-✔ [263/271] Built GAlgebra.SatIntervalField (1.3s)
-✔ [265/271] Built GAlgebra (820ms)
-✔ [267/271] Built GAlgebraPlus (2.9s)
-ℹ [269/271] Built Audit (3.0s)
-Build completed successfully (271 jobs).
+Exit code 0, 182.043 s
+✔ [2/277] Built GAlgebra.Core (4.0s)
+✔ [4/277] Built GAlgebra.SatCapacity (4.1s)
+✔ [6/277] Built GAlgebra.ResearchFamilies (4.1s)
+✔ [8/277] Built GAlgebra.Complexity (4.0s)
+✔ [10/277] Built PlusCLI.Digest (4.0s)
+✔ [12/277] Built GAlgebra.SpectralMoments (4.1s)
+✔ [14/277] Built GAlgebra.ResearchLogic (2.5s)
+✔ [16/277] Built GAlgebra.ResearchGovernance (2.6s)
+✔ [18/277] Built GAlgebra.Core:c.o (2.7s)
+✔ [19/277] Built PlusCLI.Digest:c.o (2.7s)
+✔ [20/277] Built GAlgebra.SpectralMoments:c.o (336ms)
+✔ [21/277] Built GAlgebra.Proof (2.0s)
+✔ [23/277] Built GAlgebra.ResearchArithmetic (2.9s)
+✔ [25/277] Built GAlgebra.Law (3.1s)
+✔ [27/277] Built GAlgebra.SatReadback (3.0s)
+✔ [29/277] Built GAlgebra.ResearchLife (1.7s)
+✔ [31/277] Built GAlgebra.ResearchInformation (1.8s)
+✔ [33/277] Built GAlgebra.Paths (4.0s)
+✔ [35/277] Built GAlgebra.Repair (4.9s)
+✔ [37/277] Built GAlgebra.Chain (4.9s)
+✔ [39/277] Built GAlgebra.IntervalSequence (4.9s)
+✔ [41/277] Built GAlgebra.Repair:c.o (405ms)
+✔ [42/277] Built GAlgebra.Chain:c.o (405ms)
+✔ [43/277] Built GAlgebra.IntervalSequence:c.o (400ms)
+✔ [44/277] Built GAlgebra.TransportBoundary (2.6s)
+✔ [46/277] Built GAlgebra.ResearchPhysics (2.6s)
+✔ [48/277] Built GAlgebra.SatLift (2.0s)
+✔ [50/277] Built GAlgebra.SatEikonal (3.0s)
+✔ [52/277] Built GAlgebra.Paths:c.o (1.7s)
+✔ [53/277] Built GAlgebra.Operators (2.3s)
+✔ [55/277] Built GAlgebra.Coverage (2.3s)
+✔ [57/277] Built GAlgebra.JointRadius (2.3s)
+✔ [58/277] Built GAlgebra.Coverage:c.o (525ms)
+✔ [60/277] Built GAlgebra.ArithmeticEnclosures (3.1s)
+✔ [62/277] Built GAlgebra.SatEikonalCut (2.5s)
+✔ [63/277] Built GAlgebra.SatSignature (2.4s)
+✔ [65/277] Built GAlgebra.ArithmeticEnclosures:c.o (508ms)
+✔ [66/277] Built GAlgebra.PhysicsEvents (3.5s)
+✔ [67/277] Built GAlgebra.Targets (2.8s)
+✔ [71/277] Built GAlgebra.HomotopyAlgebra (2.9s)
+✔ [73/277] Built GAlgebra.Targets:c.o (492ms)
+✔ [74/277] Built GAlgebra.FiniteGeometry (3.2s)
+✔ [76/277] Built GAlgebra.KineticLimit (4.0s)
+✔ [77/277] Built GAlgebra.Operators:c.o (3.9s)
+✔ [79/277] Built GAlgebra.ResearchGeometry (4.2s)
+✔ [81/277] Built GAlgebra.ResearchDynamics (4.0s)
+✔ [83/277] Built GAlgebra.SatPatch (3.2s)
+✔ [85/277] Built GAlgebra.KineticLimit:c.o (466ms)
+✔ [86/277] Built GAlgebra.RemainingEvents (7.5s)
+✔ [88/277] Built GAlgebra.SatModelCode (4.2s)
+✔ [90/277] Built GAlgebra.AnalyticCertificates (2.2s)
+✔ [92/277] Built GAlgebra.GrandRiemann (2.6s)
+✔ [94/277] Built GAlgebra.SatGuard (5.3s)
+✔ [96/277] Built GAlgebra.SatWitnessClock (3.4s)
+✔ [98/277] Built GAlgebra.SatAffineJoin (2.7s)
+✔ [100/277] Built GAlgebra.TrivialFiber (4.6s)
+✔ [102/277] Built GAlgebra.GrandRiemann:c.o (4.6s)
+✔ [103/277] Built GAlgebra.ZetaWindow (10s)
+✔ [105/277] Built GAlgebra.TrivialFiber:c.o (754ms)
+✔ [106/277] Built GAlgebra.SatHamming (3.8s)
+✔ [108/277] Built GAlgebra.PrimePoisson (9.2s)
+✔ [110/277] Built GAlgebra.FiniteGeometry:c.o (9.2s)
+✔ [111/277] Built GAlgebra.FlowGluing (9.3s)
+✔ [113/277] Built GAlgebra.PrimePoisson:c.o (253ms)
+✔ [114/277] Built GAlgebra.Plus (1.8s)
+✔ [116/277] Built GAlgebra.SatDirection (2.3s)
+✔ [118/277] Built GAlgebra.FlowGluing:c.o (1.8s)
+✔ [119/277] Built GAlgebra.SatPolynomial (1.9s)
+✔ [121/277] Built GAlgebra.PlusInputs (2.3s)
+✔ [123/277] Built GAlgebra.Plus:c.o (2.2s)
+✔ [124/277] Built GAlgebra.SatAffineCount (1.6s)
+✔ [126/277] Built GAlgebra.SatCubicLift (1.6s)
+✔ [128/277] Built GAlgebra.PlusSearch (3.4s)
+✔ [130/277] Built GAlgebra.SatGateRepair (10s)
+✔ [132/277] Built GAlgebra.SatBonferroni (2.5s)
+✔ [134/277] Built GAlgebra.SatWindowHull (2.4s)
+✔ [136/277] Built GAlgebra.SatSyndrome (2.4s)
+✔ [138/277] Built GAlgebra.SatSyndromeFourier (2.2s)
+✔ [140/277] Built GAlgebra.PlusInputs:c.o (5.8s)
+✔ [141/277] Built GAlgebra.SatMomentCycle (2.6s)
+✔ [143/277] Built PlusCLI.Codec (2.7s)
+✔ [145/277] Built GAlgebra.PlusTheory (2.8s)
+✔ [147/277] Built GAlgebra.PlusSearch:c.o (3.7s)
+✔ [148/277] Built GAlgebra.PlusTheory:c.o (1.5s)
+✔ [149/277] Built PlusCLI.Store (1.5s)
+✔ [151/277] Built PlusCLI.Codec:c.o (2.3s)
+✔ [152/277] Built PlusCLI (1.3s)
+✔ [154/277] Built PlusCLI.Store:c.o (1.2s)
+✔ [155/277] Built GAlgebra.SatSyndromeRepair (3.9s)
+✔ [157/277] Built PlusCLI:c.o (609ms)
+✔ [158/277] Built GAlgebra.SatSyndromeFusion (1.8s)
+✔ [160/277] Built GAlgebra.SatSyndromeGraph (1.9s)
+✔ [162/277] Built gplus:exe (2.6s)
+✔ [163/277] Built GAlgebra.SatParityFrame (1.3s)
+✔ [165/277] Built GAlgebra.SatParityMatching (1.1s)
+✔ [167/277] Built GAlgebra.SatParitySource (1.1s)
+✔ [169/277] Built GAlgebra.SatParitySpan (1.0s)
+✔ [171/277] Built GAlgebra.SatParitySolve (1.4s)
+✔ [173/277] Built GAlgebra.SatParityGate (1.3s)
+✔ [175/277] Built GAlgebra.SatParitySpin (1.2s)
+✔ [177/277] Built GAlgebra.SatCutEnergy (1.6s)
+✔ [179/277] Built GAlgebra.SatCutProjection (1.2s)
+✔ [181/277] Built GAlgebra.SatCutNetwork (1.3s)
+✔ [183/277] Built GAlgebra.SatCutRepair (1.5s)
+✔ [185/277] Built GAlgebra.SatCutSolver (1.3s)
+✔ [187/277] Built GAlgebra.SatWindowCount (70s)
+✔ [189/277] Built GAlgebra.SatWindowObstruction (70s)
+✔ [191/277] Built GAlgebra.SatCutObstruction (7.1s)
+✔ [193/277] Built GAlgebra.SatBoundary (921ms)
+✔ [195/277] Built GAlgebra.SatBoundarySolve (3.1s)
+✔ [197/277] Built GAlgebra.SatBoundaryCore (1.6s)
+✔ [199/277] Built GAlgebra.SatScopedFixing (2.3s)
+✔ [201/277] Built GAlgebra.SatFixingSupport (3.4s)
+✔ [203/277] Built GAlgebra.SatImplicationQuotient (2.1s)
+✔ [205/277] Built GAlgebra.SatPrivateResolution (1.0s)
+✔ [207/277] Built GAlgebra.SatTranslationQuotient (958ms)
+✔ [209/277] Built GAlgebra.SatParityShares (993ms)
+✔ [211/277] Built GAlgebra.SatRigidParity (1.5s)
+✔ [213/277] Built GAlgebra.SatAffineFibre (1.5s)
+✔ [215/277] Built GAlgebra.SatAffineTransversal (966ms)
+✔ [217/277] Built GAlgebra.SatAffineCascade (839ms)
+✔ [219/277] Built GAlgebra.SatBooleanPullback (1.1s)
+✔ [221/277] Built GAlgebra.SatWitnessSpan (961ms)
+✔ [223/277] Built GAlgebra.SatSixTypes (2.7s)
+✔ [225/277] Built GAlgebra.SatTargetFields (1.1s)
+✔ [227/277] Built GAlgebra.SatFibreDirections (1.1s)
+✔ [229/277] Built GAlgebra.SatMedianFrame (1.3s)
+✔ [231/277] Built GAlgebra.SatMedianResidual (963ms)
+✔ [233/277] Built GAlgebra.SatPortMoments (1.0s)
+✔ [235/277] Built GAlgebra.SatAffinePorts (1.2s)
+✔ [237/277] Built GAlgebra.SatSeparatorBlocks (825ms)
+✔ [239/277] Built GAlgebra.SatBalancedCuts (2.9s)
+✔ [241/277] Built GAlgebra.SatSpinFolds (1.6s)
+✔ [243/277] Built GAlgebra.SatMajorityCells (1.8s)
+✔ [245/277] Built GAlgebra.SatExteriorFields (3.1s)
+✔ [247/277] Built GAlgebra.SatIsolatedWord (962ms)
+✔ [249/277] Built GAlgebra.SatCubicPhase (3.0s)
+✔ [251/277] Built GAlgebra.SatQuadraticFibre (860ms)
+✔ [253/277] Built GAlgebra.SatPolarAlgebra (950ms)
+✔ [255/277] Built GAlgebra.SatIntegerBox (1.3s)
+✔ [257/277] Built GAlgebra.SatChoiceProjection (1.0s)
+✔ [259/277] Built GAlgebra.SatRoofCuts (1.4s)
+✔ [261/277] Built GAlgebra.SatPaletteFibre (1.4s)
+✔ [263/277] Built GAlgebra.SatSignedInterface (981ms)
+✔ [265/277] Built GAlgebra.SatSpinGram (1.1s)
+✔ [267/277] Built GAlgebra.SatIntervalField (1.3s)
+✔ [269/277] Built GAlgebra.SatMetricField (10s)
+✔ [271/277] Built GAlgebra (986ms)
+✔ [273/277] Built GAlgebraPlus (3.1s)
+ℹ [275/277] Built Audit (3.2s)
+Build completed successfully (277 jobs).
 
 $ lake env leanchecker GAlgebra
-Exit code 0, 61.814 s
+Exit code 0, 57.083 s
 
 $ lake env leanchecker GAlgebraPlus
-Exit code 0, 5.781 s
+Exit code 0, 5.619 s
 
 $ lake env leanchecker Audit
-Exit code 0, 5.692 s
+Exit code 0, 5.723 s
 
 $ lake env lean lean/Audit.lean
-Exit code 0, 8.783 s
+Exit code 0, 8.305 s
 GAlgebra.AdjointPair.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
   [GAlgebra.Abelian U] [GAlgebra.Abelian V] (P : GAlgebra.Pairing K U) (Q : GAlgebra.Pairing K V) : Type (max u_2 u_3)
 GAlgebra.AdjointPair.gram_energy.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
@@ -313,6 +316,36 @@ GAlgebra.Formula.formula_transport.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2}
   (onto : ∀ (y : Y), ∃ x, e x = y) (I : A → (Nat → X) → Prop) (J : A → (Nat → Y) → Prop)
   (atoms : ∀ (a : A) (env : Nat → X), I a env ↔ J a (e ∘ env)) (p : GAlgebra.Formula A) (env : Nat → X) :
   GAlgebra.Formula.holds I env p ↔ GAlgebra.Formula.holds J (e ∘ env) p
+GAlgebra.JointRadius.deletion_factor (r : Rat) : (r - 1) ^ 2 - 1 = r * (r - 2)
+GAlgebra.JointRadius.dropped_mean (w m x remaining : Rat) (bary : m = w * x + (1 - w) * remaining) :
+  (1 - w) * (remaining - m) = w * (m - x)
+GAlgebra.JointRadius.eliminate_one (A : Type) (value : A → Bool → Nat) (bound : Nat) :
+  (∀ (a : A) (b : Bool), value a b ≤ bound) ↔ ∀ (a : A), max (value a false) (value a true) ≤ bound
+GAlgebra.JointRadius.forbidden_coordinate : ¬∃ y, -1 ≤ 2 * y + 2 ∧ 2 * y + 2 ≤ 1 ∧ -1 ≤ 2 * y - 2 ∧ 2 * y - 2 ≤ 1
+GAlgebra.JointRadius.interval_report {I : Type} (S : I → Prop) (lo hi : I → Rat) (a b : I) (ha : S a) (hb : S b)
+  (highest : ∀ (i : I), S i → lo i ≤ lo a) (lowest : ∀ (i : I), S i → hi b ≤ hi i) :
+  (∃ y, ∀ (i : I), S i → lo i ≤ y ∧ y ≤ hi i) ↔ lo a ≤ hi b
+GAlgebra.JointRadius.shift_square (rows : List (Rat × Rat)) (a : Rat) :
+  GAlgebra.JointRadius.weighted (fun x => (x - a) ^ 2) rows =
+    GAlgebra.JointRadius.weighted (fun x => x ^ 2) rows - 2 * a * GAlgebra.JointRadius.weighted id rows +
+      a ^ 2 * GAlgebra.JointRadius.weighted (fun x => 1) rows
+GAlgebra.JointRadius.simplex_distance (r : Rat) : (r - 1) ^ 2 + (r - 1) = r * (r - 1)
+GAlgebra.JointRadius.smaller_weight (r w : Rat) (small : r * w ≤ 1) : (r - 1) * w ≤ 1 - w
+GAlgebra.JointRadius.source_choice (f : GAlgebra.SatReadback.Formula) :
+  (∃ x, ∀ (c : GAlgebra.SatReadback.Clause), c ∈ f → GAlgebra.SatReadback.evalClause x c = true) ↔
+    ∃ choose,
+      (∀ (c : GAlgebra.SatReadback.Clause), c ∈ f → choose c ∈ c) ∧
+        ∀ (c : GAlgebra.SatReadback.Clause),
+          c ∈ f →
+            ∀ (d : GAlgebra.SatReadback.Clause),
+              d ∈ f → (choose c).fst = (choose d).fst → (choose c).snd = (choose d).snd
+GAlgebra.JointRadius.telescope_factors (r k : Rat) :
+  r * (r - 2) * ((r - 1) * (k - 1)) * (k * (r - 1)) = r * (k - 1) * (r - 1) ^ 2 * (k * (r - 2))
+GAlgebra.JointRadius.two_levels (m : Rat) : (m - 1) ^ 2 - m * (m - 2) = 1
+GAlgebra.JointRadius.variance_center (rows : List (Rat × Rat)) (a m : Rat)
+  (mass : GAlgebra.JointRadius.weighted (fun x => 1) rows = 1) (mean : GAlgebra.JointRadius.weighted id rows = m) :
+  GAlgebra.JointRadius.weighted (fun x => (x - a) ^ 2) rows =
+    GAlgebra.JointRadius.weighted (fun x => (x - m) ^ 2) rows + (a - m) ^ 2
 GAlgebra.LHTSFinite.{u_1} (n : Nat) (Edge : Type u_1) : Type u_1
 GAlgebra.LHTSFinite.prune.{u_1} {n : Nat} {Edge : Type u_1} (model : GAlgebra.LHTSFinite n Edge) (caps : List Nat)
   {start finish : Fin n} (path : model.graph.Path start finish)
@@ -2421,6 +2454,98 @@ GAlgebra.SatReadback.Method.patch_residual {X : Type} (part : X → Option Bool)
     if (part x).isSome = true then 0 else GAlgebra.SatReadback.Method.residual target base x
 GAlgebra.SatReadback.Method.recolor_edge (a b : Option Bool) (ac bc : Bool) (ab : a ≠ b) (cb : some ac ≠ b)
   (ad : a ≠ some bc) : a.getD ac ≠ b.getD bc
+GAlgebra.SatReadback.MetricField.antipodal_template :
+  GAlgebra.SatReadback.MetricField.sites✝.length = 17 ∧
+    (List.map
+              (fun x =>
+                match x with
+                | (p, a, b) =>
+                  decide
+                    (GAlgebra.SatReadback.MetricField.dst✝ a p + GAlgebra.SatReadback.MetricField.dst✝ p b =
+                      GAlgebra.SatReadback.MetricField.dst✝ a b))
+              GAlgebra.SatReadback.MetricField.allRows✝).all
+          id =
+        true ∧
+      (GAlgebra.SatReadback.MetricField.sites✝.all fun p =>
+            GAlgebra.SatReadback.MetricField.dot✝ GAlgebra.SatReadback.MetricField.divis✝ p == 1 &&
+                GAlgebra.SatReadback.MetricField.dot✝ p p == -1 &&
+              GAlgebra.SatReadback.MetricField.dst✝ (GAlgebra.SatReadback.MetricField.exc✝ 0) p +
+                  GAlgebra.SatReadback.MetricField.dst✝ p
+                    (GAlgebra.SatReadback.MetricField.comp✝ (GAlgebra.SatReadback.MetricField.exc✝ 0)) ==
+                3) =
+          true ∧
+        GAlgebra.SatReadback.MetricField.dst✝ (GAlgebra.SatReadback.MetricField.exc✝ 0)
+              (GAlgebra.SatReadback.MetricField.comp✝ (GAlgebra.SatReadback.MetricField.exc✝ 0)) =
+            3 ∧
+          GAlgebra.SatReadback.MetricField.middle✝ (GAlgebra.SatReadback.MetricField.exc✝ 0) =
+              GAlgebra.SatReadback.MetricField.exc✝ 1 ∧
+            GAlgebra.SatReadback.MetricField.middle✝ (GAlgebra.SatReadback.MetricField.exc✝ 1) =
+                GAlgebra.SatReadback.MetricField.last✝ (GAlgebra.SatReadback.MetricField.exc✝ 1) ∧
+              GAlgebra.SatReadback.MetricField.last✝ (GAlgebra.SatReadback.MetricField.exc✝ 0) =
+                GAlgebra.SatReadback.MetricField.comp✝ (GAlgebra.SatReadback.MetricField.exc✝ 0)
+GAlgebra.SatReadback.MetricField.cauchy_seven (a b c d e f g : Int) :
+  (a + b + c + d + e + f + g) ^ 2 ≤ 7 * (a ^ 2 + b ^ 2 + c ^ 2 + d ^ 2 + e ^ 2 + f ^ 2 + g ^ 2)
+GAlgebra.SatReadback.MetricField.cone_step (low a b : Int) (path : a ≤ b + 1) : max 0 (low - b) ≤ max 0 (low - a) + 1
+GAlgebra.SatReadback.MetricField.even_energy (m q w : Int) (shift : q = w + 2 * m * m) (bound : w ≤ 0) :
+  (2 * m) ^ 2 + q ≤ 6 * m * m
+GAlgebra.SatReadback.MetricField.far_bands (a b k r : Nat) :
+  min a b ≤ r ∧ k ≤ max a b + r ↔ a ≤ r ∧ k ≤ b + r ∨ b ≤ r ∧ k ≤ a + r
+GAlgebra.SatReadback.MetricField.far_pair (a b : Bool) :
+  GAlgebra.SatReadback.IntervalField.Between false a b ∧ GAlgebra.SatReadback.IntervalField.Between true a b ↔ a ≠ b
+GAlgebra.SatReadback.MetricField.guard_copy (left right h p : Bool) (different : left ≠ right)
+  (a : GAlgebra.SatReadback.IntervalField.Between h left p) (b : GAlgebra.SatReadback.IntervalField.Between h right p) :
+  h = p
+GAlgebra.SatReadback.MetricField.hull_lift (lower upper dist : Int) (compat : lower ≤ upper + dist)
+  (nonneg : 0 ≤ upper) : max 0 (lower - dist) ≤ upper
+GAlgebra.SatReadback.MetricField.line_excess (v a b : Int) :
+  GAlgebra.SatReadback.MetricField.lineDist a v + GAlgebra.SatReadback.MetricField.lineDist v b -
+      GAlgebra.SatReadback.MetricField.lineDist a b =
+    2 * max 0 (max (v - max a b) (min a b - v))
+GAlgebra.SatReadback.MetricField.line_four (a b v k : Int) :
+  GAlgebra.SatReadback.MetricField.lineDist a b + GAlgebra.SatReadback.MetricField.lineDist k v ≤
+    max (GAlgebra.SatReadback.MetricField.lineDist a v + GAlgebra.SatReadback.MetricField.lineDist k b)
+      (GAlgebra.SatReadback.MetricField.lineDist b v + GAlgebra.SatReadback.MetricField.lineDist k a)
+GAlgebra.SatReadback.MetricField.link_attains :
+  GAlgebra.SatReadback.MetricField.lineDist 3 2 = 1 ∧
+    GAlgebra.SatReadback.MetricField.lineDist 3 4 = 1 ∧
+      GAlgebra.SatReadback.MetricField.lineDist 1 2 = 1 ∧
+        GAlgebra.SatReadback.MetricField.lineDist 5 4 = 1 ∧ min 1 5 = 1 ∧ max 1 5 = 5
+GAlgebra.SatReadback.MetricField.link_constant (a : Bool) : GAlgebra.SatReadback.MetricField.Link a a a a a a a
+GAlgebra.SatReadback.MetricField.link_gap (u v c w d k r : Int) (hc : GAlgebra.SatReadback.MetricField.lineDist u c ≤ r)
+  (hd : GAlgebra.SatReadback.MetricField.lineDist u d ≤ r) (vc : GAlgebra.SatReadback.MetricField.lineDist v c ≤ r)
+  (wd : GAlgebra.SatReadback.MetricField.lineDist w d ≤ r) (low : min v w ≤ r) (high : k ≤ max v w + r) : k ≤ 6 * r
+GAlgebra.SatReadback.MetricField.link_read (a b u v c w d : Bool)
+  (h : GAlgebra.SatReadback.MetricField.Link a b u v c w d) : a = b
+GAlgebra.SatReadback.MetricField.lorentz_bound (d m q k : Int) (degree : k = 3 * d - m) (variance : m ^ 2 ≤ 7 * q) :
+  2 * (d ^ 2 - q) ≤ k ^ 2
+GAlgebra.SatReadback.MetricField.near_pair (v p : Bool) :
+  GAlgebra.SatReadback.IntervalField.Between v false p ∧ GAlgebra.SatReadback.IntervalField.Between v true p ↔ v = p
+GAlgebra.SatReadback.MetricField.odd_energy (m q w : Int) (shift : q = w + 2 * m * m + 2 * m) (bound : w ≤ -1) :
+  (2 * m + 1) ^ 2 + q ≤ 6 * m * (m + 1)
+GAlgebra.SatReadback.MetricField.odd_shell (q j : Int) (odd : q = 2 * j + 1) (bound : 2 * q ≤ 1) : q ≤ -1
+GAlgebra.SatReadback.MetricField.opposite_cost (lo hi a b d k : Int) (low : lo ≤ a) (high : k - b ≤ hi)
+  (step : hi ≤ lo + d) : k ≤ a + b + d
+GAlgebra.SatReadback.MetricField.parity_writeback {X : Type} (valid : X → Prop) (l r : X → Bool)
+  (contrary : ∀ (x : X), valid x → l x ≠ r x → False) (x : X) : valid x ↔ valid x ∧ l x = r x
+GAlgebra.SatReadback.MetricField.port_clip (a b v l h : Int) (range : l ≤ h) :
+  have clip := fun x => min h (max l x);
+  max 0 (max (clip v - max (clip a) (clip b)) (min (clip a) (clip b) - clip v)) ≤
+    max 0 (max (v - max a b) (min a b - v))
+GAlgebra.SatReadback.MetricField.private_lift {V : Type} (x : V → Bool) (h a b c u v : V) (hc : x c = x h)
+  (ua : x u = x a) (vb : x v = x b) :
+  GAlgebra.SatReadback.IntervalField.Between (x c) (x u) (x v) ↔
+    GAlgebra.SatReadback.IntervalField.Between (x h) (x a) (x b)
+GAlgebra.SatReadback.MetricField.projected_upper (sv sa sb tv ta tb va vb ab err : Int)
+  (angle : ab + sv ≤ max (va + sb) (vb + sa) + err) (taBound : ta ≤ tv + va) (tbBound : tb ≤ tv + vb) :
+  sv - tv ≤ max (sa - ta) (sb - tb) + (va + vb - ab) + err
+GAlgebra.SatReadback.MetricField.row_projections (x y : Bool) :
+  (∃ h, GAlgebra.SatReadback.IntervalField.Between h x y) ∧
+    (∃ a, GAlgebra.SatReadback.IntervalField.Between x a y) ∧ ∃ b, GAlgebra.SatReadback.IntervalField.Between x y b
+GAlgebra.SatReadback.MetricField.shared_parents (a b x y : Bool) (different : a ≠ b)
+  (h : GAlgebra.SatReadback.IntervalField.Between a x y) (k : GAlgebra.SatReadback.IntervalField.Between b x y) : x ≠ y
+GAlgebra.SatReadback.MetricField.square_parity (v : Int) : v * v % 2 = v % 2
+GAlgebra.SatReadback.MetricField.two_port_relation (law : Bool → Bool → Prop) (same : ∀ (b : Bool), law b b)
+  (flip : ∀ (a b : Bool), law a b → law (!a) !b) (a b : Bool) : law a b ↔ a = b ∨ law false true
 GAlgebra.SatReadback.ModelCode.candidate_first_rank (f : GAlgebra.SatReadback.Formula) (v : Nat) (vs : List Nat)
   (j : Nat)
   (all : ∀ (x : GAlgebra.SatReadback.Eikonal.Assignment), GAlgebra.SatReadback.ModelCode.Model f x → x v = true)
@@ -3691,6 +3816,58 @@ GAlgebra.Term.evaluations_commute.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} 
   (e : X → Y) (ops : (f : F) → (Fin (arity f) → X) → X) (ops' : (f : F) → (Fin (arity f) → Y) → Y)
   (h : ∀ (f : F) (args : Fin (arity f) → X), e (ops f args) = ops' f fun i => e (args i)) (env : Nat → X)
   (t : GAlgebra.Term F arity) : e (GAlgebra.Term.eval ops env t) = GAlgebra.Term.eval ops' (e ∘ env) t
+GAlgebra.TransportBoundary.affine_image.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {R : Type u_3}
+  [GAlgebra.Abelian A] [GAlgebra.Abelian B] [GAlgebra.Abelian R] (law : GAlgebra.AddMap A B)
+  (target : GAlgebra.AddMap A R) (base : A) (y : R) :
+  (∃ x, law.toFun x = law.toFun base ∧ target.toFun x = y) ↔
+    ∃ k, law.toFun k = 0 ∧ target.toFun base + target.toFun k = y
+GAlgebra.TransportBoundary.along_path.{u, v, w} {V : Type u} {E : V → V → Type v} {X : V → Type w}
+  (step : (i j : V) → E i j → X i → X j) (x : (v : V) → X v) (law : GAlgebra.TransportBoundary.Parallel step x)
+  {r v : V} (p : GAlgebra.TransportBoundary.Walk E r v) : GAlgebra.TransportBoundary.move step p (x r) = x v
+GAlgebra.TransportBoundary.anchor_transcript.{u_1, u_2, u_3, u_4} {I : Type u_1} {A : Type u_2} {Y : Type u_3}
+  {X : Type u_4} (observe : I → X → A) (target : X → Y) (t : GAlgebra.TransportBoundary.Protocol I A Y)
+  (admissible : X → Prop) (correct : ∀ (x : X), admissible x → GAlgebra.TransportBoundary.output observe x t = target x)
+  (x z : X) (hx : admissible x) (hz : admissible z)
+  (eqn : ∀ (i : I), i ∈ GAlgebra.TransportBoundary.visited observe z t → observe i x = observe i z) :
+  target x = target z
+GAlgebra.TransportBoundary.collision_precludes.{u_1, u_2, u_3} {S : Type u_1} {O : Type u_2} {Y : Type u_3}
+  (obs : S → O) (target : S → Y) (x y : S) (same : obs x = obs y) (diff : target x ≠ target y) :
+  ¬∃ decode, ∀ (s : S), decode (obs s) = target s
+GAlgebra.TransportBoundary.cycle_sections (bs : List Bool) :
+  (∃ x, GAlgebra.TransportBoundary.cycleValue bs x = x) ↔ GAlgebra.TransportBoundary.cycleValue bs false = false
+GAlgebra.TransportBoundary.cycle_translation (bs : List Bool) (x : Bool) :
+  GAlgebra.TransportBoundary.cycleValue bs x = (x ^^ GAlgebra.TransportBoundary.cycleValue bs false)
+GAlgebra.TransportBoundary.exact_cover_counts (ns : List Nat) (h : ∀ (k : Nat), k ∈ ns → 0 < k)
+  (cap : ns.sum ≤ ns.length) (k : Nat) : k ∈ ns → k = 1
+GAlgebra.TransportBoundary.fixed_point_test.{u_1, u_2} {A : Type u_1} {B : Type u_2} (out : B → A) (back : A → B)
+  (inv : ∀ (y : B), back (out y) = y) (other : ∀ (x : A), out (back x) = x) (f : B → A) (z : B) :
+  back (f z) = z ↔ f z = out z
+GAlgebra.TransportBoundary.kernel_readback.{u_1, u_2, u_3} {A : Type u_1} {B : Type u_2} {R : Type u_3}
+  [GAlgebra.Abelian A] [GAlgebra.Abelian B] [GAlgebra.Abelian R] (law : GAlgebra.AddMap A B)
+  (target : GAlgebra.AddMap A R) (base : A) :
+  (∀ (x : A), law.toFun x = law.toFun base → target.toFun x = target.toFun base) ↔
+    ∀ (k : A), law.toFun k = 0 → target.toFun k = 0
+GAlgebra.TransportBoundary.root_distinguishes.{u, v, w} {V : Type u} {E : V → V → Type v} {X : V → Type w}
+  (step : (i j : V) → E i j → X i → X j) (r : V) (paths : (v : V) → GAlgebra.TransportBoundary.Walk E r v)
+  (x y : (v : V) → X v) (hx : GAlgebra.TransportBoundary.Parallel step x)
+  (hy : GAlgebra.TransportBoundary.Parallel step y) (same : x r = y r) : x = y
+GAlgebra.TransportBoundary.same_transcript.{u_1, u_2, u_3, u_4} {I : Type u_1} {A : Type u_2} {Y : Type u_3}
+  {X : Type u_4} (observe : I → X → A) (x z : X) (t : GAlgebra.TransportBoundary.Protocol I A Y)
+  (eqn : ∀ (i : I), i ∈ GAlgebra.TransportBoundary.visited observe z t → observe i x = observe i z) :
+  GAlgebra.TransportBoundary.output observe x t = GAlgebra.TransportBoundary.output observe z t
+GAlgebra.TransportBoundary.scalar_midpoint (lo hi y : Int) (left : lo ≤ y) (right : y ≤ hi) :
+  -(hi - lo) ≤ 2 * y - (lo + hi) ∧ 2 * y - (lo + hi) ≤ hi - lo
+GAlgebra.TransportBoundary.scalar_pair_bound (lo hi estimate err : Int) (left : estimate - lo ≤ err)
+  (right : hi - estimate ≤ err) : hi - lo ≤ 2 * err
+GAlgebra.TransportBoundary.section_from_root.{u, v, w} {V : Type u} {E : V → V → Type v} {X : V → Type w}
+  (step : (i j : V) → E i j → X i → X j) (r : V) (paths : (v : V) → GAlgebra.TransportBoundary.Walk E r v)
+  (legal : ((v : V) → X v) → Prop) :
+  (∃ x, GAlgebra.TransportBoundary.Parallel step x ∧ legal x) ↔
+    ∃ z,
+      (∀ (i j : V) (e : E i j),
+          step i j e (GAlgebra.TransportBoundary.move step (paths i) z) =
+            GAlgebra.TransportBoundary.move step (paths j) z) ∧
+        legal fun v => GAlgebra.TransportBoundary.move step (paths v) z
 GAlgebra.TwoStep.{u_1, u_2, u_3} (U : Type u_1) (V : Type u_2) (W : Type u_3) [GAlgebra.Abelian U] [GAlgebra.Abelian V]
   [GAlgebra.Abelian W] : Type (max (max u_1 u_2) u_3)
 GAlgebra.TwoStep.ChainMap.homology.{u_1, u_2, u_3, u_4, u_5, u_6} {U : Type u_1} {V : Type u_2} {W : Type u_3}
@@ -4918,6 +5095,18 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.FlowSpec.goal' does not depend on any axioms
 'GAlgebra.Formula.extend_map' depends on axioms: [Quot.sound]
 'GAlgebra.Formula.formula_transport' depends on axioms: [Quot.sound]
+'GAlgebra.JointRadius.deletion_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.dropped_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.eliminate_one' depends on axioms: [propext]
+'GAlgebra.JointRadius.forbidden_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.interval_report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.shift_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.simplex_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.smaller_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.source_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.telescope_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.JointRadius.variance_center' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.LHTSFinite' depends on axioms: [propext, Quot.sound]
 'GAlgebra.LHTSFinite.prune' depends on axioms: [propext, Quot.sound]
 'GAlgebra.OrderedTailTree' does not depend on any axioms
@@ -5489,6 +5678,33 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.SatReadback.Method.orthogonal_repairs' depends on axioms: [propext]
 'GAlgebra.SatReadback.Method.patch_residual' depends on axioms: [propext]
 'GAlgebra.SatReadback.Method.recolor_edge' depends on axioms: [propext]
+'GAlgebra.SatReadback.MetricField.antipodal_template' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.cauchy_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.cone_step' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.even_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.far_bands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.far_pair' does not depend on any axioms
+'GAlgebra.SatReadback.MetricField.guard_copy' does not depend on any axioms
+'GAlgebra.SatReadback.MetricField.hull_lift' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.line_excess' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.line_four' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.link_attains' does not depend on any axioms
+'GAlgebra.SatReadback.MetricField.link_constant' depends on axioms: [propext]
+'GAlgebra.SatReadback.MetricField.link_gap' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.link_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.lorentz_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.near_pair' does not depend on any axioms
+'GAlgebra.SatReadback.MetricField.odd_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.odd_shell' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.opposite_cost' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.parity_writeback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.SatReadback.MetricField.port_clip' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.private_lift' does not depend on any axioms
+'GAlgebra.SatReadback.MetricField.projected_upper' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.row_projections' does not depend on any axioms
+'GAlgebra.SatReadback.MetricField.shared_parents' does not depend on any axioms
+'GAlgebra.SatReadback.MetricField.square_parity' depends on axioms: [propext, Quot.sound]
+'GAlgebra.SatReadback.MetricField.two_port_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.ModelCode.candidate_first_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.ModelCode.candidate_of_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.SatReadback.ModelCode.candidate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -5836,6 +6052,20 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.TaylorSeries.deriv_product' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.TaylorSeries.resolvent_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.Term.evaluations_commute' depends on axioms: [propext, Quot.sound]
+'GAlgebra.TransportBoundary.affine_image' does not depend on any axioms
+'GAlgebra.TransportBoundary.along_path' does not depend on any axioms
+'GAlgebra.TransportBoundary.anchor_transcript' depends on axioms: [propext]
+'GAlgebra.TransportBoundary.collision_precludes' does not depend on any axioms
+'GAlgebra.TransportBoundary.cycle_sections' depends on axioms: [propext]
+'GAlgebra.TransportBoundary.cycle_translation' does not depend on any axioms
+'GAlgebra.TransportBoundary.exact_cover_counts' depends on axioms: [propext, Quot.sound]
+'GAlgebra.TransportBoundary.fixed_point_test' does not depend on any axioms
+'GAlgebra.TransportBoundary.kernel_readback' depends on axioms: [propext]
+'GAlgebra.TransportBoundary.root_distinguishes' depends on axioms: [Quot.sound]
+'GAlgebra.TransportBoundary.same_transcript' depends on axioms: [propext]
+'GAlgebra.TransportBoundary.scalar_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.TransportBoundary.scalar_pair_bound' depends on axioms: [propext, Quot.sound]
+'GAlgebra.TransportBoundary.section_from_root' depends on axioms: [Quot.sound]
 'GAlgebra.TwoStep' does not depend on any axioms
 'GAlgebra.TwoStep.ChainMap.homology' depends on axioms: [Quot.sound]
 'GAlgebra.TwoStep.Cycles' does not depend on any axioms
@@ -6204,7 +6434,7 @@ run_cmd do
   for n in project do logInfo m!"{n}"
 
 $ lake env lean RankOneDependencies.lean
-Exit code 0, 6.328 s
+Exit code 0, 5.947 s
 GAlgebra.TaylorSeries.moment.match_1
 GAlgebra.ZeroLineSpec.half
 GAlgebra.TaylorSeries.quotient._f
@@ -6272,7 +6502,7 @@ example : classical 1 0 = 25/36 := by decide +kernel
 example : TaylorSeries.resolvent (classical 1) 0 = 79021385345317/744635325258900 := by decide +kernel
 
 $ lake env lean RankOneSample.lean
-Exit code 0, 5.035 s
+Exit code 0, 3.781 s
 
 FiniteWindowSample 的独立复核输入
 import GAlgebra.ZetaWindow
@@ -6285,15 +6515,15 @@ open GAlgebra.RationalComplex
   zetaCriticalSignTests b.lower b.upper (b.brackets.take 1) b.cutoff b.bits : Option (List Bool))
 
 $ lake env lean FiniteWindowSample.lean
-Exit code 0, 23.562 s
+Exit code 0, 22.613 s
 some (74, 84)
 some [true]
 
 $ lake env lean examples/Correspondence.lean
-Exit code 0, 4.397 s
+Exit code 0, 3.208 s
 
 $ lake env lean --run lean/CheckPlus.lean examples ../certificates-release
-Exit code 0, 17.877 s
+Exit code 0, 15.719 s
 curl: accepted 1ddb004870704672fe43f52b7af737bdc96231916ba5d875f8ab099462f227d5
 kinetic: accepted 3aab55382af49792089e1eb3a2a0dcc5fcfb61dc2f6362ad1c0470277df27008
 moments: accepted 59fe593fe14a155fa812250d6d4c2c9598ed0fd56e8daca45e2a54e413ff3db7
@@ -6305,36 +6535,36 @@ xi: excluded 8c484016bda4c9413bb015d8914467d1941dd6cceaefdb14edb3006509d2fa99
 PASS: eight fixed transcripts, typed endpoints, independent reverse replay, old-span exclusion, unseen transfer, tamper rejection and nine Lean proof exports.
 
 $ lake env leanchecker PlusCLI.Codec
-Exit code 0, 4.351 s
+Exit code 0, 3.700 s
 
 $ lake env leanchecker PlusCLI.Digest
-Exit code 0, 4.258 s
+Exit code 0, 3.660 s
 
 $ lake env leanchecker PlusCLI.Store
-Exit code 0, 4.077 s
+Exit code 0, 3.739 s
 
 九份从原始输入构造端点的独立 Lean 导出
 $ lake env lean ../certificates-release/all-degrees/Proof.lean
-Exit code 0, 1.205 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
+Exit code 0, 1.156 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
 $ lake env lean ../certificates-release/curl/Proof.lean
-Exit code 0, 1.101 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
+Exit code 0, 1.039 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
 $ lake env lean ../certificates-release/kinetic/Proof.lean
-Exit code 0, 1.114 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
+Exit code 0, 1.053 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
 $ lake env lean ../certificates-release/moments/Proof.lean
-Exit code 0, 1.588 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
+Exit code 0, 1.653 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
 $ lake env lean ../certificates-release/packets/Proof.lean
-Exit code 0, 1.374 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
+Exit code 0, 1.473 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
 $ lake env lean ../certificates-release/period/Proof.lean
-Exit code 0, 1.396 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
+Exit code 0, 1.551 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
 $ lake env lean ../certificates-release/prime/Proof.lean
-Exit code 0, 1.279 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
+Exit code 0, 1.426 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
 $ lake env lean ../certificates-release/restart/Proof.lean
-Exit code 0, 1.141 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
+Exit code 0, 1.307 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
 $ lake env lean ../certificates-release/unseen/Proof.lean
-Exit code 0, 1.111 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
+Exit code 0, 1.258 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
 
 负对照：将同一旋度证书的首项权 56 改为 55
-out/pnp-interval-field/release-final\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
+out/joint-radius/release\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
   @decide (taskAccepts actualTask witness = true) (instDecidableEqBool (taskAccepts actualTask witness) true)
 to `true` or `false`.
 
@@ -6370,7 +6600,7 @@ Reduction got stuck at
     match decEq a b with
     | { decide := true, reflects_decide := h } => isTrue ⋯
     | { decide := false, reflects_decide := h } => isFalse ⋯
-out/pnp-interval-field/release-final\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
+out/joint-radius/release\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
   @decide (taskHit actualTask witness = true) (instDecidableEqBool (taskHit actualTask witness) true)
 to `true` or `false`.
 
@@ -6549,7 +6779,7 @@ FOS-43/revision: replay verified, opposite rejected: Trial.revision.intervene tr
 13 subjects, 15 signed event replays and 15 kernel rejections. Missing gate, missing atom and losing state verified.
 
 $ python -B audit/check_mapping.py --source-dir <三份汇编目录> --design-file <chat.txt>
-6 public references, 437 TeX mappings, 1285 Lean theorems, 0 main-route dependencies on finite zeta verification
+6 public references, 456 TeX mappings, 1338 Lean theorems, 0 main-route dependencies on finite zeta verification
 chat.txt SHA-256 cbb83258dae432253395dadec2d8b6a260e946da411da1386727d9b6c58782b1
 G_Framework_Plus.txt SHA-256 c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b
 G_Framework_Sample.txt SHA-256 6bf23b93c55671924136ed82abf0215820421c080ba44ee661f89e8f61c757aa
@@ -6578,9 +6808,9 @@ b8880a352bf85ee627bdd8881d6898257535c6e9a1f7535ede33492b4d23f00e  GAlgebraPlus/e
 b5cb71e22f776289f86a840bbeb57444b1737d512da742937d968ef6e4428bbb  GAlgebraPlus/lake-manifest.json
 1edaf4b918184738af5959657371f2f989377e6a297c1e12900276e54ffbb77e  GAlgebraPlus/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  GAlgebraPlus/lean-toolchain
-f9f58a7b006272b8b0bf6cf2e01449501199e0abbda2e30f9d359f86faadb641  GAlgebraPlus/lean/Audit.lean
+1afe0d3e1d505e628559b9dd16a32137a796b81b14c1c86f8f0a8bdf25d97d71  GAlgebraPlus/lean/Audit.lean
 9d9eae9589676f3c57c3ae57b14482ffc8dad326177fa049447aa2efd43ee407  GAlgebraPlus/lean/CheckPlus.lean
-3f2feb76d830f9fb793f665978b4d2668e2170a1e807aa33c24c59afe121fab7  GAlgebraPlus/lean/GAlgebra.lean
+3d60f3f0ae2373706d39aa7796b2fa7b62fe396467de586a34d95add16b1076e  GAlgebraPlus/lean/GAlgebra.lean
 31a43fba15ad7986fb8b1c36a1fcd4ed87c78d17c386252fc18aece8acf913b6  GAlgebraPlus/lean/GAlgebra/AnalyticCertificates.lean
 bcccc18df5f1320d73e009b4ca64f24d176823450ce69d404140c45c95c89eb0  GAlgebraPlus/lean/GAlgebra/ArithmeticEnclosures.lean
 321d30cb501cba9866a6440ac5b05bf6428ec77d3a79483b5dc9de5ad28b707f  GAlgebraPlus/lean/GAlgebra/Chain.lean
@@ -6592,6 +6822,7 @@ dfebb4812d60545575e8690dff95be94931c572dca5e78cf0ab09abbfe3b8b70  GAlgebraPlus/l
 16adeddc1644407b7170bfa82bb009f484a6c8aa60d2fce5e15c5cc8e8f52854  GAlgebraPlus/lean/GAlgebra/GrandRiemann.lean
 db4f901bef9cae82e5c95c817ae0fed610c3de1e0db2f3f0b7459ca486150ff1  GAlgebraPlus/lean/GAlgebra/HomotopyAlgebra.lean
 872ccf75dc4189f859b19193c268f7ba3d6a39a57114f530c2a869d594af4fb5  GAlgebraPlus/lean/GAlgebra/IntervalSequence.lean
+0396e330f493512d8ba900e5481116dcaf70a25dd7de4d6b9ec6d0944724acdb  GAlgebraPlus/lean/GAlgebra/JointRadius.lean
 7d9e7f5f97a418e338c90844601a7d899deb36203b5d871cab588bfb40ce8769  GAlgebraPlus/lean/GAlgebra/KineticLimit.lean
 d0843001696e38c2768a20e57285d08b66bf1c40957a278fe84105839be22b18  GAlgebraPlus/lean/GAlgebra/Law.lean
 df30971d063dd9271d05494907fd8aeb3be091d4237ab646244c1cca97467ae7  GAlgebraPlus/lean/GAlgebra/Operators.lean
@@ -6653,6 +6884,7 @@ d8dd8f672b83eb3f5dd6a15fde831747e916bec35b7b00a361782d6ee7fa0d49  GAlgebraPlus/l
 9ae7eaff85a29bc78c0f007ed077797c56a814e0ed65351e7ecd46d0d3687a7c  GAlgebraPlus/lean/GAlgebra/SatMajorityCells.lean
 2311abbf46fa39f9a6aefe006f0eec5d35fde38dcd58f02d734d77537337ba59  GAlgebraPlus/lean/GAlgebra/SatMedianFrame.lean
 b3f8c3666ef7b4858ac6272ff673f22084dec77b7a90b556f28b2cca455c2fa1  GAlgebraPlus/lean/GAlgebra/SatMedianResidual.lean
+011cda45227012db39db0441011d99331ae3bdc6224d42e20236b13d626facb6  GAlgebraPlus/lean/GAlgebra/SatMetricField.lean
 3c33cdb4006895948fbe5b79221cfd5c6cf9a4948d61b021509c1d3a3af6c38c  GAlgebraPlus/lean/GAlgebra/SatModelCode.lean
 ba019d27de592e5ba0fcfc956069bc4fe45f53f664459d825b04f0857062930b  GAlgebraPlus/lean/GAlgebra/SatMomentCycle.lean
 47f3a99eb7250600f765b9f846837414586f343a8bee7399674eda42c9e239ab  GAlgebraPlus/lean/GAlgebra/SatPaletteFibre.lean
@@ -6694,6 +6926,7 @@ c334971ee1da2341e5dc558f6f2dd67364aca5a6ece36312408898dae8729808  GAlgebraPlus/l
 6d0f7be7949d772d41b0cb186f8bd70bbe01a79fe73d15738b7224ed939487cc  GAlgebraPlus/lean/GAlgebra/SatWitnessSpan.lean
 de44b96f515cd93f38cb62e5e4bf67787b45209bf4ef4277b72922b558266004  GAlgebraPlus/lean/GAlgebra/SpectralMoments.lean
 dbd05065e19584600a0bd205f17effd8588a1c70fbad88d7ef75efe8fd8f76bd  GAlgebraPlus/lean/GAlgebra/Targets.lean
+3d089aae990d44fd5b4b74a702a68dfb1555eea68e50d0c49cdc99f5df5b0603  GAlgebraPlus/lean/GAlgebra/TransportBoundary.lean
 3fb7f068fdc9e22954e673c865438961def2c19f0f6740f2090547d27d35d6f5  GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean
 ae68cb9b76594dcdf0e4053164a9ca5312d993956edf1459c752e82acb403609  GAlgebraPlus/lean/GAlgebra/ZetaWindow.lean
 67d53fdffc9e25914797da3c92b39359224c0c300b72b6e84210aee484d4e2bd  GAlgebraPlus/lean/GAlgebraPlus.lean
@@ -6704,19 +6937,20 @@ ebc2e073923b05e7b5971c80d93b7d9d4be1bbf7e2344c9ff344448a9bc24fe1  GAlgebraPlus/l
 05b9a0a681f61b5ab970c32455cbe8862657923fda06f2af315f8b5544464835  GAlgebraPlus/parts/analysis.texinc
 48732742b50896aa2e2da3f298242297195f6cdb0b67d81573ba3697200ccdff  GAlgebraPlus/parts/arithmetic_enclosures.texinc
 6f4e17c093055fac7089385189fe07770fb8b2b7ea592686b8082cf247e7d26e  GAlgebraPlus/parts/chains.texinc
-c2f6f80e3f9bb8db58f307d43128840bdd2e08ba1f6550b13c6acc5e4f47d007  GAlgebraPlus/parts/complexity.texinc
+116f21559cb05218e1feb8eda5a2d0e4385233229448adbd407fc1d9144bbf5c  GAlgebraPlus/parts/complexity.texinc
 04fa99a5ed0d67aeaf832eb9fef39bd2dfb1b2f3f81424283431ca24bd10741a  GAlgebraPlus/parts/coverage.texinc
 24e60f53b6801c92bc74604f2f218f71486e95511cd2f07af26f9a3960a241d5  GAlgebraPlus/parts/flow_core.texinc
 2554ca454c11e61bb196174faa1d0110b87f16ec2427d8b391e0407db5402b0e  GAlgebraPlus/parts/flow_periodic.texinc
 09849c904f21968a95de3632f04125958e017d9e8b7a5a426ae9937bb2e6b1af  GAlgebraPlus/parts/g_pde_chain.texinc
 0d5434ecfe232c8ec5c4ae665eb06001d627bd189194712dd5bd53daa7b7dd2f  GAlgebraPlus/parts/grand_riemann.texinc
 786d213fdb36640fa25352d503e80f814c0915a78cbe253154fa3425f8334d54  GAlgebraPlus/parts/internal_basis.texinc
+8aae087490e8930aa452079f4ff6c415bb84526038aa41711a5eafd972b2f049  GAlgebraPlus/parts/joint_readback.texinc
 baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  GAlgebraPlus/parts/kinetic_limit.texinc
 1a03af7c7ffe0b62696924c8ae8f35e1817f4cbe5423d649a2dd6a499999d4b0  GAlgebraPlus/parts/law.texinc
-4f68b62488e5296f17ec4aab0c9ca8ad1e2ac13ed41906baf18626c86c4c1795  GAlgebraPlus/parts/mapping.texinc
+df35ac9e6c68a8006db328ea7171c44383e056866b81d8271e707d06789b911b  GAlgebraPlus/parts/mapping.texinc
 33c4d31cf8166ef320fbd4ec2b2548a49e78af2aecbae07b8835e9b480910f2b  GAlgebraPlus/parts/plus_engine.texinc
 99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  GAlgebraPlus/parts/prime_poisson.texinc
-c2dec926b58bbb5ed5608619c17ffa12600b01cde91458159df9c0e65905845a  GAlgebraPlus/parts/proof_guide.texinc
+841c897adc551ec56141e643c00326ab8c9e465edaf7b4e9ef8d4dbf93689e95  GAlgebraPlus/parts/proof_guide.texinc
 6f5e8c8434ea64132cd64aa41dec42083b45f99122a6630b29cc5a507c76f265  GAlgebraPlus/parts/repair.texinc
 47a0dd1a46294686dcb4e4d887bf1eae60624fb78e08769ec7961ed71bab4483  GAlgebraPlus/parts/research_arithmetic.texinc
 759cd9ba078678ee9ae0ffc3bbebb92c2c86c17aa6865246ebc740c262c42962  GAlgebraPlus/parts/research_dynamics.texinc
@@ -6741,8 +6975,10 @@ e304838c91a1f6e155e2f87939a98948fdb18bb5a67b57509df2edef7acfe5aa  GAlgebraPlus/p
 66478290baa8daaf4c1ca804cfcf09bc322ad7185bbf0fe65bb0ed7203a062e0  GAlgebraPlus/parts/sat_exterior_fields.texinc
 bd4cc3ead05e232a7de370d8387e6232a82f629032497b33f8cde16d83ce27f0  GAlgebraPlus/parts/sat_integer_box.texinc
 160690c81f9b3295690d00c7af26098aee12ae3e5909056d3a7e9f382ea38387  GAlgebraPlus/parts/sat_interval_field.texinc
+94d7a396a93f7da7b9bbdc761726060897b1aad2ffaadb0408fb62d4d63b2a70  GAlgebraPlus/parts/sat_joint_poisson.texinc
 aea2826b2cae9340e57541b1aff0fdea0f99ce46877ffadcdb564aff7509471d  GAlgebraPlus/parts/sat_majority_cells.texinc
 ea8671a242bff49d5e13c45b19b0da063e4afc06b2f6c93221fecdefab15ea86  GAlgebraPlus/parts/sat_median_frames.texinc
+da515fc2a4b3341d459f523341407cc1572b95153b2988660ec42a967b1cf5e3  GAlgebraPlus/parts/sat_metric_field.texinc
 6c0f66b02ba1542ffa39d558dab61ea176af5f53522bb1ecfa7f2ab5769d3ce4  GAlgebraPlus/parts/sat_palette_fibre.texinc
 2b4705b3850d778f276f5f5eef6b1f1f74d3d4da1b228e877d80434f9289c306  GAlgebraPlus/parts/sat_parity_frame.texinc
 e7d30f494a2ae59539c8b8628f58992fda87cdd0ace262e8021fbad55277f042  GAlgebraPlus/parts/sat_polar_algebra.texinc
@@ -6759,17 +6995,21 @@ f2ad8f306950f1fd6f929345300c453ad69fc4faa8282e61deca10ed427b9d5d  GAlgebraPlus/p
 b5d27ba3e5305513f4e696f6b5489828a2bc473a0d85a3f74a992fd6a7bc2025  GAlgebraPlus/parts/sat_translation_quotients.texinc
 72b1c1d001630f553c55600642fed70c08169805b75083e18edb80b499776932  GAlgebraPlus/parts/sat_window_hulls.texinc
 1e3836d1d901f440c88e80af0d9140b05c5c2aaafa8ab20181823e0bbd355f8e  GAlgebraPlus/parts/sat_witness_clock.texinc
+8c61b0e41cbd520d421a5ee35ab330d273f92833e7252c9abf2a2c608eb7dfad  GAlgebraPlus/parts/solver_boundary.texinc
 29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  GAlgebraPlus/parts/spectral_moments.texinc
 d3972294523df668d8eaf266f33342aab168f0038dccd233279c61badfad71ef  GAlgebraPlus/parts/targets.texinc
 999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  GAlgebraPlus/parts/zeta_window.texinc
-ffdcfb36036eab12ec8764573be4bf2f3c34df1f974f6d4ea2e7218b23677f61  GAlgebraPlus/proof-index.md
-db0b51a3ae3bac4236f95fc3d74ee36f17a57130bd5765697d02df8c6a0797bb  GAlgebraPlus/proof-map.json
+999bffa1403c1d61c02d7e93eb3ed7757e997b8190b471d491ff3672ffa24410  GAlgebraPlus/proof-index.md
+168ae636e5b092f40a7aef2a146a09a0358c183db982ad9a0513650aac9eff40  GAlgebraPlus/proof-map.json
 7b231a0a40a13c3e3d55e8b2c49f6a308e279a2b0b3e306b13b6e6cfc37eae00  GAlgebraPlus/sources.json
-8dc94f40911bb9305ee037f4209444b78320470286834d01efd4a29043197436  GAlgebraPlus_lawspace_proofs.tex
-772c73a1dd3b1edcfd5bbb22a0c8dba98e12d26fe9b7fb4427b9ce385ee7d729  audit/check_mapping.py
-4bc3cebfd4e2af1d919574ba4ab989de60129d4f809639dd6f751a6fb2181be9  audit/check_obligations.py
+9e02e5fa48eeab12eab025123bb3d97130f0936314a10395bbdb878d5af587cd  GAlgebraPlus_lawspace_proofs.tex
+34dbebea56c9220cf55e2941d978395b72bb508660d5ae008f0f607d95be64f8  audit/check_mapping.py
+d7d05159bcfb52b6ddb271f585c729fbee2379cd54c57a2556acc75eb74553d2  audit/check_obligations.py
 7f228e91d1cbe36d03f1f060cf5390c4d1690743af474a7a48c8efc92d65ddb8  audit/check_physics.py
 d4ac289aaa5c6de2fd2f241e2758d8a9e45e6c7a0e44028f740fddef5bd5348e  audit/check_remaining.py
+aa896c6adbef2c62e37f7c7cdb50977d7003c5266c43a0c6783adebcf167c0d7  scripts/gpde_joint_radius.py
+8124cc89a62bbe773f1291204064a77211f9eee53b566369678d3d51fbe4d383  scripts/gpde_observation_radius.py
+938c3e3b2dc9076933a2203363d18e41a64f6400a60eb30a39d66d1421799f2e  scripts/gpde_transport.py
 1a825f874e331ad0d3205e751e0ffd3a5266df1b7d9c2eb615157e3f6687daf8  scripts/pnp_affine_ports.py
 96ed092cad034fffe68ffd9428701fa8d3eb00653d28a037fe781a2b68ca43ee  scripts/pnp_balanced_cuts.py
 feae86ef39e6f587efd8c8f14d6612609b9369fb07fe0818fa37aecc8c44e0f9  scripts/pnp_balanced_quartets.py
@@ -6784,11 +7024,14 @@ ece56070fb4a86f3d07f6b27e5949bd46b20f2ce753174368a9f4a8e82be12e8  scripts/pnp_ch
 0cef75d918b19b441a94e2fc0392f1b424a46c38dd959eb542cb74126f61e174  scripts/pnp_dual_numbers.py
 f7ab4aff1cd236dc82a343bd69cc73a5ca0776de1e4183c54baadfb116395e6c  scripts/pnp_exterior_fields.py
 271157364884541da521df135b213faf427235321b5374101b72a1f586287d57  scripts/pnp_field_pencil.py
-5b8208acb7afddc388e6b7fcc07a1537f379b1a0ff3067532822b1289176e8e9  scripts/pnp_interval_field.py
+14f8170860732bd22811b9834ffdc5f522d160b3e133a58f2fe6a68ed57c5498  scripts/pnp_hypermetric_field.py
+7853c040b24787941d0dd0debafff32020972ec468ea768125f3b794bf36ed1a  scripts/pnp_interval_field.py
+7d3f48fd153744d11fb886a8abbd58359597c6094440fda8a312623e4e84a713  scripts/pnp_joint_poisson.py
 25c08fdc0c7793f4d561e0c34d109d6ca32f3963c466e1e46a562fb15e29f4c4  scripts/pnp_lattice_fibres.py
 24ef54b1d7084993e103b79fdef19012757cfb09428c48b20e310396fabe6bfe  scripts/pnp_majority_cells.py
 ad1e3df760c30b343cdd2bb81affbfa0544228c48c400757a9992eb1cc7bf923  scripts/pnp_matching_boundary.py
 f5fa677c2422598202a95ef707526f6aa9777c64f7e6895e3b6dc604f811bd07  scripts/pnp_median_frame.py
+9806b216134fe63dfab8637283e558bcf24c125d10422dc485c3ee2080a1bb77  scripts/pnp_metric_field.py
 1403e83ed9210ce5eb3c0bc0f91ce9c3db976e933857056228cf734f7c76bd7a  scripts/pnp_nae_energy.py
 7f21e611b5488c4ae0365d2edc7e0f72de8de3c5ac60dad566b80fb924d01a57  scripts/pnp_nae_ports.py
 0c22a409894603999be06855b3e5918beab2d0cf43547a9871232ec308cd2f7f  scripts/pnp_observation_matching.py
@@ -6812,7 +7055,7 @@ bd2708c2065531f79c93cd1b10665e733cef29aa19d168edad41c610271ea8f2  scripts/pnp_sy
 beff5b7d7b8c96ed78cc644c6a67dcbcab21e2af9cf3721d79ea6427dea65083  scripts/pnp_voronoi_frame.py
 
 $ lake env lean --run examples/SatReadback.lean
-Exit code 0, 168.013 s
+Exit code 0, 169.472 s
 512 two-variable CNFs agree with direct witnesses
 256 signed ternary clause families agree
 tautology, empty clause, sparse names, invalid arity
@@ -29655,6 +29898,3010 @@ layers-48-1 old default: True affine coordinate identifications: exterior affine
 retained-0 old default: False affine coordinate identifications: exterior complementary cuts
 retained-1 old default: True affine coordinate identifications: exterior complementary cuts
 
+双端距离场、区间相等写回与全部整数权割不等式的边界
+pnp_metric_field.py SHA-256 9806b216134fe63dfab8637283e558bcf24c125d10422dc485c3ee2080a1bb77
+"""Two-terminal interval equations, their exact scalar cost, and substitution in the original source."""
+
+from collections import defaultdict, deque
+from fractions import Fraction
+from heapq import heappop, heappush
+from itertools import combinations
+from pnp_interval_field import Network, Result, residual
+from pnp_nae_energy import Parities
+
+
+def pair(u, v):
+    return (u, v) if u < v else (v, u)
+
+
+def anchored_rows(net):
+    """Collect exactly witnessed absolute-difference rows and opposite-end observations."""
+    s, t = net.low, net.high
+    rows = set(net.rows())
+    covered = set()
+    near = set()
+    far = set()
+    for v, parents in rows:
+        if len(parents) == 1:
+            near.add(pair(v, parents[0]))
+            covered.add((v, parents))
+            continue
+        a, b = parents
+        if v not in (s, t) and (a in (s, t) or b in (s, t)):
+            p = b if a in (s, t) else a
+            if p not in (s, t):
+                lo = (v, pair(s, p))
+                hi = (v, pair(t, p))
+                if lo in rows and hi in rows:
+                    near.add(pair(v, p))
+                    covered.update((lo, hi))
+            elif parents == pair(s, t):
+                # Every field in [0,1] lies in this interval.
+                covered.add((v, parents))
+        if v in (s, t):
+            ends = {(e, parents) for e in (s, t) if e not in parents}
+            if ends <= rows:
+                far.add(parents)
+                covered.update(ends)
+    return near, far, covered == rows
+
+
+def bits_with(net, near, far):
+    ds = Parities(net.parents)
+    for different, edges in ((0, near), (1, [*far, (net.low, net.high)])):
+        for a, b in edges:
+            if not ds.join(a, b, different):
+                return None
+    root, offset = ds.locate(net.low)
+    return {
+        v: (bit ^ (offset if name == root else 0))
+        for v in net.parents
+        for name, bit in [ds.locate(v)]
+    }
+
+
+def anchored_read(net):
+    near, far, complete = anchored_rows(net)
+    values = bits_with(net, near, far)
+    if values is None:
+        return Result(False, {}, "opposite interval endpoints")
+    if net.accepts(values):
+        return Result(True, values, "opposite interval endpoints")
+    if complete:
+        raise ArithmeticError("complete parity chart failed a source interval")
+    return Result(None, {}, "partial endpoint chart")
+
+
+def distances(edges, names, starts):
+    graph = {v: set() for v in names}
+    for a, b in edges:
+        graph[a].add(b)
+        graph[b].add(a)
+    result = {}
+    for start in starts:
+        seen = {start: 0}
+        todo = deque([start])
+        while todo:
+            v = todo.popleft()
+            for u in graph[v]:
+                if u not in seen:
+                    seen[u] = seen[v] + 1
+                    todo.append(u)
+        result[start] = seen
+    return result
+
+
+def anchored_radius(net):
+    """Exact optimum and one realizing field when the original row cover is complete."""
+    near, far, complete = anchored_rows(net)
+    if not complete:
+        return None
+    bits = bits_with(net, near, far)
+    if bits is not None:
+        if not net.accepts(bits):
+            raise ArithmeticError("Boolean readback")
+        return Fraction(0), bits
+    s, t = net.low, net.high
+    marks = {s, t} | {v for e in far for v in e}
+    dist = distances(near, net.parents, marks)
+    allowance = {p: int(p not in (s, t)) for p in marks}
+    gaps = sorted(
+        (dist[a][b] + allowance[a] + allowance[b], a, b)
+        for a, b in combinations(sorted(marks), 2)
+        if b in dist[a]
+    )
+
+    def labels(k):
+        ds = Parities(marks)
+        if not ds.join(s, t, 1):
+            return None
+        for a, b in far:
+            if not ds.join(a, b, 1):
+                return None
+        for gap, a, b in gaps:
+            if gap >= k:
+                break
+            if not ds.join(a, b, 0):
+                return None
+        root, flip = ds.locate(s)
+        return {
+            v: (off ^ (flip if name == root else 0))
+            for v in marks
+            for name, off in [ds.locate(v)]
+        }
+
+    if pair(s, t) in near:
+        answer = Fraction(1)
+        field = {v: Fraction(1, 2) for v in net.parents}
+        field.update({s: 0, t: 1})
+    else:
+        left, right = 2, len(net.parents) - 1
+        while left < right:
+            k = (left + right + 1) // 2
+            if labels(k) is None:
+                right = k - 1
+            else:
+                left = k
+        if left == 2:
+            answer = Fraction(1, 2)
+            field = {v: answer for v in net.parents}
+            field.update({s: 0, t: 1})
+        else:
+            k = left
+            col = labels(k)
+            answer = Fraction(1, k)
+            high = [(v, k - allowance[v]) for v in marks if col[v]]
+            field = {
+                v: Fraction(
+                    max(
+                        [0] + [bound - dist[u][v] for u, bound in high if v in dist[u]]
+                    ),
+                    k,
+                )
+                for v in net.parents
+            }
+    if residual(net, field) != answer:
+        raise ArithmeticError("Lipschitz extension missed its certified optimum")
+    return answer, field
+
+
+def compose(parts, s, t):
+    """Glue independently solved patches on named ports. Verify every overlap before using the quotient."""
+    ports = {s, t} | {a for net in parts for a in (net.low, net.high)}
+    interior = set()
+    entries = []
+    rows = []
+    adj = {v: [] for v in ports}
+    for net in parts:
+        local = set(net.parents) - {net.low, net.high}
+        if local & (interior | ports):
+            raise ValueError("patches may share only declared ports")
+        interior.update(local)
+        rows.extend(net.rows())
+        record = anchored_radius(net)
+        if record is None:
+            raise ValueError("patch has no complete anchored row cover")
+        r, h = record
+        u, v = net.low, net.high
+        if r:
+            length = 1 / r
+            adj[u].append((length, v))
+            adj[v].append((length, u))
+        entries.append((net, h))
+    d = {s: 0}
+    heap = [(0, s)]
+    while heap:
+        val, v = heappop(heap)
+        if val != d[v]:
+            continue
+        for length, u in adj[v]:
+            cost = val + length
+            if u not in d or cost < d[u]:
+                d[u] = cost
+                heappush(heap, (cost, u))
+    if t not in d:
+        optimum = Fraction(0)
+        field = {v: int(v not in d) for v in ports}
+    else:
+        scale = d[t]
+        optimum = 1 / scale
+        field = {v: min(d.get(v, scale), scale) / scale for v in ports}
+    for net, h in entries:
+        lo, hi = field[net.low], field[net.high]
+        field.update(
+            {v: lo + (hi - lo) * value for v, value in h.items() if v not in ports}
+        )
+    whole = Network.make(rows, s, t, ports | interior)
+    if residual(whole, field) != optimum:
+        raise ArithmeticError("two-terminal distance substitution failed")
+    return optimum, field
+
+
+def consequences(net):
+    """If the named pair is opposite, every listed equal or opposite pair is forced."""
+    hinges = defaultdict(set)
+    heads = defaultdict(set)
+    for h, ps in net.rows():
+        if len(ps) == 2:
+            a, b = ps
+            hinges[h, a].add(b)
+            hinges[h, b].add(a)
+            heads[ps].add(h)
+    rules = defaultdict(set)
+    for (h, p), others in hinges.items():
+        for uv in combinations(sorted(others), 2):
+            rules[uv].add((*pair(h, p), 0))
+    for (a, b), group in heads.items():
+        for uv in combinations(sorted(group), 2):
+            rules[uv].add((a, b, 1))
+    return rules
+
+
+def collapse(net):
+    """Write back equality only after an inconsistent opposite-pair test. Return the common coordinate map."""
+    source = net
+    aliases = {v: v for v in net.parents}
+    merges = 0
+    while True:
+        global_ds = Parities(net.parents)
+        for h, row in net.rows():
+            if len(row) == 1:
+                global_ds.join(h, row[0], 0)
+        rules = consequences(net)
+        for (u, v), tests in rules.items():
+            if len(tests) < 2:
+                continue
+            touched = {u, v} | {q for a, b, _ in tests for q in (a, b)}
+            trial = Parities(touched)
+            trial.join(u, v, 1)
+            if any(not trial.join(a, b, r) for a, b, r in tests):
+                global_ds.join(u, v, 0)
+        grouped = {v: global_ds.locate(v)[0] for v in net.parents}
+        new_names = set(grouped.values())
+        if len(new_names) == len(net.parents):
+            return net, aliases, merges
+        merges += len(net.parents) - len(new_names)
+        aliases = {v: grouped[u] for v, u in aliases.items()}
+        s, t = aliases[source.low], aliases[source.high]
+        if s == t:
+            return None, aliases, merges
+        net = Network.make(
+            [(grouped[h], [grouped[v] for v in row]) for h, row in net.rows()],
+            s,
+            t,
+            new_names,
+        )
+
+
+def private_pieces(net, u, v):
+    """Components left by a proposed two-port interface; retain original query vertices on the outside."""
+    dirs = {x: [] for x in net.parents if x not in (u, v)}
+    rows = net.rows()
+    for idx, (h, ps) in enumerate(rows):
+        for x in (h, *ps):
+            if x in dirs:
+                dirs[x].append(idx)
+    seen = set()
+    for init in dirs:
+        if init in seen:
+            continue
+        comp = {init}
+        ids = set()
+        todo = [init]
+        seen.add(init)
+        while todo:
+            x = todo.pop()
+            for i in dirs[x]:
+                if i in ids:
+                    continue
+                ids.add(i)
+                h, ps = rows[i]
+                for y in (h, *ps):
+                    if y in dirs and y not in seen:
+                        seen.add(y)
+                        comp.add(y)
+                        todo.append(y)
+        if {net.low, net.high} & comp or not ids:
+            continue
+        body = [rows[i] for i in sorted(ids)]
+        yield comp, body
+
+
+def parallel_read(net):
+    s, t = net.low, net.high
+    model = {v: int(v == t) for v in net.parents}
+    undecided = False
+    for comp, body in private_pieces(net, s, t):
+        touched = {w for h, ps in body for w in (h, *ps)}
+        if s not in touched or t not in touched:
+            for w in comp:
+                model[w] = int(t in touched)
+            continue
+        chart = anchored_read(Network.make(body, s, t, comp))
+        if chart.answer is False:
+            return chart
+        if chart.answer is None:
+            undecided = True
+        else:
+            model.update(chart.values)
+    if not undecided and net.accepts(model):
+        return Result(True, model, "parallel interval ports")
+    return Result(None, {}, "incomplete parallel interval ports")
+
+
+def reduce_source(net, limit):
+    """Bounded original-input entry. All absorbed interiors have a verified constant extension."""
+    initial = net
+    net, aliases, merged = collapse(net)
+    if net is None:
+        return Result(False, {}, "conditional equality of interval ports", merged)
+    saved = []
+    spent = 0
+    while True:
+        r = anchored_read(net)
+        if r.answer is not None:
+            break
+        r = parallel_read(net)
+        if r.answer is not None:
+            break
+        candidates = sorted(
+            consequences(net).items(), key=lambda item: (-len(item[1]), item[0])
+        )
+        hit = False
+        for (u, v), _ in candidates:
+            if spent >= limit:
+                break
+            spent += 1
+            for comp, body in private_pieces(net, u, v):
+                view = Network.make(body, u, v, comp)
+                # A single-port appendage may also be extended constantly.
+                reached = {w for h, ps in body for w in (h, *ps)}
+                if u not in reached or v not in reached:
+                    joint = Result(
+                        True,
+                        {
+                            w: int(w == v) if u in reached else int(w != u)
+                            for w in view.parents
+                        },
+                        "one port",
+                    )
+                else:
+                    joint = anchored_read(view)
+                if joint.answer is None:
+                    continue
+                if joint.answer and not view.accepts(joint.values):
+                    raise ArithmeticError("invalid private-patch witness")
+                keep = set(net.parents) - comp
+                removed = set(body)
+                newrows = [row for row in net.rows() if row not in removed]
+                if not joint.answer:
+                    newrows.append((u, (v,)))
+                net = Network.make(newrows, net.low, net.high, keep)
+                saved.append((u, v, comp, joint.values))
+                hit = True
+                break
+            if hit:
+                break
+        if not hit:
+            break
+    if r.answer is None and limit > 0 and (saved or merged):
+        from pnp_interval_field import solve_network
+
+        r = solve_network(net, limit, metric=False)
+    if r.answer is None:
+        return Result(None, {}, "metric chart deferred", spent)
+    if not r.answer:
+        return Result(
+            False, {}, "conditional equality of interval ports", merged + len(saved)
+        )
+    bits = r.values.copy()
+    for u, v, comp, local in reversed(saved):
+        for w in comp:
+            bits[w] = bits[u] if bits[u] == bits[v] else (bits[u] ^ local[w])
+    values = {v: bits[p] for v, p in aliases.items()}
+    if not initial.accepts(values):
+        raise ArithmeticError("two-port lift failed an original row")
+    return Result(
+        True, values, "conditional equality of interval ports", merged + len(saved)
+    )
+
+
+def metric_cost(net, distance):
+    """Check the pseudometric, then evaluate the exact anchored four-point bound and its scalar projection."""
+    vs = tuple(net.parents)
+    s, t = net.low, net.high
+    if set(distance) != set(vs) or any(set(distance[i]) != set(vs) for i in vs):
+        raise ValueError("distance table scope")
+    d = {i: {j: Fraction(distance[i][j]) for j in vs} for i in vs}
+    if any(d[i][i] for i in vs) or any(
+        d[i][j] != d[j][i] or d[i][j] < 0 for i in vs for j in vs
+    ):
+        raise ValueError("symmetric nonnegative pseudometric required")
+    if any(d[i][j] > d[i][k] + d[k][j] for i in vs for j in vs for k in vs):
+        raise ValueError("triangle inequality")
+    scale = d[s][t]
+    if scale <= 0:
+        raise ValueError("positive endpoint distance required")
+    field = {v: (scale + d[s][v] - d[t][v]) / (2 * scale) for v in vs}
+    bound = Fraction(0)
+    for v, parents in net.rows():
+        a, b = parents[0], parents[-1]
+        excess = d[a][v] + d[v][b] - d[a][b]
+        defect = max(
+            [0]
+            + [
+                d[a][b] + d[k][v] - max(d[a][v] + d[k][b], d[b][v] + d[k][a])
+                for k in (s, t)
+            ]
+        )
+        bound = max(bound, (excess + defect) / (2 * scale))
+    if residual(net, field) > bound:
+        raise ArithmeticError("four-point projection")
+    return bound, field
+
+
+def cut_coordinate_read(net, coordinates):
+    """Read a common Boolean field from thresholds of explicit rational L1 coordinates."""
+    names = tuple(net.parents)
+    if set(coordinates) != set(names):
+        raise ValueError("coordinate table scope")
+    points = {v: tuple(map(Fraction, coordinates[v])) for v in names}
+    width = len(points[net.low])
+    if any(len(p) != width for p in points.values()):
+        raise ValueError("coordinate widths must agree")
+    rows = net.rows()
+    trials = 0
+    separation = Fraction(0)
+    excess = Fraction(0)
+    for j in range(width):
+        values = {v: points[v][j] for v in names}
+        start, end = values[net.low], values[net.high]
+        separation += abs(end - start)
+        for v, ps in rows:
+            a, b = sorted((values[ps[0]], values[ps[-1]]))
+            excess += max(0, a - values[v], values[v] - b)
+        for level in sorted(
+            {x for x in values.values() if min(start, end) < x <= max(start, end)}
+        ):
+            bits = {v: int((x >= level) != (start >= level)) for v, x in values.items()}
+            trials += 1
+            if net.accepts(bits):
+                return Result(True, bits, "coordinate cut", trials)
+    if excess < separation:
+        raise ArithmeticError("all coordinate cuts failed the integrated source bound")
+    return Result(None, {}, "no common coordinate cut", trials)
+
+pnp_hypermetric_field.py SHA-256 14f8170860732bd22811b9834ffdc5f522d160b3e133a58f2fe6a68ed57c5498
+"""Source-faithful interval lifts with a supplied, separated, normalized hypermetric distance table."""
+
+from collections import Counter
+from dataclasses import dataclass
+from fractions import Fraction
+from functools import lru_cache
+from itertools import combinations
+from pnp_interval_field import Network
+
+ANTICANONICAL = (3, 1, 1, 1, 1, 1, 1, 1)
+
+
+def exceptional(i):
+    return (0, *(int(j == i) * -1 for j in range(1, 8)))
+
+
+def line(i, j):
+    return (1, *(int(k in (i, j)) for k in range(1, 8)))
+
+
+def form(u, v):
+    return u[0] * v[0] - sum(a * b for a, b in zip(u[1:], v[1:]))
+
+
+def antipode(v):
+    return tuple(a - b for a, b in zip(ANTICANONICAL, v))
+
+
+def reflect(p, indices):
+    r = (1, *(int(i in indices) for i in range(1, 8)))
+    k = form(p, r)
+    return tuple(a + k * b for a, b in zip(p, r))
+
+
+HALF = [exceptional(i) for i in range(1, 8)] + [
+    line(i, j) for i, j in combinations(range(1, 8), 2)
+]
+POINTS = tuple(HALF + [antipode(p) for p in HALF])
+INDEX = {p: i for i, p in enumerate(POINTS)}
+DIST = tuple(tuple(1 + form(p, q) for q in POINTS) for p in POINTS)
+OPPOSITE = tuple(INDEX[antipode(p)] for p in POINTS)
+LOW = INDEX[exceptional(1)]
+HIGH = OPPOSITE[LOW]
+
+
+def unit_wire(a, b, u, v, c, w, d):
+    return [
+        (u, (a, c)),
+        (u, (b, c)),
+        (u, (a, d)),
+        (u, (b, d)),
+        (v, (a, c)),
+        (v, (b, c)),
+        (w, (a, d)),
+        (w, (b, d)),
+        (a, (v, w)),
+        (b, (v, w)),
+    ]
+
+
+def reflected_wire():
+    b = (
+        exceptional(1),
+        exceptional(2),
+        exceptional(4),
+        exceptional(6),
+        line(1, 2),
+        line(3, 6),
+        antipode(line(4, 7)),
+    )
+
+    def middle(v):
+        # The permutation sends 1 to 2, 2 to 4 and 4 to 1.
+        out = list(v)
+        for a, c in ((1, 2), (2, 4), (4, 1)):
+            out[c] = v[a]
+        return reflect(out, (1, 3, 4))
+
+    def final(v):
+        return antipode(reflect(reflect(v, (2, 4, 5)), (2, 6, 7)))
+
+    body = []
+    for change in (lambda v: v, middle, final):
+        body.extend(unit_wire(*(INDEX[change(v)] for v in b)))
+    return tuple(sorted({(v, tuple(sorted(row))) for v, row in body}))
+
+
+WIRE = reflected_wire()
+WIRE_POINTS = tuple(sorted({p for v, row in WIRE for p in (v, *row)}))
+
+
+@dataclass(frozen=True)
+class Coordinate:
+    seeds: tuple
+    points: tuple
+
+
+def local_index(mask, indices):
+    return sum(((mask >> v) & 1) << i for i, v in enumerate(indices))
+
+
+def assemble(a, b, evaluate):
+    scope = tuple(sorted(set(a.seeds + b.seeds)))
+    ia = [scope.index(k) for k in a.seeds]
+    ib = [scope.index(k) for k in b.seeds]
+    values = tuple(
+        evaluate(a.points[local_index(k, ia)], b.points[local_index(k, ib)])
+        for k in range(1 << len(scope))
+    )
+    return Coordinate(scope, values)
+
+
+@lru_cache(maxsize=8192)
+def independent_distance(left, right):
+    return sum(DIST[x][y] * k * m for x, k in left for y, m in right)
+
+
+class ProperLift:
+    denominator = 768
+
+    def __init__(self, source):
+        self.original = source
+        self.master = {v: i for i, v in enumerate(source.parents, 1)}
+        self.coordinates = {}
+        self.copies = []
+        directions = {}
+        lo, hi = self.master[source.low], self.master[source.high]
+        for name in self.master.values():
+            if name in (lo, hi):
+                dirs = Coordinate((), (int(name == hi),))
+            else:
+                dirs = Coordinate((name,), (0, 1))
+            directions[name] = dirs
+        last = len(self.master)
+        seed = last
+        rows = []
+        for head, parents in source.rows():
+            seed += 3
+            rowseeds = (seed - 2, seed - 1, seed)
+            # The selector chooses which independently coloured parent the head copies.
+            tags = (
+                Coordinate(
+                    rowseeds, tuple((i >> ((i >> 2) & 1)) & 1 for i in range(8))
+                ),
+                Coordinate((seed - 2,), (0, 1)),
+                Coordinate((seed - 1,), (0, 1)),
+            )
+            ports = []
+            for old, tag in zip((head, parents[0], parents[-1]), tags):
+                last += 1
+                port = last
+                ports.append(port)
+                directions[port] = tag
+                anchor = self.master[old]
+                lift = {LOW: anchor, HIGH: port}
+                for p in WIRE_POINTS:
+                    if p in lift:
+                        continue
+                    last += 1
+                    lift[p] = last
+
+                    def image(a, b, p=p):
+                        if a == b:
+                            return HIGH if a else LOW
+                        return OPPOSITE[p] if a else p
+
+                    self.coordinates[last] = assemble(directions[anchor], tag, image)
+                rows.extend((lift[h], tuple(lift[x] for x in ps)) for h, ps in WIRE)
+                self.copies.append((anchor, port, dict(lift)))
+            rows.append((ports[0], tuple(ports[1:])))
+        for v, tag in directions.items():
+            self.coordinates[v] = Coordinate(
+                tag.seeds, tuple(HIGH if i else LOW for i in tag.points)
+            )
+        self.histograms = {
+            v: tuple(sorted(Counter(c.points).items()))
+            for v, c in self.coordinates.items()
+        }
+        self.net = Network.make(rows, lo, hi, self.coordinates)
+
+    def numerator(self, i, j):
+        """Average the squared distance over at most eight shared random bits, exactly."""
+        if i == j:
+            return 0
+        a, b = self.coordinates[i], self.coordinates[j]
+        if set(a.seeds).isdisjoint(b.seeds):
+            raw = independent_distance(self.histograms[i], self.histograms[j])
+            size = len(a.points) * len(b.points)
+        else:
+            data = assemble(a, b, lambda x, y: DIST[x][y])
+            raw = sum(data.points)
+            size = len(data.points)
+        return raw * (256 // size)
+
+    def distance(self, i, j):
+        return Fraction(self.numerator(i, j), self.denominator)
+
+    def extend(self, word):
+        if not self.original.accepts(word):
+            raise ValueError("word fails original interval system")
+        result = {i: word[v] for v, i in self.master.items()}
+        for anchor, port, lift in self.copies:
+            for v in lift.values():
+                result[v] = result[anchor]
+        if not self.net.accepts(result):
+            raise ArithmeticError("Boolean extension")
+        return result
+
+    def read(self, word):
+        if not self.net.accepts(word):
+            raise ValueError("word fails lifted interval system")
+        result = {v: word[i] for v, i in self.master.items()}
+        if not self.original.accepts(result):
+            raise ArithmeticError("Boolean projection")
+        return result
+
+
+def cli():
+    import argparse, json
+    from pathlib import Path
+    from pnp_interval_field import compile_source, network_cnf
+    from pnp_median_frame import dimacs
+    from pnp_dual_numbers import write_dimacs
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--cnf", type=Path)
+    parser.add_argument(
+        "--distances", type=Path, help="write the integer table in units of 1/768"
+    )
+    args = parser.parse_args()
+    original, _ = compile_source(dimacs(args.source))
+    lift = ProperLift(original)
+    names = list(lift.net.parents)
+    print(
+        len(names),
+        "states;",
+        len(lift.net.rows()),
+        "interval rules; normalized endpoints",
+        lift.net.low,
+        lift.net.high,
+    )
+    if args.cnf:
+        write_dimacs(network_cnf(lift.net), args.cnf)
+    if args.distances:
+        obj = dict(
+            names=names,
+            low=lift.net.low,
+            high=lift.net.high,
+            denominator=lift.denominator,
+            distances=[[lift.numerator(u, v) for v in names] for u in names],
+        )
+        args.distances.write_text(
+            json.dumps(obj, separators=(",", ":")), encoding="utf8"
+        )
+
+
+if __name__ == "__main__":
+    cli()
+
+pnp_interval_field.py SHA-256 7853c040b24787941d0dd0debafff32020972ec468ea768125f3b794bf36ed1a
+"""Boolean and scalar Dirichlet readback for a state constrained by one or more parent intervals."""
+
+from collections import defaultdict, deque
+from dataclasses import dataclass
+from fractions import Fraction
+from itertools import product
+from math import prod
+
+
+@dataclass
+class Network:
+    parents: dict
+    low: int
+    high: int
+
+    @classmethod
+    def make(cls, rows, low, high, names=()):
+        if low == high:
+            raise ValueError("the two Dirichlet states must be distinct")
+        parents = {v: set() for v in (*names, low, high)}
+        for head, tail in rows:
+            tail = tuple(sorted(set(tail)))
+            if not 1 <= len(tail) <= 2:
+                raise ValueError("an interval needs one or two parents")
+            parents.setdefault(head, set())
+            for v in tail:
+                parents.setdefault(v, set())
+            if head not in tail:
+                parents[head].add(tail)
+        return cls(
+            {v: tuple(sorted(rows)) for v, rows in sorted(parents.items())}, low, high
+        )
+
+    def rows(self):
+        return [(v, row) for v, tails in self.parents.items() for row in tails]
+
+    def accepts(self, bits):
+        return (
+            set(bits) == set(self.parents)
+            and bits[self.low] == 0
+            and bits[self.high] == 1
+            and all(b in (0, 1) for b in bits.values())
+            and all(bits[v] in [bits[p] for p in row] for v, row in self.rows())
+        )
+
+
+@dataclass
+class Result:
+    answer: object
+    values: dict
+    method: str
+    checked: int = 0
+    certificate: tuple = ()
+
+
+def residual(net, field):
+    if (
+        set(field) != set(net.parents)
+        or field[net.low] != 0
+        or field[net.high] != 1
+        or any(v < 0 or v > 1 for v in field.values())
+    ):
+        raise ValueError(
+            "field must take the two prescribed endpoint values and lie in [0,1]"
+        )
+    return max(
+        (
+            max(
+                0,
+                field[v] - max(field[p] for p in row),
+                min(field[p] for p in row) - field[v],
+            )
+            for v, row in net.rows()
+        ),
+        default=0,
+    )
+
+
+def round_gap(net, field):
+    """Use the largest gap in the actual level set. Keep the original boundary and verify every row."""
+    radius = residual(net, field)
+    levels = sorted(set(field.values()))
+    low, high = max(zip(levels, levels[1:]), key=lambda pair: pair[1] - pair[0])
+    if radius >= high - low:
+        return None
+    bits = {v: int(h >= high) for v, h in field.items()}
+    if not net.accepts(bits):
+        raise ArithmeticError("interval rounding failed a boundary or an original row")
+    return bits
+
+
+def policy_field(net, policy):
+    """Each pair chooses a lower witness and an upper witness on the same row."""
+    rows = net.rows()
+    if len(policy) != len(rows):
+        raise ValueError("one pair of witnesses per interval is required")
+    edges = {v: set() for v in net.parents}
+    for (v, row), (lower, upper) in zip(rows, policy):
+        if lower not in row or upper not in row:
+            raise ValueError("witness outside its parent set")
+        edges[v].add(lower)
+        edges[upper].add(v)
+    dist = {net.low: 0}
+    queue = deque([net.low])
+    while queue:
+        u = queue.popleft()
+        for v in edges[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                queue.append(v)
+    length = dist.get(net.high)
+    if length is None:
+        return Fraction(0), {v: int(v not in dist) for v in net.parents}
+    field = {v: Fraction(min(dist.get(v, length), length), length) for v in net.parents}
+    return Fraction(1, length), field
+
+
+def exact_radius(net, limit=None):
+    """Minimize the common scalar residual, with an explicit optional bound on the selector search."""
+    choices = [tuple(product(row, repeat=2)) for _, row in net.rows()]
+    if limit is not None and prod(map(len, choices)) > limit:
+        return None
+    best = None
+    for choices_here in product(*choices):
+        value, field = policy_field(net, choices_here)
+        if best is None or value < best[0]:
+            best = (value, field, choices_here)
+        if value == 0:
+            break
+    if residual(net, best[1]) != best[0]:
+        raise ArithmeticError("optimal selector and scalar field disagree")
+    return best
+
+
+def topological_order(net):
+    waiting = {}
+    below = defaultdict(list)
+    for v, tails in net.parents.items():
+        parents = {p for row in tails for p in row}
+        waiting[v] = len(parents)
+        for p in parents:
+            below[p].append(v)
+    queue = deque(v for v in net.parents if not waiting[v])
+    order = []
+    while queue:
+        v = queue.popleft()
+        order.append(v)
+        for w in below[v]:
+            waiting[w] -= 1
+            if not waiting[w]:
+                queue.append(w)
+    return order if len(order) == len(net.parents) else None
+
+
+def disjoint_paths(net, order):
+    """Two vertex-capacity augmentations in the head-to-parent DAG, including residual reverse arcs."""
+    names = tuple(net.parents)
+    at = {v: i for i, v in enumerate(names)}
+    count = len(names)
+    source, target = 2 * count, 2 * count + 1
+    capacities = [{} for _ in range(2 * count + 2)]
+
+    def add(a, b):
+        capacities[a][b] = 1
+        capacities[b].setdefault(a, 0)
+
+    for v, i in at.items():
+        add(2 * i, 2 * i + 1)
+        tails = net.parents[v]
+        if tails:
+            for p in tails[0]:
+                add(2 * i + 1, 2 * at[p])
+        else:
+            add(2 * i + 1, target)
+    for v in (net.low, net.high):
+        add(source, 2 * at[v])
+    flow = [a.copy() for a in capacities]
+    for unit in range(2):
+        queue = deque([source])
+        parent = {source: None}
+        while queue and target not in parent:
+            a = queue.popleft()
+            for b, avail in flow[a].items():
+                if avail and b not in parent:
+                    parent[b] = a
+                    queue.append(b)
+        if target not in parent:
+            cut = sum(
+                cap
+                for a in parent
+                for b, cap in capacities[a].items()
+                if b not in parent
+            )
+            if cut != unit:
+                raise ArithmeticError("residual cut disagrees with the computed flow")
+            return Result(False, {}, "two paths", unit, (cut, tuple(sorted(parent))))
+        b = target
+        while b != source:
+            a = parent[b]
+            flow[a][b] -= 1
+            flow[b][a] += 1
+            b = a
+    values = {}
+    paths = []
+    for v, bit in ((net.low, 0), (net.high, 1)):
+        path = []
+        while True:
+            if v in values:
+                raise ArithmeticError("the two retained paths meet")
+            path.append(v)
+            values[v] = bit
+            tails = net.parents[v]
+            if not tails:
+                break
+            source_id = 2 * at[v] + 1
+            v = next(p for p in tails[0] if flow[source_id][2 * at[p]] == 0)
+        paths.append(tuple(path))
+    for v in order:
+        if v not in values:
+            tails = net.parents[v]
+            values[v] = values[tails[0][0]] if tails else 0
+    if not net.accepts(values):
+        raise ArithmeticError("path extension failed a parent interval")
+    return Result(True, values, "two paths", 2, tuple(paths))
+
+
+def path_read(net, order, heads, positive, limit):
+    """Colour every multiple-rule head alike. On the other side a single root-to-leaf path suffices."""
+    root = net.low if positive else net.high
+    required = set(heads) | {net.high if positive else net.low}
+    if root in required:
+        return Result(False, {}, "avoiding a path")
+    counts = {}
+    for v in order:
+        rows = net.parents[v]
+        if v in required:
+            counts[v] = 0
+        elif not rows:
+            counts[v] = 1
+        else:
+            counts[v] = min(limit + 1, sum(counts[p] for p in rows[0]))
+    if counts[root] > limit:
+        return Result(None, {}, "path budget", counts[root])
+    todo = [(root, None)] if counts[root] else []
+    checked = 0
+    while todo:
+        v, previous = todo.pop()
+        trail = (v, previous)
+        if net.parents[v]:
+            for p in net.parents[v][0]:
+                if counts[p]:
+                    todo.append((p, trail))
+            continue
+        checked += 1
+        excluded = set()
+        while trail is not None:
+            point, trail = trail
+            excluded.add(point)
+        possible = set()
+        for point in order:
+            if point not in excluded and all(
+                any(p in possible for p in row) for row in net.parents[point]
+            ):
+                possible.add(point)
+        if required <= possible:
+            bits = {i: positive if i in possible else 1 - positive for i in order}
+            if not net.accepts(bits):
+                raise ArithmeticError(
+                    "viable-set complement failed its source interval"
+                )
+            return Result(
+                True, bits, "avoiding a path", checked, tuple(sorted(excluded))
+            )
+    return Result(False, {}, "avoiding a path", checked)
+
+
+def minimal_requirements(candidates, limit):
+    """Keep inclusion-minimal partial colour assignments, with one lifting history each."""
+    kept = {}
+    for zero, one, history in candidates:
+        if (zero, one) in kept:
+            continue
+        if any(a & zero == a and b & one == b for a, b in kept):
+            continue
+        dominated = [(a, b) for a, b in kept if zero & a == zero and one & b == one]
+        for key in dominated:
+            del kept[key]
+        kept[zero, one] = history
+        if limit is not None and len(kept) > limit:
+            return None
+    return kept
+
+
+def frontier_read(net, order, limit):
+    """Eliminate heads in reverse topological order; merge alternative obligations on the same suffix."""
+    masks = {v: 1 << i for i, v in enumerate(order)}
+    states = {(masks[net.low], masks[net.high]): None}
+    peak = 1
+    for v in reversed(order):
+        tag = masks[v]
+        rows = net.parents[v]
+        skipped = []
+        branches = [[], []]
+        for (zero, one), history in states.items():
+            if (zero | one) & tag:
+                bits = (int(bool(one & tag)),)
+            elif len(rows) > 1:
+                bits = (0, 1)
+            else:
+                skipped.append((zero, one, history))
+                continue
+            for b in bits:
+                branches[b].append((zero & ~tag, one & ~tag, (v, b, history)))
+        merged = list(skipped)
+        for b, starts in enumerate(branches):
+            if not starts:
+                continue
+            current = minimal_requirements(starts, limit)
+            if current is None:
+                return Result(None, {}, "frontier budget", limit + 1)
+            for row in rows:
+                parent_masks = tuple(masks[p] for p in row)
+
+                def alternatives():
+                    for (zero, one), prev in current.items():
+                        same, opp = (one, zero) if b else (zero, one)
+                        if any(same & p for p in parent_masks):
+                            yield zero, one, prev
+                        else:
+                            for p in parent_masks:
+                                if not opp & p:
+                                    yield (
+                                        (zero, one | p, prev)
+                                        if b
+                                        else (zero | p, one, prev)
+                                    )
+
+                current = minimal_requirements(alternatives(), limit)
+                if current is None:
+                    return Result(None, {}, "frontier budget", limit + 1)
+                peak = max(peak, len(current))
+            merged.extend((lo, hi, hist) for (lo, hi), hist in current.items())
+        states = minimal_requirements(merged, limit)
+        if states is None:
+            return Result(None, {}, "frontier budget", limit + 1)
+        peak = max(peak, len(states))
+        if not states:
+            return Result(False, {}, "merged boundary assignments", peak)
+    chosen = states[(0, 0)]
+    values = {}
+    while chosen is not None:
+        v, b, chosen = chosen
+        values[v] = b
+    for v in order:
+        if v not in values:
+            rows = net.parents[v]
+            values[v] = values[rows[0][0]] if rows else 0
+    if not net.accepts(values):
+        raise ArithmeticError("merged boundary assignments failed the original rules")
+    return Result(True, values, "merged boundary assignments", peak)
+
+
+def solve_network(net, limit=1024, *, exact=False, metric=True):
+    if limit < 1:
+        raise ValueError("positive path budget required")
+    order = topological_order(net)
+    if order is not None:
+        heads = [v for v in order if len(net.parents[v]) > 1]
+        if not heads:
+            return disjoint_paths(net, order)
+        paid = 0
+        deferred = False
+        for bit in (0, 1):
+            r = path_read(net, order, heads, bit, limit)
+            if r.answer is True:
+                return r
+            deferred |= r.answer is None
+            paid += r.checked
+        if len(heads) == 1 and not deferred:
+            return Result(False, {}, "avoiding a path", paid)
+        merged = frontier_read(net, order, None if exact else limit)
+        if merged.answer is not None:
+            return merged
+    if metric:
+        from pnp_metric_field import reduce_source
+        geometry=reduce_source(net,limit)
+        if geometry.answer is not None:
+            return geometry
+    best = exact_radius(net, None if exact else limit)
+    if best is None:
+        return Result(None, {}, "selector budget")
+    radius, field, _ = best
+    bits = round_gap(net, field) if not radius else {}
+    return Result(radius == 0, bits, "scalar residual", certificate=(radius,))
+
+
+def compact_source(raw):
+    raw = tuple(map(tuple, raw))
+    if any(len(row) > 3 or 0 in row for row in raw):
+        raise ValueError("expected nonzero literals and original width at most three")
+    return raw, tuple(sorted({abs(t) for row in raw for t in row}))
+
+
+def compile_source(raw, *, shallow=False):
+    """Compile without a satisfying assignment. Return the actual positive literal for every source name."""
+    raw, names = compact_source(raw)
+    n = len(names)
+    terms = {v: i + 1 for i, v in enumerate(names)}
+    low, high = 2 * n + 1, 2 * n + 2
+    aux = high
+    rules = []
+
+    def fresh():
+        nonlocal aux
+        aux += 1
+        return aux
+
+    def lit(t):
+        return terms[abs(t)] + (n if t < 0 else 0)
+
+    def require(v, tail):
+        rules.append((v, tuple(tail)))
+
+    if shallow:
+        # First build the Boolean between constraints with reusable opposite source literals.
+        for v in terms.values():
+            require(low, (v, v + n))
+            require(high, (v, v + n))
+        for row in raw:
+            terms_here = tuple(map(lit, row))
+            if len(row) == 3:
+                h = fresh()
+                require(h, terms_here[:2])
+                require(high, (h, terms_here[2]))
+            else:
+                require(high, terms_here or (low,))
+        demands = rules
+        rules = []
+        for v, tail in demands:
+            h = fresh()
+            require(h, tail)
+            require(h, (v,))
+    else:
+        # One exceptional head checks every clause and every positive/negative literal pair.
+        reference = fresh()
+        require(high, (reference,))
+        previous = low
+        for v in terms.values():
+            following = fresh()
+            require(previous, (v, v + n))
+            require(v, (following, reference))
+            require(v + n, (following, reference))
+            require(high, (v, v + n))
+            previous = following
+        for row in raw:
+            terms_here = tuple(map(lit, row))
+            if len(row) == 3:
+                h = fresh()
+                require(h, terms_here[:2])
+                require(high, (h, terms_here[2]))
+            else:
+                require(high, terms_here or (low,))
+    net = Network.make(rules, low, high, range(1, aux + 1))
+    return net, terms
+
+
+def read_original(raw, values, terms):
+    word = tuple(v if values[i] else -v for v, i in terms.items())
+    chosen = set(word)
+    if not all(chosen.intersection(row) for row in raw):
+        raise ArithmeticError("Dirichlet word failed an original clause")
+    return word
+
+
+def network_cnf(net):
+    """All constraints are actual width-three clauses. Fix the endpoints only up to the common flip."""
+    raw = [(net.low, net.high), (-net.low, -net.high)]
+    for v, row in net.rows():
+        clause = (-v, *row)
+        raw.extend((clause, tuple(-p for p in clause)))
+    return tuple(raw)
+
+
+def decode_source(raw, limit):
+    """Read an unlabelled complementary CNF with one opposite endpoint pair in its observed gauge."""
+    from pnp_nae_energy import packets, Parities
+
+    raw = tuple(map(tuple, raw))
+    if any(len(row) > 3 for row in raw):
+        return None, None, None
+    packets_here = packets(raw)
+    if not packets_here or any(len(row) not in (2, 3) for row in packets_here):
+        return None, None, None
+    names = sorted({abs(t) for row in raw for t in row})
+    aliases = Parities(names)
+    equalities = []
+    ends = []
+    rules = []
+    for row in packets_here:
+        pos = tuple(t for t in row if t > 0)
+        neg = tuple(-t for t in row if t < 0)
+        if len(row) == 2:
+            if len(pos) == 1:
+                aliases.join(pos[0], neg[0], False)
+                equalities.append((pos[0], neg[0]))
+            else:
+                ends.append(tuple(map(abs, row)))
+        elif len(pos) == 1:
+            rules.append((pos[0], neg))
+        elif len(neg) == 1:
+            rules.append((neg[0], pos))
+        else:
+            return None, None, None
+    grouped = {v: aliases.locate(v)[0] for v in names}
+    pins = {tuple(sorted((grouped[s], grouped[t]))) for s, t in ends}
+    if len(pins) != 1:
+        return None, None, None
+    s, t = pins.pop()
+    if s == t:
+        return False, None, Result(False, {}, "opposite aliases")
+    # An equality row can point either way. Contracting it prematurely can
+    # create a directed cycle even when the observed source has an acyclic presentation.
+    physical_pins = {tuple(sorted(pair)) for pair in ends}
+    if equalities and len(physical_pins) == 1:
+        low, high = next(iter(physical_pins))
+        for reverse in (False, True):
+            directed = [(v, (u,)) if reverse else (u, (v,)) for u, v in equalities]
+            chart = Network.make([*rules, *directed], low, high, names)
+            if topological_order(chart) is None:
+                continue
+            result = solve_network(chart, limit)
+            if result.answer is not None:
+                word = (
+                    read_original(raw, result.values, {v: v for v in names})
+                    if result.answer
+                    else None
+                )
+                return result.answer, word, result
+    net = Network.make(
+        [(grouped[v], [grouped[p] for p in row]) for v, row in rules],
+        s,
+        t,
+        grouped.values(),
+    )
+    result = solve_network(net, limit)
+    if result.answer is not True:
+        return result.answer, None, result
+    return True, read_original(raw, result.values, grouped), result
+
+
+def cli():
+    import argparse
+    from pathlib import Path
+    from pnp_median_frame import dimacs
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--compile", choices=("one-head", "depth-one"))
+    parser.add_argument(
+        "--exact",
+        action="store_true",
+        help="allow unrestricted search on the compiled scalar field",
+    )
+    parser.add_argument("--budget", type=int, default=1024)
+    parser.add_argument(
+        "--radius",
+        action="store_true",
+        help="compute the optimal scalar residual on the compiled field",
+    )
+    parser.add_argument("--witness", action="store_true")
+    args = parser.parse_args()
+    raw = dimacs(args.source)
+    if args.compile or args.radius or args.exact:
+        net, terms = compile_source(raw, shallow=args.compile == "depth-one")
+        if args.radius:
+            optimum = exact_radius(net, None if args.exact else args.budget)
+            if optimum is None:
+                print("DEFER")
+                return
+            radius, field, _ = optimum
+            print("radius", radius)
+            if args.witness and not radius:
+                print("v", *read_original(raw, round_gap(net, field), terms), 0)
+            return
+        result = solve_network(net, args.budget, exact=args.exact)
+        answer = result.answer
+        word = read_original(raw, result.values, terms) if answer else None
+    else:
+        answer, word, result = decode_source(raw, args.budget)
+    print({True: "SAT", False: "UNSAT", None: "DEFER"}[answer])
+    if args.witness and word is not None:
+        print("v", *word, 0)
+
+
+if __name__ == "__main__":
+    cli()
+
+checks.py SHA-256 c92aea9462a1d0e5a09203ef3c5c2333b8c5868e19f6eede3daccdca693c4c30
+from pathlib import Path
+from fractions import Fraction as F
+from itertools import product, combinations
+from collections import deque
+import random,sys
+root=Path.cwd();sys.path.insert(0,str(root/"scripts"))
+from pnp_interval_field import Network as N,residual,solve_network,compile_source,read_original
+from pnp_metric_field import anchored_radius,collapse,reduce_source,metric_cost,compose,cut_coordinate_read
+from pnp_hypermetric_field import (DIST,POINTS,OPPOSITE,LOW,HIGH,WIRE,WIRE_POINTS,ProperLift,unit_wire,form,ANTICANONICAL)
+rg=random.Random(63019)
+def words(net):
+    tail=sorted(set(net.parents)-{net.low,net.high})
+    for vals in product(range(2),repeat=len(tail)):
+        b={**dict(zip(tail,vals)),net.low:0,net.high:1}
+        if net.accepts(b):yield b
+def grid(net):
+    vs=sorted(net.parents);assert vs==list(range(len(vs))) and (net.low,net.high)==(0,1)
+    best=F(1)
+    rows=[(v,ps[0],ps[-1]) for v,ps in net.rows()]
+    for k in range(1,len(vs)):
+        for inside in product(range(k+1),repeat=len(vs)-2):
+            h=(0,k,*inside)
+            val=max((max(0,h[v]-max(h[a],h[b]),min(h[a],h[b])-h[v]) for v,a,b in rows),default=0)
+            if val<best*k:best=F(val,k)
+            if best==0:return best
+    return best
+def raises(f):
+    try:f()
+    except ValueError:return
+    raise AssertionError("invalid input accepted")
+count=0;values=set()
+for n in (2,3,4,5,6):
+    for turn in range(50):
+        edges=list(combinations(range(n),2));rules=[]
+        for a,b in edges:
+            if rg.randrange(5)==0:rules.append((a,(b,)))
+            if a>=2 and rg.randrange(4)==0:rules.extend(((a,(0,b)),(a,(1,b))))
+            if rg.randrange(4)==0:rules.extend(((0,(a,b)),(1,(a,b))))
+        net=N.make(rules,0,1,range(n))
+        opt,h=anchored_radius(net)
+        assert opt==grid(net)==residual(net,h)
+        assert bool(list(words(net)))==(opt==0)
+        count+=1;values.add(opt)
+print(count,"unrestricted cyclic near/far diagrams: exact independent grid and Boolean words;",sorted(values),flush=True)
+ret=unknown=cases=generic=0
+for turn in range(820):
+    n=rg.randrange(3,8);vs=range(n)
+    rules=[(rg.randrange(n),tuple(rg.choices(vs,k=rg.choice((1,2,2,2,2))))) for _ in range(rg.randrange(0,3*n+1))]
+    net=N.make(rules,0,1,vs);truth=list(words(net));small,aliases,merges=collapse(net)
+    if small is None:assert not truth
+    else:
+        back=[{v:q[aliases[v]] for v in vs} for q in words(small)]
+        tuples=lambda arr:{tuple(x[v] for v in vs) for x in arr}
+        assert tuples(truth)==tuples(back)
+    r=reduce_source(net,(0,1,7,64)[turn%4]);cases+=len(truth)
+    if r.answer is None:unknown+=1
+    else:
+        ret+=1;assert r.answer==bool(truth)
+        if r.answer:assert net.accepts(r.values)
+    h={v:F(rg.randrange(14),13) for v in vs};h.update({0:0,1:1})
+    a={u:{v:abs(h[u]-h[v]) for v in vs} for u in vs}
+    cost,z=metric_cost(net,a);assert z==h and cost==residual(net,h)
+    xyz={v:tuple(rg.randrange(8) for _ in range(3)) for v in vs}
+    if xyz[0]!=xyz[1]:
+        dist={u:{v:sum(abs(i-j) for i,j in zip(xyz[u],xyz[v])) for v in vs} for u in vs}
+        c,proj=metric_cost(net,dist);assert residual(net,proj)<=c
+        generic+=1
+print("820 arbitrary interval systems:",cases,"original models and all quotient fibres checked;",ret,"bounded decisions,",unknown,"deferred;",generic,"nonlinear metric projections",flush=True)
+for n in range(2,8):
+    for it in range(12):
+        boxes=[];edge=[]
+        for u,v in combinations(range(n),2):
+            if rg.randrange(3):continue
+            k=rg.randrange(1,6);nodes=[u];start=200+len(boxes)*9;nodes.extend(range(start,start+k-1));nodes.append(v)
+            cut=rg.randrange(4)==0
+            rows=[(a,(b,)) for ix,(a,b) in enumerate(zip(nodes,nodes[1:])) if ix or not cut]
+            boxes.append(N.make(rows,u,v,nodes))
+            if not cut:edge.extend(zip(nodes,nodes[1:]))
+        opt,h=compose(boxes,0,1)
+        walk={0:0};todo=deque([0])
+        while todo:
+            a=todo.popleft()
+            for v,w in edge:
+                if w==a:v,w=w,v
+                if v==a and w not in walk:walk[w]=walk[a]+1;todo.append(w)
+        assert opt==(F(1,walk[1]) if 1 in walk else 0)
+        assert residual(N.make([x for b in boxes for x in b.rows()],0,1,h),h)==opt
+a=N.make([(0,(2,)),(2,(1,))],0,1);b=N.make([(1,(2,))],1,3)
+raises(lambda:compose([a,b],0,3))
+star=N.make([],0,1,range(3))
+raises(lambda:metric_cost(star,{i:{j:0 for j in range(3)} for i in range(3)}))
+raises(lambda:metric_cost(star,{i:{j:(0 if i==j else 5 if {i,j}=={0,1} else 1) for j in range(3)} for i in range(3)}))
+print("72 disjoint-interior compositions: independent expanded graph distances; overlap, degenerate anchors, nonmetric table rejected",flush=True)
+assert len(set(POINTS))==56 and len(WIRE)==29 and len(WIRE_POINTS)==17
+assert all(form(ANTICANONICAL,v)==1 and form(v,v)==-1 for v in POINTS)
+for u in range(56):
+    for v in range(56):
+        assert DIST[u][v] in (0,1,2,3) and (DIST[u][v]==0)==(u==v)
+        assert DIST[u][v]+DIST[v][OPPOSITE[u]]==3
+        for w in range(56):assert DIST[u][v]<=DIST[u][w]+DIST[w][v]
+assert all(DIST[a][v]+DIST[v][b]==DIST[a][b] for v,(a,b) in WIRE)
+xx=sorted(set(WIRE_POINTS)-{LOW,HIGH});accepted=0
+for ia,ib in product((0,1),repeat=2):
+    count=0
+    for vals in product((0,1),repeat=len(xx)):
+        q={**dict(zip(xx,vals)),LOW:ia,HIGH:ib}
+        if all(q[v] in (q[a],q[b]) for v,(a,b) in WIRE):count+=1
+    assert (count>0)==(ia==ib);accepted+=count
+print("17 distinct physical sites, 29 simultaneous exact intervals; all 131072 words checked,",accepted,"legal words, all equate the antipodes",flush=True)
+for k in range(1200):
+    names=[rg.randrange(56) for _ in range(rg.randrange(1,21))];weights=[rg.randrange(-6,7) for _ in names];total=sum(weights)
+    e=sum(weights[i]*weights[j]*DIST[names[i]][names[j]] for i,j in combinations(range(len(names)),2))
+    assert e<=3*(total*total//4)
+def lift_check(net,whole=False):
+    obj=ProperLift(net);good=list(words(net))
+    for q in good:assert obj.read(obj.extend(q))==q
+    capped=reduce_source(obj.net,1)
+    if capped.answer is not None:assert capped.answer==bool(good)
+    if capped.answer:assert net.accepts(obj.read(capped.values))
+    ns=list(obj.net.parents);d=[[obj.numerator(u,v) for v in ns] for u in ns];where={v:i for i,v in enumerate(ns)}
+    at=lambda u,v:d[where[u]][where[v]]
+    low,high=obj.net.low,obj.net.high;small=min(d[i][j] for i,j in combinations(range(len(ns)),2))
+    assert all(d[i][i]==0 and at(low,v)+at(v,high)==768 for i,v in enumerate(ns))
+    assert small>=32 and all(d[i][j]==d[j][i] for i in range(len(ns)) for j in range(len(ns)))
+    assert all(at(a,v)+at(v,b)==at(a,b) for v,(a,b) in obj.net.rows())
+    for r in range(120):
+        names=rg.sample(ns,min(len(ns),rg.randrange(1,17)));weights=rg.choices(range(-5,6),k=len(names));total=sum(weights)
+        assert sum(weights[i]*weights[j]*at(names[i],names[j]) for i,j in combinations(range(len(names)),2))<=768*(total*total//4)
+    if whole:
+        assert all(d[i][j]<=x+y for i,row in enumerate(d) for k,x in enumerate(row) for j,y in enumerate(d[k]))
+        old=list(obj.master);free=sorted(set(old)-{net.low,net.high});refrows=net.rows()
+        samples=[]
+        for bits in product((0,1),repeat=len(free)+3*len(refrows)):
+            assignment={**dict(zip(free,bits)),net.low:0,net.high:1}
+            loc={obj.master[v]:(LOW,HIGH)[b] for v,b in assignment.items()}
+            for i,(h,ps) in enumerate(refrows):
+                x,y,which=bits[len(free)+3*i:len(free)+3*i+3]
+                for j,b in enumerate(((x,y)[which],x,y)):
+                    anchor,port,chart=obj.copies[3*i+j];start=loc[anchor]
+                    for position,node in chart.items():
+                        loc[node]=start if start==(LOW,HIGH)[b] else position if start==LOW else OPPOSITE[position]
+            samples.append(loc)
+        for i,j in combinations(ns,2):
+            assert at(i,j)*len(samples)==256*sum(DIST[q[i]][q[j]] for q in samples)
+    print("lift",len(ns),"names,",len(obj.net.rows()),"rows, minimum numerator",small,"of 768; source models",len(good),flush=True)
+    return obj
+lift_check(N.make([(0,(1,))],0,1),True)
+lift_check(N.make([(2,(0,1))],0,1),True)
+lift_check(N.make([(0,(2,1)),(1,(0,2))],0,1))
+for raw in ([],[[]],[(2,),(-2,)],[(3,-6,2),(-3,6)],[(2**80+13,)]):
+    net,decode=compile_source(raw);q=solve_network(net,64,exact=True)
+    rawvars=sorted({abs(x) for row in raw for x in row})
+    check=any(all(any(d[abs(x)]==(x>0) for x in row) for row in raw) for val in product((0,1),repeat=len(rawvars)) for d in (dict(zip(rawvars,val)),))
+    assert q.answer==check
+    lift=ProperLift(net)
+    if q.answer:
+        w=lift.extend(q.values);assert lift.read(w)==q.values
+        alt=w.copy();alt[lift.net.high]=0;raises(lambda:lift.read(alt))
+        alt=q.values.copy();alt[net.high]=0;raises(lambda:lift.extend(alt))
+        signe=set(read_original(raw,q.values,decode));assert all(signe.intersection(row) for row in raw)
+print("1200 signed shell weights, three complete lifted distance tables, two comparisons with every global seed; five raw 3-CNF endpoints",flush=True)
+strict=readable=0
+for i in range(500):
+    n=rg.randrange(3,8);vs=range(n);width=rg.randrange(1,5)
+    net=N.make([(rg.randrange(n),rg.choices(vs,k=2)) for _ in range(rg.randrange(1,17))],0,1,vs)
+    pts={v:[rg.randrange(-6,7) for j in range(width)] for v in vs}
+    d=lambda a,b:sum(abs(x-y) for x,y in zip(pts[a],pts[b]))
+    total=sum(d(a,v)+d(v,b)-d(a,b) for v,ps in net.rows() for a,b in [(ps[0],ps[-1])])
+    records=[]
+    for j in range(width):
+        levels=sorted({p[j] for p in pts.values()})
+        for x,y in zip(levels,levels[1:]):
+            bits={v:int((2*pts[v][j]>x+y)!=(2*pts[0][j]>x+y)) for v in vs}
+            penalty=sum(all(bits[v]!=bits[p] for p in ps) for v,ps in net.rows())
+            records.append((y-x,bits[1],penalty))
+    assert total==2*sum(w*z for w,_,z in records) and d(0,1)==sum(w*s for w,s,_ in records)
+    r=cut_coordinate_read(net,pts);assert bool(r.answer)==any(s==1 and z==0 for _,s,z in records)
+    if r.answer:assert net.accepts(r.values);readable+=1
+    if total<2*d(0,1):assert r.answer;strict+=1
+print("500 coordinate tables: all integral cut costs agree,",strict,"strict slack certificates,",readable,"original common words",flush=True)
+
+fixtures.py SHA-256 ede4918b77f5eb5f7ab6a227daba7ffc1372a083373d3914d1d67f5d8cdeb68c
+from pathlib import Path
+from hashlib import sha256
+from collections import Counter
+from itertools import combinations
+import sys,random,json,math,subprocess
+root=Path.cwd();work=root/"out/pnp-metric-field";sys.path.insert(0,str(root/"scripts"))
+from pnp_interval_field import Network,network_cnf,decode_source
+from pnp_hypermetric_field import unit_wire
+from pnp_metric_field import anchored_radius,compose,reduce_source
+from pnp_median_frame import dimacs,lift
+def make(k,good):
+    s,t=1,k+1;rules=[];parts=[];suffix=[];ports=list(range(1,k+2));rng=random.Random(519);rng.shuffle(ports[1:-1])
+    last=t
+    for ix,(a,b) in enumerate(zip(ports,ports[1:])):
+        u,v,c,w,d=range(last+1,last+6);last+=5
+        body=unit_wire(a,b,u,v,c,w,d)
+        if ix==k//2:
+            last+=1;alias=last
+            body=body[:-2]+([] if good else [(a,(alias,w)),(b,(alias,w))])+[(alias,(v,))]
+        rules+=body;parts.append(Network.make(body,a,b))
+        if ix%2==0:suffix.append((-u,*sorted((a,c))))
+    net=Network.make(rules,s,t);raw=list(network_cnf(net))
+    for row in suffix:raw.remove(row)
+    rng.shuffle(raw);raw+=suffix
+    return net,raw,parts
+def write(f,raw):
+    f.write_text("p cnf "+str(max(abs(x) for row in raw for x in row))+" "+str(len(raw))+"\n"+"".join(" ".join(map(str,row))+" 0\n" for row in raw),encoding="utf8",newline="\n")
+def receipt(raw,net,parts,good):
+    from pnp_choice_proof import _propagate,certificate
+    answer,word,detail=decode_source(raw,max(64,4*(1+len(raw)+sum(map(len,raw)))))
+    assert answer==good,(answer,detail)
+    if good:return certificate(raw,word)
+    db=list(raw);steps=[]
+    def add(g):
+        chain,_=_propagate(db,g)
+        if chain is None:return False
+        db.append(tuple(g));steps.append([[[abs(v),v>0] for v in g],chain]);return True
+    # Under each contrary port assignment propagate the five forced inner names.
+    for sub in parts:
+        a,b=sub.low,sub.high
+        for x,y in ((a,-b),(-a,b)):
+            base=[x,y]
+            if add(base):continue
+            ins=sorted(set(sub.parents)-{a,b})
+            def prove(clause,remaining):
+                if add(clause):return
+                assert remaining,"not a consequence"
+                v,*tail=remaining;prove(clause+[v],tail);prove(clause+[-v],tail)
+                assert add(clause)
+            prove(base,ins)
+    assert add((net.low,)) and add(())
+    return dict(formula=[[[abs(v),v>0] for v in row] for row in raw],ones=None,steps=steps)
+def main():
+    mode=sys.argv[1];k=int(sys.argv[2]) if len(sys.argv)>2 else 12
+    for yes in (False,True):
+        net,raw,parts=make(k,yes);name=f"metric-{k}-{int(yes)}";f=work/(name+".cnf");pf=f.with_suffix(".proof.json")
+        if mode=="make":write(f,raw)
+        assert tuple(raw)==tuple(map(tuple,dimacs(f)))
+        print(name,len(net.parents),"states",len(raw),"raw clauses",sha256(f.read_bytes()).hexdigest(),flush=True)
+        if mode in ("make","check"):
+            opt,field=compose(parts,net.low,net.high)
+            assert (opt==0)==yes and (not opt or 1/opt==6*k+1)
+            ans,word,detail=decode_source(raw,1024);assert ans==yes,(ans,detail)
+            obj=receipt(raw,net,parts,yes);data=json.dumps(obj,separators=(",",":")).encode()
+            if mode=="make":pf.write_bytes(data)
+            assert data==pf.read_bytes()
+            print("raw chart",ans,detail.method,detail.checked,"exact residual",opt,"original consequences",len(obj["steps"]),flush=True)
+        elif mode=="normal":
+            from pnp_lattice_fibres import solve
+            r=solve(raw);assert r.answer==yes
+            if yes:assert all(set(r.word).intersection(row) for row in raw)
+            print("joint",r.answer,r.method,flush=True)
+        elif mode=="gate":
+            exe=root/"out/pnp-roof-cuts/native/.lake/build/bin/certified.exe";g=work/(name+".gate.json")
+            encoded=[[[abs(v),v>0] for v in row] for row in raw]
+            def put(words):g.write_text(json.dumps(dict(formula=encoded,words=words),separators=(",",":")),encoding="utf8")
+            put([]);p=subprocess.run([exe,"basis",g],capture_output=True,encoding="utf8",check=True,timeout=180)
+            word=lift([(sum(1<<i for i in row),b) for row,b in json.loads(p.stdout)])
+            put([word,sum(1<<v for v in net.parents)^word]);cap=1+sum(map(len,raw))
+            for width in range(1,len(raw)):
+                end=raw[-width:];hits=Counter(abs(t) for row in end for t in row)
+                if math.prod(sum(hits[abs(t)]==1 for t in row) for row in end)>cap:break
+            p=subprocess.run([exe,str(width),g],capture_output=True,encoding="utf8",timeout=480)
+            print(p.stdout,p.stderr,flush=True);assert p.returncode==0 and "total none; front none" in p.stdout
+if __name__=="__main__":main()
+
+replay.py SHA-256 fdb6f2c28df5232d13d362fa47ebd855ae2a21c2e57ea063e550727e5438bfcd
+from pathlib import Path
+import json,sys,subprocess
+root=Path.cwd();work=root/"out/pnp-metric-field";build=Path(sys.argv[1])
+sys.path.insert(0,str(root/"scripts"))
+from pnp_median_frame import dimacs
+def run(files):
+    return subprocess.run(["lake","env","lean","--run","examples/ChoiceReplay.lean",*files],cwd=build,capture_output=True,encoding="utf8")
+files=[]
+for good in (False,True):
+    f=work/f"metric-16-{int(good)}.cnf";receipt=f.with_suffix(".proof.json");files.append(receipt)
+    assert json.loads(receipt.read_bytes())["formula"]==[[[abs(x),x>0] for x in row] for row in dimacs(f)]
+p=run(files);print(p.stdout,p.stderr,flush=True)
+assert p.returncode==0 and "324 raw clauses, 98 checked consequences: UNSAT" in p.stdout and "320 raw clauses: SAT" in p.stdout
+for kind,idx in (("trace",0),("source",0),("word",1)):
+    obj=json.loads(files[idx].read_bytes())
+    if kind=="trace":obj["steps"][-1][1]=[]
+    elif kind=="source":obj["formula"]=obj["formula"][:-1];obj["formula"]=[[[v,True] for v,s in row] for row in obj["formula"]]
+    else:obj["ones"]=[]
+    f=work/("altered-"+kind+".json");f.write_text(json.dumps(obj),encoding="utf8")
+    r=run([f]);assert r.returncode and "rejected" in r.stdout+r.stderr,(r.stdout,r.stderr)
+    print("Lean rejected altered "+kind,flush=True)
+
+review.py SHA-256 171a805e8d6fadf58521c9f285e607004e3b5bcba521ead193d58e591eef2a50
+from pathlib import Path
+from hashlib import sha256
+from shutil import copyfile
+import json,subprocess,sys
+root=Path.cwd();work=root/"out/pnp-metric-field";release=work/"release"
+mirror=release/"checked-inputs";trial=mirror/"out/pnp-metric-field";pkg=release/"review-release"
+trial.mkdir(parents=True,exist_ok=True);(mirror/"scripts").mkdir(exist_ok=True)
+programs=sorted((release/"review-scripts").glob("*.py"));assert len(programs)==42
+for p in programs:
+    assert p.read_bytes()==(root/"scripts"/p.name).read_bytes();copyfile(p,mirror/"scripts"/p.name)
+for name in ("checks","fixtures","replay"):copyfile(work/(name+".py"),trial/(name+".py"))
+def run(args):
+    p=subprocess.run([sys.executable,"-B",*map(str,args)],cwd=mirror,capture_output=True,encoding="utf8")
+    assert p.returncode==0,(args,p.stdout[-1150:],p.stderr[-1600:])
+    return p.stdout.strip()
+print("42 source programs agree byte for byte",flush=True)
+print(run([trial/"fixtures.py","make",16]),flush=True)
+for p in [*sorted(trial.glob("metric-16-*.cnf")),*sorted(trial.glob("metric-16-*.proof.json"))]:
+    assert p.read_bytes()==(work/p.name).read_bytes();print("regenerated",p.name,sha256(p.read_bytes()).hexdigest(),flush=True)
+print(run([trial/"replay.py",pkg]),flush=True)
+print(run([trial/"checks.py"]),flush=True)
+print(run([trial/"fixtures.py","normal",16]),flush=True)
+sys.path.insert(0,str(mirror/"scripts"))
+from pnp_median_frame import dimacs
+from pnp_dual_numbers import write_dimacs
+from pnp_interval_field import compile_source,network_cnf
+from pnp_hypermetric_field import ProperLift
+src=trial/"cli-source.cnf";graph=trial/"cli-network.cnf";table=trial/"cli-metric.json"
+write_dimacs([],src)
+print(run([mirror/"scripts/pnp_hypermetric_field.py",src,"--cnf",graph,"--distances",table]),flush=True)
+original,_=compile_source(dimacs(src));obj=ProperLift(original);data=json.loads(table.read_bytes())
+assert list(map(tuple,dimacs(graph)))==list(map(tuple,network_cnf(obj.net)))
+vs=data["names"];assert (data["low"],data["high"],data["denominator"])==(obj.net.low,obj.net.high,768)
+assert set(vs)==set(obj.net.parents) and data["distances"]==[[obj.numerator(u,v) for v in vs] for u in vs]
+print("CLI source to physical CNF and exact normalized table:",len(vs),"states and",len(vs)**2,"matrix entries",flush=True)
+from pnp_lattice_fibres import solve
+for name,state in (("tree-32-0",False),("tree-32-1",True),("layers-48-0",False),("layers-48-1",True)):
+    f=root/"out/pnp-interval-field"/(name+".cnf");raw=dimacs(f);r=solve(raw);assert r.answer==state,(name,r)
+    if state:assert all(set(r.word).intersection(row) for row in raw)
+    print("previous release original",name,r.answer,r.method,flush=True)
+
+baseline.py SHA-256 b975374735188bf5497ead26b2c3b4bd78a879a0a461937b1128abcd87e63b26
+from pathlib import Path
+import subprocess,sys
+root=Path.cwd();work=root/"out/pnp-metric-field";old=root/"out/pnp-interval-field/release-final/review-scripts"
+if len(sys.argv)>2:
+    sys.path.insert(0,str(old))
+    from pnp_median_frame import dimacs
+    from pnp_interval_field import decode_source
+    from pnp_lattice_fibres import solve
+    f=work/(sys.argv[2]+".cnf");raw=dimacs(f)
+    if sys.argv[1]=="chart":
+        a,_,r=decode_source(raw,max(64,4*(1+len(raw)+sum(map(len,raw)))));print(a,None if r is None else r.method,flush=True)
+    else:
+        r=solve(raw);print(r.answer,r.method,flush=True)
+        if r.answer:assert all(set(r.word).intersection(s) for s in raw)
+else:
+    for name in ("metric-16-0","metric-16-1"):
+        for mode in ("chart","combined"):
+            try:
+                p=subprocess.run([sys.executable,"-B",__file__,mode,name],capture_output=True,encoding="utf8",timeout=60,check=True)
+                print(name,mode,p.stdout.strip(),flush=True)
+            except subprocess.TimeoutExpired:print(name,mode,"no completed timed measurement",flush=True)
+
+物理原式与独立重建的原行证书
+FIXTURE 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad  metric-16-0.cnf
+FIXTURE 961a99fccbb03eafef3a628e71b6c09d784191643b0ef4f159944991835b4647  metric-16-0.proof.json
+FIXTURE 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd  metric-16-1.cnf
+FIXTURE 9ec9a44584c439a35d50a235859119b9f0efdd04a4f70ea37ca7b469816dd4d7  metric-16-1.proof.json
+
+冻结判门的两端
+metric-16-0 98 states 324 raw clauses 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad
+324 original clauses and 2 suggested words; transversal none
+2 validated affine words certify 196/196 singleton exclusions
+frozen signed none
+verified polynomial-width certificate on final 7 rows: true
+frozen polynomial none; total none; front none
+ 
+metric-16-1 98 states 320 raw clauses 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd
+320 original clauses and 2 suggested words; transversal none
+2 validated affine words certify 194/194 singleton exclusions
+frozen signed none
+verified polynomial-width certificate on final 7 rows: true
+frozen polynomial none; total none; front none
+
+同一原式在旧入口的实测（超时不作未决结论）
+metric-16-0 chart None selector budget
+metric-16-0 combined no completed timed measurement
+metric-16-1 chart None selector budget
+metric-16-1 combined True affine coordinate identifications: exterior complementary cuts
+
+从独立副本重算、核验及原式回放
+42 source programs agree byte for byte
+metric-16-0 98 states 324 raw clauses 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad
+raw chart False conditional equality of interval ports 16 exact residual 1/97 original consequences 98
+metric-16-1 98 states 320 raw clauses 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd
+raw chart True conditional equality of interval ports 15 exact residual 0 original consequences 0
+regenerated metric-16-0.cnf 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad
+regenerated metric-16-1.cnf 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd
+regenerated metric-16-0.proof.json 961a99fccbb03eafef3a628e71b6c09d784191643b0ef4f159944991835b4647
+regenerated metric-16-1.proof.json 9ec9a44584c439a35d50a235859119b9f0efdd04a4f70ea37ca7b469816dd4d7
+324 raw clauses, 98 checked consequences: UNSAT
+320 raw clauses: SAT
+ 
+Lean rejected altered trace
+Lean rejected altered source
+Lean rejected altered word
+250 unrestricted cyclic near/far diagrams: exact independent grid and Boolean words; [Fraction(0, 1), Fraction(1, 4), Fraction(1, 3), Fraction(1, 2), Fraction(1, 1)]
+820 arbitrary interval systems: 1925 original models and all quotient fibres checked; 805 bounded decisions, 15 deferred; 816 nonlinear metric projections
+72 disjoint-interior compositions: independent expanded graph distances; overlap, degenerate anchors, nonmetric table rejected
+17 distinct physical sites, 29 simultaneous exact intervals; all 131072 words checked, 946 legal words, all equate the antipodes
+lift 50 names, 88 rows, minimum numerator 128 of 768; source models 0
+lift 51 names, 88 rows, minimum numerator 128 of 768; source models 2
+lift 99 names, 176 rows, minimum numerator 128 of 768; source models 0
+1200 signed shell weights, three complete lifted distance tables, two comparisons with every global seed; five raw 3-CNF endpoints
+500 coordinate tables: all integral cut costs agree, 85 strict slack certificates, 223 original common words
+metric-16-0 98 states 324 raw clauses 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad
+joint False Dirichlet intervals of the original clauses: conditional equality of interval ports
+metric-16-1 98 states 320 raw clauses 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd
+joint True Dirichlet intervals of the original clauses: conditional equality of interval ports
+51 states; 88 interval rules; normalized endpoints 1 2
+CLI source to physical CNF and exact normalized table: 51 states and 2601 matrix entries
+previous release original tree-32-0 False Dirichlet intervals of the original clauses: avoiding a path
+previous release original tree-32-1 True Dirichlet intervals of the original clauses: avoiding a path
+previous release original layers-48-0 False Dirichlet intervals of the original clauses: merged boundary assignments
+previous release original layers-48-1 True Dirichlet intervals of the original clauses: merged boundary assignments
+
+G-PDE 求解能力边界：含噪回读、闭路输运、长期极限与观测代价
+gpde_transport.py SHA-256 938c3e3b2dc9076933a2203363d18e41a64f6400a60eb30a39d66d1421799f2e
+"""Exact readback and measurement bounds for explicit binary affine law-space fields."""
+
+import argparse
+import json
+from pathlib import Path
+
+from pnp_median_frame import echelon, lift, rank, read, reduce_row, vector
+
+
+def add_tagged(pivots, row, tag):
+    """Carry provenance, or a relation, through the same elimination as the physical row."""
+    row, tag = reduce_row(pivots, row, tag)
+    if row:
+        pivots[row.bit_length() - 1] = row, tag
+    return row, tag
+
+
+def indices(mask):
+    while mask:
+        bit = mask & -mask
+        yield bit.bit_length() - 1
+        mask ^= bit
+
+
+def raw_rows(spec):
+    names = spec["names"]
+    if not isinstance(names, list) or any(not isinstance(v, str) for v in names):
+        raise ValueError("names must be a list of physical coordinate labels")
+    pos = {v: i for i, v in enumerate(names)}
+    if len(pos) != len(names):
+        raise ValueError("each physical coordinate needs one name")
+
+    def bits(values):
+        if not isinstance(values, list) or any(
+            type(v) is not int or v not in (0, 1) for v in values
+        ):
+            raise ValueError("expected binary coefficients")
+        return values
+
+    def mask(terms):
+        if not isinstance(terms, list) or any(t not in pos for t in terms):
+            raise ValueError("unknown coordinate or invalid linear form")
+        result = 0
+        for t in terms:
+            result ^= 1 << pos[t]
+        return result
+
+    rows, labels = [], []
+    for i, edge in enumerate(spec.get("transports", [])):
+        source, target = edge["source"], edge["target"]
+        mask(source)
+        mask(target)
+        matrix, offset = edge["linear"], bits(edge["offset"])
+        if not len(matrix) == len(offset) == len(target):
+            raise ValueError("transport target, matrix and offset dimensions differ")
+        for j, (v, coeffs, b) in enumerate(zip(target, matrix, offset)):
+            if len(bits(coeffs)) != len(source):
+                raise ValueError("wrong transport source dimension")
+            row = [v] + [u for u, c in zip(source, coeffs) if c]
+            rows.append((mask(row), b))
+            labels.append(["transport", i, j])
+    for key in ("equations", "observations"):
+        for i, record in enumerate(spec.get(key, [])):
+            rows.append((mask(record["terms"]), bits([record["value"]])[0]))
+            labels.append([key, i])
+    return (
+        names,
+        rows,
+        labels,
+        [mask(c) for c in spec["target"]],
+        [mask(d) for d in spec.get("probes", [])],
+    )
+
+
+def null_directions(width, pivots):
+    """One homogeneous solution per free coordinate, with zero on all other free coordinates."""
+    ordered = sorted(pivots.items())
+    for j in range(width):
+        if j in pivots:
+            continue
+        direction = 1 << j
+        for i, (row, _) in ordered:
+            direction |= ((row & direction).bit_count() % 2) << i
+        yield direction
+
+
+def optimal_combinations(equations, targets, probes):
+    combined, intersection = {}, {}
+    for i, d in enumerate(probes):
+        add_tagged(combined, reduce_row(equations, d)[0], 1 << i)
+    ds = len(probes)
+    answer = []
+    for i, c in enumerate(targets):
+        remainder, tag = add_tagged(
+            combined, reduce_row(equations, c)[0], 1 << (ds + i)
+        )
+        if remainder:
+            continue
+        sensors = tag & ((1 << ds) - 1)
+        outputs = tag >> ds
+        measure = vector(probes, sensors)
+        if not add_tagged(intersection, reduce_row(equations, measure)[0], 0)[0]:
+            continue
+        remainder, offset = reduce_row(equations, measure ^ vector(targets, outputs))
+        if remainder:
+            raise ArithmeticError("unreconciled observation in quotient")
+        answer.append(
+            {
+                "probes": list(indices(sensors)),
+                "targets": list(indices(outputs)),
+                "offset": offset,
+            }
+        )
+    return answer
+
+
+def solve(spec):
+    """Indices in observations and output equations are zero-based; the input contains no hidden state."""
+    names, rows, labels, targets, probes = raw_rows(spec)
+    pivots, ok = echelon(rows)
+    if not ok:
+        trace = {}
+        rhs = sum(b << i for i, (_, b) in enumerate(rows))
+        for i, (a, _) in enumerate(rows):
+            rem, tag = add_tagged(trace, a, 1 << i)
+            if not rem and (tag & rhs).bit_count() % 2:
+                return {
+                    "consistent": False,
+                    "contradiction": [labels[j] for j in indices(tag)],
+                }
+        raise ArithmeticError("no original-row contradiction")
+    width = len(names)
+    base = lift(rows)
+    tbase = read(base, targets)
+    image, _ = echelon((read(k, targets), 0) for k in null_directions(width, pivots))
+    both, _ = echelon([(r, 0) for r, _ in rows] + [(d, 0) for d in probes])
+    joint_rows = [row for row, _ in both.values()]
+    remaining = rank([*joint_rows, *targets]) - len(both)
+    plans = optimal_combinations(pivots, targets, probes)
+    if len(plans) + remaining != len(image):
+        raise ArithmeticError("instrument count does not match the missing ranks")
+    result = {
+        "consistent": True,
+        "section": [names[i] for i in indices(base)],
+        "section_dimension": width - len(pivots),
+        "target_origin": list(indices(tbase)),
+        "target_directions": [list(indices(row)) for row, _ in image.values()],
+        "ambiguity": len(image),
+        "ambiguity_after_all_probes": remaining,
+        "optimal_joint_measurements": plans,
+    }
+    if remaining:
+        direction = next(k for k in null_directions(width, both) if read(k, targets))
+        result["indistinguishable_section"] = [
+            names[i] for i in indices(base ^ direction)
+        ]
+    if "selected" in spec:
+        selected = spec["selected"]
+        if not isinstance(selected, list) or any(
+            type(i) is not int or not 0 <= i < len(probes) for i in selected
+        ):
+            raise ValueError(
+                "selected instruments must be valid zero-based probe indices"
+            )
+        scope = [r for r, _ in rows] + [probes[i] for i in selected]
+        result["ambiguity_after_selected"] = rank([*scope, *targets]) - rank(scope)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "source",
+        type=Path,
+        help="JSON field, original equations, observations and target",
+    )
+    args = parser.parse_args()
+    print(
+        json.dumps(
+            solve(json.loads(args.source.read_text(encoding="utf-8"))),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+gpde_observation_radius.py SHA-256 8124cc89a62bbe773f1291204064a77211f9eee53b566369678d3d51fbe4d383
+"""Minimax error for an explicit finite table of scalar readouts with bounded observation noise."""
+
+import argparse
+import json
+from decimal import Decimal
+from fractions import Fraction
+from itertools import combinations_with_replacement
+from pathlib import Path
+
+
+def rational(value):
+    if not isinstance(value, (int, str, Decimal, Fraction)) or isinstance(value, bool):
+        raise ValueError("use an integer, decimal literal, or rational string")
+    return Fraction(value)
+
+
+def distance(x, y):
+    if len(x) != len(y):
+        raise ValueError("inconsistent observation dimensions")
+    return max((abs(a - b) for a, b in zip(x, y)), default=Fraction(0))
+
+
+def coordinates(values):
+    if not isinstance(values, (list, tuple)):
+        raise ValueError("expected a list of observation coordinates")
+    return tuple(map(rational, values))
+
+
+def solve(spec):
+    eps = rational(spec["epsilon"])
+    if eps < 0:
+        raise ValueError("negative noise bound")
+    rows = [
+        (r["id"], coordinates(r["q"]), rational(r["value"])) for r in spec["states"]
+    ]
+    if any(not isinstance(key, str) for key, _, _ in rows) or len(
+        {r[0] for r in rows}
+    ) != len(rows):
+        raise ValueError("state labels must be distinct strings")
+    width = len(rows[0][1]) if rows else None
+
+    def point(values):
+        q = coordinates(values)
+        if width is not None and len(q) != width:
+            raise ValueError("inconsistent observation dimensions")
+        return q
+
+    if any(len(q) != width for _, q, _ in rows):
+        raise ValueError("inconsistent observation dimensions")
+
+    def fibre(y):
+        active = [r for r in rows if distance(r[1], y) <= eps]
+        if not active:
+            return None
+        return min(active, key=lambda r: r[2]), max(active, key=lambda r: r[2])
+
+    allowed = None
+    if "allowed_reports" in spec:
+        allowed = {point(v) for v in spec["allowed_reports"]}
+
+    def candidates():
+        if allowed is not None:
+            for y in sorted(allowed):
+                ends = fibre(y)
+                if ends is not None:
+                    yield y, ends[0], ends[1]
+        else:
+            for lo, hi in combinations_with_replacement(rows, 2):
+                if distance(lo[1], hi[1]) <= 2 * eps:
+                    y = tuple((a + b) / 2 for a, b in zip(lo[1], hi[1]))
+                    if lo[2] <= hi[2]:
+                        yield y, lo, hi
+                    else:
+                        yield y, hi, lo
+
+    best = max(candidates(), key=lambda item: item[2][2] - item[1][2], default=None)
+    result = {"reachable": best is not None}
+    if best is not None:
+        y, lo, hi = best
+        result.update(
+            radius=str((hi[2] - lo[2]) / 2),
+            witness_report=list(map(str, y)),
+            witness_states=[lo[0], hi[0]],
+        )
+    if "received" in spec:
+        y = point(spec["received"])
+        if allowed is not None and y not in allowed:
+            raise ValueError("received value outside the allowed report set")
+        ends = fibre(y)
+        result["received_reachable"] = ends is not None
+        if ends is not None:
+            lo, hi = ends[0][2], ends[1][2]
+            result.update(interval=[str(lo), str(hi)], estimate=str((lo + hi) / 2))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    args = parser.parse_args()
+    spec = json.loads(args.source.read_text(encoding="utf8"), parse_float=Decimal)
+    print(json.dumps(solve(spec), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+checks.py SHA-256 096b2f035da4b70e69e57b4479b13931cc059fbcb8aec86061af60ab35ad2192
+from pathlib import Path
+from fractions import Fraction as F
+from itertools import product,combinations
+from functools import lru_cache
+import json,random,sys
+root=Path.cwd();sys.path.insert(0,str(root/"scripts"))
+from gpde_transport import solve
+from gpde_observation_radius import solve as radius
+rg=random.Random(710249)
+def support(i):return [j for j in range(i.bit_length()) if i>>j&1]
+def enc(seq):return sum(1<<j for j in seq)
+def val(bits,terms):return sum(bits[x] for x in terms)%2
+def pack(x):return enc(i for i,b in enumerate(x) if b)
+def eqs(spec):
+    rows={}
+    for i,e in enumerate(spec.get("transports",())):
+        for j,v in enumerate(e["target"]):
+            rows["transport",i,j]=([v]+[w for w,b in zip(e["source"],e["linear"][j]) if b],e["offset"][j])
+    for key in ("equations","observations"):
+        for i,d in enumerate(spec.get(key,[])):rows[key,i]=(d["terms"],d["value"])
+    return rows
+def read(b,forms):return pack(val(b,c) for c in forms)
+def allowed(spec,x):
+    return all(val(x,row)==b for row,b in eqs(spec).values())
+def bits(names,ones):
+    assert len(set(ones))==len(ones) and set(ones)<=set(names)
+    return {v:int(v in ones) for v in names}
+stats=[0,0,0,0]
+def audit(spec):
+    r=solve(spec);ns=spec["names"];rows=eqs(spec);probes=spec.get("probes",[]);targets=spec["target"]
+    words=[d for a in product(range(2),repeat=len(ns)) for d in [dict(zip(ns,a))] if allowed(spec,d)]
+    assert bool(words)==r["consistent"];stats[0]+=1
+    if not words:
+        trace=[rows[tuple(l)] for l in r["contradiction"]]
+        assert sum(b for _,b in trace)%2 and all(sum(row.count(v) for row,_ in trace)%2==0 for v in ns)
+        stats[1]+=1;return
+    stats[2]+=len(words)
+    base=bits(ns,r["section"]);assert allowed(spec,base);assert len(words)==1<<r["section_dimension"]
+    image={read(w,targets) for w in words};out={enc(r["target_origin"])}
+    for direction in r["target_directions"]:out|={v^enc(direction) for v in out}
+    assert out==image and len(out)==1<<r["ambiguity"]
+    expected={};compressed={};selected={}
+    for w in words:
+        d=read(w,probes);t=read(w,targets);trace=0
+        for i,h in enumerate(r["optimal_joint_measurements"]):
+            bit=(d & enc(h["probes"])).bit_count()%2;trace|=bit<<i
+            assert ((t & enc(h["targets"])).bit_count()%2)==(bit^h["offset"])
+        expected.setdefault(d,set()).add(t);compressed.setdefault(trace,set()).add(t)
+        sel=spec.get("selected",[]);selected.setdefault(d&enc(set(sel)),set()).add(t)
+    assert {frozenset(s) for s in expected.values()}=={frozenset(s) for s in compressed.values()}
+    for s in expected.values():assert len(s)==1<<r["ambiguity_after_all_probes"]
+    assert len(compressed)==1<<len(r["optimal_joint_measurements"])
+    if "selected" in spec:assert all(len(x)==1<<r["ambiguity_after_selected"] for x in selected.values())
+    if r["ambiguity_after_all_probes"]:
+        x=bits(ns,r["indistinguishable_section"]);assert allowed(spec,x)
+        assert read(base,probes)==read(x,probes) and read(base,targets)!=read(x,targets);stats[3]+=1
+    else:assert "indistinguishable_section" not in r
+def named(n):return [f"physical_{i}" for i in range(n)]
+for i in range(780):
+    n=rg.randrange(8);names=named(n)
+    form=lambda:[rg.choice(names) for _ in range(rg.randrange(0,5))] if names else []
+    spec={"names":names,"equations":[],"observations":[],"transports":[],"target":[form() for _ in range(rg.randrange(5))],"probes":[form() for _ in range(rg.randrange(6))]}
+    x={v:rg.randrange(2) for v in names}
+    for key in ("equations","observations"):
+        for _ in range(rg.randrange(0,5)):
+            c=form();spec[key].append(dict(terms=c,value=rg.randrange(2) if i%3==0 else val(x,c)))
+    for _ in range(rg.randrange(3)):
+        a=rg.sample(names,rg.randint(0,n));b=rg.sample(names,rg.randint(0,n))
+        matrix=[[rg.randrange(2) for _ in a] for _ in b]
+        offset=[x[k]^val(x,[j for j,o in zip(a,row) if o]) for k,row in zip(b,matrix)]
+        spec["transports"].append(dict(source=a,target=b,linear=matrix,offset=offset))
+    spec["selected"]=rg.sample(range(len(spec["probes"])),rg.randrange(len(spec["probes"])+1))
+    audit(spec)
+print("780 heterogeneous affine sources:",stats[1],"contradictions replayed,",stats[2],"original sections,",stats[3],"colliding source pairs; all target cosets agree",flush=True)
+def cyc(n,odd):
+    names=named(n)
+    return {"names":names,"transports":[dict(source=[a],target=[b],linear=[[1]],offset=[int(bool(odd and i==0))]) for i,(a,b) in enumerate(zip(names,names[1:]+names[:1]))],"target":[[names[0]]]}
+balls=0
+for radius_value in range(15):
+    n=2*radius_value+4
+    for odd in (False,True):
+        sp=cyc(n,odd);ret=solve(sp);assert ret["consistent"]!=odd
+        if not odd:assert ret["section_dimension"]==1
+        for centre in range(n):
+            arc=[(centre+j)%n for j in range(-radius_value,radius_value+1)];g={arc[0]:0}
+            for a,b in zip(arc,arc[1:]):
+                bval=sp["transports"][a]["offset"][0];g[b]=g[a]^bval
+                assert g[a]^g[b]^bval==0
+            balls+=1
+print("15 radii:",balls,"overlapping local charts all trivialized separately, 30 global roots replayed",flush=True)
+def match_instance(q,edges):
+    names=[f"{k}:{i}" for k in range(3) for i in range(q)]
+    return dict(names=names,target=[names],probes=[[f"{k}:{i}" for k,i in enumerate(t)] for t in edges])
+def covers(q,edges):
+    return any(all(len({t[k] for t in chosen})==q for k in range(3)) for chosen in combinations(edges,q))
+def selection_works(q,edges):
+    masks=[sum(1<<(k*q+a) for k,a in enumerate(t)) for t in edges];allones=(1<<(3*q))-1
+    return any(d==allones for n in range(min(q,len(edges))+1) for sub in combinations(masks,n) for d in [xor_all(sub)])
+def xor_all(xs):
+    a=0
+    for x in xs:a^=x
+    return a
+all_edges=list(product(range(2),repeat=3));truths=0
+for sub in range(1<<8):
+    edges=[t for i,t in enumerate(all_edges) if sub>>i&1];sp=match_instance(2,edges)
+    cert=covers(2,edges);assert selection_works(2,edges)==cert;truths+=cert
+    drows=[]
+    for e in edges:drows.append(sum(1<<(2*k+i) for k,i in enumerate(e)))
+    def adaptive(xs,left):
+        if len({x.bit_count()%2 for x in xs})<=1:return True
+        if left==0:return False
+        for m in drows:
+            s={0:[],1:[]}
+            for x in xs:s[(x&m).bit_count()%2].append(x)
+            if s[0] and s[1] and all(adaptive(ys,left-1) for ys in s.values()):return True
+        return False
+    assert adaptive(list(range(64)),2)==cert
+    if cert:
+        chosen=next(inds for inds in combinations(range(len(edges)),2) if len({t for j in inds for t in sp["probes"][j]})==6)
+        sp["selected"]=list(chosen);assert solve(sp)["ambiguity_after_selected"]==0
+for _ in range(120):
+    edges=rg.sample(list(product(range(3),repeat=3)),rg.randrange(16));assert selection_works(3,edges)==covers(3,edges)
+for n in (0,1,2,7,96,2048):
+    ns=named(n);sp=dict(names=ns,target=[ns],probes=[[v] for v in ns],selected=list(range(max(0,n-1))))
+    r=solve(sp);assert len(r["optimal_joint_measurements"])==int(n>0)
+    if n:assert r["optimal_joint_measurements"][0]["probes"]==list(range(n)) and r["ambiguity_after_selected"]==1
+print("256 complete three-part catalogues and adaptive depth-two trees,",truths,"perfect covers; 120 nine-site reductions; 2048 primitive readings or one joint observation",flush=True)
+def rat(x):return F(str(x))
+def ldist(x,y):return max((abs(i-j) for i,j in zip(x,y)),default=F(0))
+half=0;empty=0
+for i in range(400):
+    n=rg.randrange(1,9);dim=rg.randrange(0,3);ep=F(rg.randrange(0,7),3)
+    rows=[(str(j),tuple(F(rg.randrange(-7,8),3) for _ in range(dim)),F(rg.randrange(-9,10),5)) for j in range(n)]
+    spec=dict(states=[dict(id=j,q=list(q),value=t) for j,q,t in rows],epsilon=ep)
+    if i%2:
+        reports=sorted({tuple(F(rg.randrange(-11,12),3) for _ in range(dim)) for _ in range(rg.randrange(1,10))})
+        spec["allowed_reports"]=[list(y) for y in reports]
+    else:
+        coords=[]
+        for j in range(dim):
+            cuts=sorted({q[j]+s*ep for _,q,_ in rows for s in (-1,1)})
+            coords.append(sorted(set(cuts+[(a+b)/2 for a,b in zip(cuts,cuts[1:])])))
+        reports=list(product(*coords))
+    def answers(y):return [t for _,q,t in rows if ldist(q,y)<=ep]
+    samples=[(y,ans) for y in reports if (ans:=answers(y))]
+    if reports:spec["received"]=list(rg.choice(reports))
+    ret=radius(spec);assert ret["reachable"]==bool(samples)
+    if samples:
+        worst=max(max(s)-min(s) for y,s in samples)/2;assert worst==F(ret["radius"])
+        y=tuple(map(F,ret["witness_report"]));ids=ret["witness_states"]
+        pair=[next(row for row in rows if row[0]==j) for j in ids]
+        assert max(ldist(row[1],y) for row in pair)<=ep and pair[1][2]-pair[0][2]==2*worst
+        if "allowed_reports" in spec:assert y in reports
+        half+=bool(worst)
+    else:empty+=1
+    if "received" in spec:
+        ys=answers(spec["received"]);assert ret["received_reachable"]==bool(ys)
+        if ys:assert list(map(F,ret["interval"]))==[min(ys),max(ys)] and F(ret["estimate"])==(min(ys)+max(ys))/2
+print("400 exact rational noise tables with independent cell enumeration:",half,"positive radii,",empty,"empty accessible report sets",flush=True)
+for n in range(1,12):
+    for ep in (F(0),F(1,100),F(1,7),F(1,2),F(1)):
+        t=min(F(1),2*n*ep);obs=t/n;halferr=t/2
+        tab=dict(states=[dict(id="zero",q=[0],value=0),dict(id="last",q=[obs],value=t)],epsilon=ep,received=[obs/2])
+        r=radius(tab);assert F(r["radius"])==halferr==min(F(1,2),n*ep)
+nonhalting=halted=0
+for n in range(1,5):
+    for f in product(range(n),repeat=n):
+        for h in range(1<<n):
+            step=tuple(i if h>>i&1 else f[i] for i in range(n))
+            for start in range(n):
+                seq=[];a=start
+                while a not in seq:
+                    seq.append(a);a=step[a]
+                hit=any(h>>v&1 for v in seq);assert hit==bool(h>>a&1)
+                halted+=hit;nonhalting+=not hit
+            before=[rg.randrange(-5,6) for _ in range(n)]
+            after=[sum(before[j] for j in range(n) if step[j]==i) for i in range(n)]
+            assert sum(after)==sum(before) and sum(map(abs,after))<=sum(map(abs,before))
+print("55 sharp truncated noise witnesses; finite supported transports:",halted,"absorbing hits and",nonhalting,"certified cycles; signed mass and nonexpansiveness checked",flush=True)
+def rejects(f,s):
+    try:f(s)
+    except (ValueError,TypeError,KeyError):return
+    raise AssertionError(s)
+rejects(solve,dict(names=["a","a"],target=[]))
+rejects(solve,dict(names=["a"],target=[["b"]]))
+rejects(solve,dict(names=["a"],target=[],probes=[],selected=[0]))
+rejects(solve,dict(names=["a"],target=[],transports=[dict(source=["a"],target=["a"],linear=[[2]],offset=[0])]))
+rejects(radius,dict(states=[],epsilon=-1))
+rejects(radius,dict(states=[dict(id="z",q=[0],value=0),dict(id="z",q=[0],value=1)],epsilon=0))
+rejects(radius,dict(states=[],allowed_reports=[[0]],received=[1],epsilon=0))
+print("invalid physical scopes, transport coefficients, probe indices and report channels rejected",flush=True)
+def prime_rank(rows, p):
+    mat=[list(row) for row in rows]; piv=0
+    for j in range(len(rows[0]) if rows else 0):
+        ix=next((i for i in range(piv,len(mat)) if mat[i][j]%p),None)
+        if ix is None:continue
+        mat[piv],mat[ix]=mat[ix],mat[piv]; inv=pow(mat[piv][j]%p,-1,p)
+        mat[piv]=[(v*inv)%p for v in mat[piv]]
+        for i in range(piv+1,len(mat)):
+            c=mat[i][j]%p
+            mat[i]=[(v-c*w)%p for v,w in zip(mat[i],mat[piv])]
+        piv+=1
+    return piv
+mixed=0
+for p in (3,5,7):
+    for i in range(50):
+        n=rg.randrange(1,5);new=lambda:tuple(rg.randrange(p) for _ in range(n))
+        B=[new() for _ in range(rg.randrange(3))];C=[new() for _ in range(rg.randrange(1,4))];D=[new() for _ in range(rg.randrange(4))];x0=new()
+        ev=lambda x,rows:tuple(sum(a*b for a,b in zip(x,row))%p for row in rows)
+        b=ev(x0,B);fibres={}
+        for x in product(range(p),repeat=n):
+            if ev(x,B)==b:fibres.setdefault(ev(x,D),set()).add(ev(x,C))
+        a=prime_rank(B+C,p)-prime_rank(B,p);left=prime_rank(B+D+C,p)-prime_rank(B+D,p)
+        assert len(set.union(*fibres.values()))==p**a
+        assert all(len(q)==p**left for q in fibres.values())
+        assert len({frozenset(q) for q in fibres.values()})==p**(a-left);mixed+=1
+print(mixed,"odd-prime affine fields cross-checked by all original words over F3, F5 and F7",flush=True)
+from math import pi, cos, sin, sqrt
+for i in range(120):
+    n=rg.randrange(1,25);xs=[F(rg.randrange(-8,9),5) for _ in range(n)];m=64
+    flux=[];source=[];forcing=[]
+    for k in range(m):
+        y=pi*(k+0.5)/m
+        source.append(sum(float(x)*sin(j*y) for j,x in enumerate(xs,1))*sqrt(2/pi))
+        flux.append(sum(float(x/j)*cos(j*y) for j,x in enumerate(xs,1))*sqrt(2/pi))
+        forcing.append(sum(float(x/(j*j))*j*j*sin(j*y) for j,x in enumerate(xs,1))*sqrt(2/pi))
+    assert max(abs(a-b) for a,b in zip(source,forcing))<1.e-12
+    assert abs(pi/m*sum(x*x for x in source)-float(sum(x*x for x in xs)))<1.e-10
+    assert abs(pi/m*sum(x*x for x in flux)-float(sum((x/j)**2 for j,x in enumerate(xs,1))))<1.e-10
+print("120 finite Dirichlet-Poisson sources: gradient and forcing norms independently integrated in physical space",flush=True)
+
+review.py SHA-256 0576727e81d2777969f46d348962c36dd93d231afe7be52d5f97178cc4ddad65
+from pathlib import Path
+from shutil import copyfile
+from hashlib import sha256
+import subprocess,sys,re,json
+root=Path.cwd();work=root/"out/solver-boundary";release=work/"release";mirror=release/"checked-inputs";samples=mirror/"out/solver-boundary"
+samples.mkdir(parents=True,exist_ok=True);(mirror/"scripts").mkdir(exist_ok=True)
+progs=sorted((release/"review-scripts").glob("*.py"));assert len(progs)==44
+for f in progs:
+    assert f.read_bytes()==(root/"scripts"/f.name).read_bytes();copyfile(f,mirror/"scripts"/f.name)
+for name in ("checks.py","review.py"):copyfile(work/name,samples/name)
+print("44 solver and dependency sources agree byte for byte",flush=True)
+def run(args,expect=0):
+    p=subprocess.run([sys.executable,"-B",*map(str,args)],cwd=mirror,capture_output=True,encoding="utf8")
+    assert p.returncode==expect,(p.stdout[-1100:],p.stderr[-1100:]);return p.stdout.strip()
+print(run([samples/"checks.py"]),flush=True)
+doc=(root/"GAlgebraPlus/README.md").read_text(encoding="utf8").split("## G-PDE 求解的能力边界\n",1)[1].split("\n## 研究族与验收范围",1)[0]
+fence=chr(96)*3;examples=re.findall(fence+r"json\n(.*?)\n"+fence,doc,re.S);assert len(examples)==2
+inputs=[]
+for text in examples:
+    spec=json.loads(text);key="gpde_transport" if "names" in spec else "gpde_observation_radius"
+    f=samples/(key+".json");f.write_text(text+"\n",encoding="utf8",newline="\n");result=json.loads(run([mirror/"scripts"/(key+".py"),f]))
+    if key=="gpde_transport":
+        assert result["ambiguity"]==1 and result["ambiguity_after_selected"]==1 and result["ambiguity_after_all_probes"]==0
+        assert result["optimal_joint_measurements"]==[dict(probes=[0,1],targets=[0],offset=0)]
+    else:assert result["radius"]=="1/2" and result["estimate"]=="1/2" and result["witness_states"]==["a","b"]
+    inputs.append(f);print("documented CLI",key,sha256(f.read_bytes()).hexdigest(),json.dumps(result,sort_keys=True),flush=True)
+sys.path.insert(0,str(mirror/"scripts"))
+from gpde_transport import solve
+from gpde_observation_radius import solve as noise
+# Matrix rows in the two transporter charts need not commute.
+ns=["a","b","u","v","s","t"]
+spec=dict(names=ns,transports=[
+    dict(source=ns[:2],target=ns[2:4],linear=[[1,1],[0,1]],offset=[0,0]),
+    dict(source=ns[2:4],target=ns[4:],linear=[[1,0],[1,1]],offset=[1,0]),
+    dict(source=ns[:2],target=ns[4:],linear=[[1,0],[0,1]],offset=[0,0])],
+    target=[ns[:1],ns[1:2]],probes=[])
+one=solve(spec);assert one["section_dimension"]==0 and one["ambiguity"]==0
+other=dict(spec,observations=[dict(terms=["a"],value=int("a" not in one["section"]))])
+no=solve(other);assert not no["consistent"] and any(r[0]=="observations" for r in no["contradiction"])
+for name,obj in (("unique-field",spec),("incompatible-field",other)):
+    f=samples/(name+".json");f.write_text(json.dumps(obj,separators=(",",":"))+"\n",encoding="utf8",newline="\n")
+    assert json.loads(run([mirror/"scripts/gpde_transport.py",f]))==solve(obj)
+    inputs.append(f);print("original physical field",name,sha256(f.read_bytes()).hexdigest(),json.dumps(solve(obj),sort_keys=True),flush=True)
+# A change to the permission to take a real midpoint changes the attainable error.
+x=dict(states=[dict(id="A",q=[0],value=0),dict(id="B",q=[2],value=10)],epsilon=1)
+assert noise(x)["radius"]=="5"
+assert noise(dict(x,allowed_reports=[[0],[2]]))["radius"]=="0"
+print("unrestricted vs two allowed reports: exact radius 5 vs 0; all four CLI inputs regenerated",flush=True)
+
+gpde_observation_radius.json SHA-256 26fa2d98d4df90e65a844729e0d7f8aa6eb3303ffe792d80aea3b66594d7c2d6
+{"states":[{"id":"a","q":[0],"value":0},{"id":"b","q":[1],"value":1}],"epsilon":"1/2","received":["1/2"]}
+
+gpde_transport.json SHA-256 c8825b0504897bd8a966a2c36236ff0377bfa3540ea5126f8211e448254ceb25
+{"names":["x","y"],"target":[["x","y"]],"probes":[["x"],["y"]],"selected":[0]}
+
+incompatible-field.json SHA-256 d4aa41a1c2fd10a26c8546a6011cdd0cce296bd875f4cef02083a10a8e1e7c0e
+{"names":["a","b","u","v","s","t"],"transports":[{"source":["a","b"],"target":["u","v"],"linear":[[1,1],[0,1]],"offset":[0,0]},{"source":["u","v"],"target":["s","t"],"linear":[[1,0],[1,1]],"offset":[1,0]},{"source":["a","b"],"target":["s","t"],"linear":[[1,0],[0,1]],"offset":[0,0]}],"target":[["a"],["b"]],"probes":[],"observations":[{"terms":["a"],"value":0}]}
+
+unique-field.json SHA-256 2f2c360599d32e16cd534a3f5fba102355e8411946aa7f7e09fc5231c4d9edb1
+{"names":["a","b","u","v","s","t"],"transports":[{"source":["a","b"],"target":["u","v"],"linear":[[1,1],[0,1]],"offset":[0,0]},{"source":["u","v"],"target":["s","t"],"linear":[[1,0],[1,1]],"offset":[1,0]},{"source":["a","b"],"target":["s","t"],"linear":[[1,0],[0,1]],"offset":[0,0]}],"target":[["a"],["b"]],"probes":[]}
+
+独立输入摘要
+FIXTURE 26fa2d98d4df90e65a844729e0d7f8aa6eb3303ffe792d80aea3b66594d7c2d6  gpde_observation_radius.json
+FIXTURE c8825b0504897bd8a966a2c36236ff0377bfa3540ea5126f8211e448254ceb25  gpde_transport.json
+FIXTURE d4aa41a1c2fd10a26c8546a6011cdd0cce296bd875f4cef02083a10a8e1e7c0e  incompatible-field.json
+FIXTURE 2f2c360599d32e16cd534a3f5fba102355e8411946aa7f7e09fc5231c4d9edb1  unique-field.json
+
+$ python -B review.py
+Exit code 0
+44 solver and dependency sources agree byte for byte
+780 heterogeneous affine sources: 182 contradictions replayed, 2591 original sections, 97 colliding source pairs; all target cosets agree
+15 radii: 540 overlapping local charts all trivialized separately, 30 global roots replayed
+256 complete three-part catalogues and adaptive depth-two trees, 175 perfect covers; 120 nine-site reductions; 2048 primitive readings or one joint observation
+400 exact rational noise tables with independent cell enumeration: 265 positive radii, 47 empty accessible report sets
+55 sharp truncated noise witnesses; finite supported transports: 12599 absorbing hits and 4467 certified cycles; signed mass and nonexpansiveness checked
+invalid physical scopes, transport coefficients, probe indices and report channels rejected
+150 odd-prime affine fields cross-checked by all original words over F3, F5 and F7
+120 finite Dirichlet-Poisson sources: gradient and forcing norms independently integrated in physical space
+documented CLI gpde_transport c8825b0504897bd8a966a2c36236ff0377bfa3540ea5126f8211e448254ceb25 {"ambiguity": 1, "ambiguity_after_all_probes": 0, "ambiguity_after_selected": 1, "consistent": true, "optimal_joint_measurements": [{"offset": 0, "probes": [0, 1], "targets": [0]}], "section": [], "section_dimension": 2, "target_directions": [[0]], "target_origin": []}
+documented CLI gpde_observation_radius 26fa2d98d4df90e65a844729e0d7f8aa6eb3303ffe792d80aea3b66594d7c2d6 {"estimate": "1/2", "interval": ["0", "1"], "radius": "1/2", "reachable": true, "received_reachable": true, "witness_report": ["1/2"], "witness_states": ["a", "b"]}
+original physical field unique-field 2f2c360599d32e16cd534a3f5fba102355e8411946aa7f7e09fc5231c4d9edb1 {"ambiguity": 0, "ambiguity_after_all_probes": 0, "consistent": true, "optimal_joint_measurements": [], "section": ["a", "b", "v", "s", "t"], "section_dimension": 0, "target_directions": [], "target_origin": [0, 1]}
+original physical field incompatible-field d4aa41a1c2fd10a26c8546a6011cdd0cce296bd875f4cef02083a10a8e1e7c0e {"consistent": false, "contradiction": [["transport", 0, 1], ["transport", 1, 0], ["transport", 1, 1], ["transport", 2, 0], ["transport", 2, 1], ["observations", 0]]}
+unrestricted vs two allowed reports: exact radius 5 vs 0; all four CLI inputs regenerated
+
+同一报告上的整场回读：误差精度、原态证书与 Poisson 边值律
+gpde_joint_radius.py SHA-256 aa896c6adbef2c62e37f7c7cdb50977d7003c5266c43a0c6783adebcf167c0d7
+"""Squared minimax L2 error for a finite table of vector targets and noisy reports."""
+
+import argparse
+import json
+import sys
+from decimal import Decimal
+from fractions import Fraction
+from itertools import combinations
+from pathlib import Path
+
+from gpde_observation_radius import coordinates, distance, rational
+
+
+def difference(left, right):
+    return tuple(x - y for x, y in zip(left, right, strict=True))
+
+
+def dot(left, right):
+    return sum((x * y for x, y in zip(left, right, strict=True)), Fraction(0))
+
+
+def affine_rank(targets):
+    if not targets:
+        return 0
+    basis = {}
+    for t in targets[1:]:
+        v = difference(t, targets[0])
+        for j in sorted(basis):
+            if v[j]:
+                v = tuple(a - v[j] * b for a, b in zip(v, basis[j]))
+        j = next((j for j, a in enumerate(v) if a), None)
+        if j is not None:
+            basis[j] = tuple(a / v[j] for a in v)
+    return len(basis)
+
+
+def contact_ball(targets):
+    """An independent support with nonnegative barycentric centre certifies its ball."""
+    origin = targets[0]
+    directions = [difference(t, origin) for t in targets[1:]]
+    gram = [[dot(a, b) for b in directions] for a in directions]
+    rows = [r + [r[j] / 2] for j, r in enumerate(gram)]
+    for i in range(len(rows)):
+        # Independent columns give a positive definite Gram matrix and positive pivots.
+        pivot = rows[i][i]
+        if not pivot:
+            return None
+        rows[i] = [z / pivot for z in rows[i]]
+        for j, row in enumerate(rows):
+            if j != i and row[i]:
+                rows[j] = [a - row[i] * b for a, b in zip(row, rows[i])]
+    coeffs = [r[-1] for r in rows]
+    weights = [1 - sum(coeffs), *coeffs]
+    if min(weights) < 0:
+        return None
+    offset = tuple(
+        sum(w * d[j] for w, d in zip(coeffs, directions)) for j in range(len(origin))
+    )
+    centre = tuple(x + y for x, y in zip(origin, offset))
+    return dot(offset, offset), centre, weights
+
+
+def common_report(probes, epsilon, allowed):
+    if allowed is not None:
+        return next(
+            (y for y in allowed if all(distance(y, p) <= epsilon for p in probes)), None
+        )
+    intervals = [(max(a) - epsilon, min(a) + epsilon) for a in zip(*probes)]
+    if any(low > high for low, high in intervals):
+        return None
+    return tuple((low + high) / 2 for low, high in intervals)
+
+
+def read_problem(spec):
+    epsilon = rational(spec["epsilon"])
+    if epsilon < 0:
+        raise ValueError("negative noise bound")
+    rows = [
+        (r["id"], coordinates(r["q"]), coordinates(r["value"])) for r in spec["states"]
+    ]
+    if any(not isinstance(i, str) for i, _, _ in rows) or len(
+        {r[0] for r in rows}
+    ) != len(rows):
+        raise ValueError("state labels must be distinct strings")
+    widths = {(len(q), len(t)) for _, q, t in rows}
+    if len(widths) > 1:
+        raise ValueError("inconsistent probe or target dimensions")
+    allowed = None
+    if "allowed_reports" in spec:
+        allowed = sorted({coordinates(p) for p in spec["allowed_reports"]})
+        if rows and any(len(y) != len(rows[0][1]) for y in allowed):
+            raise ValueError("inconsistent report dimensions")
+    return rows, epsilon, allowed
+
+
+def solve(spec, order=None):
+    rows, epsilon, allowed = read_problem(spec)
+    if order is not None and (type(order) is not int or order < 2):
+        raise ValueError("supply an integer order of at least two")
+    rows = [r for r in rows if common_report([r[1]], epsilon, allowed) is not None]
+    if not rows:
+        return {"reachable": False}
+    h = affine_rank([r[2] for r in rows])
+    k = h + 1 if order is None else min(order, h + 1)
+    best = None
+    for size in range(1, k + 1):
+        for subset in combinations(rows, size):
+            report = common_report([r[1] for r in subset], epsilon, allowed)
+            if report is None:
+                continue
+            ball = contact_ball([r[2] for r in subset])
+            if ball is not None and (best is None or ball[0] > best[0]):
+                radius, centre, weights = ball
+                best = (radius, centre, weights, report, [r[0] for r in subset])
+    lower, centre, weights, report, ids = best
+    upper = lower if k == h + 1 else lower * Fraction(k * h, (k - 1) * (h + 1))
+    return dict(
+        reachable=True,
+        affine_dimension=h,
+        order=k,
+        lower_squared=str(lower),
+        upper_squared=str(upper),
+        exact=lower == upper,
+        witness_report=list(map(str, report)),
+        support=ids,
+        weights=list(map(str, weights)),
+        support_center=list(map(str, centre)),
+    )
+
+
+def decode(spec, relative):
+    """For one received report return an actual centre and independently checkable bounds."""
+    rows, epsilon, allowed = read_problem(spec)
+    relative = rational(relative)
+    if relative <= 0:
+        raise ValueError("relative tolerance must be positive")
+    if "received" not in spec:
+        raise ValueError("local decoding requires a received report")
+    y = coordinates(spec["received"])
+    if allowed is not None and y not in allowed:
+        raise ValueError("received value outside the allowed report set")
+    active = [(name, t) for name, q, t in rows if distance(q, y) <= epsilon]
+    if not active:
+        return {"received_reachable": False}
+    weights = {0: Fraction(1)}
+    centre = active[0][1]
+    variance = Fraction(0)
+    step = relative / (2 * (1 + relative))
+    steps = 0
+    while True:
+        distances = []
+        for _, target in active:
+            offset = difference(target, centre)
+            distances.append(dot(offset, offset))
+        far = max(range(len(active)), key=distances.__getitem__)
+        upper = distances[far]
+        if upper <= (1 + relative) * variance:
+            break
+        keep = 1 - step
+        variance = keep * variance + step * keep * upper
+        centre = tuple(keep * x + step * t for x, t in zip(centre, active[far][1]))
+        weights = {i: keep * w for i, w in weights.items()}
+        weights[far] = weights.get(far, Fraction(0)) + step
+        steps += 1
+    return dict(
+        received_reachable=True,
+        estimate=list(map(str, centre)),
+        lower_squared=str(variance),
+        upper_squared=str(upper),
+        updates=steps,
+        support=[active[i][0] for i in weights],
+        weights=list(map(str, weights.values())),
+    )
+
+
+def main():
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--order", type=int, help="maximum contact support size (default: exact)"
+    )
+    mode.add_argument(
+        "--local-relative",
+        metavar="ETA",
+        help="decode the received report to a certified relative squared error",
+    )
+    args = parser.parse_args()
+    spec = json.loads(args.source.read_text(encoding="utf8"), parse_float=Decimal)
+    result = (
+        decode(spec, args.local_relative)
+        if args.local_relative is not None
+        else solve(spec, args.order)
+    )
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+pnp_joint_poisson.py SHA-256 7d3f48fd153744d11fb886a8abbd58359597c6094440fda8a312623e4e84a713
+"""Recover the minimax error of a Dirichlet-Poisson source library from a raw 3-CNF."""
+
+import argparse
+import json
+import sys
+from fractions import Fraction
+from pathlib import Path
+
+from pnp_median_frame import dimacs
+
+
+class ModeDesign:
+    """Mode indices are zero-based here; physical frequencies are index plus one."""
+
+    def __init__(self, raw):
+        if any(len(c) > 3 or any(type(l) is not int or l == 0 for l in c) for c in raw):
+            raise ValueError(
+                "expected nonzero signed literals in clauses of width at most three"
+            )
+        self.raw = raw
+        self.m = 1 << (len(raw) + 2).bit_length()
+        self.last_name = max((abs(l) for c in raw for l in c), default=0)
+        self.clauses = [
+            *raw,
+            *((self.last_name + j + 1,) for j in range(self.m - len(raw))),
+        ]
+        self.occ = [(j, l) for j, clause in enumerate(self.clauses) for l in clause]
+        self.size = 4 * self.m - 1
+
+    def fallback_part(self, i):
+        return min(i - len(self.occ), self.m - 2)
+
+    def adjacent(self, i, j):
+        if not (0 <= i < self.size and 0 <= j < self.size):
+            raise ValueError("mode outside this library")
+        if i > j:
+            i, j = j, i
+        if j < len(self.occ):
+            a, s = self.occ[i]
+            b, t = self.occ[j]
+            return a != b and s != -t
+        return i >= len(self.occ) and self.fallback_part(i) != self.fallback_part(j)
+
+    def probe(self, i, j, state):
+        if not (0 <= i < j < self.size and 0 <= state < self.size):
+            raise ValueError("specify an ordered probe pair and a valid mode index")
+        return 0 if self.adjacent(i, j) else int(state == j) - int(state == i)
+
+    def clique(self, ones, sat):
+        if not sat:
+            return list(range(len(self.occ), len(self.occ) + self.m - 1))
+        by_clause = {}
+        for i, (j, lit) in enumerate(self.occ):
+            val = abs(lit) > self.last_name or abs(lit) in ones
+            if val == (lit > 0):
+                by_clause.setdefault(j, i)
+        if len(by_clause) != self.m:
+            raise ValueError("the proposed raw word does not satisfy every clause")
+        return list(by_clause.values())
+
+
+def max_satisfied(raw, budget):
+    """Max-sum elimination on original factor tables; return a maximizing raw word."""
+    if type(budget) is not int or budget < 0:
+        raise ValueError("row-evaluation budget must be a nonnegative integer")
+    factors = []
+    graph = {}
+    used = peak = 0
+    for clause in raw:
+        names = tuple(sorted({abs(l) for l in clause}))
+        cost = (1 << len(names)) * max(1, len(clause))
+        if used + cost > budget:
+            return None, None, used, peak
+        used += cost
+        loc = [(names.index(abs(l)), l > 0) for l in clause]
+        table = [
+            int(any(bool(i & (1 << j)) == bit for j, bit in loc))
+            for i in range(1 << len(names))
+        ]
+        factors.append((names, table))
+        for v in names:
+            graph.setdefault(v, set()).update(set(names) - {v})
+    steps = []
+    while graph:
+        # Minimum current degree needs no separator advice; ties use the original name.
+        v = min(graph, key=lambda x: (len(graph[x]), x))
+        ns = tuple(sorted(graph[v]))
+        peak = max(peak, len(ns))
+        active, rest = [], []
+        for f in factors:
+            (active if v in f[0] else rest).append(f)
+        # Charge both assignments and the reading of all indices of every incident factor.
+        cost = (2 << len(ns)) * sum(max(1, len(s)) for s, _ in active)
+        if used + cost > budget:
+            return None, None, used, peak
+        used += cost
+        layout = {name: j for j, name in enumerate((v, *ns))}
+        tables = [([layout[x] for x in s], vals) for s, vals in active]
+        values, choices = [], []
+        for bits in range(1 << len(ns)):
+            scores = []
+            for low in (0, 1):
+                mask = 2 * bits + low
+                score = 0
+                for positions, vals in tables:
+                    idx = sum(
+                        ((mask >> pos) & 1) << j for j, pos in enumerate(positions)
+                    )
+                    score += vals[idx]
+                scores.append(score)
+            choices.append(scores[1] > scores[0])
+            values.append(max(scores))
+        steps.append((v, ns, choices))
+        factors = [*rest, (ns, values)]
+        del graph[v]
+        for j in ns:
+            graph[j].discard(v)
+            graph[j].update(ns)
+            graph[j].discard(j)
+    optimum = sum(vals[0] for _, vals in factors)
+    ones = set()
+    for v, ns, choices in reversed(steps):
+        index = sum((x in ones) << j for j, x in enumerate(ns))
+        if choices[index]:
+            ones.add(v)
+    actual = sum(any((abs(l) in ones) == (l > 0) for l in c) for c in raw)
+    if actual != optimum:
+        raise ArithmeticError("elimination and raw objective disagree")
+    return optimum, ones, used, peak
+
+
+def solve(raw, budget=None):
+    design = ModeDesign(raw)
+    if budget is None:
+        budget = (1 + sum(1 + len(c) for c in raw)) ** 2
+    maximum, ones, used, peak = max_satisfied(raw, budget)
+    m = design.m
+    low, high = Fraction(m - 2, m - 1), Fraction(m - 1, m)
+    result = dict(
+        clauses=len(raw),
+        layers=m,
+        modes=design.size,
+        probes=design.size * (design.size - 1) // 2,
+        scalar_radius="1/2",
+        lower_squared=str(low),
+        upper_squared=str(high),
+        exact=False,
+        budget=budget,
+        spent=used,
+        max_separator=peak,
+    )
+    if maximum is not None:
+        sat = maximum == len(raw)
+        value = str(high if sat else low)
+        result.update(
+            exact=True,
+            lower_squared=value,
+            upper_squared=value,
+            max_satisfied_original=maximum,
+            maximizing_ones=sorted(ones),
+            clique_modes=design.clique(ones, sat),
+            satisfiable=sat,
+        )
+    return result
+
+
+def main():
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument(
+        "--budget",
+        type=int,
+        help="factor-entry budget (default: quadratic in raw size)",
+    )
+    args = parser.parse_args()
+    print(json.dumps(solve(dimacs(args.source), args.budget), indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+checks.py SHA-256 e41e2189092264a3c5d7a5af4dc76ec52f9ad6f9fd4c2c0792e14ceb32612eed
+"""Independent small-dimensional, discrete spectral, and raw-source checks, stdlib only."""
+from pathlib import Path
+from fractions import Fraction as Q
+from itertools import combinations as comb, combinations_with_replacement, product
+from math import cos,pi,sqrt
+from random import Random
+from hashlib import sha256
+import json,sys,subprocess
+base=Path.cwd(); sys.path.insert(0,str(base/"scripts"))
+from gpde_joint_radius import solve as joint, decode
+from gpde_observation_radius import solve as scalar
+from pnp_joint_poisson import ModeDesign,solve as poisson,max_satisfied
+from pnp_median_frame import dimacs
+rnd=Random(20261205)
+def obs(i,q,t):return dict(id=str(i),q=q,value=t)
+def norm(p,q):return sum((a-b)**2 for a,b in zip(p,q))
+def circle(points):
+    pts=[tuple(map(Q,p)) for p in points]
+    centers=list(pts)
+    centers += [tuple((x+y)/2 for x,y in zip(a,b)) for a,b in comb(pts,2)]
+    for (x,y),(a,b),(c,d) in comb(pts,3):
+        A,B=2*(a-x),2*(b-y);C,D=2*(c-x),2*(d-y)
+        u=a*a+b*b-x*x-y*y;v=c*c+d*d-x*x-y*y;det=A*D-B*C
+        if det:centers.append(((u*D-B*v)/det,(A*v-u*C)/det))
+    return min(max(norm(p,c) for p in pts) for c in centers)
+def extreme(rows,probes,eps,cap=None):
+    best=None
+    for report in probes:
+        eligible=[r["value"] for r in rows if max((abs(x-y) for x,y in zip(r["q"],report)),default=0)<=eps]
+        if not eligible:continue
+        vals=[eligible] if cap is None or len(eligible)<=cap else comb(eligible,cap)
+        v=max(circle(p) for p in vals)
+        best=v if best is None else max(v,best)
+    return best
+def receipt(spec,r):
+    if not r["reachable"]:return
+    tab={e["id"]:e for e in spec["states"]};y=list(map(Q,r["witness_report"]))
+    ct=list(map(Q,r["support_center"]));ws=list(map(Q,r["weights"]));ls=[tab[a] for a in r["support"]]
+    assert all(w>=0 for w in ws) and sum(ws)==1
+    if "allowed_reports" in spec:assert y in [list(map(Q,v)) for v in spec["allowed_reports"]]
+    assert all(all(abs(Q(v)-z)<=Q(spec["epsilon"]) for v,z in zip(a["q"],y)) for a in ls)
+    assert list(ct)==[sum(w*Q(a["value"][j]) for w,a in zip(ws,ls)) for j in range(len(ct))]
+    assert all(norm(list(map(Q,a["value"])),ct)==Q(r["lower_squared"]) for a in ls)
+    if r["exact"]:
+        assert all(norm(list(map(Q,a["value"])),ct)<=Q(r["upper_squared"]) for a in tab.values() if all(abs(Q(v)-z)<=Q(spec["epsilon"]) for v,z in zip(a["q"],y)))
+for it in range(170):
+    d=it%3;n=rnd.randrange(1,7);eps=Q(rnd.randrange(4),2)
+    rows=[obs(i,[Q(rnd.randrange(-3,4),2) for _ in range(d)],[Q(rnd.randrange(-5,6),rnd.randrange(1,4)) for _ in range(2)]) for i in range(n)]
+    spec=dict(states=rows,epsilon=eps)
+    if it%2:
+        probes=[tuple(Q(rnd.randrange(-5,6),2) for _ in range(d)) for _ in range(it%8)]
+        spec["allowed_reports"]=probes
+    else:
+        probes=list(product(*[sorted({v for r in rows for v in (r["q"][j]-eps,r["q"][j]+eps)}) for j in range(d)]))
+    true=extreme(rows,probes,eps)
+    for k in (2,3):
+        r=joint(spec,k);receipt(spec,r)
+        assert r["reachable"]==(true is not None)
+        if true is not None:
+            assert Q(r["lower_squared"])==extreme(rows,probes,eps,k)<=true<=Q(r["upper_squared"])
+            if k==3:assert r["exact"] and Q(r["upper_squared"])==true
+print("170 rational planar source libraries: both support orders, certificates and independent enclosing disks",flush=True)
+most=0
+for i in range(100):
+    d=2 if i<45 else 3+i%15
+    n=1+i%14
+    rows=[obs(j,[j%4], [Q(rnd.randrange(-8,9),3) for _ in range(d)]) for j in range(n)]
+    y=[i%4];eps=Q(i%3);eta=Q(1,1+i%4)
+    spec=dict(states=rows,epsilon=eps,received=y)
+    r=decode(spec,eta);active=[e for e in rows if abs(e["q"][0]-y[0])<=eps]
+    assert bool(active)==r["received_reachable"]
+    if not active:continue
+    ws=list(map(Q,r["weights"]));ts=[next(e["value"] for e in active if e["id"]==z) for z in r["support"]]
+    ctr=list(map(Q,r["estimate"]));vl=Q(r["lower_squared"]);vu=Q(r["upper_squared"])
+    assert all(x>0 for x in ws) and sum(ws)==1 and all(sum(w*t[j] for w,t in zip(ws,ts))==ctr[j] for j in range(d))
+    assert vl==sum(w*norm(t,ctr) for w,t in zip(ws,ts))
+    assert vu==max(norm(e["value"],ctr) for e in active) and vu<=(1+eta)*vl
+    if d==2:assert vl<=circle([e["value"] for e in active])<=vu
+    assert r["updates"]<=(2*(1+eta)/eta)**2;most=max(most,r["updates"])
+print("100 received rational fields: explicit estimates, all original distances, dual weights and iteration bound; maximum updates",most,flush=True)
+for h in range(1,8):
+    rows=[obs(i,[],[int(i==j) for j in range(h+1)]) for i in range(h+1)];s=dict(states=rows,epsilon=0)
+    for k in range(2,h+2):
+        r=joint(s,k);receipt(s,r)
+        assert Q(r["lower_squared"])==Q(k-1,k) and Q(r["upper_squared"])==Q(h,h+1)
+print("28 simplex order tests attain both rational bounds; independent of orientation and observation dimension",flush=True)
+for n in range(1,11):
+    rows=[obs(i,[i%3],[3*i-2]) for i in range(n)];s=dict(states=rows,epsilon=Q(1,2));r=joint(s);receipt(s,r)
+    assert Q(r["lower_squared"])==Q(scalar(dict(s,states=[dict(t,value=t["value"][0]) for t in rows]))["radius"])**2
+for s in (dict(states=[],epsilon=0),dict(states=[obs(0,[0],[2])],epsilon=0,allowed_reports=[[1]])):
+    assert not joint(s)["reachable"]
+assert joint(dict(states=[obs(0,[],[]),obs(1,[],[])],epsilon=0))["exact"]
+# A discrete report protocol admitting the three pairs separately but no common triple.
+s=dict(states=[obs(0,[0,0],[1,0,0]),obs(1,[2,0],[0,1,0]),obs(2,[1,2],[0,0,1])],epsilon=1)
+r=joint(s);assert Q(r["upper_squared"])==Q(2,3)
+s["allowed_reports"]=[[1,0],[0,1],[2,1]]
+r=joint(s);receipt(s,r);assert Q(r["upper_squared"])==Q(1,2)
+print("same three pairwise-compatible sources: continuous reports 2/3 versus finite protocol 1/2; zero and scalar controls",flush=True)
+def clique_max(graph):
+    def visit(vertices):
+        if not vertices:return 0
+        bit=vertices & -vertices;i=bit.bit_length()-1;rest=vertices^bit
+        return max(1+visit(rest & graph[i]),visit(rest))
+    return visit((1<<len(graph))-1)
+def graphrows(graph):
+    n=len(graph);pairs=list(comb(range(n),2))
+    return [obs(s,[0 if graph[i]>>j & 1 else (s==j)-(s==i) for i,j in pairs],[int(s==j) for j in range(n)]) for s in range(n)]
+from math import comb as choose
+for it in range(84):
+    n=2+it%5;graph=[0]*n
+    for i,j in comb(range(n),2):
+        if rnd.getrandbits(1):graph[i]|=1<<j;graph[j]|=1<<i
+    omega=clique_max(graph);rows=graphrows(graph);spec=dict(states=rows,epsilon=Q(1,2));r=joint(spec);receipt(spec,r)
+    assert Q(r["lower_squared"])==1-Q(1,omega),(it,graph,omega,r)
+    for k in {2,min(3,n)}:assert Q(joint(spec,k)["lower_squared"])==1-Q(1,min(k,omega))
+    for i in range(n):
+        marg=dict(spec,states=[dict(row,value=row["value"][i]) for row in rows])
+        assert Q(scalar(marg)["radius"])==(Q(1,2) if graph[i] else 0)
+print("84 arbitrary simple graphs: independent maximum clique, joint orders and every scalar marginal",flush=True)
+# Three probe definitions, one hidden exception or none. On the all-zero register, a
+# deterministic adaptive strategy has a subset read and a final guess. On seeing an
+# exception the negative answer only improves the strategy. Mix four policies uniformly.
+policies=[(mask,guess) for mask in range(8) for guess in (0,1)]
+best=100
+for ids in combinations_with_replacement(range(len(policies)),4):
+    policies4=[policies[j] for j in ids]
+    success=[sum(guess for mask,guess in policies4)]
+    success.extend(sum((not guess) or bool(mask>>e & 1) for mask,guess in policies4) for e in range(3))
+    if min(success)>=3:best=min(best,sum(mask.bit_count() for mask,_ in policies4))
+assert best==6
+print("three adaptive probe slots: quarter-error optimum 3/2 expected queries, exhaustive four-policy mixtures",flush=True)
+# Midpoint cosine quadrature paired with physical gradients. Orthogonality is exact analytically.
+n=12;P=64;points=[(v+0.5)*pi/P for v in range(P)];waves=[[sqrt(2/pi)*cos((i+1)*x) for x in points] for i in range(n)]
+count=0
+for i,j in comb(range(n),2):
+    for s in range(n):
+        val=sum(z/(s+1)*(-(i+1)*a+(j+1)*b) for z,a,b in zip(waves[s],waves[i],waves[j]))*pi/P
+        assert abs(val-((s==j)-(s==i)))<1e-12;count+=1
+print(count,"physical Dirichlet gradient integrals agree with the sparse exact probe coefficients",flush=True)
+def original_score(f):
+    names=sorted({abs(t) for c in f for t in c});scores=[]
+    for word in product((False,True),repeat=len(names)):
+        x=dict(zip(names,word));scores.append(sum(any(x[abs(t)]==(t>0) for t in c) for c in f))
+    return max(scores)
+def verify_small_clique(des,word,possible):
+    chosen=des.clique(word,possible)
+    assert all(des.adjacent(i,j) for i,j in comb(chosen,2))
+    assert len(chosen)==des.m-int(not possible)
+for i in range(420):
+    n=rnd.randrange(1,8);names=[(1<<89)+3*j if i%9==0 else j+1 for j in range(n)]
+    f=[tuple(rnd.choice(names)*rnd.choice((-1,1)) for _ in range(rnd.randrange(4))) for _ in range(rnd.randrange(11))]
+    score=original_score(f);v,word,_,_=max_satisfied(f,10**9);assert v==score
+    des=ModeDesign(f);yes=v==len(f);verify_small_clique(des,word,yes)
+    r=poisson(f,10**9);assert r["exact"] and r["satisfiable"]==yes and r["max_satisfied_original"]==v
+    assert len(set(r["clique_modes"]))==des.m-int(not yes)
+    t=poisson(f,0);assert Q(t["lower_squared"])<=Q(r["lower_squared"])<=Q(t["upper_squared"])
+print("420 raw formulas including empty and duplicate clauses, sparse names: maximizing original words and both budgets",flush=True)
+for sign,f in [(True,[(1,)]),(False,[(1,),(-1,)])]:
+    equiv=[*f,*[c for i,j in comb(range(50,92),2) for c in ((-i,j),(-j,i))]]
+    r=poisson(equiv);assert not r["exact"] and (original_score(f)==len(f))==sign and r["max_separator"]>=41
+print("paid raw-table frontier exceeded on both roots with a 42-name equal-value component",flush=True)
+d=Path(sys.argv[1]);root=Path(sys.argv[2])
+for key,count,score,level,paid,digest in [(0,324,323,"510/511",41914,"787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad"),(1,320,320,"511/512",40306,"6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd")]:
+    stem="metric-16-"+str(key);file=d/(stem+".cnf");raw=dimacs(file)
+    assert sha256(file.read_bytes()).hexdigest()==digest and len(raw)==count
+    r=json.loads(subprocess.check_output([sys.executable,"-B",base/"scripts/pnp_joint_poisson.py",file],encoding="utf8"))
+    assert r["lower_squared"]==r["upper_squared"]==level and r["spent"]==paid and r["max_separator"]==4 and r["max_satisfied_original"]==score
+    design=ModeDesign(raw);ids=r["clique_modes"];assert all(design.adjacent(i,j) for i,j in comb(ids,2))
+    x=set(r["maximizing_ones"]);assert sum(any((abs(l) in x)==(l>0) for l in c) for c in raw)==score
+    assert r["layers"]==512 and r["modes"]==2047 and r["probes"]==choose(2047,2)
+    assert all(design.m-1>=k for k in range(1,512)) and len(ids)==511+key
+    gate=d/(stem+".gate.json");g=json.loads(gate.read_bytes());assert g["formula"]==[[[abs(t),t>0] for t in c] for c in raw]
+    native=root/"out/pnp-roof-cuts/native/.lake/build/bin/certified.exe"
+    p=subprocess.run([str(native),"7",str(gate)],capture_output=True,encoding="utf8",timeout=480)
+    assert p.returncode==0 and "total none; front none" in p.stdout
+    (d/(stem+".result.json")).write_text(json.dumps(r,sort_keys=True)+"\n",encoding="utf8",newline="\n")
+    print("frozen undecided raw",digest,"maximum",score,"of",count,"squared",level,"modes",len(ids),"of",r["modes"],"charged",paid,flush=True)
+print("both frozen raw files share all 511 lower-order extrema; joint gap 1/261632",flush=True)
+
+review.py SHA-256 1d86231f7b10bf218cc448b13140173edf2c40064bb7146aa7d7136235be8cec
+from pathlib import Path
+import shutil,subprocess,sys,json
+from hashlib import sha256
+root=Path.cwd();work=root/"out/joint-radius";rel=work/"release";mirror=rel/"checked-inputs";trial=mirror/"out/joint-radius"
+trial.mkdir(parents=True,exist_ok=True);(mirror/"scripts").mkdir(exist_ok=True)
+files=sorted((rel/"review-scripts").glob("*.py"));assert len(files)==46
+for p in files:
+    assert p.read_bytes()==(root/"scripts"/p.name).read_bytes()
+    shutil.copyfile(p,mirror/"scripts"/p.name)
+for name in ("review.py","checks.py"):shutil.copyfile(work/name,trial/name)
+prior=root/"out/pnp-metric-field"
+for i in (0,1):
+    for ext in ("cnf","gate.json"):shutil.copyfile(prior/f"metric-16-{i}.{ext}",trial/f"metric-16-{i}.{ext}")
+print("46 independent sources verified byte for byte",flush=True)
+subprocess.run([sys.executable,"-B",trial/"checks.py",trial,root],cwd=mirror,check=True)
+s=dict(states=[dict(id=str(i),q=[0],value=[int(i==j) for j in range(4)]) for i in range(4)],epsilon=0)
+p=trial/"joint-source.json";p.write_text(json.dumps(s,sort_keys=True)+"\n",encoding="utf8",newline="\n")
+for args,lo,hi in [(["--order","2"],"1/2","3/4"),([],"3/4","3/4")]:
+    v=json.loads(subprocess.check_output([sys.executable,"-B",mirror/"scripts/gpde_joint_radius.py",p,*args],cwd=mirror,encoding="utf8"))
+    assert v["lower_squared"]==lo and v["upper_squared"]==hi
+    print("documented vector CLI",lo,hi,flush=True)
+q=trial/"received-field.json";q.write_text(json.dumps(dict(s,received=[0]),sort_keys=True)+"\n",encoding="utf8",newline="\n")
+local=json.loads(subprocess.check_output([sys.executable,"-B",mirror/"scripts/gpde_joint_radius.py",q,"--local-relative","1/8"],cwd=mirror,encoding="utf8"))
+from fractions import Fraction as Q
+assert Q(local["lower_squared"])<=Q(3,4)<=Q(local["upper_squared"])<=Q(9,8)*Q(local["lower_squared"])
+assert sum(map(Q,local["estimate"]))==1
+print("documented local decoder: four physical coordinates recovered with relative certificate 1/8",flush=True)
+for p in sorted([*trial.glob("*.cnf"),*trial.glob("*.json")]):
+    print("FIXTURE",sha256(p.read_bytes()).hexdigest(),p.name,flush=True)
+
+独立回放的物理输入及原公式
+FIXTURE 3a22b38f191f0d5f44c68aca31de3d18d403bee2dd6b54a0ffb17bff41c5f2ac  joint-source.json
+FIXTURE 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad  metric-16-0.cnf
+FIXTURE dcf16897110aeba5ccd710203fa5526e44f0b71a6376eb19d4535c55161a7f98  metric-16-0.gate.json
+FIXTURE d4bf208b0ec88bf281cb64bf69a8b2c17eae6dca437e39d8a612a1cdc95936ad  metric-16-0.result.json
+FIXTURE 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd  metric-16-1.cnf
+FIXTURE b00ef06a16487f2461154334f6f5790b901d9958d7f9c41f838d2dd525b63e96  metric-16-1.gate.json
+FIXTURE 3708a46f3cce9a35bf9e76fca9eb485f83ee57d8673c4597fde786af3b6e74a6  metric-16-1.result.json
+FIXTURE 807629ec3c40a434e02a4002da147651d20f6ab404897f94f927f4980e5f04a9  received-field.json
+
+$ python -B review.py
+Exit code 0
+46 independent sources verified byte for byte
+170 rational planar source libraries: both support orders, certificates and independent enclosing disks
+100 received rational fields: explicit estimates, all original distances, dual weights and iteration bound; maximum updates 21
+28 simplex order tests attain both rational bounds; independent of orientation and observation dimension
+same three pairwise-compatible sources: continuous reports 2/3 versus finite protocol 1/2; zero and scalar controls
+84 arbitrary simple graphs: independent maximum clique, joint orders and every scalar marginal
+three adaptive probe slots: quarter-error optimum 3/2 expected queries, exhaustive four-policy mixtures
+792 physical Dirichlet gradient integrals agree with the sparse exact probe coefficients
+420 raw formulas including empty and duplicate clauses, sparse names: maximizing original words and both budgets
+paid raw-table frontier exceeded on both roots with a 42-name equal-value component
+frozen undecided raw 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad maximum 323 of 324 squared 510/511 modes 511 of 2047 charged 41914
+frozen undecided raw 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd maximum 320 of 320 squared 511/512 modes 512 of 2047 charged 40306
+both frozen raw files share all 511 lower-order extrema; joint gap 1/261632
+documented vector CLI 1/2 3/4
+documented vector CLI 3/4 3/4
+documented local decoder: four physical coordinates recovered with relative certificate 1/8
+FIXTURE 3a22b38f191f0d5f44c68aca31de3d18d403bee2dd6b54a0ffb17bff41c5f2ac joint-source.json
+FIXTURE 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad metric-16-0.cnf
+FIXTURE dcf16897110aeba5ccd710203fa5526e44f0b71a6376eb19d4535c55161a7f98 metric-16-0.gate.json
+FIXTURE d4bf208b0ec88bf281cb64bf69a8b2c17eae6dca437e39d8a612a1cdc95936ad metric-16-0.result.json
+FIXTURE 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd metric-16-1.cnf
+FIXTURE b00ef06a16487f2461154334f6f5790b901d9958d7f9c41f838d2dd525b63e96 metric-16-1.gate.json
+FIXTURE 3708a46f3cce9a35bf9e76fca9eb485f83ee57d8673c4597fde786af3b6e74a6 metric-16-1.result.json
+FIXTURE 807629ec3c40a434e02a4002da147651d20f6ab404897f94f927f4980e5f04a9 received-field.json
+
 $ lake env lean --stdin
 验收规则的独立复核输入
 import GAlgebra
@@ -29710,26 +32957,26 @@ GAlgebra.Research.Physics.spectral_cut_iff.{u_1, u_2} {R : Type u_2} [Lean.Grind
   (∀ (t : T), test t → mass t = 0) ↔
     ∀ (t : T), test t → ∀ (e : R), 0 < e → ∀ (start : Nat), ∃ n, start ≤ n ∧ lattice n t < e
 
-$ python -B audit/check_obligations.py --receipt out/pnp-interval-field/release-final/obligations.json
-14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 254 input hashes and 1295 declarations.
+$ python -B audit/check_obligations.py --receipt out/joint-radius/release/obligations.json
+14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 267 input hashes and 1348 declarations.
 44 individually scoped subjects in all 8 research families; 42 additional subject IDs relative to the original fourteen obligations.
-PNP: P=NP, 待证; 172 derivation steps under one parent. 44 source subjects plus one project obligation.
+PNP: P=NP, 待证; 180 derivation steps under one parent. 44 source subjects plus one project obligation.
 33 subjects with 35 native event registrations: 18 inverse, 5 drift, 8 joint, 4 feedback.
 23 finite model receipts across 21 subjects; 12 further events require the registered protocol and signed observations.
 
 $ python -B audit/check_documentation.py --fingerprints
 44 subject evidence chains, 38 supplementary theorem links and 33 event links verified.
-12 active Markdown documents, 4324 local links and 6 research article formats verified.
+12 active Markdown documents, 4462 local links and 6 research article formats verified.
 DOC 5530b071b3b6f6571902f252cfaeae001edf5ba19894e51ffa054c348eb82f7c  AGENTS.md
-DOC 3cb4b47a64e9e43fd4ddd2d592ce9187b8085d261c37f4f8fe2b286670066344  GAlgebraPlus/README.md
-DOC ffdcfb36036eab12ec8764573be4bf2f3c34df1f974f6d4ea2e7218b23677f61  GAlgebraPlus/proof-index.md
-DOC dcda28081d69fd5eac8745e1c8b71df4267487c98ddeddcbd570bbd31184594f  LEAN_BUILD_REPORT.md
-DOC 9bbb365b0888dbca5df1927e1f002ccd5f33b58d9c0c92ecfa9375cd36c77491  README.md
+DOC 15eeae2e50765d854364ecb538089929932d094c7f69c4e4df8427204e74e946  GAlgebraPlus/README.md
+DOC 999bffa1403c1d61c02d7e93eb3ed7757e997b8190b471d491ff3672ffa24410  GAlgebraPlus/proof-index.md
+DOC 8f44d18085ff78a7b6a989fa9539a56ec3d34223289dcf6ce67114e1abe99446  LEAN_BUILD_REPORT.md
+DOC e43fe76099b45edfef327608416784401bfcd26db32513d440c8a72173cd185b  README.md
 DOC 66574608a45644ff774263ccdd01f0e95db4da354ce99e84ecc38f094f7fc3ea  audit/check_documentation.py
 DOC 12e091eb9f27fa109dacf2d0523eb32b04de726cbe0274d365838524353e7597  scripts/pycache_customize/README.md
 DOC 1f1db22fa17db02dc65ea1eb873f0e47951ff77fb0c246363364db5c81a44348  src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md
 DOC 1e72c927a6bbf76d0e6153d9d29a534d82f42df69ff6446c22792be8d40958e9  src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md
-DOC 62b9bedf57190d9cbd3d1ddff2243b51bc8f7b4158137564faf805606c7845dd  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
+DOC 65f9b5abb93527966b9476da2e27a318f9e1c42d281717a36ca2b17907948c74  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
 DOC 24f913f212b7ff314fb36ba8836243a15f4fcabc141f33a431f0673253cc4e66  src/markdown/1795785591720_法空间内蕴证明与经典原命题的无条件证明.md
 DOC 0916127a271221db7d1240f998e7bfcb56eaea6e651e33b9010061e7156b445d  src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱.md
 DOC b9a39a53f3f4ac735db007519ba29d77e81e2b226a783db89b320fd387dc3921  src/markdown/1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值.md

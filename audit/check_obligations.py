@@ -128,6 +128,12 @@ expected = [*lean.rglob("*.lean"),
             root / "scripts/pnp_balanced_quartets.py",
             root / "scripts/pnp_spin_minimum.py",
             root / "scripts/pnp_interval_field.py",
+            root / "scripts/pnp_metric_field.py",
+            root / "scripts/pnp_hypermetric_field.py",
+            root / "scripts/gpde_transport.py",
+            root / "scripts/gpde_observation_radius.py",
+            root / "scripts/gpde_joint_radius.py",
+            root / "scripts/pnp_joint_poisson.py",
             *(project / "examples").glob("*.json"), *(project / "examples").glob("*.lean")]
 names = {p.relative_to(root).as_posix() for p in expected}
 assert len(checksums) == len(names) and {p for _, p in checksums} == names, "Audit input manifest differs from the project"

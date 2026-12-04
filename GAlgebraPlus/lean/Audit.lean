@@ -41,6 +41,18 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.FlowSpec.goal
 #check GAlgebra.Formula.extend_map
 #check GAlgebra.Formula.formula_transport
+#check GAlgebra.JointRadius.deletion_factor
+#check GAlgebra.JointRadius.dropped_mean
+#check GAlgebra.JointRadius.eliminate_one
+#check GAlgebra.JointRadius.forbidden_coordinate
+#check GAlgebra.JointRadius.interval_report
+#check GAlgebra.JointRadius.shift_square
+#check GAlgebra.JointRadius.simplex_distance
+#check GAlgebra.JointRadius.smaller_weight
+#check GAlgebra.JointRadius.source_choice
+#check GAlgebra.JointRadius.telescope_factors
+#check GAlgebra.JointRadius.two_levels
+#check GAlgebra.JointRadius.variance_center
 #check GAlgebra.LHTSFinite
 #check GAlgebra.LHTSFinite.prune
 #check GAlgebra.OrderedTailTree
@@ -610,6 +622,33 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.SatReadback.Method.orthogonal_repairs
 #check GAlgebra.SatReadback.Method.patch_residual
 #check GAlgebra.SatReadback.Method.recolor_edge
+#check GAlgebra.SatReadback.MetricField.antipodal_template
+#check GAlgebra.SatReadback.MetricField.cauchy_seven
+#check GAlgebra.SatReadback.MetricField.cone_step
+#check GAlgebra.SatReadback.MetricField.even_energy
+#check GAlgebra.SatReadback.MetricField.far_bands
+#check GAlgebra.SatReadback.MetricField.far_pair
+#check GAlgebra.SatReadback.MetricField.guard_copy
+#check GAlgebra.SatReadback.MetricField.hull_lift
+#check GAlgebra.SatReadback.MetricField.line_excess
+#check GAlgebra.SatReadback.MetricField.line_four
+#check GAlgebra.SatReadback.MetricField.link_attains
+#check GAlgebra.SatReadback.MetricField.link_constant
+#check GAlgebra.SatReadback.MetricField.link_gap
+#check GAlgebra.SatReadback.MetricField.link_read
+#check GAlgebra.SatReadback.MetricField.lorentz_bound
+#check GAlgebra.SatReadback.MetricField.near_pair
+#check GAlgebra.SatReadback.MetricField.odd_energy
+#check GAlgebra.SatReadback.MetricField.odd_shell
+#check GAlgebra.SatReadback.MetricField.opposite_cost
+#check GAlgebra.SatReadback.MetricField.parity_writeback
+#check GAlgebra.SatReadback.MetricField.port_clip
+#check GAlgebra.SatReadback.MetricField.private_lift
+#check GAlgebra.SatReadback.MetricField.projected_upper
+#check GAlgebra.SatReadback.MetricField.row_projections
+#check GAlgebra.SatReadback.MetricField.shared_parents
+#check GAlgebra.SatReadback.MetricField.square_parity
+#check GAlgebra.SatReadback.MetricField.two_port_relation
 #check GAlgebra.SatReadback.ModelCode.candidate_first_rank
 #check GAlgebra.SatReadback.ModelCode.candidate_of_hits
 #check GAlgebra.SatReadback.ModelCode.candidate_sound
@@ -957,6 +996,20 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.TaylorSeries.deriv_product
 #check GAlgebra.TaylorSeries.resolvent_square
 #check GAlgebra.Term.evaluations_commute
+#check GAlgebra.TransportBoundary.affine_image
+#check GAlgebra.TransportBoundary.along_path
+#check GAlgebra.TransportBoundary.anchor_transcript
+#check GAlgebra.TransportBoundary.collision_precludes
+#check GAlgebra.TransportBoundary.cycle_sections
+#check GAlgebra.TransportBoundary.cycle_translation
+#check GAlgebra.TransportBoundary.exact_cover_counts
+#check GAlgebra.TransportBoundary.fixed_point_test
+#check GAlgebra.TransportBoundary.kernel_readback
+#check GAlgebra.TransportBoundary.root_distinguishes
+#check GAlgebra.TransportBoundary.same_transcript
+#check GAlgebra.TransportBoundary.scalar_midpoint
+#check GAlgebra.TransportBoundary.scalar_pair_bound
+#check GAlgebra.TransportBoundary.section_from_root
 #check GAlgebra.TwoStep
 #check GAlgebra.TwoStep.ChainMap.homology
 #check GAlgebra.TwoStep.Cycles
@@ -1337,6 +1390,18 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.FlowSpec.goal
 #print axioms GAlgebra.Formula.extend_map
 #print axioms GAlgebra.Formula.formula_transport
+#print axioms GAlgebra.JointRadius.deletion_factor
+#print axioms GAlgebra.JointRadius.dropped_mean
+#print axioms GAlgebra.JointRadius.eliminate_one
+#print axioms GAlgebra.JointRadius.forbidden_coordinate
+#print axioms GAlgebra.JointRadius.interval_report
+#print axioms GAlgebra.JointRadius.shift_square
+#print axioms GAlgebra.JointRadius.simplex_distance
+#print axioms GAlgebra.JointRadius.smaller_weight
+#print axioms GAlgebra.JointRadius.source_choice
+#print axioms GAlgebra.JointRadius.telescope_factors
+#print axioms GAlgebra.JointRadius.two_levels
+#print axioms GAlgebra.JointRadius.variance_center
 #print axioms GAlgebra.LHTSFinite
 #print axioms GAlgebra.LHTSFinite.prune
 #print axioms GAlgebra.OrderedTailTree
@@ -1906,6 +1971,33 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.SatReadback.Method.orthogonal_repairs
 #print axioms GAlgebra.SatReadback.Method.patch_residual
 #print axioms GAlgebra.SatReadback.Method.recolor_edge
+#print axioms GAlgebra.SatReadback.MetricField.antipodal_template
+#print axioms GAlgebra.SatReadback.MetricField.cauchy_seven
+#print axioms GAlgebra.SatReadback.MetricField.cone_step
+#print axioms GAlgebra.SatReadback.MetricField.even_energy
+#print axioms GAlgebra.SatReadback.MetricField.far_bands
+#print axioms GAlgebra.SatReadback.MetricField.far_pair
+#print axioms GAlgebra.SatReadback.MetricField.guard_copy
+#print axioms GAlgebra.SatReadback.MetricField.hull_lift
+#print axioms GAlgebra.SatReadback.MetricField.line_excess
+#print axioms GAlgebra.SatReadback.MetricField.line_four
+#print axioms GAlgebra.SatReadback.MetricField.link_attains
+#print axioms GAlgebra.SatReadback.MetricField.link_constant
+#print axioms GAlgebra.SatReadback.MetricField.link_gap
+#print axioms GAlgebra.SatReadback.MetricField.link_read
+#print axioms GAlgebra.SatReadback.MetricField.lorentz_bound
+#print axioms GAlgebra.SatReadback.MetricField.near_pair
+#print axioms GAlgebra.SatReadback.MetricField.odd_energy
+#print axioms GAlgebra.SatReadback.MetricField.odd_shell
+#print axioms GAlgebra.SatReadback.MetricField.opposite_cost
+#print axioms GAlgebra.SatReadback.MetricField.parity_writeback
+#print axioms GAlgebra.SatReadback.MetricField.port_clip
+#print axioms GAlgebra.SatReadback.MetricField.private_lift
+#print axioms GAlgebra.SatReadback.MetricField.projected_upper
+#print axioms GAlgebra.SatReadback.MetricField.row_projections
+#print axioms GAlgebra.SatReadback.MetricField.shared_parents
+#print axioms GAlgebra.SatReadback.MetricField.square_parity
+#print axioms GAlgebra.SatReadback.MetricField.two_port_relation
 #print axioms GAlgebra.SatReadback.ModelCode.candidate_first_rank
 #print axioms GAlgebra.SatReadback.ModelCode.candidate_of_hits
 #print axioms GAlgebra.SatReadback.ModelCode.candidate_sound
@@ -2253,6 +2345,20 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.TaylorSeries.deriv_product
 #print axioms GAlgebra.TaylorSeries.resolvent_square
 #print axioms GAlgebra.Term.evaluations_commute
+#print axioms GAlgebra.TransportBoundary.affine_image
+#print axioms GAlgebra.TransportBoundary.along_path
+#print axioms GAlgebra.TransportBoundary.anchor_transcript
+#print axioms GAlgebra.TransportBoundary.collision_precludes
+#print axioms GAlgebra.TransportBoundary.cycle_sections
+#print axioms GAlgebra.TransportBoundary.cycle_translation
+#print axioms GAlgebra.TransportBoundary.exact_cover_counts
+#print axioms GAlgebra.TransportBoundary.fixed_point_test
+#print axioms GAlgebra.TransportBoundary.kernel_readback
+#print axioms GAlgebra.TransportBoundary.root_distinguishes
+#print axioms GAlgebra.TransportBoundary.same_transcript
+#print axioms GAlgebra.TransportBoundary.scalar_midpoint
+#print axioms GAlgebra.TransportBoundary.scalar_pair_bound
+#print axioms GAlgebra.TransportBoundary.section_from_root
 #print axioms GAlgebra.TwoStep
 #print axioms GAlgebra.TwoStep.ChainMap.homology
 #print axioms GAlgebra.TwoStep.Cycles

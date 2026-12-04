@@ -75,6 +75,97 @@
     "note": "分区递推、稳定及块数界。严格拆分增块的计数见纸面证明。"
   },
   {
+    "label": "thm:boundary-radius",
+    "lean": [
+      "GAlgebra.TransportBoundary.scalar_pair_bound",
+      "GAlgebra.TransportBoundary.scalar_midpoint",
+      "GAlgebra.TransportBoundary.collision_precludes"
+    ],
+    "note": "内核核验两点同观测的不可读性与整数尺度的半直径上下界。正文证明实标量的精确最坏误差，并在 Dirichlet–Poisson 问题上求得截断误差及正则约束下的误差量级。"
+  },
+  {
+    "label": "thm:boundary-parallel",
+    "lean": [
+      "GAlgebra.TransportBoundary.along_path",
+      "GAlgebra.TransportBoundary.section_from_root",
+      "GAlgebra.TransportBoundary.root_distinguishes",
+      "GAlgebra.TransportBoundary.fixed_point_test"
+    ],
+    "note": "内核对依赖纤维证明有序路径回放、根值决定截面以及拉回约束和不动点的等价。正文由任意生成森林取全部非树边，回验原边界。"
+  },
+  {
+    "label": "prop:boundary-cycle",
+    "lean": [
+      "GAlgebra.TransportBoundary.cycle_translation",
+      "GAlgebra.TransportBoundary.cycle_sections"
+    ],
+    "note": "内核对任意长的二元平移串证明环返回值和截面存在的等价条件。正文构造每个指定半径的球都独立规范等价而全局截面不同的两例。"
+  },
+  {
+    "label": "thm:boundary-effective",
+    "lean": [
+      "GAlgebra.Research.Logic.diagonal_undecidable",
+      "GAlgebra.Research.Logic.nonhalting_iff_invariant"
+    ],
+    "note": "内核核验所用的停机对角排除与不变域判据。正文构造固定的可数构形输运，并证明质量保持、长期泛函的范数界、点源归约及有限不变集上的判定。"
+  },
+  {
+    "label": "thm:boundary-affine",
+    "lean": [
+      "GAlgebra.TransportBoundary.affine_image",
+      "GAlgebra.TransportBoundary.kernel_readback"
+    ],
+    "note": "内核在阿贝尔群上核验仿射纤维的终值像与核的唯一性判据。正文在显式素域矩阵上给出秩差、原场反例及多项式位成本。"
+  },
+  {
+    "label": "thm:boundary-instruments",
+    "lean": [
+      "GAlgebra.TransportBoundary.same_transcript"
+    ],
+    "note": "内核核验沿同一观测支路的输出一致性。正文用商空间对偶和叶数界证明最少联合读数，并给出从原仪器行构造它们的消元过程。"
+  },
+  {
+    "label": "thm:boundary-primitive",
+    "lean": [
+      "GAlgebra.TransportBoundary.anchor_transcript",
+      "GAlgebra.TransportBoundary.exact_cover_counts"
+    ],
+    "note": "内核核验自适应协议参考支路的必要性和全覆盖次数的等号条件。正文证明最小行集等价，由三维匹配归约证明单终值、三位原始仪器预算的 NP 完全性。"
+  },
+  {
+    "label": "thm:joint-variance",
+    "lean": [
+      "GAlgebra.JointRadius.shift_square",
+      "GAlgebra.JointRadius.variance_center"
+    ],
+    "note": "内核核验有理坐标上的加权平方展开和均值移位。正文由有限接触凸包证明 Hilbert 整场的最坏误差与方差双向等价。"
+  },
+  {
+    "label": "thm:joint-order",
+    "lean": [
+      "GAlgebra.JointRadius.smaller_weight",
+      "GAlgebra.JointRadius.dropped_mean",
+      "GAlgebra.JointRadius.deletion_factor",
+      "GAlgebra.JointRadius.telescope_factors"
+    ],
+    "note": "内核核验删去最小权的重心等式、比例不等式和连乘消去。正文证明全部阶数的紧常数、正则单形等号及按给定精度求值的位成本。"
+  },
+  {
+    "label": "thm:joint-protocol",
+    "lean": [
+      "GAlgebra.JointRadius.interval_report"
+    ],
+    "note": "内核核验区间极值的共同报告条件。正文由凸二次规划、报告下端点和有理接触权证明三种多项式精确域及一般阈值的证书界。给定报告另构造带双侧证书的有理估计，其位成本对输入位长和精度倒数均为多项式。"
+  },
+  {
+    "label": "thm:joint-poisson",
+    "lean": [
+      "GAlgebra.JointRadius.forbidden_coordinate",
+      "GAlgebra.JointRadius.simplex_distance"
+    ],
+    "note": "内核核验非边的有理坐标排斥和等距平方恒等式。正文从一维 Poisson 边值律的正交模态算出原梯度探针、共同许可集及整场误差，并严格求得逐对查询仪器定义时确定性与随机化的最优查询数。"
+  },
+  {
     "label": "def:chain",
     "lean": [
       "GAlgebra.DirectedGraph",
@@ -5005,6 +5096,94 @@
       "GAlgebra.SatReadback.IntervalField.half_embedding"
     ],
     "note": "内核核对布尔私位、反色边界以及共同半整数内点满足全部线性行。正文证明单位子式和原整数盒的双向回读。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-metric-projection",
+    "lean": [
+      "GAlgebra.SatReadback.MetricField.projected_upper",
+      "GAlgebra.SatReadback.MetricField.line_four",
+      "GAlgebra.SatReadback.MetricField.line_excess"
+    ],
+    "note": "内核核验两锚投影的上界、直线超额等式及四点界。正文从最佳公共距离场双向回读原最优残差与两乙根。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-metric-parity",
+    "lean": [
+      "GAlgebra.SatReadback.MetricField.near_pair",
+      "GAlgebra.SatReadback.MetricField.far_pair",
+      "GAlgebra.SatReadback.MetricField.far_bands",
+      "GAlgebra.SatReadback.MetricField.opposite_cost",
+      "GAlgebra.SatReadback.IntervalField.path_cost",
+      "GAlgebra.SatReadback.MetricField.cone_step",
+      "GAlgebra.SatReadback.MetricField.hull_lift"
+    ],
+    "note": "内核核验近远边的布尔关系、实带端点、异色代价及距离锥延拓。正文证明奇偶阈值在任意无向图上的精确性与多项式位成本。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-metric-glue",
+    "lean": [
+      "GAlgebra.SatReadback.MetricField.port_clip",
+      "GAlgebra.SatReadback.MetricField.guard_copy",
+      "GAlgebra.SatReadback.MetricField.shared_parents",
+      "GAlgebra.SatReadback.MetricField.parity_writeback",
+      "GAlgebra.SatReadback.MetricField.two_port_relation"
+    ],
+    "note": "内核核验截断、局部两口全关系、假设异色时的强制奇偶及相等写回。正文以最短路拼合任意端口图并核算原场回放。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-metric-seven",
+    "lean": [
+      "GAlgebra.SatReadback.MetricField.link_read",
+      "GAlgebra.SatReadback.MetricField.link_constant",
+      "GAlgebra.SatReadback.MetricField.link_gap",
+      "GAlgebra.SatReadback.MetricField.link_attains"
+    ],
+    "note": "内核核验十行强制两个外部位相等、常字及六分之一的上下界。正文给出原始互补子句的串联肯否实例。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-metric-hyper",
+    "lean": [
+      "GAlgebra.SatReadback.MetricField.cauchy_seven",
+      "GAlgebra.SatReadback.MetricField.lorentz_bound",
+      "GAlgebra.SatReadback.MetricField.square_parity",
+      "GAlgebra.SatReadback.MetricField.odd_shell",
+      "GAlgebra.SatReadback.MetricField.even_energy",
+      "GAlgebra.SatReadback.MetricField.odd_energy",
+      "GAlgebra.SatReadback.MetricField.antipodal_template"
+    ],
+    "note": "内核核验七项柯西界、Lorentz 型界、整性奇偶、两支权和界与有限图册的距离行及对径接口。正文证明全部整数权不等式。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-metric-proper",
+    "lean": [
+      "GAlgebra.SatReadback.MetricField.private_lift",
+      "GAlgebra.SatReadback.SpinGram.common_word",
+      "GAlgebra.SatReadback.MetricField.row_projections"
+    ],
+    "note": "内核核验三端二位投影与共同原字回读。正文构造真度量及统一正下界，逐局部矩计算确切表值并证明全域成本等价。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-joint-poisson",
+    "lean": [
+      "GAlgebra.JointRadius.source_choice",
+      "GAlgebra.JointRadius.two_levels"
+    ],
+    "note": "内核核验原公式共用真文字的双向选择判据及两误差档的间隔分子。正文证明等维原源场构造、相同各阶极值、精确阈值完全性与两乙型回读。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-joint-budget",
+    "lean": [
+      "GAlgebra.JointRadius.eliminate_one"
+    ],
+    "note": "内核核验消元前后同一原表上界的等价。正文给出按原行实际付费的最大和求解、两端写回以及该入口超限余域上的保真归约。",
     "proof_for": "PNP"
   }
 ]

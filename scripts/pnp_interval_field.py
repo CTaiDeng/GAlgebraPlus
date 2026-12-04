@@ -360,7 +360,7 @@ def frontier_read(net, order, limit):
     return Result(True, values, "merged boundary assignments", peak)
 
 
-def solve_network(net, limit=1024, *, exact=False):
+def solve_network(net, limit=1024, *, exact=False, metric=True):
     if limit < 1:
         raise ValueError("positive path budget required")
     order = topological_order(net)
@@ -381,6 +381,11 @@ def solve_network(net, limit=1024, *, exact=False):
         merged = frontier_read(net, order, None if exact else limit)
         if merged.answer is not None:
             return merged
+    if metric:
+        from pnp_metric_field import reduce_source
+        geometry=reduce_source(net,limit)
+        if geometry.answer is not None:
+            return geometry
     best = exact_radius(net, None if exact else limit)
     if best is None:
         return Result(None, {}, "selector budget")

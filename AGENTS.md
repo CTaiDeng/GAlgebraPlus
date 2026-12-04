@@ -13,6 +13,7 @@
 
 ## 文稿与形式核验
 
+- 本次 G-PDE 求解能力边界证明探索已于 2026-12-05 收尾。查阅已证范围、冻结未决域和统一成本义务时，以[收尾验收表](README.md#g-pde-求解能力边界收尾)、[证明索引](GAlgebraPlus/proof-index.md)和[独立构建记录](LEAN_BUILD_REPORT.md)为准。
 - 推进 $P=NP$ 母命题期间，持续留意 `res/Messages/` 的新增和修订，读取变化内容。采用其中的启发时，在同一原输入上核验推导、回读和位成本，并将所得结果记在 PNP 名下。
 
 - 根目录的 `GAlgebraPlus_lawspace_proofs.tex` 是正式稿入口。TeX 分节、Lean 工程和证明索引位于 `GAlgebraPlus/`。

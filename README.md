@@ -22,6 +22,20 @@ GAlgebraPlus 将障碍谱的 44 个母题按研究对象归入八族，每个编
 
 [作者博客](https://mymetamathematics.blogspot.com) · [![ORCID](https://orcid.org/sites/default/files/images/orcid_16x16.png) 0009-0008-3013-6626](https://orcid.org/0009-0008-3013-6626)
 
+## G-PDE 求解能力边界收尾
+
+本轮证明探索于 2026-12-05 收尾。每项能力按原方程、许可源、观测、噪声、目标和成本分别验收。下表列出在这些条件下已经得到的上界、达到上界的见证，以及观测或算法的限制。
+
+| 原输入与任务 | 已得到的读数或成本界 |
+| --- | --- |
+| 固定带噪报告，回读标量或整个场 | 标量的最小最坏误差为同报告目标直径的一半。Hilbert 空间中整场误差为同报告目标点的最小包围球半径。显式有限输入还可求出相应球心。[同报告纤维](GAlgebraPlus/proof-index.md#proof-thm-boundary-radius) · [整场解码](GAlgebraPlus/proof-index.md#proof-thm-joint-variance) |
+| 一维零边值 Poisson 方程，由梯度恢复源场 | 只约束源的二范数时，任意正噪声允许单位最坏误差。加入一阶正则界后，在总增益至多一的确定性线性仪器中，前若干余弦探针达到最优。总能量为 $1/8$ 时，一次测量的最优平方误差为 $11/32$，两次达到完整观测的 $3/10$。[仪器最优定理](GAlgebraPlus/proof-index.md#proof-thm-energy-instruments) |
+| 显式有限源库，预先求全部报告的最坏误差 | 用观测和目标两张距离表识别全部上下文中的替换。固定替换链数可在多项式位时间内精确求全部台阶。完整奇异谱决定欧氏源球的误差；对离散正交源，存在完整奇异谱和逐模对角矩均相同、临界能量仍不同的仪器。[原态替换](GAlgebraPlus/proof-index.md#proof-thm-mode-exchange) · [等谱仪器](GAlgebraPlus/proof-index.md#proof-thm-mode-isospectral) |
+| 图上协变方程、有限域仿射场及可数输运 | 闭路的共同不动点决定协变解。显式仿射输入的秩给出终值歧义与最少联合补测数。固定可数构形上的守恒线性输运可逐步计算，其长期读数仍可全域不可计算。[闭路回读](GAlgebraPlus/proof-index.md#proof-thm-boundary-parallel) · [补测数](GAlgebraPlus/proof-index.md#proof-thm-boundary-instruments) · [长期读数](GAlgebraPlus/proof-index.md#proof-thm-boundary-effective) |
+| 由原始 3-SAT 构造同一边值律的能量阈值 | 六型先按肯定、否定、未决合并，再从剩余原式提取可验的两档。1688、1692 条子句的两份原式都曾返回未决，现分别取得原赋值和 98 步原行否定证书。同一多项式位预算覆盖全部剩余原式仍待证；成立时推出 $P=NP$。[六型写回](GAlgebraPlus/proof-index.md#proof-thm-pnp-interval-roll) · [最终两端](GAlgebraPlus/proof-index.md#proof-thm-pnp-ordered-return) |
+
+证据由正式稿的数学证明、Lean 声明及原输入的独立回放组成。各自核验的内容列在同一证明索引中。[正式稿 PDF](GAlgebraPlus_lawspace_proofs.pdf) · [定理与核验范围](GAlgebraPlus/proof-index.md#定理构造与核验范围) · [独立构建报告](LEAN_BUILD_REPORT.md)
+
 ## 项目目的
 
 GAlgebraPlus 在同一 G 母体上组织八族的原题、证据与回读。第 8 项的全秩矩判据已证。沿这条路线，内部待证的是每个合法秩、每个实际自守纤维对所有实多项式的局部化矩不等式。第 25 项已在识别出的连续理论和逐测试收敛下证明谱隙判据。四维原题要证明的结论是，对每个紧单规范群 $G$，存在符合原题公理的非平凡连续 Yang–Mills 理论，且该理论有某个正谱隙 $m_G>0$。[全秩矩与零点回读](GAlgebraPlus/proof-index.md#proof-thm-grh-family-readback) · [四维理论与谱隙](GAlgebraPlus/proof-index.md#fos-25)
@@ -139,6 +153,8 @@ Walsh 消元和变量换位在全部 3-CNF 上精确判定可满足性。活动�
 
 两锚的四点距离场与原区间根精确等值。近远边奇偶及两端口最短路可求含环图的精确残差。即使随附真度量具有一致正间隔、原行距离恰相加且满足全部整数权 hypermetric 不等式，统一的布尔端点求解仍与母命题等价。[四点距离场的变分等值](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-projection) · [近远边的精确半径](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-parity) · [两端口的最短路复合](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-glue) · [七状态锐间隔](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-seven) · [对径整数权不等式](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-hyper) · [真度量随附的全域归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-metric-proper)
 
+同一 Poisson 方程的噪声能量、源先验及实际探针给出了整场回读的精确界。有限库的两张距离表可识别等价的最坏误差计算；把该计算应用于冻结未决原式时，得到三乙与四乙的两个精确读数。后续验收沿用一个原输入成本命题。[精确能量曲线](GAlgebraPlus/proof-index.md#proof-thm-energy-spectrum) · [原式标定窗口](GAlgebraPlus/proof-index.md#proof-thm-pnp-energy-window) · [互补原行写回](GAlgebraPlus/proof-index.md#proof-thm-pnp-ordered-return)
+
 ## 原两族的十四项证明义务
 
 原十四项按具体原命题及量词登记，数论和动力学各七项。与八族母题直接对应的是第 8 项和第 26 项。按唯一母题编号，前三族净增 24 个、物理族另增 5 个、逻辑等四族再增 13 个，合计 **42 个新增母题**。第 26 项的全时间残差判据归入同一编号。[原十四项进度表](GAlgebraPlus/README.md#原十四项证明义务进度表) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
@@ -219,6 +235,7 @@ $$
 
 ## 阅读入口
 
+- [本次收尾的适用范围与证据](#g-pde-求解能力边界收尾) · [程序输入与原始回放](GAlgebraPlus/README.md#求解能力边界的收尾记录)
 - [正式稿 PDF](GAlgebraPlus_lawspace_proofs.pdf) · [TeX 主文件](GAlgebraPlus_lawspace_proofs.tex)
 - [经典母命题 P=NP 的证明义务](GAlgebraPlus/proof-index.md#pnp)
 - [八族的 44 个母题及其主归属](GAlgebraPlus/proof-index.md#八个研究族与四十四个母题) · [八族逐项验收](GAlgebraPlus/proof-index.md#八族逐项验收)
@@ -239,7 +256,7 @@ $$
 ```powershell
 python -B .\audit\check_mapping.py
 python -B .\audit\check_obligations.py
-python -B .\audit\check_documentation.py
+python -B .\audit\check_documentation.py --check-archive
 ```
 
 数学库和求解程序均使用 Lean 4.36.0。运行 `Set-Location GAlgebraPlus` 后执行 `lake build`，再用 `lake exe gplus solve examples/curl.json` 求解。理论层复用原有声明和官方 `Init`，命令行以工具链随附的 JSON 库读写证书，Lake 外部包数为零。物理五项及逻辑等四族的正负对照可在构建后独立重放。[构建与公理审计](LEAN_BUILD_REPORT.md#证明覆盖范围) · [复核步骤与事件重放命令](GAlgebraPlus/README.md#复核)

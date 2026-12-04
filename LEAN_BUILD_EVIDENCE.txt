@@ -1,186 +1,188 @@
 GAlgebraPlus 纯 Lean 工程的独立核验
 核验日期 2026-12-05（北京时间）
-Git 基线 GAlgebraPlus，提交 092eb3447a7506dcca8a4af5b6d74a021dab616c
-核验对象为该基线上的工作树，归档 267 项输入。
-输入集合 SHA-256 27cb427fd5b9518346ab81b735bcad310584edc1c10b63cdb4dcc7c9519e385d
+Git 基线 GAlgebraPlus，提交 eaa55b5d2bfe71ebe06168278e3c24496c9a8888
+核验对象为该基线上的工作树，归档 277 项输入。
+输入集合 SHA-256 1936ada6d52d0429722d2082d8e225badbed6fdc80abbc511c7091771b475d26
 摘要按仓库相对路径升序对全部“SHA-256、两个空格、路径、LF”的 UTF-8 字节计算。
-配套正式稿 PDF 373 页，SHA-256 089ded15c5f5cb69499a0608581290cf69b05463c0bf27ea4a862af12aea1917（单独列示）。
-独立副本的 130 项 Lean 源码及构建输入、八份 JSON 实例及十份 Lean 示例与工作树逐字节相同。
-映射共 456 行，包含 1348 个不同声明。每个声明的公理输出在下文归档一次。
+配套正式稿 PDF 383 页，SHA-256 e1795ed6d8df76306906bb9ecaf08e735f000a253a586bd23386f88546ebc591（单独列示）。
+独立副本的 132 项 Lean 源码及构建输入、八份 JSON 实例及十份 Lean 示例与工作树逐字节相同。
+映射共 469 行，包含 1371 个不同声明。每个声明的公理输出在下文归档一次。
 
 $ lean --version
-Exit code 0, 0.119 s
+Exit code 0, 0.177 s
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 $ lake --version
-Exit code 0, 0.117 s
+Exit code 0, 0.163 s
 Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
 
 $ lake build
-Exit code 0, 182.043 s
-✔ [2/277] Built GAlgebra.Core (4.0s)
-✔ [4/277] Built GAlgebra.SatCapacity (4.1s)
-✔ [6/277] Built GAlgebra.ResearchFamilies (4.1s)
-✔ [8/277] Built GAlgebra.Complexity (4.0s)
-✔ [10/277] Built PlusCLI.Digest (4.0s)
-✔ [12/277] Built GAlgebra.SpectralMoments (4.1s)
-✔ [14/277] Built GAlgebra.ResearchLogic (2.5s)
-✔ [16/277] Built GAlgebra.ResearchGovernance (2.6s)
-✔ [18/277] Built GAlgebra.Core:c.o (2.7s)
-✔ [19/277] Built PlusCLI.Digest:c.o (2.7s)
-✔ [20/277] Built GAlgebra.SpectralMoments:c.o (336ms)
-✔ [21/277] Built GAlgebra.Proof (2.0s)
-✔ [23/277] Built GAlgebra.ResearchArithmetic (2.9s)
-✔ [25/277] Built GAlgebra.Law (3.1s)
-✔ [27/277] Built GAlgebra.SatReadback (3.0s)
-✔ [29/277] Built GAlgebra.ResearchLife (1.7s)
-✔ [31/277] Built GAlgebra.ResearchInformation (1.8s)
-✔ [33/277] Built GAlgebra.Paths (4.0s)
-✔ [35/277] Built GAlgebra.Repair (4.9s)
-✔ [37/277] Built GAlgebra.Chain (4.9s)
-✔ [39/277] Built GAlgebra.IntervalSequence (4.9s)
-✔ [41/277] Built GAlgebra.Repair:c.o (405ms)
-✔ [42/277] Built GAlgebra.Chain:c.o (405ms)
-✔ [43/277] Built GAlgebra.IntervalSequence:c.o (400ms)
-✔ [44/277] Built GAlgebra.TransportBoundary (2.6s)
-✔ [46/277] Built GAlgebra.ResearchPhysics (2.6s)
-✔ [48/277] Built GAlgebra.SatLift (2.0s)
-✔ [50/277] Built GAlgebra.SatEikonal (3.0s)
-✔ [52/277] Built GAlgebra.Paths:c.o (1.7s)
-✔ [53/277] Built GAlgebra.Operators (2.3s)
-✔ [55/277] Built GAlgebra.Coverage (2.3s)
-✔ [57/277] Built GAlgebra.JointRadius (2.3s)
-✔ [58/277] Built GAlgebra.Coverage:c.o (525ms)
-✔ [60/277] Built GAlgebra.ArithmeticEnclosures (3.1s)
-✔ [62/277] Built GAlgebra.SatEikonalCut (2.5s)
-✔ [63/277] Built GAlgebra.SatSignature (2.4s)
-✔ [65/277] Built GAlgebra.ArithmeticEnclosures:c.o (508ms)
-✔ [66/277] Built GAlgebra.PhysicsEvents (3.5s)
-✔ [67/277] Built GAlgebra.Targets (2.8s)
-✔ [71/277] Built GAlgebra.HomotopyAlgebra (2.9s)
-✔ [73/277] Built GAlgebra.Targets:c.o (492ms)
-✔ [74/277] Built GAlgebra.FiniteGeometry (3.2s)
-✔ [76/277] Built GAlgebra.KineticLimit (4.0s)
-✔ [77/277] Built GAlgebra.Operators:c.o (3.9s)
-✔ [79/277] Built GAlgebra.ResearchGeometry (4.2s)
-✔ [81/277] Built GAlgebra.ResearchDynamics (4.0s)
-✔ [83/277] Built GAlgebra.SatPatch (3.2s)
-✔ [85/277] Built GAlgebra.KineticLimit:c.o (466ms)
-✔ [86/277] Built GAlgebra.RemainingEvents (7.5s)
-✔ [88/277] Built GAlgebra.SatModelCode (4.2s)
-✔ [90/277] Built GAlgebra.AnalyticCertificates (2.2s)
-✔ [92/277] Built GAlgebra.GrandRiemann (2.6s)
-✔ [94/277] Built GAlgebra.SatGuard (5.3s)
-✔ [96/277] Built GAlgebra.SatWitnessClock (3.4s)
-✔ [98/277] Built GAlgebra.SatAffineJoin (2.7s)
-✔ [100/277] Built GAlgebra.TrivialFiber (4.6s)
-✔ [102/277] Built GAlgebra.GrandRiemann:c.o (4.6s)
-✔ [103/277] Built GAlgebra.ZetaWindow (10s)
-✔ [105/277] Built GAlgebra.TrivialFiber:c.o (754ms)
-✔ [106/277] Built GAlgebra.SatHamming (3.8s)
-✔ [108/277] Built GAlgebra.PrimePoisson (9.2s)
-✔ [110/277] Built GAlgebra.FiniteGeometry:c.o (9.2s)
-✔ [111/277] Built GAlgebra.FlowGluing (9.3s)
-✔ [113/277] Built GAlgebra.PrimePoisson:c.o (253ms)
-✔ [114/277] Built GAlgebra.Plus (1.8s)
-✔ [116/277] Built GAlgebra.SatDirection (2.3s)
-✔ [118/277] Built GAlgebra.FlowGluing:c.o (1.8s)
-✔ [119/277] Built GAlgebra.SatPolynomial (1.9s)
-✔ [121/277] Built GAlgebra.PlusInputs (2.3s)
-✔ [123/277] Built GAlgebra.Plus:c.o (2.2s)
-✔ [124/277] Built GAlgebra.SatAffineCount (1.6s)
-✔ [126/277] Built GAlgebra.SatCubicLift (1.6s)
-✔ [128/277] Built GAlgebra.PlusSearch (3.4s)
-✔ [130/277] Built GAlgebra.SatGateRepair (10s)
-✔ [132/277] Built GAlgebra.SatBonferroni (2.5s)
-✔ [134/277] Built GAlgebra.SatWindowHull (2.4s)
-✔ [136/277] Built GAlgebra.SatSyndrome (2.4s)
-✔ [138/277] Built GAlgebra.SatSyndromeFourier (2.2s)
-✔ [140/277] Built GAlgebra.PlusInputs:c.o (5.8s)
-✔ [141/277] Built GAlgebra.SatMomentCycle (2.6s)
-✔ [143/277] Built PlusCLI.Codec (2.7s)
-✔ [145/277] Built GAlgebra.PlusTheory (2.8s)
-✔ [147/277] Built GAlgebra.PlusSearch:c.o (3.7s)
-✔ [148/277] Built GAlgebra.PlusTheory:c.o (1.5s)
-✔ [149/277] Built PlusCLI.Store (1.5s)
-✔ [151/277] Built PlusCLI.Codec:c.o (2.3s)
-✔ [152/277] Built PlusCLI (1.3s)
-✔ [154/277] Built PlusCLI.Store:c.o (1.2s)
-✔ [155/277] Built GAlgebra.SatSyndromeRepair (3.9s)
-✔ [157/277] Built PlusCLI:c.o (609ms)
-✔ [158/277] Built GAlgebra.SatSyndromeFusion (1.8s)
-✔ [160/277] Built GAlgebra.SatSyndromeGraph (1.9s)
-✔ [162/277] Built gplus:exe (2.6s)
-✔ [163/277] Built GAlgebra.SatParityFrame (1.3s)
-✔ [165/277] Built GAlgebra.SatParityMatching (1.1s)
-✔ [167/277] Built GAlgebra.SatParitySource (1.1s)
-✔ [169/277] Built GAlgebra.SatParitySpan (1.0s)
-✔ [171/277] Built GAlgebra.SatParitySolve (1.4s)
-✔ [173/277] Built GAlgebra.SatParityGate (1.3s)
-✔ [175/277] Built GAlgebra.SatParitySpin (1.2s)
-✔ [177/277] Built GAlgebra.SatCutEnergy (1.6s)
-✔ [179/277] Built GAlgebra.SatCutProjection (1.2s)
-✔ [181/277] Built GAlgebra.SatCutNetwork (1.3s)
-✔ [183/277] Built GAlgebra.SatCutRepair (1.5s)
-✔ [185/277] Built GAlgebra.SatCutSolver (1.3s)
-✔ [187/277] Built GAlgebra.SatWindowCount (70s)
-✔ [189/277] Built GAlgebra.SatWindowObstruction (70s)
-✔ [191/277] Built GAlgebra.SatCutObstruction (7.1s)
-✔ [193/277] Built GAlgebra.SatBoundary (921ms)
-✔ [195/277] Built GAlgebra.SatBoundarySolve (3.1s)
-✔ [197/277] Built GAlgebra.SatBoundaryCore (1.6s)
-✔ [199/277] Built GAlgebra.SatScopedFixing (2.3s)
-✔ [201/277] Built GAlgebra.SatFixingSupport (3.4s)
-✔ [203/277] Built GAlgebra.SatImplicationQuotient (2.1s)
-✔ [205/277] Built GAlgebra.SatPrivateResolution (1.0s)
-✔ [207/277] Built GAlgebra.SatTranslationQuotient (958ms)
-✔ [209/277] Built GAlgebra.SatParityShares (993ms)
-✔ [211/277] Built GAlgebra.SatRigidParity (1.5s)
-✔ [213/277] Built GAlgebra.SatAffineFibre (1.5s)
-✔ [215/277] Built GAlgebra.SatAffineTransversal (966ms)
-✔ [217/277] Built GAlgebra.SatAffineCascade (839ms)
-✔ [219/277] Built GAlgebra.SatBooleanPullback (1.1s)
-✔ [221/277] Built GAlgebra.SatWitnessSpan (961ms)
-✔ [223/277] Built GAlgebra.SatSixTypes (2.7s)
-✔ [225/277] Built GAlgebra.SatTargetFields (1.1s)
-✔ [227/277] Built GAlgebra.SatFibreDirections (1.1s)
-✔ [229/277] Built GAlgebra.SatMedianFrame (1.3s)
-✔ [231/277] Built GAlgebra.SatMedianResidual (963ms)
-✔ [233/277] Built GAlgebra.SatPortMoments (1.0s)
-✔ [235/277] Built GAlgebra.SatAffinePorts (1.2s)
-✔ [237/277] Built GAlgebra.SatSeparatorBlocks (825ms)
-✔ [239/277] Built GAlgebra.SatBalancedCuts (2.9s)
-✔ [241/277] Built GAlgebra.SatSpinFolds (1.6s)
-✔ [243/277] Built GAlgebra.SatMajorityCells (1.8s)
-✔ [245/277] Built GAlgebra.SatExteriorFields (3.1s)
-✔ [247/277] Built GAlgebra.SatIsolatedWord (962ms)
-✔ [249/277] Built GAlgebra.SatCubicPhase (3.0s)
-✔ [251/277] Built GAlgebra.SatQuadraticFibre (860ms)
-✔ [253/277] Built GAlgebra.SatPolarAlgebra (950ms)
-✔ [255/277] Built GAlgebra.SatIntegerBox (1.3s)
-✔ [257/277] Built GAlgebra.SatChoiceProjection (1.0s)
-✔ [259/277] Built GAlgebra.SatRoofCuts (1.4s)
-✔ [261/277] Built GAlgebra.SatPaletteFibre (1.4s)
-✔ [263/277] Built GAlgebra.SatSignedInterface (981ms)
-✔ [265/277] Built GAlgebra.SatSpinGram (1.1s)
-✔ [267/277] Built GAlgebra.SatIntervalField (1.3s)
-✔ [269/277] Built GAlgebra.SatMetricField (10s)
-✔ [271/277] Built GAlgebra (986ms)
-✔ [273/277] Built GAlgebraPlus (3.1s)
-ℹ [275/277] Built Audit (3.2s)
-Build completed successfully (277 jobs).
+Exit code 0, 274.382 s
+✔ [2/281] Built PlusCLI.Digest (2.8s)
+✔ [4/281] Built PlusCLI.Digest:c.o (1.0s)
+✔ [5/281] Built GAlgebra.ResearchFamilies (6.0s)
+✔ [7/281] Built GAlgebra.ResearchLogic (2.2s)
+✔ [9/281] Built GAlgebra.Core (8.3s)
+✔ [11/281] Built GAlgebra.SatCapacity (8.3s)
+✔ [13/281] Built GAlgebra.ResearchGovernance (2.2s)
+✔ [15/281] Built GAlgebra.Complexity (8.3s)
+✔ [17/281] Built GAlgebra.SpectralMoments (8.4s)
+✔ [19/281] Built GAlgebra.SpectralMoments:c.o (552ms)
+✔ [20/281] Built GAlgebra.Law (4.4s)
+✔ [22/281] Built GAlgebra.Proof (4.8s)
+✔ [24/281] Built GAlgebra.Repair (4.8s)
+✔ [26/281] Built GAlgebra.Chain (4.8s)
+✔ [28/281] Built GAlgebra.IntervalSequence (4.8s)
+✔ [30/281] Built GAlgebra.ResearchArithmetic (4.8s)
+✔ [31/281] Built GAlgebra.Core:c.o (4.8s)
+✔ [33/281] Built GAlgebra.SatReadback (4.0s)
+✔ [35/281] Built GAlgebra.IntervalSequence:c.o (651ms)
+✔ [36/281] Built GAlgebra.Paths (8.0s)
+✔ [38/281] Built GAlgebra.TransportBoundary (4.9s)
+✔ [40/281] Built GAlgebra.ResearchLife (4.9s)
+✔ [42/281] Built GAlgebra.ResearchInformation (4.9s)
+✔ [44/281] Built GAlgebra.SatLift (3.9s)
+✔ [46/281] Built GAlgebra.Operators (4.6s)
+✔ [48/281] Built GAlgebra.Coverage (4.8s)
+✔ [50/281] Built GAlgebra.ResearchPhysics (5.1s)
+✔ [52/281] Built GAlgebra.Coverage:c.o (654ms)
+✔ [53/281] Built GAlgebra.Repair:c.o (5.7s)
+✔ [54/281] Built GAlgebra.Chain:c.o (5.7s)
+✔ [55/281] Built GAlgebra.ArithmeticEnclosures (5.9s)
+✔ [57/281] Built GAlgebra.Paths:c.o (2.9s)
+✔ [58/281] Built GAlgebra.SatEikonal (6.3s)
+✔ [60/281] Built GAlgebra.ArithmeticEnclosures:c.o (671ms)
+✔ [61/281] Built GAlgebra.JointRadius (4.6s)
+✔ [63/281] Built GAlgebra.HomotopyAlgebra (5.4s)
+✔ [65/281] Built GAlgebra.Targets (6.3s)
+✔ [67/281] Built GAlgebra.Operators:c.o (6.3s)
+✔ [68/281] Built GAlgebra.SatSignature (4.3s)
+✔ [70/281] Built GAlgebra.KineticLimit (6.7s)
+✔ [72/281] Built GAlgebra.Targets:c.o (659ms)
+✔ [73/281] Built GAlgebra.KineticLimit:c.o (537ms)
+✔ [74/281] Built GAlgebra.FiniteGeometry (6.4s)
+✔ [76/281] Built GAlgebra.ResearchDynamics (6.7s)
+✔ [77/281] Built GAlgebra.ResearchGeometry (6.0s)
+✔ [78/281] Built GAlgebra.PhysicsEvents (8.4s)
+✔ [82/281] Built GAlgebra.SatEikonalCut (5.4s)
+✔ [84/281] Built GAlgebra.RemainingEvents (11s)
+✔ [86/281] Built GAlgebra.EnergyRadius (6.6s)
+✔ [88/281] Built GAlgebra.SatPatch (5.6s)
+✔ [90/281] Built GAlgebra.PrimePoisson (4.9s)
+✔ [92/281] Built GAlgebra.AnalyticCertificates (4.7s)
+✔ [94/281] Built GAlgebra.SatModelCode (6.7s)
+✔ [96/281] Built GAlgebra.PrimePoisson:c.o (983ms)
+✔ [97/281] Built GAlgebra.GrandRiemann (5.3s)
+✔ [99/281] Built GAlgebra.SatGuard (9.4s)
+✔ [101/281] Built GAlgebra.SatWitnessClock (5.3s)
+✔ [103/281] Built GAlgebra.ModeOrder (7.9s)
+✔ [105/281] Built GAlgebra.SatAffineJoin (4.3s)
+✔ [107/281] Built GAlgebra.ZetaWindow (18s)
+✔ [109/281] Built GAlgebra.GrandRiemann:c.o (6.5s)
+✔ [110/281] Built GAlgebra.TrivialFiber (6.7s)
+✔ [112/281] Built GAlgebra.TrivialFiber:c.o (1.0s)
+✔ [113/281] Built GAlgebra.FlowGluing (15s)
+✔ [115/281] Built GAlgebra.FiniteGeometry:c.o (15s)
+✔ [116/281] Built GAlgebra.SatHamming (4.9s)
+✔ [118/281] Built GAlgebra.FlowGluing:c.o (2.4s)
+✔ [119/281] Built GAlgebra.Plus (2.6s)
+✔ [121/281] Built GAlgebra.SatDirection (3.7s)
+✔ [123/281] Built GAlgebra.Plus:c.o (3.9s)
+✔ [124/281] Built GAlgebra.PlusInputs (4.0s)
+✔ [126/281] Built GAlgebra.SatPolynomial (2.8s)
+✔ [128/281] Built GAlgebra.SatAffineCount (2.3s)
+✔ [130/281] Built GAlgebra.SatCubicLift (2.5s)
+✔ [132/281] Built GAlgebra.PlusSearch (3.7s)
+✔ [134/281] Built GAlgebra.SatWindowHull (2.9s)
+✔ [136/281] Built GAlgebra.SatSyndrome (3.2s)
+✔ [138/281] Built GAlgebra.SatBonferroni (3.3s)
+✔ [140/281] Built GAlgebra.SatGateRepair (16s)
+✔ [142/281] Built PlusCLI.Codec (4.5s)
+✔ [144/281] Built GAlgebra.PlusTheory (4.7s)
+✔ [146/281] Built GAlgebra.PlusInputs:c.o (8.8s)
+✔ [147/281] Built GAlgebra.SatSyndromeFourier (3.6s)
+✔ [149/281] Built GAlgebra.SatMomentCycle (4.5s)
+✔ [151/281] Built GAlgebra.PlusSearch:c.o (6.0s)
+✔ [152/281] Built GAlgebra.PlusTheory:c.o (2.0s)
+✔ [153/281] Built PlusCLI.Store (3.1s)
+✔ [155/281] Built PlusCLI.Codec:c.o (4.6s)
+✔ [156/281] Built PlusCLI.Store:c.o (2.0s)
+✔ [157/281] Built PlusCLI (2.1s)
+✔ [159/281] Built PlusCLI:c.o (927ms)
+✔ [160/281] Built GAlgebra.SatSyndromeRepair (6.1s)
+✔ [162/281] Built gplus:exe (3.4s)
+✔ [163/281] Built GAlgebra.SatSyndromeFusion (2.5s)
+✔ [165/281] Built GAlgebra.SatSyndromeGraph (2.6s)
+✔ [167/281] Built GAlgebra.SatParityFrame (1.7s)
+✔ [169/281] Built GAlgebra.SatParityMatching (1.8s)
+✔ [171/281] Built GAlgebra.SatParitySource (1.6s)
+✔ [173/281] Built GAlgebra.SatParitySpan (1.6s)
+✔ [175/281] Built GAlgebra.SatParitySolve (2.1s)
+✔ [177/281] Built GAlgebra.SatParityGate (1.8s)
+✔ [179/281] Built GAlgebra.SatParitySpin (1.7s)
+✔ [181/281] Built GAlgebra.SatCutEnergy (2.2s)
+✔ [183/281] Built GAlgebra.SatCutProjection (1.8s)
+✔ [185/281] Built GAlgebra.SatCutNetwork (2.0s)
+✔ [187/281] Built GAlgebra.SatCutRepair (2.1s)
+✔ [189/281] Built GAlgebra.SatCutSolver (1.8s)
+✔ [191/281] Built GAlgebra.SatWindowCount (107s)
+✔ [193/281] Built GAlgebra.SatWindowObstruction (107s)
+✔ [195/281] Built GAlgebra.SatCutObstruction (13s)
+✔ [197/281] Built GAlgebra.SatBoundary (1.3s)
+✔ [199/281] Built GAlgebra.SatBoundarySolve (4.3s)
+✔ [201/281] Built GAlgebra.SatBoundaryCore (1.6s)
+✔ [203/281] Built GAlgebra.SatScopedFixing (2.6s)
+✔ [205/281] Built GAlgebra.SatFixingSupport (4.7s)
+✔ [207/281] Built GAlgebra.SatImplicationQuotient (2.0s)
+✔ [209/281] Built GAlgebra.SatPrivateResolution (1.4s)
+✔ [211/281] Built GAlgebra.SatTranslationQuotient (1.9s)
+✔ [213/281] Built GAlgebra.SatParityShares (1.4s)
+✔ [215/281] Built GAlgebra.SatRigidParity (1.9s)
+✔ [217/281] Built GAlgebra.SatAffineFibre (2.0s)
+✔ [219/281] Built GAlgebra.SatAffineTransversal (1.3s)
+✔ [221/281] Built GAlgebra.SatAffineCascade (1.2s)
+✔ [223/281] Built GAlgebra.SatBooleanPullback (1.6s)
+✔ [225/281] Built GAlgebra.SatWitnessSpan (1.3s)
+✔ [227/281] Built GAlgebra.SatSixTypes (2.9s)
+✔ [229/281] Built GAlgebra.SatTargetFields (1.3s)
+✔ [231/281] Built GAlgebra.SatFibreDirections (1.4s)
+✔ [233/281] Built GAlgebra.SatMedianFrame (1.8s)
+✔ [235/281] Built GAlgebra.SatMedianResidual (1.4s)
+✔ [237/281] Built GAlgebra.SatPortMoments (1.5s)
+✔ [239/281] Built GAlgebra.SatAffinePorts (1.6s)
+✔ [241/281] Built GAlgebra.SatSeparatorBlocks (1.1s)
+✔ [243/281] Built GAlgebra.SatBalancedCuts (4.2s)
+✔ [245/281] Built GAlgebra.SatSpinFolds (2.2s)
+✔ [247/281] Built GAlgebra.SatMajorityCells (3.1s)
+✔ [249/281] Built GAlgebra.SatExteriorFields (4.7s)
+✔ [251/281] Built GAlgebra.SatIsolatedWord (1.4s)
+✔ [253/281] Built GAlgebra.SatCubicPhase (5.6s)
+✔ [255/281] Built GAlgebra.SatQuadraticFibre (1.2s)
+✔ [257/281] Built GAlgebra.SatPolarAlgebra (1.3s)
+✔ [259/281] Built GAlgebra.SatIntegerBox (1.9s)
+✔ [261/281] Built GAlgebra.SatChoiceProjection (1.4s)
+✔ [263/281] Built GAlgebra.SatRoofCuts (2.1s)
+✔ [265/281] Built GAlgebra.SatPaletteFibre (2.1s)
+✔ [267/281] Built GAlgebra.SatSignedInterface (1.4s)
+✔ [269/281] Built GAlgebra.SatSpinGram (1.5s)
+✔ [271/281] Built GAlgebra.SatIntervalField (1.8s)
+✔ [273/281] Built GAlgebra.SatMetricField (14s)
+✔ [275/281] Built GAlgebra (1.1s)
+✔ [277/281] Built GAlgebraPlus (4.6s)
+ℹ [279/281] Built Audit (4.7s)
+Build completed successfully (281 jobs).
 
 $ lake env leanchecker GAlgebra
-Exit code 0, 57.083 s
+Exit code 0, 89.881 s
 
 $ lake env leanchecker GAlgebraPlus
-Exit code 0, 5.619 s
+Exit code 0, 8.978 s
 
 $ lake env leanchecker Audit
-Exit code 0, 5.723 s
+Exit code 0, 5.256 s
 
 $ lake env lean lean/Audit.lean
-Exit code 0, 8.305 s
+Exit code 0, 4.257 s
 GAlgebra.AdjointPair.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
   [GAlgebra.Abelian U] [GAlgebra.Abelian V] (P : GAlgebra.Pairing K U) (Q : GAlgebra.Pairing K V) : Type (max u_2 u_3)
 GAlgebra.AdjointPair.gram_energy.{u_1, u_2, u_3} {K : Type u_1} {U : Type u_2} {V : Type u_3} [GAlgebra.Abelian K]
@@ -305,6 +307,30 @@ GAlgebra.DirectedGraph.spend_resources_sound {caps use : List Nat} {before remai
     use.length = caps.length ∧
       List.zipWith (fun x1 x2 => x1 + x2) (GAlgebra.DirectedGraph.resourceDigits caps remaining) use =
         GAlgebra.DirectedGraph.resourceDigits caps before
+GAlgebra.EnergyRadius.adjacent_squares (j k : Nat) : k * k ≤ j * j ∨ (j + 1) * (j + 1) ≤ k * k
+GAlgebra.EnergyRadius.chord_mix (p q th : Rat) :
+  (p + q) * (th * q + (1 - th) * p) * p * q = p ^ 2 * q ^ 2 + p * q * (th * q ^ 2 + (1 - th) * p ^ 2)
+GAlgebra.EnergyRadius.completed_filter (a b k x y z : Rat) (stationary : (a * k ^ 2 + b) * z = b * y) :
+  a * k ^ 2 * x ^ 2 + b * (x - y) ^ 2 = (a * k ^ 2 + b) * (x - z) ^ 2 + a * k ^ 2 * z ^ 2 + b * (z - y) ^ 2
+GAlgebra.EnergyRadius.energy_window (v w b e : Rat) (low : v ≤ b - e) (high : b + e < w) (nonneg : 0 ≤ e) :
+  v ≤ b ∧ b < w
+GAlgebra.EnergyRadius.gram_split (a b c t : Rat) :
+  (a + b - 2 * c) * (a * t ^ 2 + b * (1 - t) ^ 2 + 2 * c * t * (1 - t)) =
+    a * b - c ^ 2 + ((a + b - 2 * c) * t - (b - c)) ^ 2
+GAlgebra.EnergyRadius.missing_pair_weights (a r : Rat) : 2 * a + (r - 2) * (a - 1) = r * (a - 1) + 2
+GAlgebra.EnergyRadius.pair_excess (a r : Rat) : a * (r * (a - 1) + 2) - r * a * (a - 1) = 2 * a
+GAlgebra.EnergyRadius.pair_midpoint (a b : Rat) :
+  (2 * a - (a + b)) ^ 2 = (a - b) ^ 2 ∧ (2 * b - (a + b)) ^ 2 = (a - b) ^ 2
+GAlgebra.EnergyRadius.pair_variance (rows : List (Rat × Rat))
+  (one : GAlgebra.JointRadius.weighted (fun x => 1) rows = 1) :
+  GAlgebra.JointRadius.weighted (fun y => GAlgebra.JointRadius.weighted (fun x => (x - y) ^ 2) rows) rows =
+    2 * (GAlgebra.JointRadius.weighted (fun x => x ^ 2) rows - GAlgebra.JointRadius.weighted id rows ^ 2)
+GAlgebra.EnergyRadius.spectral_gap (k p q : Rat) : k ^ 2 + p * q - (p + q) * k = (k - p) * (k - q)
+GAlgebra.EnergyRadius.tail_slope (t x : Rat) : 4 * x * (t - x) = t ^ 2 - (2 * x - t) ^ 2
+GAlgebra.EnergyRadius.weighted_affine (rows : List (Rat × Rat)) (a b c : Rat) :
+  GAlgebra.JointRadius.weighted (fun x => a * x ^ 2 + b * x + c) rows =
+    a * GAlgebra.JointRadius.weighted (fun x => x ^ 2) rows + b * GAlgebra.JointRadius.weighted id rows +
+      c * GAlgebra.JointRadius.weighted (fun x => 1) rows
 GAlgebra.FiberGroup.{u_1} (K : Type u_1) : Type u_1
 GAlgebra.FlowSpec.atViscosity.{u_1, u_2, u_3, u_4} {N : Type u_1} {F : Type u_2} {U : Type u_3} {P : Type u_4}
   (S : GAlgebra.FlowSpec N F U P) (ν : N) : Prop
@@ -357,6 +383,26 @@ GAlgebra.LHTSFinite.prune.{u_1} {n : Nat} {Edge : Type u_1} (model : GAlgebra.LH
   (terminal : model.terminal finish (GAlgebra.DirectedGraph.resourceDigits caps ↑after) = true) (spent incumbent : Nat)
   (excluded : incumbent < spent + model.remainingLower start (GAlgebra.DirectedGraph.resourceDigits caps ↑before)) :
   incumbent < spent + (List.map model.cost (GAlgebra.DirectedGraph.pathEdges path)).sum
+GAlgebra.ModeOrder.base_four : GAlgebra.ModeOrder.hasFour✝ true = true ∧ GAlgebra.ModeOrder.hasFour✝ false = false
+GAlgebra.ModeOrder.base_parameters :
+  GAlgebra.ModeOrder.parameters✝ true = true ∧ GAlgebra.ModeOrder.parameters✝ false = true
+GAlgebra.ModeOrder.contact_forced (w dist rest : Rat) (weight : 0 < w) (apart : 0 < dist) (remaining : 0 ≤ rest) :
+  ¬w * dist + rest ≤ 0
+GAlgebra.ModeOrder.exchange_trans {I : Type} {d : I → I → Rat} (symm : ∀ (i j : I), d i j = d j i) {i j k : I}
+  (first : GAlgebra.ModeOrder.exchange d i j) (next : GAlgebra.ModeOrder.exchange d j k) :
+  GAlgebra.ModeOrder.exchange d i k
+GAlgebra.ModeOrder.instrument_ball (s a b r : Rat) (gain : 0 < s) (signal : a ≤ r) (noise : s * a ≤ b) :
+  a ≤ r ∧ a ≤ b / s
+GAlgebra.ModeOrder.joined_spectral_floor (b : Rat) : 8 * b * (3 * b - 1) - (4 * b) ^ 2 = 8 * b * (b - 1)
+GAlgebra.ModeOrder.opposite_rows (rest tag : Bool) : ((rest || tag) && (rest || !tag)) = rest
+GAlgebra.ModeOrder.retained_threshold {I : Type} (keep : I → Prop) (energy loss : I → Rat)
+  (replace : ∀ (i : I), ∃ j, keep j ∧ energy j ≤ energy i ∧ loss i ≤ loss j) (b a : Rat) :
+  (∃ i, energy i ≤ b ∧ a ≤ loss i) ↔ ∃ j, keep j ∧ energy j ≤ b ∧ a ≤ loss j
+GAlgebra.ModeOrder.twin_diagonal (c d k : Rat) : c * k ^ 2 + (d - c) * k = d * k + c * k * (k - 1)
+GAlgebra.ModeOrder.two_moves (a b c e : Rat) (first : b ≤ a + e) (second : c ≤ b + e) : c ≤ a + 2 * e
+GAlgebra.ModeOrder.variance_order (terms : List (Rat × Rat × Rat))
+  (ok : ∀ (p : Rat × Rat × Rat), p ∈ terms → 0 ≤ p.fst ∧ p.snd.fst ≤ p.snd.snd) :
+  (List.map (fun p => p.fst * p.snd.fst) terms).sum ≤ (List.map (fun p => p.fst * p.snd.snd) terms).sum
 GAlgebra.OrderedTailTree : Type
 GAlgebra.OrderedTailTree.eval.{u_1} {X : Type u_1} (seed : X) (combine : X → X → X) : GAlgebra.OrderedTailTree → X
 GAlgebra.OrderedTailTree.eval_grade.{u_1} {X : Type u_1} (grade : Nat → X → Prop) (seed : X) (combine : X → X → X)
@@ -5090,6 +5136,18 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.DirectedGraph.resourceTrace_dominates' depends on axioms: [propext]
 'GAlgebra.DirectedGraph.spend_resources_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.DirectedGraph.spend_resources_sound' depends on axioms: [propext, Quot.sound]
+'GAlgebra.EnergyRadius.adjacent_squares' depends on axioms: [propext, Quot.sound]
+'GAlgebra.EnergyRadius.chord_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.completed_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.energy_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.gram_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.missing_pair_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.pair_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.pair_midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.pair_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.spectral_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.tail_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.EnergyRadius.weighted_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.FiberGroup' does not depend on any axioms
 'GAlgebra.FlowSpec.atViscosity' does not depend on any axioms
 'GAlgebra.FlowSpec.goal' does not depend on any axioms
@@ -5109,6 +5167,17 @@ GAlgebra.zero_line_readback_along_shift.{u_1, u_2, u_3} {Z : Type u_1} {W : Type
 'GAlgebra.JointRadius.variance_center' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.LHTSFinite' depends on axioms: [propext, Quot.sound]
 'GAlgebra.LHTSFinite.prune' depends on axioms: [propext, Quot.sound]
+'GAlgebra.ModeOrder.base_four' does not depend on any axioms
+'GAlgebra.ModeOrder.base_parameters' does not depend on any axioms
+'GAlgebra.ModeOrder.contact_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.ModeOrder.exchange_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.ModeOrder.instrument_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.ModeOrder.joined_spectral_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.ModeOrder.opposite_rows' does not depend on any axioms
+'GAlgebra.ModeOrder.retained_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.ModeOrder.twin_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.ModeOrder.two_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GAlgebra.ModeOrder.variance_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GAlgebra.OrderedTailTree' does not depend on any axioms
 'GAlgebra.OrderedTailTree.eval' does not depend on any axioms
 'GAlgebra.OrderedTailTree.eval_grade' depends on axioms: [propext, Quot.sound]
@@ -6434,7 +6503,7 @@ run_cmd do
   for n in project do logInfo m!"{n}"
 
 $ lake env lean RankOneDependencies.lean
-Exit code 0, 5.947 s
+Exit code 0, 8.241 s
 GAlgebra.TaylorSeries.moment.match_1
 GAlgebra.ZeroLineSpec.half
 GAlgebra.TaylorSeries.quotient._f
@@ -6502,7 +6571,7 @@ example : classical 1 0 = 25/36 := by decide +kernel
 example : TaylorSeries.resolvent (classical 1) 0 = 79021385345317/744635325258900 := by decide +kernel
 
 $ lake env lean RankOneSample.lean
-Exit code 0, 3.781 s
+Exit code 0, 7.665 s
 
 FiniteWindowSample 的独立复核输入
 import GAlgebra.ZetaWindow
@@ -6515,15 +6584,15 @@ open GAlgebra.RationalComplex
   zetaCriticalSignTests b.lower b.upper (b.brackets.take 1) b.cutoff b.bits : Option (List Bool))
 
 $ lake env lean FiniteWindowSample.lean
-Exit code 0, 22.613 s
+Exit code 0, 40.014 s
 some (74, 84)
 some [true]
 
 $ lake env lean examples/Correspondence.lean
-Exit code 0, 3.208 s
+Exit code 0, 5.021 s
 
 $ lake env lean --run lean/CheckPlus.lean examples ../certificates-release
-Exit code 0, 15.719 s
+Exit code 0, 22.519 s
 curl: accepted 1ddb004870704672fe43f52b7af737bdc96231916ba5d875f8ab099462f227d5
 kinetic: accepted 3aab55382af49792089e1eb3a2a0dcc5fcfb61dc2f6362ad1c0470277df27008
 moments: accepted 59fe593fe14a155fa812250d6d4c2c9598ed0fd56e8daca45e2a54e413ff3db7
@@ -6535,36 +6604,36 @@ xi: excluded 8c484016bda4c9413bb015d8914467d1941dd6cceaefdb14edb3006509d2fa99
 PASS: eight fixed transcripts, typed endpoints, independent reverse replay, old-span exclusion, unseen transfer, tamper rejection and nine Lean proof exports.
 
 $ lake env leanchecker PlusCLI.Codec
-Exit code 0, 3.700 s
+Exit code 0, 5.738 s
 
 $ lake env leanchecker PlusCLI.Digest
-Exit code 0, 3.660 s
+Exit code 0, 5.669 s
 
 $ lake env leanchecker PlusCLI.Store
-Exit code 0, 3.739 s
+Exit code 0, 6.994 s
 
 九份从原始输入构造端点的独立 Lean 导出
 $ lake env lean ../certificates-release/all-degrees/Proof.lean
-Exit code 0, 1.156 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
+Exit code 0, 1.799 s, proof SHA-256 3690e7b6b84a9907c7e4938f2a35827ed9f856d5ba70b1bf2aa30d6810d29a6b
 $ lake env lean ../certificates-release/curl/Proof.lean
-Exit code 0, 1.039 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
+Exit code 0, 1.632 s, proof SHA-256 956a6cc4faba45442fc8033ac99a24338400392935dc62d66c1a99cd81b39ed1
 $ lake env lean ../certificates-release/kinetic/Proof.lean
-Exit code 0, 1.053 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
+Exit code 0, 1.673 s, proof SHA-256 15791772d5a03742a69af1f3e8f89731acd8d90b11ba4d24c0565c167042cf20
 $ lake env lean ../certificates-release/moments/Proof.lean
-Exit code 0, 1.653 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
+Exit code 0, 2.353 s, proof SHA-256 e8a8075a471e9c974bca5a0055fc91e6d678e97d626ed7d9e918d21d932fbd99
 $ lake env lean ../certificates-release/packets/Proof.lean
-Exit code 0, 1.473 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
+Exit code 0, 2.075 s, proof SHA-256 a1c58f710063c1c78e19af42d105e4d86974a805d68a167881bfc603e2e0b9fc
 $ lake env lean ../certificates-release/period/Proof.lean
-Exit code 0, 1.551 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
+Exit code 0, 2.161 s, proof SHA-256 d8e3ad9993c8f4f4094e030ef3c41abfad0079f47ffe079497c210d44e4aa30f
 $ lake env lean ../certificates-release/prime/Proof.lean
-Exit code 0, 1.426 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
+Exit code 0, 1.888 s, proof SHA-256 dde91452a52943e3c42b2936dd055172bbafb5ed02483358d1976647f8f3c178
 $ lake env lean ../certificates-release/restart/Proof.lean
-Exit code 0, 1.307 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
+Exit code 0, 1.628 s, proof SHA-256 ab6eb087ddf55d157af38a566c7e1e33cafc9d7b0435924a0a574c115bd09ea0
 $ lake env lean ../certificates-release/unseen/Proof.lean
-Exit code 0, 1.258 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
+Exit code 0, 1.634 s, proof SHA-256 45997fa29a63b933ee5f623ad9e9aa1e746195624711d8f0aa2ca86e44fb3b52
 
 负对照：将同一旋度证书的首项权 56 改为 55
-out/joint-radius/release\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
+out/mode-order/release\Rejected.lean:10:72: error: Tactic `decide` failed to reduce
   @decide (taskAccepts actualTask witness = true) (instDecidableEqBool (taskAccepts actualTask witness) true)
 to `true` or `false`.
 
@@ -6600,7 +6669,7 @@ Reduction got stuck at
     match decEq a b with
     | { decide := true, reflects_decide := h } => isTrue ⋯
     | { decide := false, reflects_decide := h } => isFalse ⋯
-out/joint-radius/release\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
+out/mode-order/release\Rejected.lean:11:60: error: Tactic `decide` failed to reduce
   @decide (taskHit actualTask witness = true) (instDecidableEqBool (taskHit actualTask witness) true)
 to `true` or `false`.
 
@@ -6779,7 +6848,7 @@ FOS-43/revision: replay verified, opposite rejected: Trial.revision.intervene tr
 13 subjects, 15 signed event replays and 15 kernel rejections. Missing gate, missing atom and losing state verified.
 
 $ python -B audit/check_mapping.py --source-dir <三份汇编目录> --design-file <chat.txt>
-6 public references, 456 TeX mappings, 1338 Lean theorems, 0 main-route dependencies on finite zeta verification
+6 public references, 469 TeX mappings, 1361 Lean theorems, 0 main-route dependencies on finite zeta verification
 chat.txt SHA-256 cbb83258dae432253395dadec2d8b6a260e946da411da1386727d9b6c58782b1
 G_Framework_Plus.txt SHA-256 c52fe77c86d6bb9393f07bbb73259500e840af6779ad95a91a664738fe05d27b
 G_Framework_Sample.txt SHA-256 6bf23b93c55671924136ed82abf0215820421c080ba44ee661f89e8f61c757aa
@@ -6808,15 +6877,16 @@ b8880a352bf85ee627bdd8881d6898257535c6e9a1f7535ede33492b4d23f00e  GAlgebraPlus/e
 b5cb71e22f776289f86a840bbeb57444b1737d512da742937d968ef6e4428bbb  GAlgebraPlus/lake-manifest.json
 1edaf4b918184738af5959657371f2f989377e6a297c1e12900276e54ffbb77e  GAlgebraPlus/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  GAlgebraPlus/lean-toolchain
-1afe0d3e1d505e628559b9dd16a32137a796b81b14c1c86f8f0a8bdf25d97d71  GAlgebraPlus/lean/Audit.lean
+3c3d91c57aff133f579a7f3ff3994013a6cad0b90f4398ef73ee73ba29dd3404  GAlgebraPlus/lean/Audit.lean
 9d9eae9589676f3c57c3ae57b14482ffc8dad326177fa049447aa2efd43ee407  GAlgebraPlus/lean/CheckPlus.lean
-3d60f3f0ae2373706d39aa7796b2fa7b62fe396467de586a34d95add16b1076e  GAlgebraPlus/lean/GAlgebra.lean
+2cb89e21e951df5d884eba2c6cdb3f75ff86b4af400ee8365faa06d12e2a18d7  GAlgebraPlus/lean/GAlgebra.lean
 31a43fba15ad7986fb8b1c36a1fcd4ed87c78d17c386252fc18aece8acf913b6  GAlgebraPlus/lean/GAlgebra/AnalyticCertificates.lean
 bcccc18df5f1320d73e009b4ca64f24d176823450ce69d404140c45c95c89eb0  GAlgebraPlus/lean/GAlgebra/ArithmeticEnclosures.lean
 321d30cb501cba9866a6440ac5b05bf6428ec77d3a79483b5dc9de5ad28b707f  GAlgebraPlus/lean/GAlgebra/Chain.lean
 5a76e1054117c5f34a599b5261cfd398458079dfb8f86459827b247849d2266b  GAlgebraPlus/lean/GAlgebra/Complexity.lean
 4e306b42dd675655b6aa5259c716fe16c4566f55c59eac4b57e93fc2091d9695  GAlgebraPlus/lean/GAlgebra/Core.lean
 351a659aba0b1acbd673d5e4241a9de552af2cacfb9369d4b5806f1cfdc166e4  GAlgebraPlus/lean/GAlgebra/Coverage.lean
+a54d7c9ef19ffa3422145182e67d05020ea789b9690be329356bf175de67af49  GAlgebraPlus/lean/GAlgebra/EnergyRadius.lean
 a8f769999a6a7de813a4c9e759ee73912fe13aaeab7c460633b5f246a32976ee  GAlgebraPlus/lean/GAlgebra/FiniteGeometry.lean
 dfebb4812d60545575e8690dff95be94931c572dca5e78cf0ab09abbfe3b8b70  GAlgebraPlus/lean/GAlgebra/FlowGluing.lean
 16adeddc1644407b7170bfa82bb009f484a6c8aa60d2fce5e15c5cc8e8f52854  GAlgebraPlus/lean/GAlgebra/GrandRiemann.lean
@@ -6825,6 +6895,7 @@ db4f901bef9cae82e5c95c817ae0fed610c3de1e0db2f3f0b7459ca486150ff1  GAlgebraPlus/l
 0396e330f493512d8ba900e5481116dcaf70a25dd7de4d6b9ec6d0944724acdb  GAlgebraPlus/lean/GAlgebra/JointRadius.lean
 7d9e7f5f97a418e338c90844601a7d899deb36203b5d871cab588bfb40ce8769  GAlgebraPlus/lean/GAlgebra/KineticLimit.lean
 d0843001696e38c2768a20e57285d08b66bf1c40957a278fe84105839be22b18  GAlgebraPlus/lean/GAlgebra/Law.lean
+8ad489eb2677fe00a1a53c52d71d8146f28635e5f8d966a21119325ea501a6f3  GAlgebraPlus/lean/GAlgebra/ModeOrder.lean
 df30971d063dd9271d05494907fd8aeb3be091d4237ab646244c1cca97467ae7  GAlgebraPlus/lean/GAlgebra/Operators.lean
 0e61e9f6bb19336fc01d9530e4e7a55135b3b6eba4e6a6a55576cdb7e86f6cd8  GAlgebraPlus/lean/GAlgebra/Paths.lean
 23a9148eab66707f7a775cbc8a963f133a83bcfeaa04d063173a779156bf6aa3  GAlgebraPlus/lean/GAlgebra/PhysicsEvents.lean
@@ -6937,8 +7008,9 @@ ebc2e073923b05e7b5971c80d93b7d9d4be1bbf7e2344c9ff344448a9bc24fe1  GAlgebraPlus/l
 05b9a0a681f61b5ab970c32455cbe8862657923fda06f2af315f8b5544464835  GAlgebraPlus/parts/analysis.texinc
 48732742b50896aa2e2da3f298242297195f6cdb0b67d81573ba3697200ccdff  GAlgebraPlus/parts/arithmetic_enclosures.texinc
 6f4e17c093055fac7089385189fe07770fb8b2b7ea592686b8082cf247e7d26e  GAlgebraPlus/parts/chains.texinc
-116f21559cb05218e1feb8eda5a2d0e4385233229448adbd407fc1d9144bbf5c  GAlgebraPlus/parts/complexity.texinc
+431da61d2962866a0e1ee6209d70fb90a094baecfcc9b82899f7a946bed0ba57  GAlgebraPlus/parts/complexity.texinc
 04fa99a5ed0d67aeaf832eb9fef39bd2dfb1b2f3f81424283431ca24bd10741a  GAlgebraPlus/parts/coverage.texinc
+2a8ec9dbf211d54ac70bf7bffd632f1148fa1f143d7f4a721aa8a69b0d00044f  GAlgebraPlus/parts/energy_readback.texinc
 24e60f53b6801c92bc74604f2f218f71486e95511cd2f07af26f9a3960a241d5  GAlgebraPlus/parts/flow_core.texinc
 2554ca454c11e61bb196174faa1d0110b87f16ec2427d8b391e0407db5402b0e  GAlgebraPlus/parts/flow_periodic.texinc
 09849c904f21968a95de3632f04125958e017d9e8b7a5a426ae9937bb2e6b1af  GAlgebraPlus/parts/g_pde_chain.texinc
@@ -6947,7 +7019,8 @@ ebc2e073923b05e7b5971c80d93b7d9d4be1bbf7e2344c9ff344448a9bc24fe1  GAlgebraPlus/l
 8aae087490e8930aa452079f4ff6c415bb84526038aa41711a5eafd972b2f049  GAlgebraPlus/parts/joint_readback.texinc
 baa3155af859bbf142e4ae84e793db0479dc4fd8d3f1b7392757d36b5a499631  GAlgebraPlus/parts/kinetic_limit.texinc
 1a03af7c7ffe0b62696924c8ae8f35e1817f4cbe5423d649a2dd6a499999d4b0  GAlgebraPlus/parts/law.texinc
-df35ac9e6c68a8006db328ea7171c44383e056866b81d8271e707d06789b911b  GAlgebraPlus/parts/mapping.texinc
+90a7bf182efc1591de7bb4307929e300b30b172458493095c01fee0e7ef51c2f  GAlgebraPlus/parts/mapping.texinc
+65682cbb08a8e9016e2be22f1a635f6e18a5cc1538296e8298c137a2ed71f4e4  GAlgebraPlus/parts/mode_order.texinc
 33c4d31cf8166ef320fbd4ec2b2548a49e78af2aecbae07b8835e9b480910f2b  GAlgebraPlus/parts/plus_engine.texinc
 99d17d468df8b98fc28cb018542234d37a297cacecd7b7cc6776e16bb19f39d6  GAlgebraPlus/parts/prime_poisson.texinc
 841c897adc551ec56141e643c00326ab8c9e465edaf7b4e9ef8d4dbf93689e95  GAlgebraPlus/parts/proof_guide.texinc
@@ -6972,6 +7045,7 @@ b6235789703f78f8c01f2382aa75d827d3c8bb12a88e26e57d671fb42535d38e  GAlgebraPlus/p
 a3ebdd5ce12f7b668736707a91947fb59ab703774a6c4a3ce9459fe9a607cdf6  GAlgebraPlus/parts/sat_cut_parents.texinc
 e15c789654539e8e70eda4f5d56c3e5035c30a4433754f14e0125a10fc2d3c15  GAlgebraPlus/parts/sat_directions.texinc
 e304838c91a1f6e155e2f87939a98948fdb18bb5a67b57509df2edef7acfe5aa  GAlgebraPlus/parts/sat_eikonal.texinc
+8fbc3603bb5280f7b09b5eb12ad78a893bf107a2b1c5484dbf0a7a862ee370f7  GAlgebraPlus/parts/sat_energy_poisson.texinc
 66478290baa8daaf4c1ca804cfcf09bc322ad7185bbf0fe65bb0ed7203a062e0  GAlgebraPlus/parts/sat_exterior_fields.texinc
 bd4cc3ead05e232a7de370d8387e6232a82f629032497b33f8cde16d83ce27f0  GAlgebraPlus/parts/sat_integer_box.texinc
 160690c81f9b3295690d00c7af26098aee12ae3e5909056d3a7e9f382ea38387  GAlgebraPlus/parts/sat_interval_field.texinc
@@ -6979,6 +7053,7 @@ bd4cc3ead05e232a7de370d8387e6232a82f629032497b33f8cde16d83ce27f0  GAlgebraPlus/p
 aea2826b2cae9340e57541b1aff0fdea0f99ce46877ffadcdb564aff7509471d  GAlgebraPlus/parts/sat_majority_cells.texinc
 ea8671a242bff49d5e13c45b19b0da063e4afc06b2f6c93221fecdefab15ea86  GAlgebraPlus/parts/sat_median_frames.texinc
 da515fc2a4b3341d459f523341407cc1572b95153b2988660ec42a967b1cf5e3  GAlgebraPlus/parts/sat_metric_field.texinc
+d8a053e43c62b1a66dd86d1402fac9a4968914e3e9c8417b905274e4c517af86  GAlgebraPlus/parts/sat_ordered_modes.texinc
 6c0f66b02ba1542ffa39d558dab61ea176af5f53522bb1ecfa7f2ab5769d3ce4  GAlgebraPlus/parts/sat_palette_fibre.texinc
 2b4705b3850d778f276f5f5eef6b1f1f74d3d4da1b228e877d80434f9289c306  GAlgebraPlus/parts/sat_parity_frame.texinc
 e7d30f494a2ae59539c8b8628f58992fda87cdd0ace262e8021fbad55277f042  GAlgebraPlus/parts/sat_polar_algebra.texinc
@@ -6999,17 +7074,21 @@ b5d27ba3e5305513f4e696f6b5489828a2bc473a0d85a3f74a992fd6a7bc2025  GAlgebraPlus/p
 29991eda5223b409cf1a9c8f7d7e23f826bbd29fdea18e7e6638cb2b45cbb4af  GAlgebraPlus/parts/spectral_moments.texinc
 d3972294523df668d8eaf266f33342aab168f0038dccd233279c61badfad71ef  GAlgebraPlus/parts/targets.texinc
 999fd4abdb3c516110f7435ea8fc47cce9643ab9b50f96715d64654e1db2902b  GAlgebraPlus/parts/zeta_window.texinc
-999bffa1403c1d61c02d7e93eb3ed7757e997b8190b471d491ff3672ffa24410  GAlgebraPlus/proof-index.md
-168ae636e5b092f40a7aef2a146a09a0358c183db982ad9a0513650aac9eff40  GAlgebraPlus/proof-map.json
+7a59937635e746271685fda83e9cd4b1719d6c6cc2249eaa99a6b6d3cdf64187  GAlgebraPlus/proof-index.md
+31aa319c15e612b7d872acda944c281611adaedcb1424727eac9fd9cc1257a0f  GAlgebraPlus/proof-map.json
 7b231a0a40a13c3e3d55e8b2c49f6a308e279a2b0b3e306b13b6e6cfc37eae00  GAlgebraPlus/sources.json
-9e02e5fa48eeab12eab025123bb3d97130f0936314a10395bbdb878d5af587cd  GAlgebraPlus_lawspace_proofs.tex
-34dbebea56c9220cf55e2941d978395b72bb508660d5ae008f0f607d95be64f8  audit/check_mapping.py
-d7d05159bcfb52b6ddb271f585c729fbee2379cd54c57a2556acc75eb74553d2  audit/check_obligations.py
+8f1f045e9d2ad0251cee54ef999316b36ad302e1d1635e2ded2b584a4b9be927  GAlgebraPlus_lawspace_proofs.tex
+fa13878f1b008ab93ed7e6c961ee4f0ecfdd5a9b7e6155fb1df3177adc162361  audit/check_mapping.py
+b69b426cb4d16e4e9f7d71c9e0d3c3a77ddf5f4ac18c29d0e451937a5222d1ca  audit/check_obligations.py
 7f228e91d1cbe36d03f1f060cf5390c4d1690743af474a7a48c8efc92d65ddb8  audit/check_physics.py
 d4ac289aaa5c6de2fd2f241e2758d8a9e45e6c7a0e44028f740fddef5bd5348e  audit/check_remaining.py
+4dcd3677da7494053dd93cb89fcf33ca4d024faae7de65bf063055b67e989008  scripts/gpde_energy_graph.py
+d31ce4544ad13c00f921d140b037affbf0d4f3ce14ca89545e853a97d6965a91  scripts/gpde_energy_radius.py
 aa896c6adbef2c62e37f7c7cdb50977d7003c5266c43a0c6783adebcf167c0d7  scripts/gpde_joint_radius.py
+81b1fe86d45789a66080f203ab5beab0b07defc605abc52057a56fe82f8f6d39  scripts/gpde_mode_order.py
 8124cc89a62bbe773f1291204064a77211f9eee53b566369678d3d51fbe4d383  scripts/gpde_observation_radius.py
 938c3e3b2dc9076933a2203363d18e41a64f6400a60eb30a39d66d1421799f2e  scripts/gpde_transport.py
+c81a87f08d7e981923c93167e553c06ad23111cc96ad402a9bf73e191efcd8bd  scripts/gpde_twin_probes.py
 1a825f874e331ad0d3205e751e0ffd3a5266df1b7d9c2eb615157e3f6687daf8  scripts/pnp_affine_ports.py
 96ed092cad034fffe68ffd9428701fa8d3eb00653d28a037fe781a2b68ca43ee  scripts/pnp_balanced_cuts.py
 feae86ef39e6f587efd8c8f14d6612609b9369fb07fe0818fa37aecc8c44e0f9  scripts/pnp_balanced_quartets.py
@@ -7055,7 +7134,7 @@ bd2708c2065531f79c93cd1b10665e733cef29aa19d168edad41c610271ea8f2  scripts/pnp_sy
 beff5b7d7b8c96ed78cc644c6a67dcbcab21e2af9cf3721d79ea6427dea65083  scripts/pnp_voronoi_frame.py
 
 $ lake env lean --run examples/SatReadback.lean
-Exit code 0, 169.472 s
+Exit code 0, 317.856 s
 512 two-variable CNFs agree with direct witnesses
 256 signed ternary clause families agree
 tautology, empty clause, sparse names, invalid arity
@@ -32902,6 +32981,1754 @@ FIXTURE b00ef06a16487f2461154334f6f5790b901d9958d7f9c41f838d2dd525b63e96 metric-
 FIXTURE 3708a46f3cce9a35bf9e76fca9eb485f83ee57d8673c4597fde786af3b6e74a6 metric-16-1.result.json
 FIXTURE 807629ec3c40a434e02a4002da147651d20f6ab404897f94f927f4980e5f04a9 received-field.json
 
+总能量噪声的原场求解、最优仪器与可扰动的精确阈值
+gpde_energy_radius.py SHA-256 d31ce4544ad13c00f921d140b037affbf0d4f3ce14ca89545e853a97d6965a91
+"""Hilbert-energy noise: finite source libraries and Dirichlet-Poisson spectral recovery."""
+
+import argparse
+import json
+import sys
+from decimal import Decimal
+from fractions import Fraction as Q
+from itertools import combinations
+from math import isqrt
+from pathlib import Path
+
+from gpde_joint_radius import affine_rank, contact_ball, difference, dot, read_problem
+from gpde_observation_radius import coordinates, rational
+
+
+def squared(x, y):
+    delta = difference(x, y)
+    return dot(delta, delta)
+
+
+def linear(matrix, rhs):
+    """Exact elimination for a symmetric positive definite Gram matrix; reject dependence."""
+    rows = [[Q(c) for c in row] + [Q(b)] for row, b in zip(matrix, rhs, strict=True)]
+    for j in range(len(rows)):
+        if not rows[j][j]:
+            return None
+        pivot = rows[j][j]
+        rows[j] = [v / pivot for v in rows[j]]
+        for i, row in enumerate(rows):
+            if i != j and row[j]:
+                rows[i] = [a - row[j] * b for a, b in zip(row, rows[j])]
+    return [row[-1] for row in rows]
+
+
+def power_center(points, offsets):
+    """Minimize max_i (squared distance minus offset_i); return a contact certificate."""
+    if not points:
+        raise ValueError("a power centre requires a nonempty finite set")
+    for count in range(1, affine_rank(points) + 2):
+        for ids in combinations(range(len(points)), count):
+            first = ids[0]
+            origin = points[first]
+            vectors = [difference(points[i], origin) for i in ids[1:]]
+            gram = [[dot(u, v) for v in vectors] for u in vectors]
+            rhs = [
+                (g[j] + offsets[first] - offsets[i]) / 2
+                for j, (g, i) in enumerate(zip(gram, ids[1:]))
+            ]
+            tail = linear(gram, rhs)
+            if tail is None:
+                continue
+            weights = [1 - sum(tail), *tail]
+            if min(weights) < 0:
+                continue
+            center = tuple(
+                sum(w * points[i][j] for w, i in zip(weights, ids))
+                for j in range(len(origin))
+            )
+            value = squared(center, origin) - offsets[first]
+            if all(
+                squared(center, t) - off <= value for t, off in zip(points, offsets)
+            ):
+                return center, value, ids, weights
+    raise ArithmeticError("no active affinely independent support")
+
+
+def stability(rows):
+    kappa, pair = Q(0), None
+    for (left, p, t), (right, q, s) in combinations(rows, 2):
+        obs, target = squared(p, q), squared(t, s)
+        if not obs and target:
+            return None, [left, right]
+        if obs and target / obs > kappa:
+            kappa, pair = target / obs, [left, right]
+    return kappa, pair
+
+
+def finite(spec):
+    rows, _, allowed = read_problem(dict(spec, epsilon=0))
+    if allowed is not None:
+        raise ValueError("this protocol allows every Hilbert report")
+    if not rows:
+        return {"reachable": False}
+    kappa, pair = stability(rows)
+    answer = dict(
+        reachable=True,
+        stability_squared=str(kappa) if kappa is not None else "infinite",
+        stability_pair=pair,
+    )
+    if "received" in spec and kappa is not None:
+        y = coordinates(spec["received"])
+        offs = [kappa * squared(q, y) for _, q, _ in rows]
+        ctr, slack, ids, weights = power_center([t for _, _, t in rows], offs)
+        answer.update(
+            estimate=list(map(str, ctr)),
+            max_squared_excess=str(slack),
+            decoder_support=[rows[i][0] for i in ids],
+            decoder_weights=list(map(str, weights)),
+        )
+    if "noise_squared" not in spec:
+        return answer
+    b = rational(spec["noise_squared"])
+    if b < 0:
+        raise ValueError("negative energy budget")
+    h = affine_rank([t for _, _, t in rows])
+    best = None
+    for size in range(1, h + 2):
+        for subset in combinations(rows, size):
+            targets = [t for _, _, t in subset]
+            target = contact_ball(targets)
+            if target is None or (best is not None and target[0] <= best[0]):
+                continue
+            obs = [q for _, q, _ in subset]
+            ctr, energy, _, _ = power_center(obs, [Q(0)] * size)
+            if energy <= b:
+                best = (target[0], ctr, [r[0] for r in subset], target[2])
+    value, report, labels, weights = best
+    answer.update(
+        worst_squared=str(value),
+        witness_report=list(map(str, report)),
+        worst_support=labels,
+        worst_weights=list(map(str, weights)),
+    )
+    return answer
+
+
+def dirichlet(spec):
+    """Unit L2 or H01 source ball; use all gradient modes or the first M."""
+    b = rational(spec["noise_squared"])
+    s = spec.get("regularity", 1)
+    m = spec.get("modes")
+    if b < 0 or type(s) is not int or s not in (0, 1):
+        raise ValueError("expected a nonnegative energy and regularity 0 or 1")
+    if m is not None and (type(m) is not int or m < 0):
+        raise ValueError("mode count must be nonnegative")
+    # Masses below spend the original source prior, so a mass t at j means
+    # |f_j|^2=t/j^(2s). Opposite signs produce the same zero report.
+    mode = "regularized"
+    lam = mu = Q(0)
+    if not b and m is None:
+        value, masses, mode = Q(0), {}, "inverse"
+    elif not s:
+        if m is None:
+            j = isqrt(b.denominator // b.numerator)
+            if j * j * b < 1:
+                j += 1
+        else:
+            j = m + 1
+        value, lam, masses = Q(1), Q(1), {max(j, 1): Q(1)}
+    elif m == 0 or b >= 1:
+        value, lam, masses = Q(1), Q(1), {1: Q(1)}
+    else:
+        pivot = None
+        if m is not None:
+            end = (m + 1) ** 2
+            near = isqrt(end // 2)
+            pivot = max(
+                {max(1, min(m, j)) for j in (near, near + 1)},
+                key=lambda j: (j * j * (end - j * j), j),
+            )
+        if pivot is not None and b * pivot**4 <= 1:
+            p = pivot**2
+            lam, mu = Q(1, end), p * (1 - Q(p, end))
+            share = b * p**2
+            masses = {pivot: share, m + 1: 1 - share}
+        else:
+            j = isqrt(isqrt(b.denominator // b.numerator))
+            p, q = j**2, (j + 1) ** 2
+            lam, mu = Q(1, p + q), Q(p * q, p + q)
+            share = (b - Q(1, q * q)) / (Q(1, p * p) - Q(1, q * q))
+            masses = {j: share, j + 1: 1 - share}
+        value = lam + mu * b
+    ans = dict(
+        worst_squared=str(value),
+        prior_masses={str(j): str(t) for j, t in masses.items() if t},
+        decoder=mode,
+        prior_multiplier=str(lam),
+        noise_multiplier=str(mu),
+    )
+    if "received_modes" in spec:
+        estimated = {}
+        for token, x in spec["received_modes"].items():
+            j = int(token)
+            if str(j) != token or j < 1 or (m is not None and j > m):
+                raise ValueError("received gradient mode outside this protocol")
+            val = rational(x)
+            coef = (
+                j * val
+                if mode == "inverse"
+                else mu * j * val / (lam * j ** (2 * s + 2) + mu)
+            )
+            if coef:
+                estimated[token] = str(coef)
+        ans["estimated_source_modes"] = estimated
+    if "target_squared" in spec:
+        tol = rational(spec["target_squared"])
+        if tol < 0:
+            raise ValueError("negative squared recovery tolerance")
+        full = Q(dirichlet({"noise_squared": b, "regularity": s})["worst_squared"])
+        ans["full_can_meet"] = full <= tol
+        if tol >= 1:
+            least = 0
+        elif full > tol or s == 0 or tol == 0:
+            least = None
+        else:
+
+            def meets(limit):
+                result = dirichlet(
+                    {"noise_squared": b, "regularity": s, "modes": limit}
+                )
+                return Q(result["worst_squared"]) <= tol
+
+            lower, upper = 0, 1
+            while not meets(upper):
+                lower, upper = upper, 2 * upper
+            while upper - lower > 1:
+                mid = (lower + upper) // 2
+                if meets(mid):
+                    upper = mid
+                else:
+                    lower = mid
+            least = upper
+        ans["minimum_modes"] = least
+    return ans
+
+
+def main():
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    args = parser.parse_args()
+    spec = json.loads(args.source.read_text(encoding="utf8"), parse_float=Decimal)
+    kind = spec.get("problem", "library")
+    if kind not in ("library", "dirichlet"):
+        parser.error("choose library or dirichlet")
+    print(
+        json.dumps(
+            dirichlet(spec) if kind == "dirichlet" else finite(spec),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+gpde_energy_graph.py SHA-256 4dcd3677da7494053dd93cb89fcf33ca4d024faae7de65bf063055b67e989008
+"""Minimum total observation energy for simultaneously plausible Dirichlet source modes."""
+
+import argparse
+import json
+import sys
+from decimal import Decimal
+from fractions import Fraction as Q
+from math import isqrt
+from pathlib import Path
+
+from gpde_energy_radius import linear
+from gpde_observation_radius import rational
+from pnp_joint_poisson import ModeDesign, max_satisfied
+from pnp_median_frame import dimacs, two_sat
+
+
+def members(mask):
+    while mask:
+        bit = mask & -mask
+        yield bit.bit_length() - 1
+        mask ^= bit
+
+
+def components(graph, mask, complement=False):
+    rest = mask
+    groups = []
+    while rest:
+        frontier = rest & -rest
+        rest ^= frontier
+        group = frontier
+        while frontier:
+            nxt = 0
+            for i in members(frontier):
+                nxt |= ~graph[i] if complement else graph[i]
+            frontier = nxt & rest
+            rest ^= frontier
+            group |= frontier
+        groups.append(group)
+    return groups
+
+
+def mass(graph, mask):
+    """Minimum squared norm of a convex combination, in the original Gram matrix."""
+    ids = list(members(mask))
+    diagonal = len(graph) + 1
+    gram = [[diagonal if i == j else ((graph[i] >> j) & 1) for j in ids] for i in ids]
+    v = linear(gram, [1] * len(ids))
+    total = sum(v)
+    weights = [x / total for x in v]
+    if min(weights) <= 0:
+        raise ArithmeticError("equal-energy source contact weights must be positive")
+    return 1 / total, weights
+
+
+def probe_pair(n, adjacent, pair, divisor=1):
+    """Return exact sparse cosine coefficients; physical frequency is mode index plus one."""
+    i, j = pair
+    if not (type(i) is int and type(j) is int and 0 <= i < j < n):
+        raise ValueError(
+            "probe pair must use distinct ascending zero-based mode indices"
+        )
+    first = {str(i + 1): str(Q(i + 1) / divisor)}
+    second = {}
+    dest = first if adjacent(i, j) else second
+    dest[str(j + 1)] = str(Q(j + 1) / divisor)
+    return dict(
+        pair=[i, j],
+        cosine_coefficients=[first, second],
+        private_cosine_coefficients={str(i + 1): str(Q(i + 1) / divisor)},
+        private_copies=2,
+    )
+
+
+def graph_profile(spec, pair=None):
+    n = spec["modes"]
+    if type(n) is not int or n < 1:
+        raise ValueError("expected a positive mode count")
+    graph = [0] * n
+    for i, j in spec["edges"]:
+        if (
+            type(i) is not int
+            or type(j) is not int
+            or not (0 <= i < n and 0 <= j < n)
+            or i == j
+        ):
+            raise ValueError("invalid pair of mode indices")
+        graph[i] |= 1 << j
+        graph[j] |= 1 << i
+    if pair is not None:
+        return probe_pair(n, lambda i, j: (graph[i] >> j) & 1, pair)
+    budget = spec.get("subset_budget", (n + 1) ** 2)
+    if type(budget) is not int or budget < 0:
+        raise ValueError("subset budget must be a nonnegative integer")
+    b = rational(spec["noise_squared"]) if "noise_squared" in spec else None
+    if b is not None and b < 0:
+        raise ValueError("negative noise budget")
+    full = (1 << n) - 1
+    tasks, splits, tables = [(full, False)], {}, {}
+    spent = merges = 0
+    while tasks:
+        mask, finish = tasks.pop()
+        count = mask.bit_count()
+        if finish:
+            left, right, cross = splits.pop(mask)
+            x, y = tables.pop(left), tables.pop(right)
+            best = dict(x)
+            for r, (value, ids) in y.items():
+                if r not in best or value > best[r][0]:
+                    best[r] = value, ids
+            for a, (p, u) in x.items():
+                for bsize, (q, v) in y.items():
+                    merged = cross + (p - cross) * (q - cross) / (p + q - 2 * cross)
+                    r = a + bsize
+                    if r not in best or merged > best[r][0]:
+                        best[r] = merged, u | v
+            tables[mask] = best
+            merges += 1
+            continue
+        if count == 1:
+            tables[mask] = {1: (Q(n + 1), mask)}
+            continue
+        for cross in (0, 1):
+            groups = components(graph, mask, bool(cross))
+            if len(groups) > 1:
+                left = 0
+                for g in groups:
+                    if left.bit_count() >= count // 2:
+                        break
+                    left |= g
+                if left == mask:
+                    left ^= groups[-1]
+                right = mask ^ left
+                splits[mask] = (left, right, cross)
+                tasks.extend(((mask, True), (right, False), (left, False)))
+                break
+        else:
+            charge = (1 << count) - 1
+            if spent + charge > budget:
+                return dict(
+                    exact=False,
+                    unresolved_modes=list(members(mask)),
+                    subset_spent=spent,
+                )
+            spent += charge
+            table = {}
+            subset = mask
+            while subset:
+                r = subset.bit_count()
+                v, _ = mass(graph, subset)
+                if r not in table or v > table[r][0]:
+                    table[r] = v, subset
+                subset = (subset - 1) & mask
+            tables[mask] = table
+    table = tables[full]
+    energies = [n + 1 - table[r][0] for r in range(1, n + 1)]
+    out = dict(
+        exact=True,
+        minimum_energy_by_size=list(map(str, energies)),
+        subset_spent=spent,
+        merges=merges,
+    )
+    if b is not None:
+        r = max(i for i, e in enumerate(energies, 1) if e <= b)
+        out.update(
+            worst_squared=str(1 - Q(1, r)), witness_modes=list(members(table[r][1]))
+        )
+    return out
+
+
+def calibration(n, r):
+    if not 2 <= r <= n or n < 4:
+        raise ValueError(
+            "energy calibration needs at least four modes and an order from 2 to n"
+        )
+    a = n
+    good = Q(a * (r - 1), r)
+    gap = Q(2 * a, r * (r * (a - 1) + 2))
+    mid = good + gap / 2
+    grid = 16 * n * r * r
+    beta = Q(isqrt(grid**2 * mid.numerator // mid.denominator), grid)
+    if not good < beta**2 < good + gap:
+        raise ArithmeticError("physical calibration missed the separation interval")
+    return good, good + gap, beta
+
+
+def clause_components(raw):
+    """Use original variable names and preserve the order and signs inside each component."""
+    incident = {}
+    for i, c in enumerate(raw):
+        for l in c:
+            incident.setdefault(abs(l), []).append(i)
+    used = set()
+    for i, clause in enumerate(raw):
+        if i in used:
+            continue
+        used.add(i)
+        bag = [i]
+        for j in bag:
+            for l in raw[j]:
+                for t in incident.pop(abs(l), []):
+                    if t not in used:
+                        used.add(t)
+                        bag.append(t)
+        yield [raw[j] for j in sorted(bag)]
+
+
+def binary_section(raw, budget):
+    rows = []
+    covered = set()
+    for c in raw:
+        row = tuple(dict.fromkeys(c))
+        if any(-l in row for l in row):
+            continue
+        rows.append(row)
+        names = {abs(l) for l in row}
+        if len(names) == 3 and names.isdisjoint(covered):
+            covered.update(names)
+    tries = 1 << len(covered)
+    if tries > budget:
+        return None, None, 0
+    names = sorted(covered)
+    for mask in range(tries):
+        fixed = {v: bool((mask >> j) & 1) for j, v in enumerate(names)}
+        rem = [
+            tuple(l for l in row if abs(l) not in fixed)
+            for row in rows
+            if not any(abs(l) in fixed and fixed[abs(l)] == (l > 0) for l in row)
+        ]
+        model = two_sat(rem)
+        if model is not None:
+            ones = {v for v, bit in (fixed | model).items() if bit}
+            return True, ones, mask + 1
+    return False, None, tries
+
+
+def original(raw, row_budget=None, word_budget=None):
+    design = ModeDesign(raw)
+    m, n = design.m, design.size
+    cap = (1 + sum(1 + len(c) for c in raw)) ** 2
+    row_budget = cap if row_budget is None else row_budget
+    word_budget = cap if word_budget is None else word_budget
+    if any(type(b) is not int or b < 0 for b in (row_budget, word_budget)):
+        raise ValueError("expected nonnegative integer budgets")
+    good, bad, beta = calibration(n, m)
+    out = dict(
+        layers=m,
+        modes=n,
+        probe_slots=n * (n - 1) + 2 * n,
+        raw_window=[str(good), str(bad)],
+        probe_divisor=str(beta),
+        unit_window_squared=[str(good / beta**2), str(bad / beta**2)],
+        safe_radius_perturbation=str(Q(1, 16 * m**3)),
+        stability_squared=str(beta**2 / n),
+        unit_gain_noise=str(beta / n**2),
+        original_box_probes_total_energy_quarter="0",
+    )
+    used = tried = 0
+    ones = set()
+    undecided = False
+    answer = True
+    details = []
+    for block in clause_components(raw):
+        # A cheaply covered ternary part can be decided directly on binary sections.
+        val, word, count = binary_section(block, word_budget - tried)
+        tried += count
+        method = "binary sections"
+        if val is None:
+            best, word, cost, width = max_satisfied(block, row_budget - used)
+            used += cost
+            val = None if best is None else best == len(block)
+            method = "original factor tables"
+        details.append(dict(clauses=len(block), answer=val, method=method))
+        if val is False:
+            answer = False
+            break
+        if val is None:
+            undecided = True
+        else:
+            ones.update(word)
+    if answer and undecided:
+        answer = None
+    out.update(
+        exact=answer is not None,
+        satisfiable=answer,
+        table_spent=used,
+        words_tried=tried,
+        components=details,
+    )
+    lo, hi = Q(m - 2, m - 1), Q(m - 1, m)
+    out["squared_range"] = [
+        str(hi if answer is True else lo),
+        str(lo if answer is False else hi),
+    ]
+    if answer is not None:
+        if answer and not all(any((abs(l) in ones) == (l > 0) for l in c) for c in raw):
+            raise ArithmeticError("the assembled word failed the original formula")
+        out["witness_modes"] = design.clique(ones, answer)
+        critical = good if answer else bad
+        out["critical_raw_energy_squared"] = str(critical)
+        out["critical_unit_energy_squared"] = str(critical / beta**2)
+        if answer:
+            out["source_ones"] = sorted(ones)
+            out["critical_contact"] = dict(
+                ordinary_weight=str(Q(1, m)), exceptional_modes=[]
+            )
+        else:
+            # The last fallback part has at least two vertices. This extra mode
+            # adds exactly one missing edge to the displayed (m-1)-mode clique.
+            out["critical_add_mode"] = len(design.occ) + m - 1
+            den = m * (n - 1) + 2
+            out["critical_contact"] = dict(
+                ordinary_weight=str(Q(n - 1, den)),
+                exceptional_modes=[out["witness_modes"][-1], out["critical_add_mode"]],
+                exceptional_weight=str(Q(n, den)),
+            )
+    return out
+
+
+def main():
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source", type=Path)
+    p.add_argument(
+        "--dimacs",
+        action="store_true",
+        help="construct the calibrated Poisson experiment from raw clauses",
+    )
+    p.add_argument(
+        "--pair",
+        type=int,
+        nargs=2,
+        metavar=("I", "J"),
+        help="read one physical probe pair without solving the threshold problem",
+    )
+    args = p.parse_args()
+    if args.dimacs:
+        raw = dimacs(args.source)
+        if args.pair is None:
+            out = original(raw)
+        else:
+            design = ModeDesign(raw)
+            _, _, beta = calibration(design.size, design.m)
+            out = probe_pair(design.size, design.adjacent, args.pair, beta)
+    else:
+        out = graph_profile(
+            json.loads(args.source.read_text(encoding="utf8"), parse_float=Decimal),
+            args.pair,
+        )
+    print(json.dumps(out, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+checks.py SHA-256 a8b5fbc7452d658f69fc55c81177004f3dfcdf6910de95835df21ec42afcb3b5
+"""Independent exact tests: elementary plane circles, primal spectral LP, Gram minors."""
+from pathlib import Path
+from itertools import combinations,product
+from fractions import Fraction as Q
+from math import isqrt
+from random import Random
+from hashlib import sha256
+import sys,json,subprocess
+base=Path.cwd();sys.path.insert(0,str(base/"scripts"));rng=Random(20261205)
+from gpde_energy_radius import finite,dirichlet
+from gpde_energy_graph import graph_profile,calibration,probe_pair,original
+from pnp_joint_poisson import ModeDesign,solve as previous
+from pnp_median_frame import dimacs
+def dist(a,b):return sum((x-y)**2 for x,y in zip(a,b,strict=True))
+def circle(points):
+    pts=[tuple(map(Q,p)) for p in points];centers=list(pts)
+    for a,b in combinations(pts,2):centers.append(tuple((x+y)/2 for x,y in zip(a,b)))
+    for (x,y),(a,b),(c,d) in combinations(pts,3):
+        A,B=2*(a-x),2*(b-y);C,D=2*(c-x),2*(d-y)
+        u=a*a+b*b-x*x-y*y;v=c*c+d*d-x*x-y*y;det=A*D-B*C
+        if det:centers.append(((u*D-B*v)/det,(A*v-u*C)/det))
+    return min(max(dist(p,c) for p in pts) for c in centers)
+for i in range(105):
+    n=1+i%6
+    qs=[tuple(Q(rng.randrange(-4,5),2) for k in range(2)) for j in range(n)]
+    ts=[tuple(Q(rng.randrange(-5,6),2) for k in range(2)) for j in range(n)]
+    if i%5==0:qs[-1]=qs[0]
+    states=[dict(id=str(j),q=q,value=t) for j,(q,t) in enumerate(zip(qs,ts))]
+    data=[(circle([qs[j] for j in s]),circle([ts[j] for j in s])) for size in range(1,n+1) for s in combinations(range(n),size)]
+    y=tuple(Q(rng.randrange(-9,10),3) for _ in range(2))
+    finite_k=all(q!=p or t==u for (q,t),(p,u) in combinations(zip(qs,ts),2))
+    all_k=max((dist(ts[j],ts[k])/dist(qs[j],qs[k]) for j,k in combinations(range(n),2) if qs[j]!=qs[k]),default=Q(0))
+    budgets={Q(0),Q(3,2),rng.choice(data)[0]}
+    for b in budgets:
+        out=finite(dict(states=states,noise_squared=b,received=y))
+        value=Q(out["worst_squared"]);assert value==max(v for energy,v in data if energy<=b)
+        labels=list(map(int,out["worst_support"]));report=tuple(map(Q,out["witness_report"]));ws=list(map(Q,out["worst_weights"]))
+        assert sum(ws)==1 and min(ws)>=0 and all(dist(qs[j],report)<=b for j in labels)
+        mean=[sum(w*ts[j][k] for w,j in zip(ws,labels)) for k in range(2)]
+        assert sum(w*dist(ts[j],mean) for w,j in zip(ws,labels))==value
+        if finite_k:
+            assert Q(out["stability_squared"])==all_k and value<=all_k*b
+            g=list(map(Q,out["estimate"]))
+            assert max(dist(t,g)-all_k*dist(q,y) for q,t in zip(qs,ts))==Q(out["max_squared_excess"])<=0
+        else:assert out["stability_squared"]=="infinite"
+print("105 finite rational Hilbert libraries: independent disk spectra, common reports, all-scale decoders, and collisions",flush=True)
+def lp_points(m,b,s):
+    # Optimize prior masses over separate coordinates; an extreme weight vector uses at most two vertices.
+    limit=32 if m is None else m+1
+    pts=[(Q(0),Q(0))]
+    for j in range(1,limit+1):
+        value=Q(1,j**(2*s));pts.append((value/(j*j) if m is None or j<=m else Q(0),value))
+    score=max(v for a,v in pts if a<=b)
+    for (x,v),(y,w) in combinations(pts,2):
+        if x< b<y or y<b<x:score=max(score, v+(w-v)*(b-x)/(y-x))
+    return score
+budgets=sorted({Q(0),Q(2),Q(1,1000000),Q(3,80),Q(1,8),*[Q(1,j**4) for j in range(1,12)],
+                *[(Q(1,j**4)+Q(1,(j+1)**4))/2 for j in range(1,11)]})
+count=0
+for m in [None,*range(12)]:
+    for s in (0,1):
+        for b in budgets:
+            ans=dirichlet(dict(modes=m,noise_squared=b,regularity=s));value=Q(ans["worst_squared"])
+            if m is not None or s==1:assert lp_points(m,b,s)==value,(m,s,b,value)
+            else:assert value==int(b>0)
+            lam,mu=Q(ans["prior_multiplier"]),Q(ans["noise_multiplier"])
+            masses={int(k):Q(v) for k,v in ans["prior_masses"].items()}
+            assert sum(masses.values())<=1 and all(t>0 for t in masses.values())
+            assert sum(t/Q(j**(2*s)) for j,t in masses.items())==value
+            assert sum(t/Q(j**(2*s+2)) for j,t in masses.items() if m is None or j<=m)<=b
+            if ans["decoder"]!="inverse":
+                assert lam+mu*b==value
+                assert all(lam*j**(2*s)+(mu/(j*j) if m is None or j<=m else 0)>=1 for j in range(1,55))
+            count+=1
+print(count,"Poisson curves: independent two-mass primal optimization, dual inequalities, and original antipodal sources",flush=True)
+for j in range(1,31):
+    b=(Q(1,j**4)+Q(1,(j+1)**4))/2
+    value=Q(dirichlet(dict(noise_squared=b))["worst_squared"])
+    opt=dirichlet(dict(noise_squared=b,target_squared=value))["minimum_modes"]
+    need=j*j+(j+1)**2
+    assert opt==isqrt(need-1) and Q(dirichlet(dict(noise_squared=b,modes=opt))["worst_squared"])==value
+    assert Q(dirichlet(dict(noise_squared=b,modes=opt-1))["worst_squared"])>value
+    knot=Q(1,j**4);at=dirichlet(dict(noise_squared=knot,target_squared=Q(1,j*j)))
+    assert at["minimum_modes"]==isqrt(j*j+(j-1)**2-1)
+huge=10**20;v=dirichlet(dict(noise_squared=0,target_squared=Q(1,(huge+1)**2)));assert v["minimum_modes"]==huge
+assert dirichlet(dict(noise_squared=0,target_squared=0))["minimum_modes"] is None
+assert dirichlet(dict(noise_squared=0,target_squared=Q(1,2),regularity=0))["minimum_modes"] is None
+assert not dirichlet(dict(noise_squared=Q(1,8),target_squared=Q(1,4)))["full_can_meet"]
+print("60 frequency intervals and knots: minimal number of instruments; exact zero-noise count 10^20",flush=True)
+# Recovering the original sparse field and testing the actual operator response under adversarial energy noise.
+for k in range(180):
+    m=1+k%7;s=k%2;j=1+k%(m+2);a=Q((-1)**k,j**s);eps=Q((k%5)+1,20);l=1+(k*5)%m
+    y={str(i):Q(0) for i in range(1,m+1)}
+    if j<=m:y[str(j)]=a/j
+    y[str(l)]+=eps
+    out=dirichlet(dict(noise_squared=eps**2,regularity=s,modes=m,received_modes=y))
+    read={int(i):Q(x) for i,x in out["estimated_source_modes"].items()}
+    error=sum((read.get(i,0)-(a if i==j else 0))**2 for i in range(1,max(m,j)+1))
+    assert error<=Q(out["worst_squared"])
+def rational_unit(z):
+    return (1-z*z)/(1+z*z),2*z/(1+z*z)
+ok=0
+for j in range(0,31):
+    aa,bb=map(abs,rational_unit(Q(j,33)));d=aa*aa+bb*bb/16
+    for eps in [Q(0),Q(1,12),Q(1,3),Q(2,3),Q(1)]:
+        b=bb/4
+        if aa>eps:
+            # On the prior circle at observation eps, z1=(aa*eps+b*sqrt(d-eps^2))/d.
+            rhs=eps*(d-aa);assert rhs<=0 or b*b*(d-eps*eps)>=rhs**2
+        assert Q(dirichlet(dict(noise_squared=eps**2,modes=1))["worst_squared"])==Q(1,4)+Q(3,4)*eps**2
+        ok+=1
+print("180 actual noisy reports recover with the stated squared loss;",ok,"rotated one-instrument competitors checked in exact arithmetic",flush=True)
+def det(mat):
+    if not mat:return 1
+    a=[row[:] for row in mat];old,sign=1,1
+    for i in range(len(a)-1):
+        if not a[i][i]:
+            pivot=next((j for j in range(i+1,len(a)) if a[j][i]),None)
+            if pivot is None:return 0
+            a[i],a[pivot]=a[pivot],a[i];sign=-sign
+        for j in range(i+1,len(a)):
+            for k in range(i+1,len(a)):
+                num=a[i][i]*a[j][k]-a[j][i]*a[i][k];assert num%old==0
+                a[j][k]=num//old
+        old=a[i][i]
+    return sign*a[-1][-1]
+def independent_energy(n,es,s):
+    a=[[n+1 if i==j else int((min(i,j),max(i,j)) in es) for j in s] for i in s]
+    aug=[r+[1] for r in a]+[[1]*len(a)+[0]]
+    return n+1+Q(det(a),det(aug))
+def q_vectors(n,es):
+    v=[[] for i in range(n)]
+    for i,j in combinations(range(n),2):
+        p=probe_pair(n,lambda a,b:(a,b) in es,(i,j))
+        for row in p["cosine_coefficients"]:
+            for s in range(n):v[s].append(Q(row.get(str(s+1),0))/(s+1))
+    for i in range(n):
+        for _ in range(2):
+            for s in range(n):v[s].append(Q(i==s))
+    return v
+n=5;pairs=list(combinations(range(n),2));cnt=0
+for bits in range(1<<len(pairs)):
+    edges={e for k,e in enumerate(pairs) if bits>>k&1}
+    tab=[];witness={}
+    for r in range(1,n+1):
+        items=[]
+        for S in combinations(range(n),r):
+            actual=independent_energy(n,edges,S);items.append(actual);cnt+=1
+            if r>=2:
+                good,bad,_=calibration(n,r)
+                missing=sum(e not in edges for e in combinations(S,2))
+                assert actual==good if missing==0 else actual>=bad
+                if missing==1:assert actual==bad
+        tab.append(min(items))
+    spec=dict(modes=n,edges=list(edges),noise_squared=tab[2],subset_budget=32)
+    out=graph_profile(spec)
+    assert list(map(Q,out["minimum_energy_by_size"]))==tab and Q(out["worst_squared"])==Q(2,3)
+    assert independent_energy(n,edges,tuple(out["witness_modes"]))<=tab[2]
+    if bits%83==0:
+        qs=q_vectors(n,edges);assert all(sum(a*b for a,b in zip(x,y))==(n+1 if i==j else int((min(i,j),max(i,j)) in edges)) for i,x in enumerate(qs) for j,y in enumerate(qs))
+        raw=[dict(id=str(i),q=qq,value=[int(i==j) for j in range(n)]) for i,qq in enumerate(qs)]
+        st=finite(dict(states=raw,noise_squared=tab[2]));assert Q(st["worst_squared"])==Q(2,3)
+print("all 1024 five-mode graphs and",cnt,"original subsets: bordered Gram minors, exact missing-pair endpoint, and physical sensor calibration",flush=True)
+caps=[3,5,9,12,18,26];n=sum(caps);group=[g for g,z in enumerate(caps) for _ in range(z)]
+edges=[(i,j) for i,j in combinations(range(n),2) if group[i]!=group[j]]
+out=graph_profile(dict(modes=n,edges=edges,subset_budget=0));alloc=[0]*len(caps)
+for r,value in enumerate(out["minimum_energy_by_size"],1):
+    avail=[g for g,z in enumerate(caps) if alloc[g]<z];g=min(avail,key=lambda g:alloc[g]);alloc[g]+=1
+    cost=sum(Q(z,n+1-z) for z in alloc);assert Q(value)==n-1/cost
+assert out["subset_spent"]==0
+# 24 arbitrary irreducible five-cycles joined by disjoint union.
+n=120;edges=[(j+i,j+((i+1)%5)) for j in range(0,n,5) for i in range(5)]
+assert not graph_profile(dict(modes=n,edges=edges,subset_budget=743))["exact"]
+out=graph_profile(dict(modes=n,edges=edges,subset_budget=744));assert out["exact"] and out["subset_spent"]==744
+print("73-mode complete multipartite full spectrum with zero subset enumeration; 120 modes with budget 744 exact and 743 unresolved",flush=True)
+for i in range(260):
+    names=[j+(1<<71) if i%13==0 else j for j in range(1,2+i%7)]
+    rows=[tuple(rng.choice((-1,1))*rng.choice(names) for _ in range(rng.randrange(4))) for _ in range(rng.randrange(13))]
+    sat=any(all(any(x[names.index(abs(v))]==(v>0) for v in c) for c in rows) for x in product((False,True),repeat=len(names)))
+    ans=original(rows);assert ans["exact"] and ans["satisfiable"]==sat
+    short=original(rows,row_budget=0,word_budget=0)
+    if short["exact"]:assert short["satisfiable"]==sat
+    if sat:assert all(any((abs(v) in ans["source_ones"])==(v>0) for v in c) for c in rows)
+for m0 in (2,6,12,20):
+    rows=[(1,),(-1,),*[(i,) for i in range(2,m0)]]
+    des=ModeDesign(rows);s=tuple(range(des.m));es={p for p in combinations(s,2) if des.adjacent(*p)}
+    v,w,beta=calibration(des.size,des.m);assert independent_energy(des.size,es,s)==w
+    positive=ModeDesign([(i+1,) for i in range(m0)]);yes={p for p in combinations(s,2) if positive.adjacent(*p)}
+    assert independent_energy(des.size,yes,s)==v and v<beta*beta<w
+    n=des.size;assert (n+1)*sum(i*i for i in range(1,n+1))<=n**4
+    chosen=range(min(12,n))
+    degrees=[sum(not des.adjacent(i,j) for j in range(n) if i!=j) for i in chosen]
+    assert min(degrees)>=3 and all(degrees[i]+degrees[j]+2*int(not des.adjacent(i,j))>=6 for i,j in combinations(chosen,2))
+print("260 raw word and budget checks; four pairs of raw formulas attaining both exact calibration endpoints",flush=True)
+trial=Path(sys.argv[1]);root=Path(sys.argv[2])
+for key in (0,1):
+    stem=f"energy-{key}";p=trial/(stem+".cnf");raw=dimacs(p);des=ModeDesign(raw)
+    assert len(raw)==704-4*key
+    assert not previous(raw)["exact"]
+    obj=json.loads(subprocess.check_output([sys.executable,"-B",base/"scripts/gpde_energy_graph.py","--dimacs",p],encoding="utf8"))
+    assert obj["exact"] and obj["satisfiable"]==bool(key) and obj["squared_range"]==(["1023/1024"]*2 if key else ["1022/1023"]*2)
+    assert obj["components"][0]==dict(clauses=380,answer=True,method="binary sections")
+    ids=obj["witness_modes"];assert len(ids)==1023+key and all(des.adjacent(i,j) for i,j in combinations(ids,2))
+    if key:assert all(any((abs(l) in obj["source_ones"])==(l>0) for l in c) for c in raw)
+    if not key:
+        hits=[]
+        for j,c in enumerate(des.clauses):
+            if j==436:lit=1
+            elif j==675:lit=-1
+            elif j<len(raw):lit=next(t for t in c if t<0 and abs(t)!=1)
+            else:lit=c[0]
+            assert lit in c
+            hits.append(lit)
+        assert sum(a==-b for a,b in combinations(hits,2))==1
+        print("704 raw clauses: genuine occurrence contact at original rows 437 and 676, exactly one missing pair",flush=True)
+    full_ids=ids+([] if key else [obj["critical_add_mode"]])
+    missing=[(i,j) for i,j in combinations(full_ids,2) if not des.adjacent(i,j)]
+    cc=obj["critical_contact"];special=cc["exceptional_modes"]
+    assert (not missing and not special) if key else (len(missing)==1 and set(missing[0])==set(special))
+    weights={i:Q(cc["exceptional_weight"] if i in special else cc["ordinary_weight"]) for i in full_ids}
+    assert sum(weights.values())==1
+    mu={i:1+des.size*weights[i] for i in full_ids}
+    for i,j in missing:mu[i]-=weights[j];mu[j]-=weights[i]
+    assert len(set(mu.values()))==1 and des.size+1-next(iter(mu.values()))==Q(obj["critical_raw_energy_squared"])
+    vl,wr=map(Q,obj["raw_window"]);beta=Q(obj["probe_divisor"]);room=Q(obj["safe_radius_perturbation"])
+    assert vl<beta*beta*(1-room)**2 and beta*beta*(1+room)**2<wr and room==Q(1,17179869184)
+    assert Q(obj["stability_squared"])==beta**2/des.size and Q(obj["critical_unit_energy_squared"])==(vl if key else wr)/beta**2
+    assert obj["original_box_probes_total_energy_quarter"]=="0" and obj["probe_slots"]==4095*4096
+    for i,j in [(0,1),(0,des.size-1),(ids[0],ids[-1])]:
+        pair=json.loads(subprocess.check_output([sys.executable,"-B",base/"scripts/gpde_energy_graph.py","--dimacs",p,"--pair",str(i),str(j)],encoding="utf8"))
+        x,y=pair["cosine_coefficients"];assert Q(x[str(i+1)])==Q(i+1)/beta and (str(j+1) in x)==des.adjacent(i,j)
+        assert Q((x|y)[str(j+1)])==Q(j+1)/beta
+    g=trial/(stem+".gate.json");proof=trial/(stem+".proof.json");enc=[[[abs(l),l>0] for l in c] for c in raw]
+    assert enc==json.loads(g.read_bytes())["formula"]==json.loads(proof.read_bytes())["formula"]
+    native=root/"out/pnp-roof-cuts/native/.lake/build/bin/certified.exe"
+    gate=subprocess.run([native,"7",g],capture_output=True,encoding="utf8",check=True,timeout=180)
+    assert "verified polynomial-width certificate on final 7 rows: true" in gate.stdout and "total none; front none" in gate.stdout
+    print("raw",len(raw),"frozen none; former whole-table limit exceeded; calibrated",obj["squared_range"][0],"; safe radius",room,flush=True)
+    (trial/(stem+".result.json")).write_text(json.dumps(obj,sort_keys=True)+"\n",encoding="utf8",newline="\n")
+for k in (0,1):
+    r=dimacs(trial/f"metric-16-{k}.cnf");ans=original(r);assert ans["squared_range"]==(["511/512"]*2 if k else ["510/511"]*2)
+print("320/324 prior sources cross-checked at unit total-noise radius",flush=True)
+
+review.py SHA-256 e70f8bbd18b3db683c31e41a275581a39c12adf7f6faa13fa69775854be63465
+from pathlib import Path
+from hashlib import sha256
+import json,sys,shutil,subprocess
+root=Path.cwd();work=root/"out/energy-radius";rel=work/"release";mirror=rel/"checked-inputs";trial=mirror/"out/energy-radius"
+trial.mkdir(parents=True,exist_ok=True);(mirror/"scripts").mkdir(exist_ok=True)
+scripts=sorted((rel/"review-scripts").glob("*.py"));assert len(scripts)==48
+for p in scripts:
+    assert p.read_bytes()==(root/"scripts"/p.name).read_bytes()
+    shutil.copyfile(p,mirror/"scripts"/p.name)
+for name in ("checks.py","review.py","gates.py"):shutil.copyfile(work/name,trial/name)
+for i in (0,1):
+    for ext in ("cnf","gate.json","proof.json"):shutil.copyfile(work/f"energy-{i}.{ext}",trial/f"energy-{i}.{ext}")
+    shutil.copyfile(root/f"out/pnp-metric-field/metric-16-{i}.cnf",trial/f"metric-16-{i}.cnf")
+print("48 independent sources match the worktree byte for byte",flush=True)
+subprocess.run([sys.executable,"-B",trial/"checks.py",trial,root],cwd=mirror,check=True)
+for f,s,script,key,value in [
+    ("gradient.json",dict(problem="dirichlet",regularity=1,noise_squared="1/8",target_squared="3/10",received_modes={"1":"1/4","2":"1/8"}),"gpde_energy_radius.py","minimum_modes",2),
+    ("field.json",dict(states=[dict(id="a",q=[0],value=[0,2]),dict(id="b",q=[3],value=[4,2])],received=[1],noise_squared="9/4"),"gpde_energy_radius.py","stability_squared","16/9"),
+    ("instrument.json",dict(modes=5,edges=[[0,1],[1,2],[2,3],[3,4],[4,0]],noise_squared=2),"gpde_energy_graph.py","worst_squared","0")]:
+    path=trial/f;path.write_text(json.dumps(s,sort_keys=True)+"\n",encoding="utf8",newline="\n")
+    r=json.loads(subprocess.check_output([sys.executable,"-B",mirror/"scripts"/script,path],cwd=mirror,encoding="utf8"))
+    assert r[key]==value,(key,value,r)
+    if f=="gradient.json":assert r["worst_squared"]=="3/10" and r["estimated_source_modes"]=={"1":"1/5","2":"1/20"}
+    print("documented CLI",f,key,value,flush=True)
+for p in sorted([*trial.glob("*.cnf"),*trial.glob("*.json")]):print("FIXTURE",sha256(p.read_bytes()).hexdigest(),p.name,flush=True)
+
+gates.py SHA-256 b00dd68a4b58185667e6f3f7b830848b5efc8ee2b8dcf2f5db06fcd5cd4edaa9
+from pathlib import Path
+import sys,json,subprocess,math
+from collections import Counter
+from itertools import combinations
+from hashlib import sha256
+root=Path.cwd();work=root/"out/energy-radius";old=root/"out/pnp-metric-field";sys.path.insert(0,str(root/"scripts"))
+from pnp_median_frame import dimacs
+exe=root/"out/pnp-roof-cuts/native/.lake/build/bin/certified.exe"
+for i in (0,1):
+    stem=f"metric-16-{i}";raw=dimacs(old/(stem+".cnf"));names=range(99,119)
+    added=[c for a,b in combinations(names,2) for c in ((-a,b),(-b,a))]
+    rows=added+raw;name=f"energy-{i}";cnf=work/(name+".cnf")
+    cnf.write_text("p cnf 118 "+str(len(rows))+"\n"+"".join(" ".join(map(str,c))+" 0\n" for c in rows),encoding="utf8",newline="\n")
+    gate=json.loads((old/(stem+".gate.json")).read_bytes());oldwords=gate["words"]
+    gate["words"]=[oldwords[0],oldwords[1]|sum(1<<j for j in names)]
+    prefix=[[[abs(l),l>0] for l in c] for c in added]
+    gate["formula"]=prefix+gate["formula"]
+    f=work/(name+".gate.json");f.write_text(json.dumps(gate,separators=(",",":")),encoding="utf8",newline="\n")
+    src=json.loads((old/(stem+".proof.json")).read_bytes());assert len(src["formula"])==len(raw)
+    src["formula"]=prefix+src["formula"]
+    src["steps"]=[[c,[j+len(added) for j in ids]] for c,ids in src["steps"]]
+    (work/(name+".proof.json")).write_text(json.dumps(src,separators=(",",":")),encoding="utf8",newline="\n")
+    cap=1+sum(map(len,rows))
+    for width in range(1,len(rows)+1):
+        suffix=rows[-width:];hits=Counter(abs(t) for c in suffix for t in c)
+        if math.prod(sum(hits[abs(t)]==1 for t in c) for c in suffix)>cap:break
+    print(name,len(rows),width,sha256(cnf.read_bytes()).hexdigest(),flush=True)
+    p=subprocess.run([exe,str(width),f],encoding="utf8",capture_output=True,timeout=360)
+    print(p.stdout,p.stderr,flush=True);assert p.returncode==0 and "total none; front none" in p.stdout
+
+proofs.py SHA-256 da47f32e8a130132d869ed4e35e3471bf31ed5a1ff60e43996d1c41212c1b335
+from pathlib import Path
+import subprocess,sys
+root=Path.cwd();work=root/"out/energy-radius";rel=work/"release";trial=rel/"checked-inputs/out/energy-radius";build=rel/"review-release"
+for i in (0,1):
+    f=trial/(f"energy-{i}.proof.json")
+    assert f.read_bytes()==(work/f.name).read_bytes()
+run=subprocess.run(["lake","env","lean","--run","examples/ChoiceReplay.lean",trial/"energy-0.proof.json",trial/"energy-1.proof.json"],cwd=build,encoding="utf8",capture_output=True)
+print(run.stdout,run.stderr,flush=True)
+assert run.returncode==0 and "704 raw clauses, 98 checked consequences: UNSAT" in run.stdout and "700 raw clauses: SAT" in run.stdout
+
+独立输入、原公式和终端证书的 SHA-256
+FIXTURE 4674d14dbe9c4661866754f0f48cf3237a41111aacdf7c6ab649ada3089b9dd0  energy-0.cnf
+FIXTURE 970896de832fc4a86a6e0f0d1a63fb19b13c719ba941e1c418dd70afd87ebba6  energy-0.gate.json
+FIXTURE 33975b548ce8e889a3d7116c8643ac907e80d36af11507981ec541314f553506  energy-0.proof.json
+FIXTURE bcbf6e2c973d04fb2a23b60b67bdf3aa4e7acdc91d454fa4a33a8e8764c8b5f2  energy-0.result.json
+FIXTURE 36625afe14d5173c7595d1810b938377f4d0ff3f9e4fbaff53bfda60cf21f28c  energy-1.cnf
+FIXTURE 2cc661d8d8fe174f4f48b498a75cdd907a3c5d8464c1cb9db5fc25a2a8134c94  energy-1.gate.json
+FIXTURE 50f9f4c9338b22233bb40e1a76fa63612e91b4dd75c92f47a5077e54892490d6  energy-1.proof.json
+FIXTURE 9c340eb8fd098a72774fdbb9ddec01c375aa6efa419b8af44eaa026f524a2f4a  energy-1.result.json
+FIXTURE 1a19ddd7902baf1f437993a797dba5fca4d9c130df152fd37bdd63ce94a2426d  field.json
+FIXTURE 15647d007fd6bc042d89f3d7c8fb3ae36bfd8ce7a611731679a2428cd47212a6  gradient.json
+FIXTURE 98b3eed75d99ff70f8472f6abe9a75b7fc4eafa74fa5447bb0e4b98ee633b6e1  instrument.json
+FIXTURE 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad  metric-16-0.cnf
+FIXTURE 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd  metric-16-1.cnf
+
+$ python -B review.py
+Exit code 0
+48 independent sources match the worktree byte for byte
+105 finite rational Hilbert libraries: independent disk spectra, common reports, all-scale decoders, and collisions
+676 Poisson curves: independent two-mass primal optimization, dual inequalities, and original antipodal sources
+60 frequency intervals and knots: minimal number of instruments; exact zero-noise count 10^20
+180 actual noisy reports recover with the stated squared loss; 155 rotated one-instrument competitors checked in exact arithmetic
+all 1024 five-mode graphs and 31744 original subsets: bordered Gram minors, exact missing-pair endpoint, and physical sensor calibration
+73-mode complete multipartite full spectrum with zero subset enumeration; 120 modes with budget 744 exact and 743 unresolved
+260 raw word and budget checks; four pairs of raw formulas attaining both exact calibration endpoints
+704 raw clauses: genuine occurrence contact at original rows 437 and 676, exactly one missing pair
+raw 704 frozen none; former whole-table limit exceeded; calibrated 1022/1023 ; safe radius 1/17179869184
+raw 700 frozen none; former whole-table limit exceeded; calibrated 1023/1024 ; safe radius 1/17179869184
+320/324 prior sources cross-checked at unit total-noise radius
+documented CLI gradient.json minimum_modes 2
+documented CLI field.json stability_squared 16/9
+documented CLI instrument.json worst_squared 0
+FIXTURE 4674d14dbe9c4661866754f0f48cf3237a41111aacdf7c6ab649ada3089b9dd0 energy-0.cnf
+FIXTURE 970896de832fc4a86a6e0f0d1a63fb19b13c719ba941e1c418dd70afd87ebba6 energy-0.gate.json
+FIXTURE 33975b548ce8e889a3d7116c8643ac907e80d36af11507981ec541314f553506 energy-0.proof.json
+FIXTURE bcbf6e2c973d04fb2a23b60b67bdf3aa4e7acdc91d454fa4a33a8e8764c8b5f2 energy-0.result.json
+FIXTURE 36625afe14d5173c7595d1810b938377f4d0ff3f9e4fbaff53bfda60cf21f28c energy-1.cnf
+FIXTURE 2cc661d8d8fe174f4f48b498a75cdd907a3c5d8464c1cb9db5fc25a2a8134c94 energy-1.gate.json
+FIXTURE 50f9f4c9338b22233bb40e1a76fa63612e91b4dd75c92f47a5077e54892490d6 energy-1.proof.json
+FIXTURE 9c340eb8fd098a72774fdbb9ddec01c375aa6efa419b8af44eaa026f524a2f4a energy-1.result.json
+FIXTURE 1a19ddd7902baf1f437993a797dba5fca4d9c130df152fd37bdd63ce94a2426d field.json
+FIXTURE 15647d007fd6bc042d89f3d7c8fb3ae36bfd8ce7a611731679a2428cd47212a6 gradient.json
+FIXTURE 98b3eed75d99ff70f8472f6abe9a75b7fc4eafa74fa5447bb0e4b98ee633b6e1 instrument.json
+FIXTURE 787188f1ee7f73dce71d843cacd197c7696fe01c69ce00748c4207160ccf93ad metric-16-0.cnf
+FIXTURE 6b45088a33cfe47736a1690e069e7f4af40616e62fa8758f7f885bba3ff788cd metric-16-1.cnf
+
+原始冻结程序
+energy-0 704 7 4674d14dbe9c4661866754f0f48cf3237a41111aacdf7c6ab649ada3089b9dd0
+704 original clauses and 2 suggested words; transversal none
+2 validated affine words certify 196/196 singleton exclusions
+frozen signed none
+verified polynomial-width certificate on final 7 rows: true
+frozen polynomial none; total none; front none
+ 
+energy-1 700 7 36625afe14d5173c7595d1810b938377f4d0ff3f9e4fbaff53bfda60cf21f28c
+700 original clauses and 2 suggested words; transversal none
+2 validated affine words certify 194/194 singleton exclusions
+frozen signed none
+verified polynomial-width certificate on final 7 rows: true
+frozen polynomial none; total none; front none
+独立 Lean 源字与推论回放
+704 raw clauses, 98 checked consequences: UNSAT
+700 raw clauses: SAT
+
+原态替换、两侧接触、等谱对照与两端回放
+gpde_mode_order.py SHA-256 81b1fe86d45789a66080f203ab5beab0b07defc605abc52057a56fe82f8f6d39
+"""Exact and bounded full-field recovery by ordered substitutions of original source modes."""
+
+import argparse
+import json
+import sys
+from decimal import Decimal
+from fractions import Fraction
+from itertools import combinations, product
+from math import prod
+from pathlib import Path
+
+from gpde_energy_graph import calibration, original
+from gpde_energy_radius import power_center, squared
+from gpde_joint_radius import contact_ball, read_problem
+from gpde_observation_radius import rational
+from pnp_joint_poisson import ModeDesign
+from pnp_median_frame import dimacs
+from pnp_observation_matching import maximum_matching
+
+
+def distance_table(points):
+    return [[squared(x, y) for y in points] for x in points]
+
+
+def exchange_defect(i, j, obs, target):
+    """Largest increases in observed distance and decreases in target distance, squared units."""
+    q = t = 0
+    for k in range(len(obs)):
+        if k != i and k != j:
+            q = max(q, obs[j][k] - obs[i][k])
+            t = max(t, target[i][k] - target[j][k])
+    return q, t
+
+
+def chain_cover(n, allows):
+    """Maximum bipartite matching in the strict order, breaking mutual ties by source index."""
+    graph = [[] for _ in range(2 * n)]
+    for i, j in combinations(range(n), 2):
+        if allows(i, j):
+            lower, upper = i, j
+        elif allows(j, i):
+            lower, upper = j, i
+        else:
+            continue
+        graph[lower].append(n + upper)
+        graph[n + upper].append(lower)
+    matched = maximum_matching(graph)
+    chains = []
+    for start in range(n):
+        if matched[n + start] != -1:
+            continue
+        chain = [start]
+        while matched[chain[-1]] != -1:
+            chain.append(matched[chain[-1]] - n)
+        chains.append(chain)
+    if sum(map(len, chains)) != n:
+        raise ArithmeticError("substitution chains did not partition the original modes")
+    return chains
+
+
+def selections(chains, include_empty=False):
+    """Suffix unions of disjoint chains in their prescribed order."""
+    choices = [range(len(chain) + 1) for chain in chains]
+    for cuts in product(*choices):
+        ids = tuple(i for chain, cut in zip(chains, cuts) for i in chain[cut:])
+        if ids or include_empty:
+            yield ids
+
+
+def ordered_ball(points, chains):
+    """Exact minimum ball; chains supplied from closest to farthest outside each pair."""
+    distinct = set()
+    reduced = []
+    unique = []
+    for chain in chains:
+        keep = []
+        for i in chain:
+            if points[i] not in distinct:
+                distinct.add(points[i])
+                unique.append(i)
+                keep.append(i)
+        if keep:
+            reduced.append(keep)
+    for ids in selections(reduced):
+        ball = contact_ball([points[i] for i in ids])
+        if ball is not None:
+            value, centre, weights = ball
+            if all(squared(points[i], centre) <= value for i in unique):
+                return value, centre, tuple(ids), weights
+    raise ArithmeticError("no ordered contact support covers the source set")
+
+
+def source_spectrum(spec):
+    rows, _, allowed = read_problem(dict(spec, epsilon=0))
+    if allowed is not None:
+        raise ValueError("total-energy recovery requires the full Hilbert report space")
+    if not rows:
+        return {"reachable": False}
+    names = [row[0] for row in rows]
+    observations = [row[1] for row in rows]
+    targets = [row[2] for row in rows]
+    n = len(names)
+    obs, target = distance_table(observations), distance_table(targets)
+    supplied = spec.get("chains")
+    if supplied is None:
+        chains = chain_cover(n, lambda i, j: exchange_defect(i, j, obs, target) == (0, 0))
+        dq = dt = 0
+    else:
+        by_name = {name: i for i, name in enumerate(names)}
+        if not isinstance(supplied, list) or any(not isinstance(c, list) or not c for c in supplied):
+            raise ValueError("supplied chains must be nonempty lists of original labels")
+        try:
+            chains = [[by_name[name] for name in c] for c in supplied]
+        except (KeyError, TypeError) as exc:
+            raise ValueError("unrecognized source label in a proposed chain") from exc
+        if sorted(i for c in chains for i in c) != list(range(n)):
+            raise ValueError("supplied chains must partition the original modes")
+        dq = dt = 0
+        for chain in chains:
+            for i, j in combinations(chain, 2):
+                q, t = exchange_defect(i, j, obs, target)
+                dq, dt = max(dq, q), max(dt, t)
+    count = prod(len(c) + 1 for c in chains) - 1
+    budget = spec.get("selection_budget", (n + 1)**2)
+    energy = rational(spec["noise_squared"]) if "noise_squared" in spec else None
+    if energy is not None and energy < 0:
+        raise ValueError("negative total energy")
+    if type(budget) is not int or budget < 0:
+        raise ValueError("selection budget must be a nonnegative integer")
+    out = dict(reachable=True, chains=[[names[i] for i in c] for c in chains],
+               number_of_selections=count, observation_defect=str(dq), target_defect=str(dt))
+    if count > budget:
+        return dict(out, computed=False)
+    front = {}
+    for ids in selections(chains):
+        selected = set(ids)
+        used = [[i for i in chain if i in selected] for chain in chains]
+        def ball_of(points, towards_far, defect):
+            if not defect:
+                return ordered_ball(points, towards_far)
+            # An inexact ordering can lose an active contact. Use unrestricted contacts here.
+            centre, value, local, weights = power_center([points[i] for i in ids], [0]*len(ids))
+            return value, centre, tuple(ids[i] for i in local), weights
+        cost, report, _, _ = ball_of(observations, [c[::-1] for c in used], dq)
+        loss, centre, contacts, weights = ball_of(targets, used, dt)
+        if cost not in front or loss > front[cost][0]:
+            front[cost] = (loss, report, centre, contacts, weights, ids)
+    knots = []
+    best = -1
+    for cost in sorted(front):
+        loss = front[cost][0]
+        if loss > best:
+            knots.append(cost)
+            best = loss
+    qshift, tshift = Fraction(n-1, n)*dq, Fraction(n-1, n)*dt
+    out.update(computed=True, exact_spectrum=not (dq or dt),
+               observation_squared_slack=str(qshift), target_squared_slack=str(tshift),
+               suffix_spectrum=[[str(x), str(front[x][0])] for x in knots])
+    if energy is not None:
+        key = max(x for x in knots if x <= energy)
+        loss, report, centre, contacts, weights, ids = front[key]
+        hi = front[max(x for x in knots if x <= energy + qshift)][0] + tshift
+        hi = min(hi, front[knots[-1]][0])  # the full library is itself a suffix union
+        out.update(exact=loss == hi, squared_range=[str(loss),str(hi)],
+                   witness_report=list(map(str, report)), witness_modes=[names[i] for i in ids],
+                   target_center=list(map(str, centre)), target_contacts=[names[i] for i in contacts],
+                   target_weights=list(map(str, weights)))
+    return out
+
+
+def reduce_rows(raw):
+    """Project pure original literals; for opposite pairs retain every common shorter consequence."""
+    rows = {frozenset(c) for c in raw if not any(-x in c for x in c)}
+    chosen = set()
+    pairs = passes = 0
+    while rows and frozenset() not in rows:
+        passes += 1
+        consequences = set()
+        for row in rows:
+            for lit in row:
+                if lit > 0:
+                    base = row - {lit}
+                    if base | {-lit} in rows:
+                        consequences.add(base)
+        pairs += len(consequences - rows)
+        all_rows = rows | consequences
+        essential = {row for row in all_rows if not any(
+            frozenset(sub) in all_rows for size in range(len(row)) for sub in combinations(row, size))}
+        support = {l for c in essential for l in c}
+        pure = {l for l in support if -l not in support}
+        chosen.update(pure)
+        nxt = {row for row in essential if row.isdisjoint(pure)}
+        if nxt == rows:
+            break
+        rows = nxt
+    if frozenset() in rows:
+        return [()], chosen, pairs, passes
+    order = lambda c: (len(c), c)
+    return sorted((tuple(sorted(c)) for c in rows), key=order), chosen, pairs, passes
+
+
+def source_threshold(raw, row_budget=None, word_budget=None):
+    prior = original(raw, row_budget, word_budget)
+    if prior["exact"]:
+        return dict(prior, inherited=True)
+    core, chosen, pairs, passes = reduce_rows(raw)
+    cap = (1 + sum(1 + len(c) for c in raw)) ** 2
+    right = original(core, cap if row_budget is None else row_budget,
+                     cap if word_budget is None else word_budget)
+    answer = right["satisfiable"]
+    out = dict(prior, inherited=False, projected_rows=len(core), shorter_consequences=pairs,
+               pure_choices=sorted(chosen), passes=passes, projected_table_spent=right["table_spent"],
+               projected_words_tried=right["words_tried"])
+    if answer is None:
+        return out
+    model = (set(right.get("source_ones", [])) | {v for v in chosen if v>0}) - {-v for v in chosen if v<0}
+    if answer and not all(any((abs(l) in model) == (l>0) for l in row) for row in raw):
+        raise ArithmeticError("projected model failed an original clause")
+    design = ModeDesign(raw)
+    m = design.m
+    good, bad, beta = calibration(design.size, m)
+    loss = Fraction(m-1, m) if answer else Fraction(m-2, m-1)
+    cost = good if answer else bad
+    modes = design.clique(model, answer)
+    out.update(exact=True, satisfiable=answer, squared_range=[str(loss),str(loss)],
+               critical_raw_energy_squared=str(cost), critical_unit_energy_squared=str(cost/beta**2),
+               witness_modes=modes)
+    if answer:
+        out["source_ones"] = sorted(model)
+    return out
+
+
+def main():
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--dimacs", action="store_true", help="compute the calibrated threshold from original clauses")
+    args = parser.parse_args()
+    if args.dimacs:
+        result = source_threshold(dimacs(args.source))
+    else:
+        result = source_spectrum(json.loads(args.source.read_text(encoding="utf8"), parse_float=Decimal))
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+gpde_twin_probes.py SHA-256 c81a87f08d7e981923c93167e553c06ad23111cc96ad402a9bf73e191efcd8bd
+"""Total-energy Poisson spectra and threshold witnesses using identical exterior probe rows."""
+
+import argparse
+import json
+import sys
+from decimal import Decimal
+from fractions import Fraction as Q
+from itertools import product
+from math import prod
+from pathlib import Path
+
+from gpde_energy_graph import calibration, members
+from gpde_energy_radius import linear
+from gpde_observation_radius import rational
+
+
+def probe_graph(spec):
+    n = spec["modes"]
+    if type(n) is not int or n < 1:
+        raise ValueError("expected a positive mode count")
+    graph = [0] * n
+    for i, j in spec["edges"]:
+        if type(i) is not int or type(j) is not int or not (0 <= i < n and 0 <= j < n) or i == j:
+            raise ValueError("invalid pair of original modes")
+        graph[i] |= 1 << j
+        graph[j] |= 1 << i
+    return graph
+
+
+def twin_classes(graph):
+    open_rows, closed_rows = {}, {}
+    for i, row in enumerate(graph):
+        open_rows.setdefault(row, []).append(i)
+        closed_rows.setdefault(row | (1 << i), []).append(i)
+    classes, within = [], []
+    for i, row in enumerate(graph):
+        group = open_rows[row]
+        joined = len(group) == 1
+        if joined:
+            group = closed_rows[row | (1 << i)]
+        if group[0] == i:
+            classes.append(group)
+            within.append(int(joined))
+    reps = [group[0] for group in classes]
+    quotient = [sum(1 << j for j,v in enumerate(reps) if (graph[u] >> v) & 1) for u in reps]
+    return classes, within, quotient
+
+
+def occupancy_mass(counts, active, within, quotient, diagonal):
+    matrix = [
+        [within[i] + Q(diagonal - within[i], counts[i]) if i == j
+         else (quotient[i] >> j) & 1 for j in active] for i in active
+    ]
+    vector = linear(matrix, [1] * len(matrix))
+    if vector is None or min(vector) <= 0:
+        raise ArithmeticError("the original probe classes lost an active contact")
+    return 1 / sum(vector)
+
+
+def weighted_clique(classes, within, quotient, budget):
+    k = len(classes)
+    weights = [len(g) if joined else 1 for g,joined in zip(classes, within)]
+    full = (1 << k) - 1
+    universal = sum(1 << j for j in range(k) if quotient[j] == (full ^ (1 << j)))
+    baseline = sum(weights[j] for j in members(universal))
+    tasks = [(full ^ universal, universal, baseline)]
+    best, size, visits = universal, baseline, 0
+    while tasks:
+        if visits >= budget:
+            return None, visits
+        rest, chosen, weight = tasks.pop()
+        visits += 1
+        if weight > size:
+            size, best = weight, chosen
+        if not rest or weight + sum(weights[j] for j in members(rest)) <= size:
+            continue
+        bit = rest & -rest
+        j = bit.bit_length()-1
+        rest ^= bit
+        tasks.extend(((rest, chosen, weight), (rest & quotient[j], chosen | bit, weight + weights[j])))
+    modes = [v for j in members(best) for v in classes[j][:weights[j]]]
+    return modes, visits
+
+
+def solve(spec):
+    graph = probe_graph(spec)
+    n = len(graph)
+    classes, within, quotient = twin_classes(graph)
+    k = len(classes)
+    out = dict(classes=classes, within_edges=within, quotient_order=k)
+    cap = spec.get("selection_budget", (n+1)**2)
+    if type(cap) is not int or cap < 0:
+        raise ValueError("selection budget must be a nonnegative integer")
+    if "critical_order" in spec:
+        r = spec["critical_order"]
+        if type(r) is not int:
+            raise ValueError("critical order must be an integer")
+        good, bad, _ = calibration(n, r)
+        word, visits = weighted_clique(classes, within, quotient, cap)
+        out.update(clique_states=visits, critical_order=r)
+        if word is None:
+            return dict(out, computed=False)
+        size = len(word)
+        out.update(computed=True, maximum_clique=word, reaches_lower_endpoint=size >= r,
+                   lower_endpoint=str(good), missing_pair_endpoint=str(bad))
+        if size >= r:
+            out.update(critical_energy_squared=str(good), critical_contact=word[:r])
+        elif size == r - 1:
+            mask = sum(1 << v for v in word)
+            for j in range(n):
+                if mask >> j & 1 or (mask & ~graph[j]).bit_count() != 1:
+                    continue
+                out.update(critical_energy_squared=str(bad), critical_contact=[*word,j])
+                break
+        return out
+    b = rational(spec["noise_squared"]) if "noise_squared" in spec else None
+    if b is not None and b < 0:
+        raise ValueError("negative total energy")
+    total = prod(len(group)+1 for group in classes) - 1
+    out.update(number_of_selections=total)
+    if total > cap:
+        return dict(out, computed=False)
+    best = {}
+    for counts in product(*(range(len(group)+1) for group in classes)):
+        size = sum(counts)
+        if size:
+            active = [i for i in range(k) if counts[i]]
+            mu = occupancy_mass(counts, active, within, quotient, n+1)
+            if size not in best or mu > best[size][0]:
+                best[size] = mu, counts
+    energies = [n + 1 - best[i][0] for i in range(1,n+1)]
+    out.update(computed=True, minimum_energy_by_size=list(map(str, energies)))
+    if b is not None:
+        r = max(i for i,e in enumerate(energies,1) if e <= b)
+        counts = best[r][1]
+        out.update(worst_squared=str(1-Q(1,r)), witness_modes=[
+            v for group, take in zip(classes,counts) for v in group[:take]])
+    return out
+
+
+def main():
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    result = solve(json.loads(parser.parse_args().source.read_text(encoding="utf8"), parse_float=Decimal))
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()
+
+checks.py SHA-256 3582d3477160eac3532a1e6613cd7fd459fce21a218108cdddca557b83b55f01
+"""Independent finite audit for the recorded substitution and spectrum theorems."""
+from pathlib import Path
+from fractions import Fraction as Q
+from itertools import combinations,product
+from functools import lru_cache
+from random import Random
+import json,sys
+
+root=Path.cwd();work=root/"out/mode-order";sys.path.insert(0,str(root/"scripts"))
+from gpde_mode_order import source_spectrum, reduce_rows, source_threshold, exchange_defect, distance_table
+from gpde_twin_probes import solve as graph_profile, probe_graph
+from gpde_energy_graph import graph_profile as previous_graph, calibration, mass, original
+from pnp_median_frame import dimacs
+
+def d2(x,y):
+    return sum((a-b)**2 for a,b in zip(x,y))
+def bits(mask):
+    return [i for i in range(mask.bit_length()) if mask>>i & 1]
+def solve_linear(m,y):
+    rows=[[Q(x) for x in row]+[Q(b)] for row,b in zip(m,y)]
+    for i in range(len(rows)):
+        p=next((j for j in range(i,len(rows)) if rows[j][i]),None)
+        if p is None:return None
+        rows[i],rows[p]=rows[p],rows[i]
+        pivot=rows[i][i];rows[i]=[x/pivot for x in rows[i]]
+        for j,row in enumerate(rows):
+            if j!=i and row[i]:rows[j]=[a-row[i]*b for a,b in zip(row,rows[i])]
+    return [row[-1] for row in rows]
+@lru_cache(maxsize=25000)
+def ball(points):
+    if all(x==points[0] for x in points):return Q(0)
+    # Solve D*w = h*1, 1'w=1 on each possible support with full pivot selection.
+    dist=[[d2(x,y) for y in points] for x in points]
+    for s in range(2,len(points)+1):
+        for ids in combinations(range(len(points)),s):
+            system=[[dist[i][j] for j in ids]+[-1] for i in ids]+[[1]*s+[0]]
+            v=solve_linear(system,[0]*s+[1])
+            if v is None or min(v[:-1])<0:continue
+            c=tuple(sum(v[j]*points[i][k] for j,i in enumerate(ids)) for k in range(len(points[0])))
+            radius=v[-1]/2
+            if all(d2(x,c)<=radius for x in points):return radius
+    raise AssertionError(points)
+def geometry(seed):
+    gen=Random(seed); n=2+seed%5
+    q=[tuple(gen.randrange(4) for _ in range(2)) for i in range(n)]
+    t=[tuple(gen.randrange(-2,3) for _ in range(2)) for i in range(n)]
+    if seed%3==0:q[-1]=q[0]
+    if seed%4==0:t[-1]=t[0]
+    return n,q,t
+def spec_of(q,t):
+    return dict(states=[dict(id=str(i),q=x,value=y) for i,(x,y) in enumerate(zip(q,t))],selection_budget=1000000)
+def full_spectrum(n,q,t):
+    candidates={}
+    for mask in range(1,1<<n):
+        ids=bits(mask);cost=ball(tuple(q[i] for i in ids));loss=ball(tuple(t[i] for i in ids))
+        candidates[cost]=max(candidates.get(cost,-1),loss)
+    last=-1;front=[]
+    for c in sorted(candidates):
+        if candidates[c]>last:last=candidates[c];front.append((c,last))
+    return front
+contexts=0;reports=0
+for seed in range(55):
+    n,q,t=geometry(seed);spec=spec_of(q,t)
+    truth=full_spectrum(n,q,t)
+    ans=source_spectrum(spec)
+    assert ans["exact_spectrum"] and [list(map(str,p)) for p in truth]==ans["suffix_spectrum"]
+    dist,targ=distance_table(q),distance_table(t)
+    for i,j in combinations(range(n),2):
+        for i0,j0 in [(i,j),(j,i)]:
+            left=[k for k in range(n) if k not in (i0,j0)];works=True
+            for mask in range(1<<len(left)):
+                u=[left[k] for k in bits(mask)]
+                before=tuple(u+[i0]);after=tuple(u+[j0]);contexts+=1
+                works &= (ball(tuple(q[k] for k in after))<=ball(tuple(q[k] for k in before)) and
+                          ball(tuple(t[k] for k in after))>=ball(tuple(t[k] for k in before)))
+            assert works==(exchange_defect(i0,j0,dist,targ)==(0,0))
+    if seed<22:
+        spec["chains"]=[list(map(str,range(n)))]
+        for b,v in truth:
+            spec["noise_squared"]=str(b)
+            a=source_spectrum(spec)
+            lo,hi=map(Q,a["squared_range"]);assert lo<=v<=hi
+            report=tuple(map(Q,a["witness_report"]))
+            assert all(d2(report,q[int(i)])<=b for i in a["witness_modes"])
+            reports+=1
+print("55 full rational libraries:",contexts,"independent contextual comparisons;",reports,"approximate-chain noise budgets",flush=True)
+
+# Large-dimensional exact chain: small orthogonal axes may be inactive. Independently solve
+# each radius by the active-mass formula w_i=(1-v/h_i)/2 for squared axis length h_i.
+def orth_ball(norms):
+    h=sorted([Q(x*x) for x in norms],reverse=True)
+    if len(h)==1:return Q(0)
+    for k in range(2,len(h)+1):
+        v=Q(k-2)/sum(1/x for x in h[:k])
+        if h[k-1]>=v and (k==len(h) or h[k]<=v):
+            ws=[(1-v/x)/2 for x in h[:k]]
+            return sum((w-w*w)*x for w,x in zip(ws,h))
+    raise AssertionError(h)
+n=19;q=[tuple((n-i if k==i else 0) for k in range(n)) for i in range(n)]
+t=[tuple((i+1 if k==i else 0) for k in range(n)) for i in range(n)]
+spec=spec_of(q,t);spec["selection_budget"]=19;res=source_spectrum(spec)
+assert len(res["chains"])==1 and res["number_of_selections"]==19 and res["computed"]
+front=[]
+for start in reversed(range(n)):
+    pair=(orth_ball(range(1,n-start+1)),orth_ball(range(start+1,n+1)))
+    if not front or pair[1]>front[-1][1]:front.append(pair)
+assert res["suffix_spectrum"]==[list(map(str,p)) for p in front]
+spec["selection_budget"]=18;assert not source_spectrum(spec)["computed"]
+print("19 independent coordinates: exact original curve from 19 suffixes, budget 18 rejected",flush=True)
+
+for n in (2,4,6):
+    p=tuple(tuple(int(i==k) for k in range(n)) for i in range(n))
+    assert orth_ball([2]*n)-orth_ball([1]*n)==3*(1-Q(1,n))
+print("simultaneous replacement: sharp squared-radius constants for 2, 4, 6 pairs",flush=True)
+
+gen=Random(321);graphs=subsets=0
+for n,ids in [(4,range(64)),(5,gen.sample(range(1024),95))]:
+    es=list(combinations(range(n),2))
+    for g in ids:
+        spec=dict(modes=n,edges=[edge for i,edge in enumerate(es) if g>>i&1],selection_budget=2000)
+        adj=probe_graph(spec);brute={};omega=1
+        for subset in range(1,1<<n):
+            k=subset.bit_count();v=mass(adj,subset)[0]
+            brute[k]=min(brute.get(k,n+1),n+1-v)
+            if all((adj[i] & subset).bit_count()==k-1 for i in bits(subset)):omega=max(omega,k)
+            subsets+=1
+        result=graph_profile(spec);assert list(map(Q,result["minimum_energy_by_size"]))==[brute[k] for k in range(1,n+1)]
+        for k in range(2,n+1):
+            crit=graph_profile(dict(spec,critical_order=k))
+            assert len(crit["maximum_clique"])==omega and crit["reaches_lower_endpoint"]==(omega>=k)
+            if "critical_energy_squared" in crit:
+                assert Q(crit["critical_energy_squared"])==brute[k]
+                assert n+1-mass(adj,sum(1<<i for i in crit["critical_contact"]))[0]==brute[k]
+        graphs+=1
+print(graphs,"original probe graphs and",subsets,"subsets checked for all energies and clique thresholds",flush=True)
+
+def physical(rook,b):
+    def adj(i,j):
+        if i>=16*b or j>=16*b:return True
+        a,c=i//b,j//b
+        if a==c:return False
+        x,y=(a//4-c//4)%4,(a%4-c%4)%4
+        return not(x and y) if rook else (x,y) in {(1,0),(3,0),(0,1),(0,3),(1,1),(3,3)}
+    n=17*b
+    return dict(modes=n,edges=[[i,j] for i,j in combinations(range(n),2) if adj(i,j)],critical_order=b+4)
+def moments(adj,n):
+    d=len(adj)+1
+    mat=[[int(i==j) for j in range(len(adj))] for i in range(len(adj))]
+    ns=[bits(row) for row in adj];out=[]
+    for _ in range(n):
+        mat=[[d*x+sum(mat[k][j] for k in ns[i]) for j,x in enumerate(row)] for i,row in enumerate(mat)]
+        out.append([row[i] for i,row in enumerate(mat)])
+    return out
+for b in (1,2,6,12):
+    result=[]
+    for rook in (True,False):
+        spec=physical(rook,b);adj=probe_graph(spec);k=spec["critical_order"];n=spec["modes"]
+        q=graph_profile(spec)
+        assert q["computed"] and q["quotient_order"]==17 and len(q["maximum_clique"])==k-int(not rook)
+        expect=calibration(n,k)[0 if rook else 1]
+        assert Q(q["critical_energy_squared"])==expect
+        group=q["critical_contact"]
+        assert sum(not((adj[i]>>j)&1) for i,j in combinations(group,2))==int(not rook)
+        if b<=2:result.append(moments(adj,n))
+    if result:assert result[0]==result[1]
+    print("isospectral Poisson pair",17*b,"modes; exact original contacts at both endpoints",flush=True)
+example=physical(False,2);(work/"twins.json").write_text(json.dumps(example)+"\n",encoding="utf8")
+small=dict(states=[dict(id="a",q=[0],value=[0]),dict(id="b",q=[2],value=[3])],noise_squared=1)
+(work/"source.json").write_text(json.dumps(small)+"\n",encoding="utf8")
+
+for seed in range(125):
+    g=Random(856+seed);n=1+seed%5
+    raw=[tuple(g.choice([-1,1])*g.randint(1,n) for _ in range(g.randrange(4))) for _ in range(g.randrange(12))]
+    core,chosen,_,_=reduce_rows(raw)
+    def holds(rows,m):return all(any((m>>(abs(x)-1)&1)==(x>0) for x in c) for c in rows)
+    models=[m for m in range(1<<n) if holds(raw,m)]
+    after=[m for m in range(1<<n) if holds(core,m)]
+    assert bool(models)==bool(after)
+    for m in after:
+        for x in chosen:
+            bit=1<<(abs(x)-1);m=(m|bit) if x>0 else (m&~bit)
+        assert holds(raw,m)
+    assert source_threshold(raw)["satisfiable"]==bool(models)
+for i in (0,1):
+    raw=dimacs(work/f"ordered-{i}.cnf")
+    assert original(raw)["satisfiable"] is None
+    signed={x for c in raw for x in c};assert all(-x in signed for x in signed)
+    ans=source_threshold(raw); assert ans["satisfiable"]==bool(i) and ans["shorter_consequences"]==435
+    assert ans["squared_range"]==(["2047/2048"]*2 if i else ["2046/2047"]*2)
+    assert ans["projected_rows"]==len(raw)-988
+    assert ans["modes"]==8191 and ans["safe_radius_perturbation"]=="1/137438953472"
+    if i:assert all(any((abs(l) in ans["source_ones"])==(l>0) for l in c) for c in raw)
+    (work/f"ordered-{i}.result.json").write_text(json.dumps(ans,sort_keys=True)+"\n",encoding="utf8")
+    print("raw",len(raw),"no initial pure sign; former energy solver undecided; squared loss",ans["squared_range"][0],flush=True)
+print("125 independent raw truth tables and extensions checked",flush=True)
+
+review.py SHA-256 644fe39a7dbd7eb0f3f3e5ff2854339f1b62b013716329fff4a3c9e9420eca62
+from pathlib import Path
+from hashlib import sha256
+import json,shutil,subprocess,sys
+root=Path.cwd();work=root/"out/mode-order";rel=work/"release";mirror=rel/"checked-inputs";trial=mirror/"out/mode-order"
+trial.mkdir(parents=True,exist_ok=True);(mirror/"scripts").mkdir(exist_ok=True)
+src=sorted((rel/"review-scripts").glob("*.py"));assert len(src)==50
+for f in src:
+    assert f.read_bytes()==(root/"scripts"/f.name).read_bytes()
+    shutil.copyfile(f,mirror/"scripts"/f.name)
+for f in ("checks.py","review.py","fixtures.py","replay.py"):
+    shutil.copyfile(work/f,trial/f)
+for i in (0,1):
+    for ext in ("cnf","gate.json","proof.json"):
+        f=f"ordered-{i}.{ext}";shutil.copyfile(work/f,trial/f)
+print("50 independent source files byte-identical",flush=True)
+subprocess.run([sys.executable,"-B",trial/"checks.py"],cwd=mirror,check=True)
+for script,keys in [("gpde_mode_order.py",["source.json"]),("gpde_twin_probes.py",["twins.json"]),("gpde_mode_order.py",["--dimacs","ordered-1.cnf"])]:
+    args=[sys.executable,"-B",mirror/"scripts"/script,*keys[:-1],trial/keys[-1]]
+    r=json.loads(subprocess.check_output(args,cwd=mirror,encoding="utf8"))
+    if len(keys)>1:assert r["squared_range"]==["2047/2048"]*2
+    elif keys==["twins.json"]:assert len(r["maximum_clique"])==5 and len(r["critical_contact"])==6
+    else:assert r["squared_range"]==["9/4"]*2
+    print("documented CLI",keys[-1],"checked",flush=True)
+for f in sorted([*trial.glob("*.cnf"),*trial.glob("*.json")]):
+    print("FIXTURE",sha256(f.read_bytes()).hexdigest(),f.name,flush=True)
+
+fixtures.py SHA-256 a9ecd2ff2929f42024ef4b9a235396410060e2a2153698daf6701e570a6d5efc
+"""Pair of original formulas and reference proofs for the new readback."""
+from pathlib import Path
+import json
+import shutil
+import sys
+
+root = Path.cwd()
+work = root / "out/mode-order"
+old = root / "out/energy-radius"
+sys.path.insert(0, str(root / "scripts"))
+from pnp_median_frame import dimacs
+from gpde_energy_graph import original
+
+for positive in (0, 1):
+    oldname = f"energy-{positive}"
+    rows = [list(row) for row in dimacs(old / (oldname + ".cnf"))]
+    names = sorted({abs(v) for row in rows for v in row})
+    apex = max(names) + 30
+    fresh = list(range(apex - 29, apex + 1))
+    priority = [(i,i+1) for i in range(0,30,3)]
+    pairs = priority + [(i,j) for i in range(30) for j in range(i+1,30) if (i,j) not in priority]
+    extra = []
+    for i,j in pairs:
+        s = 1 if (i,j)==(0,29) else (i+2)%30
+        if s==j: s=(i+1)%30
+        extra.extend([[fresh[i],fresh[j],fresh[s]],[fresh[i],fresh[j],-fresh[s]]])
+    extra += [[fresh[0], x] for x in names]
+    source = extra + rows
+    signed={x for c in source for x in c}
+    assert all(-x in signed for x in signed)
+    name = f"ordered-{positive}"
+    (work / (name + ".cnf")).write_text(f"p cnf {apex} {len(source)}\n" +
+        "".join(" ".join(map(str, row))+" 0\n" for row in source), encoding="ascii", newline="\n")
+    gate = json.loads((old / (oldname + ".gate.json")).read_text(encoding="utf8"))
+    proof = json.loads((old / (oldname + ".proof.json")).read_text(encoding="utf8"))
+    print(name, "gate keys", list(gate), "proof keys", list(proof))
+    wire = lambda row: [[abs(l), l > 0] for l in row]
+    prefix = list(map(wire, extra))
+    for obj in (gate,proof):
+        assert obj["formula"] == list(map(wire, rows))
+        obj["formula"] = prefix + obj["formula"]
+    gate["words"][1] |= sum(1 << j for j in fresh)
+    if proof["ones"] is not None:
+        proof["ones"] += fresh
+    proof["steps"] = [[c,[k+len(extra) for k in refs]] for c,refs in proof["steps"]]
+    (work/(name+".gate.json")).write_text(json.dumps(gate),encoding="ascii")
+    (work/(name+".proof.json")).write_text(json.dumps(proof),encoding="ascii")
+    out=original(source)
+    assert out["satisfiable"] is None
+    print(len(source),len(names)+30,apex, "old solver",out["satisfiable"],out["components"],out["table_spent"],out["words_tried"])
+shutil.copyfile(old/"run.py",work/"run.py")
+
+replay.py SHA-256 dabf163c76ccdadd7c224ed4c69066368b04d4302943310107cc6e9b1cfd2052
+from pathlib import Path
+from collections import Counter
+from math import prod
+import json,subprocess,sys
+root=Path.cwd();work=root/"out/mode-order"
+sys.path.insert(0,str(root/"scripts"))
+from pnp_median_frame import dimacs
+for i in (0,1):
+    name=f"ordered-{i}"; raw=dimacs(work/(name+".cnf")); cap=1+sum(map(len,raw))
+    cfg=work/(name+".gate.json")
+    wire=[[[abs(x),x>0] for x in row] for row in raw]
+    assert json.loads(cfg.read_bytes())["formula"]==wire
+    assert json.loads((work/(name+".proof.json")).read_bytes())["formula"]==wire
+    for width in range(1,len(raw)+1):
+        last=raw[-width:];freq=Counter(abs(x) for c in last for x in c)
+        if prod(sum(freq[abs(x)]==1 for x in c) for c in last)>cap:break
+    result=subprocess.run([root/"out/pnp-roof-cuts/native/.lake/build/bin/certified.exe",str(width),cfg],text=True,encoding="utf8",capture_output=True,timeout=420)
+    print(name,width,result.stdout,result.stderr,flush=True)
+    assert result.returncode==0 and "total none; front none" in result.stdout
+build=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else root/"out/energy-radius/release/review-release"
+cert=subprocess.run(["lake","env","lean","--run","examples/ChoiceReplay.lean",work/"ordered-0.proof.json",work/"ordered-1.proof.json"],cwd=build,capture_output=True,encoding="utf8")
+print(cert.stdout,cert.stderr,flush=True)
+assert cert.returncode==0 and "1692 raw clauses, 98 checked consequences: UNSAT" in cert.stdout and "1688 raw clauses: SAT" in cert.stdout
+
+独立原公式、观测库与证书摘要
+FIXTURE 9b73bdb0071c481f62520cec88f4fd6065e27622784ad3812eea2a2dd55d5ba4  ordered-0.cnf
+FIXTURE e66bdfde2a80f447c3dbd2c5c8dfcfad59bfdf6cb24e0e23b3e2789757bc525d  ordered-0.gate.json
+FIXTURE 7ae2743a36e943f532069edfff214dbf3d414c6f0d23fdef0a101bf46d582aee  ordered-0.proof.json
+FIXTURE 88106db79d69e83448b104c03681e338d9fd40d138b7b1c28b79c809e5973ad4  ordered-0.result.json
+FIXTURE 4b06cbda6104cf3e0a4c0787e1d81b9388cdd880c61c8d58c91c9625d7594a44  ordered-1.cnf
+FIXTURE e53c7ff3039d15260f4cdfb2444a54adb1fbfa981585206ff422b091304c1754  ordered-1.gate.json
+FIXTURE e0f4a84dfef5048e08f3f7d0d27c4e82988e876c6943ba1747acfe36b1a4cd31  ordered-1.proof.json
+FIXTURE 319704964aaed7fa791b6a3e305ed661d2c84eb1fe083731b89fd1a78793d6cb  ordered-1.result.json
+FIXTURE 008f06c1817482e01ed440859efaa810cd1526a4a6d534191121b2c987599963  source.json
+FIXTURE 805a3d6c9ef0e2ba25df48cc465cc66ea74bb4dc4ec3b7e5255ad73f4bdbd744  twins.json
+
+$ python -B review.py
+Exit code 0
+50 independent source files byte-identical
+55 full rational libraries: 7722 independent contextual comparisons; 47 approximate-chain noise budgets
+19 independent coordinates: exact original curve from 19 suffixes, budget 18 rejected
+simultaneous replacement: sharp squared-radius constants for 2, 4, 6 pairs
+159 original probe graphs and 3905 subsets checked for all energies and clique thresholds
+isospectral Poisson pair 17 modes; exact original contacts at both endpoints
+isospectral Poisson pair 34 modes; exact original contacts at both endpoints
+isospectral Poisson pair 102 modes; exact original contacts at both endpoints
+isospectral Poisson pair 204 modes; exact original contacts at both endpoints
+raw 1692 no initial pure sign; former energy solver undecided; squared loss 2046/2047
+raw 1688 no initial pure sign; former energy solver undecided; squared loss 2047/2048
+125 independent raw truth tables and extensions checked
+documented CLI source.json checked
+documented CLI twins.json checked
+documented CLI ordered-1.cnf checked
+FIXTURE 9b73bdb0071c481f62520cec88f4fd6065e27622784ad3812eea2a2dd55d5ba4 ordered-0.cnf
+FIXTURE e66bdfde2a80f447c3dbd2c5c8dfcfad59bfdf6cb24e0e23b3e2789757bc525d ordered-0.gate.json
+FIXTURE 7ae2743a36e943f532069edfff214dbf3d414c6f0d23fdef0a101bf46d582aee ordered-0.proof.json
+FIXTURE 88106db79d69e83448b104c03681e338d9fd40d138b7b1c28b79c809e5973ad4 ordered-0.result.json
+FIXTURE 4b06cbda6104cf3e0a4c0787e1d81b9388cdd880c61c8d58c91c9625d7594a44 ordered-1.cnf
+FIXTURE e53c7ff3039d15260f4cdfb2444a54adb1fbfa981585206ff422b091304c1754 ordered-1.gate.json
+FIXTURE e0f4a84dfef5048e08f3f7d0d27c4e82988e876c6943ba1747acfe36b1a4cd31 ordered-1.proof.json
+FIXTURE 319704964aaed7fa791b6a3e305ed661d2c84eb1fe083731b89fd1a78793d6cb ordered-1.result.json
+FIXTURE 008f06c1817482e01ed440859efaa810cd1526a4a6d534191121b2c987599963 source.json
+FIXTURE 805a3d6c9ef0e2ba25df48cc465cc66ea74bb4dc4ec3b7e5255ad73f4bdbd744 twins.json
+
+冻结判门
+ordered-0 8 1692 original clauses and 2 suggested words; transversal none
+2 validated affine words certify 256/276 singleton exclusions
+frozen signed none
+verified polynomial-width certificate on final 8 rows: true
+frozen polynomial none; total none; front none
+ 
+ordered-1 8 1688 original clauses and 2 suggested words; transversal none
+2 validated affine words certify 254/275 singleton exclusions
+frozen signed none
+verified polynomial-width certificate on final 8 rows: true
+frozen polynomial none; total none; front none
+ 
+1692 raw clauses, 98 checked consequences: UNSAT
+1688 raw clauses: SAT
+最终源包的独立原行回放
+1692 raw clauses, 98 checked consequences: UNSAT
+1688 raw clauses: SAT
+
 $ lake env lean --stdin
 验收规则的独立复核输入
 import GAlgebra
@@ -32957,26 +34784,26 @@ GAlgebra.Research.Physics.spectral_cut_iff.{u_1, u_2} {R : Type u_2} [Lean.Grind
   (∀ (t : T), test t → mass t = 0) ↔
     ∀ (t : T), test t → ∀ (e : R), 0 < e → ∀ (start : Nat), ∃ n, start ≤ n ∧ lattice n t < e
 
-$ python -B audit/check_obligations.py --receipt out/joint-radius/release/obligations.json
-14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 267 input hashes and 1348 declarations.
+$ python -B audit/check_obligations.py --receipt out/mode-order/release/obligations.json
+14 manuscript entries: 7 equivalences, 6 implications, 1 exact readout. Verified 277 input hashes and 1371 declarations.
 44 individually scoped subjects in all 8 research families; 42 additional subject IDs relative to the original fourteen obligations.
-PNP: P=NP, 待证; 180 derivation steps under one parent. 44 source subjects plus one project obligation.
+PNP: P=NP, 待证; 183 derivation steps under one parent. 44 source subjects plus one project obligation.
 33 subjects with 35 native event registrations: 18 inverse, 5 drift, 8 joint, 4 feedback.
 23 finite model receipts across 21 subjects; 12 further events require the registered protocol and signed observations.
 
 $ python -B audit/check_documentation.py --fingerprints
 44 subject evidence chains, 38 supplementary theorem links and 33 event links verified.
-12 active Markdown documents, 4462 local links and 6 research article formats verified.
-DOC 5530b071b3b6f6571902f252cfaeae001edf5ba19894e51ffa054c348eb82f7c  AGENTS.md
-DOC 15eeae2e50765d854364ecb538089929932d094c7f69c4e4df8427204e74e946  GAlgebraPlus/README.md
-DOC 999bffa1403c1d61c02d7e93eb3ed7757e997b8190b471d491ff3672ffa24410  GAlgebraPlus/proof-index.md
-DOC 8f44d18085ff78a7b6a989fa9539a56ec3d34223289dcf6ce67114e1abe99446  LEAN_BUILD_REPORT.md
-DOC e43fe76099b45edfef327608416784401bfcd26db32513d440c8a72173cd185b  README.md
-DOC 66574608a45644ff774263ccdd01f0e95db4da354ce99e84ecc38f094f7fc3ea  audit/check_documentation.py
+12 active Markdown documents, 4568 local links and 6 research article formats verified.
+DOC 6a866d4f881c4a66b1dfd27bd816aa7d84eba2b5265bacd6a66ada5de94e127a  AGENTS.md
+DOC 686878bf1882ac2e32f0c7f1e6d90cdb3026a5b847929e7bd35147d93b0ad821  GAlgebraPlus/README.md
+DOC 7a59937635e746271685fda83e9cd4b1719d6c6cc2249eaa99a6b6d3cdf64187  GAlgebraPlus/proof-index.md
+DOC 01449c44b44e31e99176beecf7a7f2e5b0053f13098f488750538d24449f6a51  LEAN_BUILD_REPORT.md
+DOC 813833c3c0c90de14c369bc69775b200da9927758644902f99fc91e1ffb154f2  README.md
+DOC a196f0d83459ba3d3967ec028c26b65f0f982561eef3ab586eb014c09ed89479  audit/check_documentation.py
 DOC 12e091eb9f27fa109dacf2d0523eb32b04de726cbe0274d365838524353e7597  scripts/pycache_customize/README.md
-DOC 1f1db22fa17db02dc65ea1eb873f0e47951ff77fb0c246363364db5c81a44348  src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md
-DOC 1e72c927a6bbf76d0e6153d9d29a534d82f42df69ff6446c22792be8d40958e9  src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md
-DOC 65f9b5abb93527966b9476da2e27a318f9e1c42d281717a36ca2b17907948c74  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
-DOC 24f913f212b7ff314fb36ba8836243a15f4fcabc141f33a431f0673253cc4e66  src/markdown/1795785591720_法空间内蕴证明与经典原命题的无条件证明.md
-DOC 0916127a271221db7d1240f998e7bfcb56eaea6e651e33b9010061e7156b445d  src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱.md
-DOC b9a39a53f3f4ac735db007519ba29d77e81e2b226a783db89b320fd387dc3921  src/markdown/1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值.md
+DOC a8b04d82d2a8bbc39102d1c262ac8696293dc4584da3faacf5df3839ccfbe740  src/markdown/1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md
+DOC c3a6413463633bf3a7e3ac9f6b0f29c28ccbe23c44c3e982653e42f19b85f762  src/markdown/1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md
+DOC 4624b3f7448243fdb4d30f59469beffd0d06562cbf803887826f4859e2abac3c  src/markdown/1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
+DOC 20786981779e28724ec3987e289534d39952c17c01de9524ddd246e943d96b95  src/markdown/1795785591720_法空间内蕴证明与经典原命题的无条件证明.md
+DOC 645595596c3e898feeb1b9c3ea123b6a5c80c1e385459caa62bba10557a7a8a6  src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱.md
+DOC d3866b3d963a576ac1fd7c8b1861abedebc2d7b39400168a3b79f45d94e28643  src/markdown/1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值.md

@@ -166,6 +166,89 @@
     "note": "内核核验非边的有理坐标排斥和等距平方恒等式。正文从一维 Poisson 边值律的正交模态算出原梯度探针、共同许可集及整场误差，并严格求得逐对查询仪器定义时确定性与随机化的最优查询数。"
   },
   {
+    "label": "thm:energy-stability",
+    "lean": [
+      "GAlgebra.EnergyRadius.pair_midpoint",
+      "GAlgebra.EnergyRadius.weighted_affine",
+      "GAlgebra.EnergyRadius.pair_variance"
+    ],
+    "note": "内核核验有理坐标成对方差与中点恒等式。正文在真实 Hilbert 报告上构造同一个解码器，证明全噪声尺度稳定常数的尖锐性与位成本。"
+  },
+  {
+    "label": "thm:energy-spectrum",
+    "lean": [
+      "GAlgebra.JointRadius.variance_center"
+    ],
+    "note": "内核核验方差移位。正文证明有限能量谱、两种固定仿射维数的精确求值、一般阈值证书及目标接触数的紧界。"
+  },
+  {
+    "label": "thm:energy-dirichlet",
+    "lean": [
+      "GAlgebra.EnergyRadius.completed_filter",
+      "GAlgebra.EnergyRadius.spectral_gap",
+      "GAlgebra.EnergyRadius.adjacent_squares",
+      "GAlgebra.EnergyRadius.chord_mix",
+      "GAlgebra.EnergyRadius.tail_slope"
+    ],
+    "note": "内核核验谱乘子因式、相邻平方的顺序、滤波配方、混合及尾部斜率。正文给出原方程完整和截断仪器的最优误差、最优滤波及达界两模。"
+  },
+  {
+    "label": "thm:energy-instruments",
+    "lean": [
+      "GAlgebra.TransportBoundary.same_transcript"
+    ],
+    "note": "内核核验自适应取样的同一观察支路。正文用两条迹约束的秩一极点、半正定强对偶及核向量证明所有总增益受限的线性仪器的最优误差和最少数。"
+  },
+  {
+    "label": "thm:energy-gram",
+    "lean": [
+      "GAlgebra.EnergyRadius.missing_pair_weights",
+      "GAlgebra.EnergyRadius.pair_excess"
+    ],
+    "note": "内核核验一处缺对的权重归一及能量间隔的分子。正文给出整数梯度探针实现和锋利的单缺边标定门槛。"
+  },
+  {
+    "label": "thm:energy-decompose",
+    "lean": [
+      "GAlgebra.EnergyRadius.gram_split"
+    ],
+    "note": "内核核验跨块混合质量的平方配方。正文证明从原图及补图分解恢复全部能量曲线、中间有理数位界与超限口径。"
+  },
+  {
+    "label": "thm:mode-exchange",
+    "lean": [
+      "GAlgebra.ModeOrder.variance_order",
+      "GAlgebra.ModeOrder.exchange_trans",
+      "GAlgebra.ModeOrder.retained_threshold",
+      "GAlgebra.ModeOrder.contact_forced"
+    ],
+    "note": "内核核验有理原距离上的预序传递、带权和单调、遗漏正权接触的矛盾及保留阈值的双向性。正文从两个真实平方距离表证明任意上下文的充要判据、双向接触链与全部误差台阶的位成本。"
+  },
+  {
+    "label": "thm:mode-slack",
+    "lean": [
+      "GAlgebra.ModeOrder.two_moves"
+    ],
+    "note": "内核核验成对更换两端的误差合成。正文以单纯形方差控制同时替换的两轴余量，并给出达到指定集合替换常数的正交原态。"
+  },
+  {
+    "label": "thm:mode-twins",
+    "lean": [
+      "GAlgebra.ModeOrder.twin_diagonal"
+    ],
+    "note": "内核核验相同外部行的类内平方能量系数。正文按原探针识别类并由压缩矩阵求全部台阶，以带权团求指定低端及原模态。"
+  },
+  {
+    "label": "thm:mode-isospectral",
+    "lean": [
+      "GAlgebra.ModeOrder.instrument_ball",
+      "GAlgebra.ModeOrder.base_parameters",
+      "GAlgebra.ModeOrder.base_four",
+      "GAlgebra.ModeOrder.joined_spectral_floor"
+    ],
+    "note": "内核核验最小增益的标量界、两张十六点原图的参数与四点团、二阶矩阵下界。正文证明源球的精确误差及同奇异谱、同逐模矩的离散源分离整族。"
+  },
+  {
     "label": "def:chain",
     "lean": [
       "GAlgebra.DirectedGraph",
@@ -5184,6 +5267,33 @@
       "GAlgebra.JointRadius.eliminate_one"
     ],
     "note": "内核核验消元前后同一原表上界的等价。正文给出按原行实际付费的最大和求解、两端写回以及该入口超限余域上的保真归约。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-energy-window",
+    "lean": [
+      "GAlgebra.JointRadius.source_choice",
+      "GAlgebra.EnergyRadius.energy_window"
+    ],
+    "note": "内核核验原文字与同一原字的选择等价，以及带严格上端的预算窗口。正文给出一切原公式的两档临界能量、相同稳定常数、标定与目标的扰动界及单位增益缩放。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-energy-return",
+    "lean": [
+      "GAlgebra.JointRadius.source_choice",
+      "GAlgebra.JointRadius.eliminate_one"
+    ],
+    "note": "内核核验原字的共同选择和原表单步消元上界。正文证明稠密分量上的两端写回、三文字击中集位界及按原式分别验收的谱档。",
+    "proof_for": "PNP"
+  },
+  {
+    "label": "thm:pnp-ordered-return",
+    "lean": [
+      "GAlgebra.ModeOrder.opposite_rows",
+      "GAlgebra.JointRadius.source_choice"
+    ],
+    "note": "内核核验互补两行对每个原字的恒等与原模态选择。正文核算全部同步合并和原表求值的费用，独立回放两份冻结原式的正负端。",
     "proof_for": "PNP"
   }
 ]

@@ -564,8 +564,8 @@ def make_index(
         "原十四项按具体原命题和量词登记。[十四项进度表](README.md#原十四项证明义务进度表) · "
         "[定理与核验范围](#定理构造与核验范围) · [正文引用位置](#正文引用位置)", "",
         "## G-PDE 求解能力边界", "",
-        "主线按合法输入、富结构、读数与成本逐项验收。固定观测的同纤维反例界定该表示的读出能力，"
-        "经典复杂度命题随特定全域位成本结论回读。[七项一般定理](parts/solver_boundary.texinc) · [整场回读与精度的四项定理](parts/joint_readback.texinc)", "",
+        "2026-12-05 收尾。主线按合法输入、富结构、读数与成本逐项验收。固定观测的同纤维反例界定该表示的读出能力，"
+        "经典复杂度命题随特定全域位成本结论回读。[七项一般定理](parts/solver_boundary.texinc) · [整场回读与精度的四项定理](parts/joint_readback.texinc) · [总能量与最优仪器的六项定理](parts/energy_readback.texinc) · [原态替换和奇异谱的四项定理](parts/mode_order.texinc)", "",
         '<a id="pnp"></a>', "", "## 经典母命题 P=NP 的证明义务", "",
         f"**原命题{pnp['status']}。** 项目在{pnp['family']}另登记一项经典母命题。与基础障碍谱的 44 项合计 45 项。"
         f"本项母体见证为{pnp['witness']}[原题](#proof-def-p-equals-np) · [正向回读](#proof-prop-p-equals-np-inclusion)", "",
@@ -615,7 +615,7 @@ def make_index(
         "[三位边值的全部关系](#proof-thm-pnp-interface-three) · [任意宽不全等消元](#proof-thm-pnp-interface-elimination) · [同法向排除余类](#proof-thm-pnp-interface-cosets) · [始终可行的三位格](#proof-thm-pnp-interface-switch) · [无界奇偶接口](#proof-thm-pnp-interface-parity) · [紧行数时钟与原式回放](#proof-thm-pnp-interface-clock) · "
         "[二维相反对回读](#proof-thm-pnp-gram-plane) · [六方向相等线](#proof-thm-pnp-gram-wire) · [三维整核全域等价](#proof-thm-pnp-gram-universal) · [四面识别与匹配](#proof-thm-pnp-gram-matching) · [整数最少违行](#proof-thm-pnp-gram-minimum) · "
         "[六型上卷与写回](#proof-thm-pnp-interval-roll) · [区间场的精确谱](#proof-thm-pnp-interval-spectrum) · [双路径完全判据](#proof-thm-pnp-interval-paths) · [避路与最大可行集](#proof-thm-pnp-interval-avoid) · [反链合并与超额行数](#proof-thm-pnp-interval-frontier) · [两种无环全域归约](#proof-thm-pnp-interval-universal) · [共同半整数内点](#proof-thm-pnp-interval-half) · "
-        "[四点距离场的变分等值](#proof-thm-pnp-metric-projection) · [近远边的精确半径](#proof-thm-pnp-metric-parity) · [两端口的最短路复合](#proof-thm-pnp-metric-glue) · [七状态锐间隔](#proof-thm-pnp-metric-seven) · [对径整数权不等式](#proof-thm-pnp-metric-hyper) · [真度量随附的全域归约](#proof-thm-pnp-metric-proper) · [Poisson 整场误差的两档等价](#proof-thm-pnp-joint-poisson) · [原表预算与共同余域](#proof-thm-pnp-joint-budget)", "",
+        "[四点距离场的变分等值](#proof-thm-pnp-metric-projection) · [近远边的精确半径](#proof-thm-pnp-metric-parity) · [两端口的最短路复合](#proof-thm-pnp-metric-glue) · [七状态锐间隔](#proof-thm-pnp-metric-seven) · [对径整数权不等式](#proof-thm-pnp-metric-hyper) · [真度量随附的全域归约](#proof-thm-pnp-metric-proper) · [Poisson 整场误差的两档等价](#proof-thm-pnp-joint-poisson) · [原表预算与共同余域](#proof-thm-pnp-joint-budget) · [总能量标定的紧窗口](#proof-thm-pnp-energy-window) · [原分量与两端写回](#proof-thm-pnp-energy-return) · [互补截面与最终回执](#proof-thm-pnp-ordered-return)", "",
         "## 八个研究族与四十四个母题", "",
         "全部 44 个母题均有逐项证明和验收记录。每个编号以下列研究对象为主归属，跨族引用沿用该编号。"
         + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",

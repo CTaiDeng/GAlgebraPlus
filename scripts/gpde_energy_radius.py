@@ -42,17 +42,24 @@ def power_center(points, offsets):
             origin = points[first]
             vectors = [difference(points[i], origin) for i in ids[1:]]
             gram = [[dot(u, v) for v in vectors] for u in vectors]
-            rhs = [(g[j] + offsets[first] - offsets[i]) / 2
-                   for j, (g, i) in enumerate(zip(gram, ids[1:]))]
+            rhs = [
+                (g[j] + offsets[first] - offsets[i]) / 2
+                for j, (g, i) in enumerate(zip(gram, ids[1:]))
+            ]
             tail = linear(gram, rhs)
             if tail is None:
                 continue
             weights = [1 - sum(tail), *tail]
             if min(weights) < 0:
                 continue
-            center = tuple(sum(w * points[i][j] for w, i in zip(weights, ids)) for j in range(len(origin)))
+            center = tuple(
+                sum(w * points[i][j] for w, i in zip(weights, ids))
+                for j in range(len(origin))
+            )
             value = squared(center, origin) - offsets[first]
-            if all(squared(center, t) - off <= value for t, off in zip(points, offsets)):
+            if all(
+                squared(center, t) - off <= value for t, off in zip(points, offsets)
+            ):
                 return center, value, ids, weights
     raise ArithmeticError("no active affinely independent support")
 
@@ -75,14 +82,21 @@ def finite(spec):
     if not rows:
         return {"reachable": False}
     kappa, pair = stability(rows)
-    answer = dict(reachable=True, stability_squared=str(kappa) if kappa is not None else "infinite",
-                  stability_pair=pair)
+    answer = dict(
+        reachable=True,
+        stability_squared=str(kappa) if kappa is not None else "infinite",
+        stability_pair=pair,
+    )
     if "received" in spec and kappa is not None:
         y = coordinates(spec["received"])
         offs = [kappa * squared(q, y) for _, q, _ in rows]
         ctr, slack, ids, weights = power_center([t for _, _, t in rows], offs)
-        answer.update(estimate=list(map(str, ctr)), max_squared_excess=str(slack),
-                      decoder_support=[rows[i][0] for i in ids], decoder_weights=list(map(str, weights)))
+        answer.update(
+            estimate=list(map(str, ctr)),
+            max_squared_excess=str(slack),
+            decoder_support=[rows[i][0] for i in ids],
+            decoder_weights=list(map(str, weights)),
+        )
     if "noise_squared" not in spec:
         return answer
     b = rational(spec["noise_squared"])
@@ -101,8 +115,12 @@ def finite(spec):
             if energy <= b:
                 best = (target[0], ctr, [r[0] for r in subset], target[2])
     value, report, labels, weights = best
-    answer.update(worst_squared=str(value), witness_report=list(map(str, report)),
-                  worst_support=labels, worst_weights=list(map(str, weights)))
+    answer.update(
+        worst_squared=str(value),
+        witness_report=list(map(str, report)),
+        worst_support=labels,
+        worst_weights=list(map(str, weights)),
+    )
     return answer
 
 
@@ -124,7 +142,7 @@ def dirichlet(spec):
     elif not s:
         if m is None:
             j = isqrt(b.denominator // b.numerator)
-            if j*j*b < 1:
+            if j * j * b < 1:
                 j += 1
         else:
             j = m + 1
@@ -136,48 +154,94 @@ def dirichlet(spec):
         if m is not None:
             end = (m + 1) ** 2
             near = isqrt(end // 2)
-            pivot = max({max(1, min(m, j)) for j in (near, near+1)},
-                        key=lambda j: (j*j*(end-j*j), j))
+            pivot = max(
+                {max(1, min(m, j)) for j in (near, near + 1)},
+                key=lambda j: (j * j * (end - j * j), j),
+            )
         if pivot is not None and b * pivot**4 <= 1:
             p = pivot**2
             lam, mu = Q(1, end), p * (1 - Q(p, end))
             share = b * p**2
-            masses = {pivot: share, m+1: 1-share}
+            masses = {pivot: share, m + 1: 1 - share}
         else:
             j = isqrt(isqrt(b.denominator // b.numerator))
-            p, q = j**2, (j+1)**2
-            lam, mu = Q(1, p+q), Q(p*q, p+q)
-            share = (b-Q(1,q*q)) / (Q(1,p*p)-Q(1,q*q))
-            masses = {j: share, j+1: 1-share}
-        value = lam + mu*b
-    ans = dict(worst_squared=str(value), prior_masses={str(j): str(t) for j,t in masses.items() if t},
-               decoder=mode, prior_multiplier=str(lam), noise_multiplier=str(mu))
+            p, q = j**2, (j + 1) ** 2
+            lam, mu = Q(1, p + q), Q(p * q, p + q)
+            share = (b - Q(1, q * q)) / (Q(1, p * p) - Q(1, q * q))
+            masses = {j: share, j + 1: 1 - share}
+        value = lam + mu * b
+    ans = dict(
+        worst_squared=str(value),
+        prior_masses={str(j): str(t) for j, t in masses.items() if t},
+        decoder=mode,
+        prior_multiplier=str(lam),
+        noise_multiplier=str(mu),
+    )
     if "received_modes" in spec:
         estimated = {}
-        for token,x in spec["received_modes"].items():
+        for token, x in spec["received_modes"].items():
             j = int(token)
             if str(j) != token or j < 1 or (m is not None and j > m):
                 raise ValueError("received gradient mode outside this protocol")
             val = rational(x)
-            coef = j*val if mode == "inverse" else mu*j*val / (lam*j**(2*s+2)+mu)
+            coef = (
+                j * val
+                if mode == "inverse"
+                else mu * j * val / (lam * j ** (2 * s + 2) + mu)
+            )
             if coef:
                 estimated[token] = str(coef)
         ans["estimated_source_modes"] = estimated
+    if "target_squared" in spec:
+        tol = rational(spec["target_squared"])
+        if tol < 0:
+            raise ValueError("negative squared recovery tolerance")
+        full = Q(dirichlet({"noise_squared": b, "regularity": s})["worst_squared"])
+        ans["full_can_meet"] = full <= tol
+        if tol >= 1:
+            least = 0
+        elif full > tol or s == 0 or tol == 0:
+            least = None
+        else:
+
+            def meets(limit):
+                result = dirichlet(
+                    {"noise_squared": b, "regularity": s, "modes": limit}
+                )
+                return Q(result["worst_squared"]) <= tol
+
+            lower, upper = 0, 1
+            while not meets(upper):
+                lower, upper = upper, 2 * upper
+            while upper - lower > 1:
+                mid = (lower + upper) // 2
+                if meets(mid):
+                    upper = mid
+                else:
+                    lower = mid
+            least = upper
+        ans["minimum_modes"] = least
     return ans
 
 
 def main():
-    if hasattr(sys,"set_int_max_str_digits"):
+    if hasattr(sys, "set_int_max_str_digits"):
         sys.set_int_max_str_digits(0)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
-    args=parser.parse_args()
-    spec=json.loads(args.source.read_text(encoding="utf8"),parse_float=Decimal)
-    kind=spec.get("problem","library")
-    if kind not in ("library","dirichlet"):
+    args = parser.parse_args()
+    spec = json.loads(args.source.read_text(encoding="utf8"), parse_float=Decimal)
+    kind = spec.get("problem", "library")
+    if kind not in ("library", "dirichlet"):
         parser.error("choose library or dirichlet")
-    print(json.dumps(dirichlet(spec) if kind=="dirichlet" else finite(spec),ensure_ascii=False,indent=2))
+    print(
+        json.dumps(
+            dirichlet(spec) if kind == "dirichlet" else finite(spec),
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     main()

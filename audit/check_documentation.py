@@ -130,6 +130,17 @@ def check_mapping_totals(path: Path, mapping: list[dict]) -> None:
 def check_obligation_article(path: Path) -> None:
     mapping = read_json(ROOT / "GAlgebraPlus/proof-map.json")
     check_mapping_totals(path, mapping)
+    derivations = sum(item.get("proof_for") == "PNP" for item in mapping)
+    counts = (
+        (ROOT / "LEAN_BUILD_REPORT.md", r"当前登记为 1 项待证母命题、(\d+) 条所属推导"),
+        (ROOT / "GAlgebraPlus/README.md", r"在证明索引中合计 (\d+) 条映射"),
+        (ROOT / "GAlgebraPlus/proof-index.md", r"本项的 (\d+) 条中间推导"),
+        (path, r"(\d+) 条中间推导都以 \x60proof_for:"),
+    )
+    for document, pattern in counts:
+        matches = re.findall(pattern, "\n".join(lines(document)))
+        if matches != [str(derivations)]:
+            raise ValueError(f"{document.relative_to(ROOT)}: PNP count differs from proof-map.json")
     families = dict(research_families(mapping))
     subjects = {r["mother"]: r for r in mapping if "mother" in r}
     supplements = defaultdict(list)

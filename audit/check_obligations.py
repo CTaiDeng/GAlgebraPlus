@@ -134,6 +134,10 @@ expected = [*lean.rglob("*.lean"),
             root / "scripts/gpde_observation_radius.py",
             root / "scripts/gpde_joint_radius.py",
             root / "scripts/pnp_joint_poisson.py",
+            root / "scripts/gpde_energy_radius.py",
+            root / "scripts/gpde_energy_graph.py",
+            root / "scripts/gpde_mode_order.py",
+            root / "scripts/gpde_twin_probes.py",
             *(project / "examples").glob("*.json"), *(project / "examples").glob("*.lean")]
 names = {p.relative_to(root).as_posix() for p in expected}
 assert len(checksums) == len(names) and {p for _, p in checksums} == names, "Audit input manifest differs from the project"

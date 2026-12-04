@@ -36,6 +36,18 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.DirectedGraph.resourceTrace_dominates
 #check GAlgebra.DirectedGraph.spend_resources_complete
 #check GAlgebra.DirectedGraph.spend_resources_sound
+#check GAlgebra.EnergyRadius.adjacent_squares
+#check GAlgebra.EnergyRadius.chord_mix
+#check GAlgebra.EnergyRadius.completed_filter
+#check GAlgebra.EnergyRadius.energy_window
+#check GAlgebra.EnergyRadius.gram_split
+#check GAlgebra.EnergyRadius.missing_pair_weights
+#check GAlgebra.EnergyRadius.pair_excess
+#check GAlgebra.EnergyRadius.pair_midpoint
+#check GAlgebra.EnergyRadius.pair_variance
+#check GAlgebra.EnergyRadius.spectral_gap
+#check GAlgebra.EnergyRadius.tail_slope
+#check GAlgebra.EnergyRadius.weighted_affine
 #check GAlgebra.FiberGroup
 #check GAlgebra.FlowSpec.atViscosity
 #check GAlgebra.FlowSpec.goal
@@ -55,6 +67,17 @@ import GAlgebra.ZetaWindow
 #check GAlgebra.JointRadius.variance_center
 #check GAlgebra.LHTSFinite
 #check GAlgebra.LHTSFinite.prune
+#check GAlgebra.ModeOrder.base_four
+#check GAlgebra.ModeOrder.base_parameters
+#check GAlgebra.ModeOrder.contact_forced
+#check GAlgebra.ModeOrder.exchange_trans
+#check GAlgebra.ModeOrder.instrument_ball
+#check GAlgebra.ModeOrder.joined_spectral_floor
+#check GAlgebra.ModeOrder.opposite_rows
+#check GAlgebra.ModeOrder.retained_threshold
+#check GAlgebra.ModeOrder.twin_diagonal
+#check GAlgebra.ModeOrder.two_moves
+#check GAlgebra.ModeOrder.variance_order
 #check GAlgebra.OrderedTailTree
 #check GAlgebra.OrderedTailTree.eval
 #check GAlgebra.OrderedTailTree.eval_grade
@@ -1385,6 +1408,18 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.DirectedGraph.resourceTrace_dominates
 #print axioms GAlgebra.DirectedGraph.spend_resources_complete
 #print axioms GAlgebra.DirectedGraph.spend_resources_sound
+#print axioms GAlgebra.EnergyRadius.adjacent_squares
+#print axioms GAlgebra.EnergyRadius.chord_mix
+#print axioms GAlgebra.EnergyRadius.completed_filter
+#print axioms GAlgebra.EnergyRadius.energy_window
+#print axioms GAlgebra.EnergyRadius.gram_split
+#print axioms GAlgebra.EnergyRadius.missing_pair_weights
+#print axioms GAlgebra.EnergyRadius.pair_excess
+#print axioms GAlgebra.EnergyRadius.pair_midpoint
+#print axioms GAlgebra.EnergyRadius.pair_variance
+#print axioms GAlgebra.EnergyRadius.spectral_gap
+#print axioms GAlgebra.EnergyRadius.tail_slope
+#print axioms GAlgebra.EnergyRadius.weighted_affine
 #print axioms GAlgebra.FiberGroup
 #print axioms GAlgebra.FlowSpec.atViscosity
 #print axioms GAlgebra.FlowSpec.goal
@@ -1404,6 +1439,17 @@ import GAlgebra.ZetaWindow
 #print axioms GAlgebra.JointRadius.variance_center
 #print axioms GAlgebra.LHTSFinite
 #print axioms GAlgebra.LHTSFinite.prune
+#print axioms GAlgebra.ModeOrder.base_four
+#print axioms GAlgebra.ModeOrder.base_parameters
+#print axioms GAlgebra.ModeOrder.contact_forced
+#print axioms GAlgebra.ModeOrder.exchange_trans
+#print axioms GAlgebra.ModeOrder.instrument_ball
+#print axioms GAlgebra.ModeOrder.joined_spectral_floor
+#print axioms GAlgebra.ModeOrder.opposite_rows
+#print axioms GAlgebra.ModeOrder.retained_threshold
+#print axioms GAlgebra.ModeOrder.twin_diagonal
+#print axioms GAlgebra.ModeOrder.two_moves
+#print axioms GAlgebra.ModeOrder.variance_order
 #print axioms GAlgebra.OrderedTailTree
 #print axioms GAlgebra.OrderedTailTree.eval
 #print axioms GAlgebra.OrderedTailTree.eval_grade

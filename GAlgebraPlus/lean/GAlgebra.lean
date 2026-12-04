@@ -2,6 +2,7 @@ import GAlgebra.Law
 import GAlgebra.TransportBoundary
 import GAlgebra.JointRadius
 import GAlgebra.EnergyRadius
+import GAlgebra.ModeOrder
 import GAlgebra.Paths
 import GAlgebra.Proof
 import GAlgebra.HomotopyAlgebra

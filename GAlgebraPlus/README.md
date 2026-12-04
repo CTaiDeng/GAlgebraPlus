@@ -31,6 +31,18 @@
 
 若要直接恢复收到报告时的整份场，在同一输入增加 `received`，运行 `python scripts/gpde_joint_radius.py field.json --local-relative 1/8`。输出 `estimate` 是可以使用的场估计，上界逐一覆盖此报告的所有相容原态，下界可由所附权重独立验算。达到给定相对误差的位成本对精度倒数和输入位长均为多项式。[估计与双侧证书](parts/joint_readback.texinc)
 
+总能量噪声以全部测量误差的平方和计费。脚本 `python scripts/gpde_energy_radius.py field.json` 接收有理观测库，`noise_squared` 求最坏平方误差，`received` 求同时适用于所有噪声尺度的估计。选择同一脚本的 `dirichlet` 问题，输入 `{"problem":"dirichlet","regularity":1,"noise_squared":"1/8"}` 时最优平方误差为 3/10，原场见证在第一、第二模分别花去 1/15、14/15 的先验能量。有限仪器数用 `modes` 指定，`target_squared` 另求达到指定误差的最少仪器数。仪器的联合增益须至多一，允许依先前读数选测。[精确能量、最优仪器与原场回读](parts/energy_readback.texinc) · [可执行求值](../scripts/gpde_energy_radius.py)
+
+等能量探针的图文件给出零起始模态编号和无向边。命令 `python scripts/gpde_energy_graph.py graph.json` 输出从一个模态到全库的最低共同报告能量。使用 `--dimacs source.cnf` 可从原始子句取得单位噪声半径的标定区间、容许扰动与两端回执。700、704 行的两份冻结未决原式在原始整表预算超限时，分别由原分量得到肯定与否定端。[标定窗口及原公式](parts/sat_energy_poisson.texinc) · [图与原式入口](../scripts/gpde_energy_graph.py)
+
+### 求解能力边界的收尾记录
+
+原始观测和目标的两张平方距离表能判定一个原态能否在所有上下文中替换另一个。替换链数固定时，全部噪声能量对应的最优误差台阶均可从原表精确求出。若给出的链只近似成立，程序交回观测能量和目标损失两个方向上的误差界。同一 Poisson 仪器的完整奇异谱可以决定欧氏源球的恢复误差；两张逐模对角矩也相同的仪器在离散正交源库上仍能有不同的临界能量。[原态替换与谱数据的适用范围](parts/mode_order.texinc)
+
+命令 `python scripts/gpde_mode_order.py field.json` 读取含 `states` 的原态表，`noise_squared` 取给定预算下的误差和原模态，`selection_budget` 控制所枚举的末段组合数。可选 `chains` 由原标签组成，提交建议链时程序直接测量其两种余量。命令 `python scripts/gpde_twin_probes.py graph.json` 从无向邻接原表读取相同外部行的类，选择 `critical_order` 可直接核验指定阶的低端。`python scripts/gpde_mode_order.py --dimacs source.cnf` 从原始 DIMACS 求解，并以最初公式的仪器参数回读。1688、1692 行两端各写回 435 个较短子句，并入已证域。其余原式的共同多项式位成本仍待证，经典复杂度母命题沿用同一义务。[场求值程序](../scripts/gpde_mode_order.py) · [原探针商图程序](../scripts/gpde_twin_probes.py) · [原式合并与写回](parts/sat_ordered_modes.texinc)
+
+从仓库根目录可用本节列出的命令复核本节的原式回读。固定观察条件、最坏整场损失与实际运行成本分别登记。来源清单、本次对应的声明和文稿证明可按同一标签交叉核对。[收尾验收表](../README.md#g-pde-求解能力边界收尾) · [构建与原行证据](../LEAN_BUILD_REPORT.md)
+
 ## 研究族与验收范围
 
 原十四项按具体命题和量词登记。八族按母题编号登记。数论 7 项、动力学/PDE 8 项、代数几何与函数论 11 项，共 26 个母题。与原十四项直接对应的是第 8、26 项。前三族按唯一编号净增 24 个母题，八族合计净增 42 个。[原十四项进度表](#原十四项证明义务进度表) · [第 8 项](proof-index.md#fos-08) · [第 26 项](proof-index.md#fos-26)
@@ -66,7 +78,7 @@ $$
 
 ## 原十四项证明义务进度表
 
-核对日期 **2026-12-05**。全稿有 **456 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-12-05**。全稿有 **469 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量、Maxwell 平衡及所列零场扰动子域的联合极限，均按已取得见证的范围登记。
 
@@ -91,7 +103,7 @@ $$
 
 ## 经典母命题 P=NP 的证明义务
 
-**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 180 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
+**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 183 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
 
 ### 经 3-SAT 归约的二型 G-PDE 证明过程
 

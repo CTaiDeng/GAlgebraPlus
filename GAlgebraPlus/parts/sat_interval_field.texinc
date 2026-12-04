@@ -1,0 +1,230 @@
+\subsubsection{六型的上卷、共同区间边值场与剩余域的下卷}
+\label{sec:pnp-interval-field}
+
+\begin{theorem}[四个已证型与两个待证型的上卷及反复写回]\label{thm:pnp-interval-roll}
+保留定理~\ref{thm:pnp-six-separator} 的原公式 \(F\) 和冻结程序 \(D\)。
+令 \(a=[A\ne\varnothing]\)、\(e=[E\ne\varnothing]\)、\(d=D(F)\)。
+在原输入的确定性多项式位预算内可形成三值回执 \(L_0\)。
+依次检验 \(a=0,e=0\)，命中时分别返回 \(-,+\)，其余返回 \(d\)。
+设 \(K_0^+\)、\(K_0^-\)、\(U_0\) 分别为其三个原像。则
+\[
+ K_0^+=T_{\mathrm{II}}\cup T_{\mathrm{III}\text{甲}},\qquad
+ K_0^-=T_{\mathrm{I}}\cup T_{\mathrm{IV}\text{甲}},\qquad
+ U_0=T_{\mathrm{III}\text{乙}}\cup T_{\mathrm{IV}\text{乙}}
+     =\{a=e=1,\ d=?\}.
+\]
+这里 \(T\) 指相应根取一的输入集。令 \(H_i\) 为下一次下卷时在 \(U_i\) 上从原式求得的可靠三值回执。则精确写回给出
+\[
+ K_{i+1}^{\pm}=K_i^{\pm}\sqcup\{F\in U_i:H_i(F)=\pm\},\qquad
+ U_{i+1}=\{F\in U_i:H_i(F)=?\}.
+\]
+各步合计具有一个固定多项式位预算时，\(K_{i+1}^\pm,U_{i+1}\) 均可在原位长的多项式时间内识别。
+在最终 \(U\) 上，取任一乙型的根值或其补位仍与判定原式等价。
+\end{theorem}
+\begin{proof}
+六型根是互斥完备的。分别合并同一回执的原像即得第一组等式。未决与否只要候选非空位、
+排除非空位及原回执。见 \lean{SatReadback.IntervalField.fold_exact}、
+\lean{SatReadback.IntervalField.raw_front} 与 \lean{SatReadback.IntervalField.unresolved_gate}。
+下卷可以试多个有重叠适用域的图册，按次序只在前一回执未决时执行下一图册。
+已返回的原答案有唯一真值。精确并集、余域的交、任意有限列与共同真值的核验见
+\lean{SatReadback.IntervalField.advance_receipt}、\lean{SatReadback.IntervalField.advance_unknown}、
+\lean{SatReadback.IntervalField.refine_unknown}、\lean{SatReadback.IntervalField.refine_sound}。
+若图册由输入生成，生成、核验、调度和实际执行都计入同一总时钟。
+冻结的甲乙标签随输入保留，已证域可据此记录新纳入的两种原乙型。
+\end{proof}
+
+设有限状态集 \(V\) 有 \(n\ge2\) 个名字和两处相异边界 \(s,t\)。
+每条规则 \(v\gets P\) 给出一个或两个父状态，要求布尔位 \(x_v\in\{x_p:p\in P\}\)。
+同一头上的规则全部同时生效。令 \(x_s=0,x_t=1\)。
+对应标量场取 \(h:V\to[0,1]\)、\(h_s=0,h_t=1\)。定义
+\[
+ R(h)=\max_{v\gets P}\max\{0,\ h_v-\max_{p\in P}h_p,\ \min_{p\in P}h_p-h_v\},
+ \qquad \rho=\min_h R(h),
+\]
+空规则表取最大残差零。零场方程的逐行形式是
+\(h_v=\min\{\max_{p\in P}h_p,\,\max\{h_v,\min_{p\in P}h_p\}\}\)。
+此处的法态带原文字到状态的映射、边值、共同场、选择器及原输入位时钟。
+法空间基础文本的任务商与回读、样本的截面运输、扩展文本的成本型写回在此分别落实为
+同一原字的延拓、逐行选择器的运输及下述付费判据。
+第 20 项的带边值求解、第 33 项的有限路径读数、第 43 项的共同选择器给出构造的参照，
+具体的等价式和位复杂度在本节证明。
+
+\begin{theorem}[标量区间场的精确谱、舍入间隔和六个原根]\label{thm:pnp-interval-spectrum}
+对每行独立选择 \(\ell,u\in P\)，两者可以相同，画弧 \(v\to\ell,\ u\to v\)。
+记整组选择为 \(\pi\)，记有向图中 \(s\) 至 \(t\) 的最短距离为 \(d_\pi\)，不可达时取无穷。则
+\[
+ \rho=\min_\pi 1/d_\pi,\qquad
+ \rho\in\{0\}\cup\{1/k:1\le k\le n-1\}.
+\]
+约定 \(1/\infty=0\)。\(\rho=0\) 当且仅当存在满足所有规则及边界的布尔场。
+只要同一个场的残差小于其相邻取值的最大间隔，阈值化便得到合法布尔场。
+取下文从任意原式构造的区间系统，令 \(b=[\rho=0]\)。六根依次为
+\[
+ 1-a,\quad a(1-e),\quad e[d=+]b,\quad e[d=?]b,\quad
+ a[d=-](1-b),\quad a[d=?](1-b).
+\]
+在全部 \(U_0\) 上统一求任一乙根与 \(\mathrm P=\mathrm{NP}\) 等价。
+在所有区间输入上统一求 \(\rho\) 到严格小于 \(1/(2(n-1))\) 的加性误差也是等价命题。
+\end{theorem}
+\begin{proof}
+对固定 \(\pi\)，每条弧 \(i\to j\) 要求 \(h_j\le h_i+r\)。沿最短路相加得 \(1\le d_\pi r\)。
+若 \(t\) 可达，取 \(h_i=\min\{d(s,i),d_\pi\}/d_\pi\)，不可达点取一。每条弧的上升量至多 \(1/d_\pi\)。
+若 \(t\) 不可达，可达集取零，余集取一，所有弧上均无上升。见
+\lean{SatReadback.IntervalField.path_cost}、\lean{SatReadback.IntervalField.clipped_step}
+和 \lean{SatReadback.IntervalField.unreachable_read}。
+任一场可逐行选取实际最小、最大父值得到同残差的弧上界。
+反向任一对父见证即给区间上下界。两次有限最优化由此相等，最短有限路长至多 \(n-1\)。
+
+把实际场值从零到一递增排列。若跨某一间隔阈值后违反一行，则该行的头与其全部父分居两侧，
+这一行原残差至少是该间隔。各间隔和为一，最大间隔至少为 \(1/(n-1)\)。
+最优场具有上述整数距离分子和同一分母。缩放后的逐行舍入及求和界见
+\lean{SatReadback.IntervalField.round_row} 与 \lean{SatReadback.IntervalField.some_gap}。
+由 \(n\) 个点组成的一元等值链两端钉反值时，线性插值恰有残差 \(1/(n-1)\)，界可达。
+规则本身逐行等价于三文字非全同关系，见 \lean{SatReadback.IntervalField.signed_row}。
+下文的原式归约给出 \(b=[F\text{ 可满足}]\)。代入六型的原集合谓词，见
+\lean{SatReadback.IntervalField.six_transport}。在 \(U_0\) 外用定理~\ref{thm:pnp-interval-roll}，
+在域内两乙根分别为 \(b,1-b\)。精度界使零与最小正谱值可分。
+反向若 \(\mathrm P=\mathrm{NP}\)，对每个 \(k\le n-1\) 可猜测选择器并用广度搜索检验
+\(d_\pi\ge k\)；不可达也有同一多项式长度选择器作证。
+决定不可达及可实现的最大有限距离即得精确值。逐位固定选择器并重复上述存在性测试亦可交回实现最优值的有理场。
+\end{proof}
+
+\begin{theorem}[无环单规则图的双路径完全判据]\label{thm:pnp-interval-paths}
+若有向依赖 \(v\to p\) 无环，且每个状态至多有一条规则，则 \(\rho=0\) 当且仅当
+从 \(s,t\) 分别到两个自由状态有两条顶点不交的有向路径。可判定肯否并在肯定端回读布尔场。
+位成本对原图编码长为固定多项式，无需限制深度或路径数。
+\end{theorem}
+\begin{proof}
+从任一合法场的两个边界起步，在每个非自由状态选择一个同色父点，沿依赖下降至自由点。
+两条路径的颜色不同，因而不交。反过来在两条路径上规定各自的下一跳，其余有规则顶点任选一个父点。
+每个点继承其终止自由点的值，两条目标路径的终点分别赋零和一，其余终点可任选。
+终止映射、沿边和整条路径的读数以及两终点可分性的回读见
+\lean{SatReadback.IntervalField.terminal}、\lean{SatReadback.IntervalField.terminal_step}、
+\lean{SatReadback.IntervalField.terminal_free}、\lean{SatReadback.IntervalField.same_terminal}
+与 \lean{SatReadback.IntervalField.endpoint_separation}。
+将每个原顶点拆为容量一的入出边，以超级源接两边界，以各自由点接超级汇，原链接均可取单位容量。
+每条整数单位流对应一条路径，顶点容量保证不交。在剩余图至多作两次增广，第二次允许撤销第一次选择的边。
+若达不到二，剩余可达集给出容量小于二的割。按拓扑序填场并逐原行回验。
+参见 Ford 与 Fulkerson 的增广路与割定理
+\href{https://www.cs.yale.edu/homes/lans/readings/routing/ford-max_flow-1956.pdf}{《Maximal Flow Through a Network》}。
+\end{proof}
+
+\begin{theorem}[单个多规则头的避路与最大可行集]\label{thm:pnp-interval-avoid}
+仍设无环，允许一个例外头 \(v_*\) 带任意多条规则。固定它的候选颜色 \(\beta\)。
+记同色边界为 \(p\)，异色边界为 \(q\)。枚举 \(q\) 到自由点且避开 \(\{p,v_*\}\) 的每条路径 \(J\)。
+在禁入 \(J\) 的条件下按父先子后次序保留满足「每一行至少有一个已保留父点」的顶点，得 \(B_J\)。
+存在合法场且 \(x_{v_*}=\beta\) 当且仅当某个 \(J\) 使 \(\{p,v_*\}\subseteq B_J\)。
+对两种颜色均在原位长的固定多项式路径预算内时，两端都可统一判定。
+\end{theorem}
+\begin{proof}
+原场的异色路径存在，由其边界至自由点的每一步均有同色父点。
+原场的 \(\beta\) 类避开该路径，由拓扑归纳包含于 \(B_J\)。反过来将 \(B_J\) 着 \(\beta\)，其余着异色。
+路径上的每个非自由点可以沿路径走。既未保留又不在路径的非自由点至少有一整行的父点都未保留。
+此点有且只有一行，因为例外头被保留。于是该点也有同色父点。保留点逐行满足要求。
+见 \lean{SatReadback.IntervalField.viable_colour}。在两个边界或 \(v_*\) 重合的合法情形同一判据照用，
+若 \(q=v_*\) 则该颜色没有可选路径。路径条数可按拓扑序在预算加一处饱和计数。
+预算内逐路径造 \(B_J\) 并验原场。特别地，受检路径深度为 \(O(\log(N+2))\) 时二叉分支给出固定多项式条数。
+超出预算的图册回到未决域，供其他图册继续下卷。
+
+一族可直接反算最优残差的原式给出了实际写回。取以 \(s\) 为根、叶为 \(x_i\) 的二叉树，
+每个内部点取其两个子点为父。另加 \(t\gets\{q\},\ x_i\gets\{y_i,q\},\
+t\gets\{x_i,y_i\}\)。令 \(H\) 为树高。若残差为 \(r\)，则 \(h_q\ge1-r\)
+且每对 \(x_i,y_i\) 至少一个达到 \(1-r\)，继而每个 \(h_{x_i}\ge1-2r\)。
+按树高 \(j\) 上推，内部点至少为 \(1-(j+2)r\)，故 \(h_s=0\) 蕴含 \(r\ge1/(H+2)\)。
+取 \(r=1/(H+2)\)、\(h_q=h_{y_i}=1-r\)，高度 \(j\) 的树点取 \(1-(j+2)r\)，
+即达下界。把任一叶的 \(t\gets\{x_i,y_i\}\) 换为 \(t\gets\{q,y_i\}\)，可将该叶及其至根路径和该 \(y_i\) 赋零，
+其余点赋一，最优残差降为零。
+每行由 \((\neg v\lor a\lor b),(v\lor\neg a\lor\neg b)\) 表为原子句，
+两个边界由一对二文字子句要求取异值。\(H=5\) 的平衡树给出两份各有 \(97\) 个名字、\(194\) 条原子句的输入。
+冻结程序逐份返回未决。前一份为四乙，最优残差为 \(1/7\)，其否定读数亦可由原行先推出每个
+\(t\leftrightarrow x_i\)，再作单位传播，共 \(66\) 条有来源的推论。替换一叶的输入为三乙，最优残差为零，肯定字满足全部原行。
+两份均由定理~\ref{thm:pnp-interval-roll} 写入已证域，保留原冻结回执。
+\end{proof}
+
+\begin{theorem}[未决边值要求的反链合并与固定超额行数]\label{thm:pnp-interval-frontier}
+对每个头 \(v\) 记行数为 \(d_v\)，置 \(r=\sum_v\max(0,d_v-1)\)。
+在无环图上，任给固定 \(r_0\)，全部 \(r\le r_0\) 的实例均有确定性多项式位算法判定肯否。
+更一般地，可按实际中间表大小施用同一固定时钟。在每张表插入期间，任一时刻所需的互不包含的边值要求数
+有原位长的固定多项式上界时，即使 \(r\)、路径数或自由点数没有常数界，亦可求解并写回原式。
+\end{theorem}
+\begin{proof}
+在父先子后的拓扑序上反向处理头。表的一项 \((Z,O)\) 表示剩余点中必须取零、一的两组名字，
+二组不交。初表仅含 \((\{s\},\{t\})\)。表表示各项允许的原字的并，未处理的所有原规则仍须共同成立。
+若当前头已被要求，保留其指定颜色 \(\beta\)。无指定色的多规则头分成两支；
+无指定色且至多一行的头可以延后填值。暂将已处理头从表项中取出。
+在固定 \(\beta\) 的同一支中，逐行选择一个父点并要求该父点也取 \(\beta\)。
+遇到相反要求时舍弃该支。已命中同色父点的行可直接越过。所有行结束再合并两种颜色的图册。
+头颜色在整组行上共享。逐行析取及共同头色的回读见
+\lean{SatReadback.IntervalField.demand_read}、\lean{SatReadback.IntervalField.split_parent}
+与 \lean{SatReadback.IntervalField.shared_head}。
+
+每一行结束以及每次合并颜色后，只保留按两组名字分别包含的极小项。
+若 \(Z\subseteq Z'\) 且 \(O\subseteq O'\)，则满足强项 \((Z',O')\) 的每个剩余字均满足弱项 \((Z,O)\)。
+两项的读数是对同一后缀原字的析取，故可删除强项，见 \lean{SatReadback.IntervalField.absorb}。
+每个保留项保存一份前驱历史。任一合法字顺推总有保留项与它相容，反向由终止空要求回放头色。
+在父先子后的次序上，余下的自由点任填，余下的单行头复制任一父色。已指定头的每行都有已要求的同色父点。
+所以最终空表给出否定，含空要求的终表给出可在原行回验的肯定字。
+
+从初始两个要求起，处理单行头时每支最多一出一入，每个多规则头至多额外写入 \(d_v\) 个新要求。
+中途任一表项因此至多写明 \(2+\sum_{d_v\ge2}d_v\le 2+2r\) 个名字。
+每张表最多有 \(\sum_{k\le\min(n,2+2r)}\binom nk2^k\) 个不同项，其中求和从零起。
+每次写一行只产生每项至多两个延拓，包含测试和见证回放使用实际原名字的稠密重编号。
+固定 \(r_0\) 时上述和是一个固定多项式。若改用实际表宽 \(B\)，存取、逐行生成、去包含测试
+及位集操作的合计成本也是 \(N,B\) 的固定多项式。达到预设上限只交回未决。
+
+具体地，取末层两个名字 \(a,b\)，与上一定理的两个 \(x_i\) 一样分别接 \(q,y_i,t\)。
+向上加 \(48\) 层，每层两个状态各有一行，父集均为下一层同一对名字。根 \(s\) 接最上层。
+满约束和替换一个叶约束的两份原式各有 \(103\) 个名字、\(206\) 条子句。
+从 \(s\) 避开 \(t\) 到自由点的候选路径均有 \(2^{50}\) 条。冻结程序逐份未决。
+在满约束的四乙上，每张反链表容量四已足够，另由六条原行推论回放无解。
+在替换一叶的三乙上，每张表容量三即交回满足全部原行的字。两种回执分别写回 \(K^-,K^+\)。
+上一版完整组合也判对了上述 \(194\) 行与 \(206\) 行的两对原式。另取五个环位的奇偶方程，
+第 \(i=0,\ldots,4\) 行观测相邻两环位及 \(y_{\lfloor i/2\rfloor}\)，钉 \(y_2=0\)。
+全行异或的左端为零，把右端从全零改为仅首行一即得肯定与否定两端。
+编译所得两份带独立自由行的原式各有 \(166\) 条子句，单用限时区间图册均返回未决，
+合并入口通过已证的互补割判清两端。这也核对了上卷保留既有结果的方向。
+\end{proof}
+
+\begin{theorem}[单例外头及深度一双规则图的原式归约]\label{thm:pnp-interval-universal}
+任意宽度至多三的 \(F\) 均可在确定性多项式位成本内分别变为以下两种区间图，
+每种均在保留全部原文字的同一字下双向延拓。其一为无环且至多一个多规则头；
+其二为深度至多一、每头至多两条规则。两个图的 \(\rho=0\) 均等价于 \(F\) 可满足。
+\end{theorem}
+\begin{proof}
+第一图用 \(s=0,t=1\)。置 \(t\gets\{q\}\)，故 \(q=1\)。按原名字次序给变量 \(i\) 两个文字状态 \(P_i,N_i\)。
+取 \(z_1=s\)，加行
+\[
+ z_i\gets\{P_i,N_i\},\quad
+ P_i\gets\{z_{i+1},q\},\quad N_i\gets\{z_{i+1},q\},\quad
+ t\gets\{P_i,N_i\}.
+\]
+当 \(z_i=0\) 时，四行联合等价于 \(P_i=\neg N_i,\ z_{i+1}=0\)。逐层归纳得到全部互补对。
+对子句 \((a,b,c)\) 给一个私有 \(h\gets\{a,b\}\) 并置 \(t\gets\{h,c\}\)。
+给定三个文字，存在 \(h\) 正好是该子句为真。短句直接用一行，空句置 \(t\gets\{s\}\)。
+任一原模型只须逐层取 \(z_i=0\) 并独立填各子句私位。图无环，只有 \(t\) 可能带多行。
+归纳单元及子句提升见 \lean{SatReadback.IntervalField.diamond} 和 \lean{SatReadback.IntervalField.clause_join}。
+
+第二图先要求 \(s,t\) 同时各属于 \(\{P_i,N_i\}\)，按上段构造原子句。
+随后对每条需求 \(v\gets P\) 另设一个独立终点 \(w\)，写入 \(w\gets P,\ w\gets\{v\}\)。
+全部旧状态现为自由点，每个新状态至多有两条规则，深度至多一。
+给定外部字，写入逐行等价，见 \lean{SatReadback.IntervalField.flatten_row}，整组独立填值沿用
+\lean{SatReadback.SpinGram.common_word}。两种构造都只用线性个名字和线性条规则，非连续的大原名经排序压缩后回读。
+于是，对第一图所有单例外头求一台无条件多项式机器，或对第二图所有深度一输入求这样的机器，各自都已足以推出母命题。
+\end{proof}
+
+\begin{theorem}[平衡方程的共同半整数内点与布尔边界]\label{thm:pnp-interval-half}
+将一元父集作为重父，每行 \(v\gets\{a,b\}\) 用独立私位 \(w\) 写成 \(v+w=a+b\)。
+另设只出现一次的新边界 \(S=0,T=1\)，写 \(S+T=s+t\)。
+所得正负各两项的线性等式在每个未钉盒坐标上都有同一个严格内点 \(1/2\)，系数矩阵含满行数的行列式为 \(\pm1\) 的子式。
+其单位盒整数可行性仍与原式可满足性双向等价。
+\end{theorem}
+\begin{proof}
+布尔情形 \(w=a+b-v\) 唯一。它属于单位盒恰当且仅当 \(v\) 等于某一父位，
+见 \lean{SatReadback.IntervalField.private_slack}。末行在布尔盒内恰要求 \(s\ne t\)，见
+\lean{SatReadback.IntervalField.pin_sum}。全局取反保全部行，故可恢复 \(s=0,t=1\) 的取向并逐原子句读出源字。
+取所有内部坐标与私位为 \(1/2\)，每条内部行两侧都是一，末行两侧也是一。
+整数放大两倍的核验见 \lean{SatReadback.IntervalField.half_embedding}。
+消去已钉位后选每行私位列以及 \(s\) 列。前者构成单位对角块，末行只在所选 \(s\) 列的系数为 \(\pm1\)。
+故该子式行列式为 \(\pm1\)。任取满足 \(s+t=1\) 的内部整数位再逐行由差值填私位即可得到不带盒约束的整数解。
+定理~\ref{thm:pnp-interval-universal} 遂将尚待统一求解的义务定位到同一组位的盒内相容性。
+\end{proof}

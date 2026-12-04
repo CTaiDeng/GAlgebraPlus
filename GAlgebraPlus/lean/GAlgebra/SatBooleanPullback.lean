@@ -125,6 +125,58 @@ private theorem thin_mem (ns : List Nat) (ps : List Poly) {p : Poly} (h : p∈th
 
 def basis (ps : List Poly) := thin ps.flatten.eraseDups ps
 
+private def singletonTerm : Poly → Bool
+  | [_] => true
+  | _ => false
+
+private theorem singletonTerm_read (p : Poly) (h : singletonTerm p=true) : ∃ t, p=[t] := by
+  cases p with
+  | nil => contradiction
+  | cons t rest => cases rest with
+    | nil => exact ⟨t,rfl⟩
+    | cons => contradiction
+
+private theorem thin_singletons (ns : List Nat) (ps : List Poly)
+    (scope : ∀ p∈ps, ∀ v∈p, v∈ns) (single : ∀ p∈ps, singletonTerm p=true) (unique : ps.Nodup) :
+    thin ns ps=ps := by
+  induction ps with
+  | nil => rfl
+  | cons p ps ih =>
+    obtain ⟨t,rfl⟩ := singletonTerm_read p (single p List.mem_cons_self)
+    have un := List.nodup_cons.mp unique
+    have tail := ih (fun p h => scope p (List.mem_cons_of_mem _ h))
+      (fun p h => single p (List.mem_cons_of_mem _ h)) un.2
+    let name : Assignment := fun v => v==t
+    let x := encode ns name
+    have atBit (v : Nat) (hv : v∈ns) : dot ns.length x (WindowHull.mask ns [v])=name v := by
+      simpa only [WindowHull.mask_read,WindowHull.xorOn,Bool.xor_false] using original_bit ns name v hv
+    have possible : feasible ns.length ((WindowHull.mask ns [t],true)::ps.map (fun q => (WindowHull.mask ns q,false)))=true := by
+      apply (feasible_iff ..).mpr
+      refine ⟨x,?_⟩
+      intro r hr
+      rcases List.mem_cons.mp hr with e|e
+      · subst r
+        exact (atBit t (scope [t] List.mem_cons_self t (by simp))).trans (by simp [name])
+      · obtain ⟨q,hq,rfl⟩ := List.mem_map.mp e
+        obtain ⟨v,rfl⟩ := singletonTerm_read q (single q (List.mem_cons_of_mem _ hq))
+        have ne : v≠t := fun eq => un.1 (eq ▸ hq)
+        exact (atBit v (scope [v] (List.mem_cons_of_mem _ hq) v (by simp))).trans (by simp [name,ne])
+    simp only [thin,tail,possible,ite_true]
+
+/-- Preserve the very same ordered basis when different one-term rows are already independent. -/
+def basisFast (ps : List Poly) :=
+  if ps.all singletonTerm && decide ps.Nodup then ps else thin ps.flatten.eraseDups ps
+
+@[csimp] theorem basis_fast_eq : @basis = @basisFast := by
+  funext ps
+  unfold basis basisFast
+  split
+  next h =>
+    have a := Bool.and_eq_true_iff.mp h
+    exact thin_singletons _ ps (fun p hp v hv => List.mem_eraseDups.mpr (List.mem_flatten.mpr ⟨p,hp,hv⟩))
+      (List.all_eq_true.mp a.1) (of_decide_eq_true a.2)
+  next => rfl
+
 theorem basis_functional (y : Assignment) (ps : List Poly) :
     (∃ p∈basis ps, WindowHull.xorOn y p=true) ↔ ∃ p∈ps, WindowHull.xorOn y p=true := by
   let ns := ps.flatten.eraseDups

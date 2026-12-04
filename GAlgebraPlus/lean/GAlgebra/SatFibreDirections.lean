@@ -223,4 +223,47 @@ theorem decide_read (k : Nat) (f : Formula) {b : Bool} (done : decide? k f=some 
     | none => simp [found] at done
     | some ds => exact evaluate_read _ _ ds _ (by simpa [found] using done)
 
+/-- Preserve the six original types relative to the frozen method, even after a repair. -/
+def repair? (k : Nat) (d : Formula → Option Bool) (f : Formula) : Option SixTypes.Kind :=
+  match SixTypes.front f d with
+  | some t => some t
+  | none => (decide? k f).map (fun b => if b then .threeB else .fourB)
+
+theorem repair_read (k : Nat) (d : Formula → Option Bool) (f : Formula)
+    (good : ∀ b, d f=some b → (b=true ↔ CutEnergy.HasModel f)) (t : SixTypes.Kind)
+    (done : repair? k d f=some t) : SixTypes.Original f (d f) t := by
+  apply (SixTypes.original_iff ..).mpr
+  apply (SixTypes.raw_iff f (d f) good t).mp
+  cases gate : SixTypes.front f d with
+  | some u =>
+    obtain rfl : u=t := by simpa [repair?,gate] using done
+    exact SixTypes.front_read _ _ _ gate
+  | none =>
+    rw [SixTypes.remaining _ _ gate]
+    cases b : decide? k f with
+    | none => simp [repair?,gate,b] at done
+    | some yes =>
+      have s := Bool.eq_iff_iff.mpr (decide_read _ _ b)
+      simpa [repair?,gate,b,s] using done
+
+def clock (f : Formula) := (2+f.length+(f.map List.length).sum).log2
+
+def current? (f : Formula) := repair? (clock f) WitnessSpan.decide? f
+
+/-- The expensive field is invoked only in the unresolved branch. -/
+def classifyAll (f : Formula) : SixTypes.Kind :=
+  match current? f with
+  | some k => k
+  | none => SixTypes.rawKind f (WitnessSpan.decide? f)
+
+theorem classifyAll_read (f : Formula) :
+    SixTypes.Original f (WitnessSpan.decide? f) (classifyAll f) := by
+  cases h : current? f with
+  | some t => exact (show classifyAll f=t by simp [classifyAll,h]) ▸
+      repair_read _ _ _ (fun _ => WitnessSpan.decide_sound f) t h
+  | none =>
+    apply (SixTypes.original_iff ..).mpr
+    apply (SixTypes.raw_iff _ _ (fun _ => WitnessSpan.decide_sound f) _).mp
+    simp [classifyAll,h]
+
 end GAlgebra.SatReadback.FibreDirections

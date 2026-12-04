@@ -1,0 +1,208 @@
+\subsubsection{同一原公式上六个分型的 G-PDE 与各自的求解范围}
+\label{sec:pnp-six-types}
+固定原始三文字公式 \(F\)、原位长 \(N\) 和在读取 \(F\) 前已选定的限时程序 \(D\)。
+程序在同一固定多项式位预算内输出 \(+\)、\(-\) 或 \(?\)，已返回的肯否位均正确。
+记 \(d=D(F)\)。一、二型具有先行优先级。甲、乙均指这台固定程序的回执。
+后续求值成功时，仍用原回执定位先前的能力边界。
+
+\begin{theorem}[仿射边界上的双重投影与坐标运输]\label{thm:pnp-six-field}
+由定理~\ref{thm:pnp-affine-face-count} 在原变量上消元，得全部仿射候选 \(A\)。
+令 \(E\) 为 \(A\) 中违反至少一条剩余原子句的赋值集，\(W=A\setminus E\)。
+写 \(a,e,s\) 为这三集的指标。\(W\) 正是原模型集。
+在原立方体的任意仿射截面 \(K\) 上，布尔边值 \(h\) 有存在投影 \(\mathcal E_K h\) 与
+全称投影 \(\mathcal U_K h\)。对使非空截面分为两半的任一仿射测试 \(\ell\)，其差分方程为
+\[
+\begin{aligned}
+ u(K)&=\max_{b\in\{0,1\}}u(K\cap\{\ell=b\}),\\
+ v(K)&=\min_{b\in\{0,1\}}v(K\cap\{\ell=b\}).
+\end{aligned}
+\]
+两场在点截面取 \(h(x)\)，在空截面分别取 \(0,1\)。解唯一，在每个截面分别等于
+\(\bigvee_{x\in K}h(x)\)、\(\bigwedge_{x\in K}h(x)\)。保持边值并逐点可提升的满射运输保持两个场值。
+\end{theorem}
+\begin{proof}
+严格切分使两个非空子截面的维数各降一。所示闭式满足每条切分方程，按维数的唯一性同时涵盖所有切分顺序。
+常值测试只添一个空子截面，同一恒等式仍成立。运输沿满射提升每个目标点，反向逐源点取像。
+有限实现的顶点、坐标差分、带任意奇偶钉位的读数和两个量词的运输分别见
+\lean{SatReadback.SixTypes.field_unique}、\lean{SatReadback.SixTypes.field_read}、
+\lean{SatReadback.SixTypes.all_equation}、\lean{SatReadback.SixTypes.all_read}、
+\lean{SatReadback.SixTypes.slice_read}、\lean{SatReadback.SixTypes.slice_equation} 与
+\lean{SatReadback.SixTypes.transport}。
+在全立方上简写 \(\mathcal E,\mathcal U\)，则
+\(\mathcal E a=\mathcal E e\lor\mathcal E s\)，且 \(\mathcal E s=1\) 当且仅当原式有解。
+见 \lean{SatReadback.SixTypes.root_partition} 与 \lean{SatReadback.SixTypes.survivor_read}。
+
+法态保留原式、边界系统、原名到坐标的映射、量词次序、可作用的仿射测试、读数和位时钟。
+框架的率与商同伦下降定理给出作用与商的交换条件，综合文本的精确任务商和秩下降证书要求逐纤维提升，
+扩展工作笔记的 TPH--LHTS 确定性闭环要求为选中的方向核算成本
+\cite{GPure,GNotes,GUnified}。这里用上述投影恒等式检验交换，用纤维消元检验提升。
+母题 20 的边值唯一性、32 的观测分离、33 的路径与代价见证、43 的共同可行域分别提示
+保留边值、异号分离、实际代价和共同赋值
+（定理~\ref{thm:research-boundary}、\ref{thm:research-grounding}、
+\ref{thm:research-landscape}、\ref{thm:research-viability}）。
+在有限布尔法态上，这些条件由本节的原输入构造分别取得。
+\end{proof}
+
+用下标 \(x,y\) 指明投影作用于哪份原坐标。两份坐标属于同一 \(F\)，可独立取值。
+令 \([d=j]\) 为回执相等的指标。下列六个命题的结论都是相应场根值的双向回读。
+
+\begin{corollary}[一型的全称排除场]\label{cor:pnp-six-one}
+\(T_{\mathrm I}=\mathcal U_x(1-a(x))\)。其根值为一当且仅当 \(A=\varnothing\)。
+高斯消元决定仿射系统的一致性，故整型有多项式判定。
+见 \lean{SatReadback.SixTypes.type_one} 与 \lean{SatReadback.SixTypes.candidate_read}。
+\end{corollary}
+
+\begin{corollary}[二型的非空候选与全称保留场]\label{cor:pnp-six-two}
+\(T_{\mathrm {II}}=\mathcal E_x\bigl(a(x)\land\mathcal U_y(1-e(y))\bigr)\)。
+其根值为一当且仅当 \(A\ne\varnothing\) 且 \(E=\varnothing\)，此时每个候选都是原模型。
+对每条保留子句把至多三个文字同时置假，与原仿射系统合并求可行性。
+全程至多线性次高斯消元，因而整型有多项式判定。
+见 \lean{SatReadback.SixTypes.type_two} 与 \lean{SatReadback.SixTypes.excluded_read}。
+\end{corollary}
+
+\begin{corollary}[三甲的双存在场及肯定回执]\label{cor:pnp-six-three-a}
+\(T_{\mathrm{III}\text{甲}}=[d=+]\land
+ \mathcal E_x\bigl(e(x)\land\mathcal E_y s(y)\bigr)\)。
+其根值为一当且仅当有被排除的候选、有原模型且 \(d=+\)。
+肯定回执已给出 \(\mathcal E s=1\)，检验 \(\mathcal E e\) 即完成整型的多项式判定。
+见 \lean{SatReadback.SixTypes.type_three_a}。
+\end{corollary}
+
+\begin{corollary}[三乙的双存在场及未决回执]\label{cor:pnp-six-three-b}
+\(T_{\mathrm{III}\text{乙}}=[d=?]\land
+ \mathcal E_x\bigl(e(x)\land\mathcal E_y s(y)\bigr)\)。
+其根值为一当且仅当 \(E,W\) 都非空且 \(d=?\)。排除见证 \(x\) 与存活见证 \(y\)
+分属不交集合。独立投影后取交保持该量词，见
+\lean{SatReadback.SixTypes.product_projection} 与 \lean{SatReadback.SixTypes.type_three_b}。
+语义双向等价已证，整型的统一多项式根值求解待证。
+\end{corollary}
+
+\begin{corollary}[四甲的存在与全称场及否定回执]\label{cor:pnp-six-four-a}
+\(T_{\mathrm{IV}\text{甲}}=[d=-]\land
+ \mathcal E_x\bigl(a(x)\land\mathcal U_y(1-s(y))\bigr)\)。
+其根值为一当且仅当 \(A\ne\varnothing,\ E=A,\ d=-\)。
+否定回执已给出全称排除，剩下的一次仿射非空检验具有多项式位成本。
+见 \lean{SatReadback.SixTypes.type_four_a}。
+\end{corollary}
+
+\begin{corollary}[四乙的存在与全称场及未决回执]\label{cor:pnp-six-four-b}
+\(T_{\mathrm{IV}\text{乙}}=[d=?]\land
+ \mathcal E_x\bigl(a(x)\land\mathcal U_y(1-s(y))\bigr)\)。
+其根值为一当且仅当 \(A\ne\varnothing,\ E=A,\ d=?\)。全称投影对每一个原赋值成立。
+见 \lean{SatReadback.SixTypes.type_four_b}。语义双向等价已证，整型的统一多项式根值求解待证。
+\end{corollary}
+
+\begin{theorem}[六场互斥完备与任一乙型的全域成本等价]\label{thm:pnp-six-separator}
+对任意可靠的固定多项式时钟 \(D\)，每个合法输入恰有一个上述场取一。
+一、二、三甲、四甲的根值各有同一原位长上的确定性多项式算法。
+下列三个全称命题两两等价：三乙场在全部原公式上的根值属于 \(\mathrm P\)，
+四乙场在全部原公式上的根值属于 \(\mathrm P\)，以及 \(\mathrm P=\mathrm{NP}\)。
+\end{theorem}
+\begin{proof}
+令 \(R_D=\{F:\mathcal E a=1,\ \mathcal E e=1,\ D(F)=?\}\)。
+其识别只用消元及 \(D\)。原程序在 \(R_D\) 外由四种已证回执决定，且六个场的取一条件
+逐项等价于原集合谓词，见 \lean{SatReadback.SixTypes.original_iff}、
+\lean{SatReadback.SixTypes.target_iff}、\lean{SatReadback.SixTypes.unique_kind} 与
+\lean{SatReadback.SixTypes.known_field}。
+在 \(R_D\) 上三乙根恰为 \(\mathcal E s\)，四乙根恰为 \(1-\mathcal E s\)。
+调用任一场的统一求值器便可返回原式的肯否，在域外用已证回执。
+反向给定 3-SAT 的统一机器，在 \(R_D\) 内据其返回位取值或取反，在域外两个乙场均取零。
+同一输入的预处理、判门、求值及读出只有固定多项式开销，归约回母命题用命题~\ref{prop:p-equals-np-inclusion}。
+见 \lean{SatReadback.SixTypes.residual_fields} 与 \lean{SatReadback.SixTypes.separator_iff}。
+
+若还给定分别属于两种乙型的固定原公式 \(Y,Z\)，可把任意合法 \(F\) 实际送入 \(R_D\)。
+已判肯定时输出 \(Y\)，已判否定时输出 \(Z\)，其余输出 \(F\)。
+输出总处于该域，且可满足位与 \(F\) 一致。这是原输入上可执行的多项式多对一归约，
+见 \lean{SatReadback.SixTypes.route_read}。
+\end{proof}
+
+\begin{theorem}[从原式发现使子句纤维线性化的共同方向]\label{thm:pnp-six-directions}
+在 \(A\ne\varnothing\) 时，令 \(V\) 是 \(A\) 的方向空间。每个非空违反面 \(H_i\subseteq A\)
+的法向空间记作 \(S_i\subseteq V^*\)，其维数至多三。对给定整数 \(k\)，可在
+\((1+3^k)\operatorname{poly}(N)\) 位时间内找出满足
+\[
+ U\subseteq V^*,\qquad \dim U\le k,\qquad \dim((S_i+U)/U)\le1\quad\text{对所有 }i
+\]
+的一组基，或判定没有这样的 \(U\)。一旦找到，对所有 \(2^{\dim U}\) 个边值，
+每个存活场查询只需求解仿射方程组。取 \(k\le C\log_2(N+2)\) 且 \(C\) 预先固定，
+即得两种乙型在这一输入域上的统一多项式判定。
+\end{theorem}
+\begin{proof}
+用原线性方程的主元消去每个文字法向的依赖，保留偏移供纤维核验。
+当前已有 \(U_0\)，把每行法向继续模去 \(U_0\)。若某行有两个不同非零剩余向量
+\(p,q\)，它们在二元域独立。在任一成功扩张 \(U\supseteq U_0\) 中，
+该二维平面的像至多一维，所以 \(p,q,p+q\) 至少一项进入新增方向。
+分别加入这一项，三条分支各增加一维。每条成功扩张至少由其中一条保留。
+到剩余向量每行至多一种时停止。所检查的节点不超过
+\((3^{k+1}-1)/2\)，对每节点都计入行化简和失败分支。命中的第一张图即足以求值。
+
+固定 \(U\) 的一个边值后，违反面与原纤维的交集只可能为空、整纤维或余维一超平面。
+避开它们分别等于无附加条件、矛盾方程 \(0=1\)、将一个非恒定仿射等式取反。
+在最后一种情形，原面的定义行中必有一个方程，其余各行在该方程和当前纤维上都被蕴含。
+实际程序用高斯可行性与逐行蕴含核对这一点，最后对所有剩余方程作一次联合消元。
+肯定与否定都由实际纤维回读，见 \lean{SatReadback.FibreDirections.complement_read}、
+\lean{SatReadback.FibreDirections.equations_read}、\lean{SatReadback.FibreDirections.leaf_read}、
+\lean{SatReadback.FibreDirections.split_read}、\lean{SatReadback.FibreDirections.evaluate_read} 与
+\lean{SatReadback.FibreDirections.source_read}。
+对于已经选中的图，外层有至多 \(2^k\) 个纤维，每个节点的行数、稠密掩码长度和高斯计算均有固定多项式界。
+原变量名先重编号，所用位宽由实际出现数控制。
+Lean 核验实际返回值与存活场一致，见 \lean{SatReadback.FibreDirections.decide_read}、
+\lean{SatReadback.FibreDirections.repair_read} 与 \lean{SatReadback.FibreDirections.classifyAll_read}。
+关于仿射子空间与非覆盖的经典表示，见
+\href{https://doi.org/10.4230/LIPIcs.IPEC.2021.5}{Arvind 与 Guruswami 的原论文}。
+\end{proof}
+
+\begin{proposition}[两种乙型的实测原式及方向数的精确边界]\label{prop:pnp-six-directions-limit}
+存在两个规模任意增长的原三文字族，在各自剩余子句的可见维数随输入增长时，
+所需共同方向的最小维数均为二，得到相反的判定位。另一方面，在一般输入上最小维数可线性增长。
+\end{proposition}
+\begin{proof}
+取偶数 \(j\ge4\)，全局位 \(g,h\) 和每组原位 \(x_i,y_i,z_i\)。
+以四条三文字行分别编码 \(y_i=x_i+g,\ z_i=x_i+h\)。
+对每个 \((u,v)\in\{0,1\}^2\)，取 \(b=uv\)，加入一个仅在
+\((x_i,y_i,z_i)=(b,b+u,b+v)\) 时为假的子句。
+这四行在原仿射空间上恰要求 \(x_i=1+gh\)。用三元奇偶链另编码 \(\sum_i x_i=t\)。
+由于 \(j\) 为偶数，\(t=0\) 的四个门值各有一个延拓，\(t=1\) 的四个均无延拓。
+
+原多项式消元得到的仿射约束正是上述线性部分。
+每个三元奇偶包内四个失败指示的和给出其仿射奇偶式。
+反向，固定满足这些奇偶式及末端等式的任意原字，把高次单项式暂作独立列。
+在每个非线性包的八个布尔字上取二元权重。四个禁止字的权重可任意指定。
+其余四个允许字仿射无关，故有唯一一组权重把总质量补为一，
+并把三个一次矩补为给定的 \(x_i,y_i,z_i\)。以同一组权重指定组内的二、三次列。
+对每个相邻的三元奇偶包，尚需兼容的共享二次坐标只有 \(x_i y_i\) 或 \(x_i z_i\) 一个。
+在其二维允许平面上，给定常数及一次坐标后，该二次坐标仍可任取，因为两个投影变量独立，
+它们的乘积不在仿射函数张成空间内。可据此补齐该包全部其他高次列。
+链上的奇偶包与其他包只共享单个名字，末端二元等式亦可延拓。
+这给出原高次列的一致赋值。取全部禁止字权重为零，便延拓了任意给定原字。
+分别改变一项权重，保持其余非线性行值及全部奇偶行值，说明每条非线性行都必须进入高次行基。
+各奇偶行的违反面与 \(A\) 不交。消元后恰有 \(4j\) 个存活违反面。
+故可见方向由 \(g,h\) 与有一条总奇偶约束的 \(j\) 个 \(x_i\) 构成，维数 \(j+1\)。
+每个非线性行在这些坐标上的法向空间为 \(\langle g,h,x_i\rangle\)，
+至少需要两维才可降为一维，取 \(U=\langle g,h\rangle\) 即达到。
+
+固定 \(D\) 为 \lean{SatReadback.WitnessSpan.decide?}。对充分大的 \(j\)，
+每组四个存活行都含该组的三个名字。删除 \(h_0>0\) 个行时，若仍有组存活，
+共同门的两维仍在，至多失去 \(\lfloor h_0/4\rfloor\) 个组方向。
+删除全部行时只损失 \(j+1\) 维。由定理~\ref{thm:pnp-affine-transversal}，
+整个子族是唯一最大亏数核心。每个原文字两种极性都在本组出现；
+钉一文字后余行仍看到该组的全部原名，外部投影无法保持。
+将非线性行放在尾部，按门值分四批，最后一批全为正文字。各组独立、各有四个允许原字，
+三行可选三个独立原变量。由定理~\ref{thm:pnp-witness-span} 的逐点隔离论证，
+单看尾部时乘积表的基秩为 \(4^j\)，超出原程序的线性限额。原程序的三项检查均转交。
+最后一批产生的互异单项式已线性无关。对照程序直接保留这些行，
+其完整有序输出与原消元函数逐输入相等，见 \lean{SatReadback.BooleanPullback.basis_fast_eq}。
+在两份 \(j=32\) 的原式中，各有 \(128\) 个名字、\(506\) 个子句、\(128\) 个存活违反面。
+独立实现从未标记的原子句自动找出两维，并分别读出四个和零个可行纤维。
+
+最后取图 \(H=(X,L)\)，对每条边 \(iv\) 放入正二元子句 \(x_i\lor x_v\)。
+这些独立的二次列不产生线性约束，边面的法向由两个端点张成。
+给定合格 \(U\)，在 \(U^\perp\) 上相邻两端的非零坐标限制必相等。
+由所有非零顶点诱导的每个连通分量只贡献一个坐标限制，各分量任选一点构成原图的独立集。
+故 \(\dim U^\perp\le\alpha(H)\)，其中 \(\alpha\) 是最大独立集大小。
+反向取最大独立集所张成的坐标空间作为 \(U^\perp\)，每边至多保留一个端点。
+所以最小 \(\dim U=|X|-\alpha(H)\)，等于最小顶点覆盖数。完全图已有 \(|X|-1\) 的最小维数。
+它的全真字立即给出原模型。这一下界精确约束本项线性化条件；
+一般三乙和四乙仍需覆盖全部原输入的统一多项式求值。
+本构造的位判定回读见 \lean{SatReadback.FibreDirections.decide_read}。
+\end{proof}

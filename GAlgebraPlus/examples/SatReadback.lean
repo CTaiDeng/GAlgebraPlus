@@ -14,6 +14,19 @@ import GAlgebra.SatWindowObstruction
 import GAlgebra.SatSyndromeFusion
 import GAlgebra.SatSyndromeGraph
 import GAlgebra.SatWitnessSpan
+import GAlgebra.SatFibreDirections
+import GAlgebra.SatMedianResidual
+import GAlgebra.SatAffinePorts
+import GAlgebra.SatSeparatorBlocks
+import GAlgebra.SatBalancedCuts
+import GAlgebra.SatMajorityCells
+import GAlgebra.SatIsolatedWord
+import GAlgebra.SatCubicPhase
+import GAlgebra.SatQuadraticFibre
+import GAlgebra.SatPolarAlgebra
+import GAlgebra.SatIntegerBox
+import GAlgebra.SatChoiceProjection
+import GAlgebra.SatRoofCuts
 
 open GAlgebra.SatReadback
 
@@ -1022,6 +1035,58 @@ def checkAffineFibres (small ternary : List Formula) : IO Unit := do
     WitnessSpan.decide? bigRing==some true)
     "connected guard: rank 34 on six names, a single certified cut handles the 49-name source"
 
+def chartGate (n : Nat) (odd : Bool) : Formula := Id.run do
+  let x := fun i => 3+3*i
+  let mut laws := (List.range n).flatMap (fun i =>
+    xorScope (x i) (x i+1) 1 false ++ xorScope (x i) (x i+2) 2 false)
+  let mut acc := x 0
+  for i in [:n-2] do
+    let aux := 3+3*n+i
+    laws := laws ++ xorScope acc (x (i+1)) aux false
+    acc := aux
+  let last := x (n-1)
+  laws := laws ++ (if odd then [[(acc,true),(last,true)],[(acc,false),(last,false)]]
+    else [[(acc,true),(last,false)],[(acc,false),(last,true)]])
+  return laws ++ [true,false].flatMap (fun g => [true,false].flatMap (fun h =>
+    (List.range n).map (fun i => Id.run do
+      let b := g && h
+      return [(x i,!b),(x i+1,!(b ^^ g)),(x i+2,!(b ^^ h))])))
+
+def checkSix (examples : List Formula) : IO Unit := do
+  let tags : List SixTypes.Kind := [.one,.two,.threeA,.threeB,.fourA,.fourB]
+  for f in examples do
+    let truth := truthTable f
+    for d in [none,some truth] do
+      let typ := SixTypes.rawKind f d
+      checkSilent (tags.filter (SixTypes.target f d) == [typ] && typ.accepts == truth)
+  IO.println s!"{examples.length} small CNFs: scalar boundary fields pick exactly one of six original types"
+  for odd in [false,true] do
+    let f := chartGate 16 odd
+    let old := WitnessSpan.decide? f
+    check (old.isNone && (SixTypes.front f (fun _ => old)).isNone)
+      s!"frozen method genuinely defers the 64-name parity source, odd={odd}"
+    let c := AffineCount.compile f
+    let faces := FibreDirections.sourceFaces f
+    let dirs := FibreDirections.chart? c.names.length c.linear faces 2 []
+    check ((FibreDirections.chart? c.names.length c.linear faces 1 []).isNone &&
+       dirs.any (fun vs => vs.length==2) && FibreDirections.decide? 2 f==some (!odd) &&
+       FibreDirections.repair? 2 (fun _ => old) f==some (if odd then .fourB else .threeB))
+      s!"rank-two chart on a genuine residual input, odd={odd}"
+
+def checkMedian : IO Unit := do
+  let f : Formula := [[(17,true),(19,true)]]
+  let keep : MedianFrame.Move := ⟨[1,2], [[(1,false),(2,false)]], [[(1,false),(2,false)]]⟩
+  let lost : MedianFrame.Move := {keep with after := []}
+  check (MedianFrame.check? f ⟨[[keep]],some [19]⟩ == some true &&
+         (MedianFrame.check? f ⟨[[lost]],some [19]⟩).isNone &&
+         (MedianFrame.check? f ⟨[[keep]],some []⟩).isNone)
+    "affine replay: original model accepted, dropped face and false witness rejected"
+  check (MedianFrame.check? [[]] ⟨[],none⟩ == some false &&
+         MedianFrame.refutes [[(13,true)],[(13,false)]] &&
+         MedianResidual.fanoOpen true true true false false false false &&
+         !MedianResidual.fanoOpen true false true false false false false)
+    "signed Fano port and contradictory implication endpoints checked"
+
 end SatReadbackExample
 
 open SatReadbackExample
@@ -1113,3 +1178,68 @@ def main : IO Unit := do
   checkImplications small tests
   checkTranslations small tests
   checkAffineFibres small tests
+  checkSix (small++tests)
+  checkMedian
+  let two : Formula := [[(31,true),(7,true)],[(31,false)],[(7,false)]]
+  let close : PortMoments.Step := ⟨[0,1,2],[]⟩
+  check (PortMoments.check? two none [close] == some false &&
+         (PortMoments.check? two none [⟨[0,1],[]⟩]).isNone &&
+         PortMoments.radiusNorm * 4 == 31 * (4:Int)^12)
+    "pair moments: radius-six arithmetic, local consequence and missing-parent rejection"
+  let clash : Formula := [[(71,false)],[(71,true)]]
+  let both : List AffinePorts.Law := [([71],false),([71],true)]
+  check (AffinePorts.check? clash none [] both == some false &&
+         (AffinePorts.check? clash none [] both.tail).isNone &&
+         (AffinePorts.check? [[(71,true)]] none [] both).isNone &&
+         AffinePorts.check? [[(71,true)]] (some [71]) [] [] == some true)
+    "affine ports: contradictory parity, omitted law, missing parent and original model"
+  let fix : CutEnergy.Fixing := ⟨[2,3],[]⟩
+  let rows : Formula := [[(1,true),(2,true),(3,false)],[(1,false),(2,false),(3,true)],[(1,true)]]
+  check (CutEnergy.accepted fix rows && CutEnergy.outside fix rows == [[(1,true)]] &&
+         [false,true].all fun b =>
+           rows.all (evalClause (CutEnergy.restore fix (fun _ => b))) == b)
+    "separator blocks: private padding preserves each of the two original boundary bits"
+  let tail : SeparatorBlocks.Reductions (CutEnergy.outside fix rows) (CutEnergy.outside fix rows) :=
+    .done _
+  let path : SeparatorBlocks.Reductions rows (CutEnergy.outside fix rows) := .step fix (by decide) tail
+  check ([false,true].all fun b =>
+    rows.all (evalClause (SeparatorBlocks.liftWord path (fun _ => b))) == b)
+    "recomputed boundary: recorded lifts restore the original two readouts"
+  let edges : List BalancedCuts.Edge := [(2,3),(3,4),(2,4)]
+  check (BalancedCuts.walk edges (2,3) 3 2 [4,3] &&
+      !(BalancedCuts.walk edges (2,3) 3 2 [3]) &&
+      BalancedCuts.pairs [2,3,4] == [(2,3),(2,4),(3,4)])
+    "balanced cuts: pair multiplicities and a path avoiding the specified edge"
+  check (SpinFolds.accepts 0 [(2,2),(0,1)] && !SpinFolds.accepts 0 [(2,2),(0,3)] &&
+      MajorityCells.mixed true true false && !MajorityCells.mixed false false false)
+    "spin folds and majority cells: exact joint field endpoints and two ternary readouts"
+  let s : ExteriorFields.State := ⟨[-2,1],3⟩
+  check ((ExteriorFields.advance [4] true s == ⟨[5],1⟩) &&
+      IsolatedWord.link (true,false,false) == 2 &&
+      IsolatedWord.link (true,true,true) == 0)
+    "exterior fields: exact signed transition and inconsistent replica charges"
+  let t := CubicPhase.advance (fun k => [(k,1),(k,-1),(k+1,2)]) [(1,3),(1,-1)]
+  check (CubicPhase.three true true true == 0 && CubicPhase.three true false true == 4 &&
+      CubicPhase.path true [true,false] true == false && CubicPhase.vote t (fun k => k) == 8)
+    "cubic phase: signed clause, cyclic copy and cancellation in the exterior table"
+  check (QuadraticFibre.gate true true false true && !QuadraticFibre.gate true true true true &&
+      QuadraticFibre.kernel [false,false,false] == 8 && QuadraticFibre.kernel [false,true] == 0 &&
+      QuadraticFibre.good true false && !QuadraticFibre.good true true)
+    "quadratic fibres: source gate, orthogonality and trace mask at both endpoints"
+  check (PolarAlgebra.xorCube 2 (PolarAlgebra.monomial [true,true]) &&
+      !(PolarAlgebra.xorCube 2 (PolarAlgebra.monomial [false,true])) &&
+      PolarAlgebra.cell true true false true true false &&
+      !PolarAlgebra.cell true true false true true true &&
+      PolarAlgebra.firstChoices false true true == [false,true,false])
+    "polar algebra: top coefficient, two locked fibres and unique first literal"
+  check (IntegerBox.slack true false true == 2 && decide (IntegerBox.gate 2 2 1 1 0 0) &&
+      decide (IntegerBox.gate 1 1 1 0 (-1) 1) && !decide (IntegerBox.gate 1 1 0 1 0 0))
+    "integer box: exact clause slack, half-integral lift and single bound defect"
+  check (ChoiceProjection.energy [0,1,-1] == 2 &&
+      (ChoiceProjection.values 5 [2,3]).contains 0 &&
+      ChoiceProjection.proofCheck [[(1,true)],[(1,false)]] [([], [0,1])] &&
+      !ChoiceProjection.proofCheck [[(1,true)]] [([], [0,0])])
+    "private choices: joint box energy, cyclic transfer, accepted and altered raw unit traces"
+  check (RoofCuts.triangle false false false false false false == -1 &&
+      RoofCuts.triangle true false true false true false == 2 && RoofCuts.cycles.length == 30)
+    "complementary cuts: integral diagonal, fractional lower bound and thirty oriented flows"

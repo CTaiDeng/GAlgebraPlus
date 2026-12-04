@@ -13,8 +13,10 @@ theorem all_equation (n : Nat) (g : Bits (n+1) → Bool) :
 
 theorem all_read (n : Nat) (g : Bits n → Bool) :
     allField n g=true ↔ ∀ x, g x=true := by
-  simp only [allField,Bool.not_eq_true',Bool.eq_false_iff,field_read,Bool.not_eq_true',
-    not_exists,Bool.not_eq_false]
+  rw [allField,Bool.not_eq_true',Bool.eq_false_iff]
+  change (¬ field n (fun x => !g x)=true) ↔ _
+  rw [field_read]
+  simp
 
 theorem product_projection (n : Nat) (g : Bits n → Bool) (b : Bool) :
     field n (fun x => g x && b) = (field n g && b) := by
@@ -23,6 +25,17 @@ theorem product_projection (n : Nat) (g : Bits n → Bool) (b : Bool) :
   constructor
   · rintro ⟨x,h,r⟩; exact ⟨⟨x,h⟩,r⟩
   · rintro ⟨⟨x,h⟩,r⟩; exact ⟨x,h,r⟩
+
+theorem transport (n m : Nat) (lift : Bits n → Bits m) (onto : ∀ y, ∃ x, lift x=y)
+    (g : Bits n → Bool) (h : Bits m → Bool) (read : ∀ x, g x=h (lift x)) :
+    field n g=field m h ∧ allField n g=allField m h := by
+  constructor <;> apply Bool.eq_iff_iff.mpr
+  · rw [field_read,field_read]
+    exact ⟨fun ⟨x,u⟩ => ⟨lift x,(read x).symm.trans u⟩,fun ⟨y,u⟩ => by
+      obtain ⟨x,rfl⟩ := onto y; exact ⟨x,(read x).trans u⟩⟩
+  · rw [all_read,all_read]
+    exact ⟨fun a y => by obtain ⟨x,rfl⟩ := onto y; exact (read x).symm.trans (a x),
+      fun a x => (read x).trans (a (lift x))⟩
 
 /-- Each case has its own boundary, projection operators and method receipt.
 The two copies of the original coordinates are independently quantified. -/
@@ -44,6 +57,24 @@ theorem target_iff (f : Formula) (d : Option Bool) (k : Kind) :
   rw [original_iff]
   cases k <;>
     simp [target,Signature,root,allField,product_projection,and_comm,and_left_comm]
+
+theorem type_one (f : Formula) (d : Option Bool) :
+    target f d .one=true ↔ ¬HasCandidate f := target_iff f d .one
+
+theorem type_two (f : Formula) (d : Option Bool) :
+    target f d .two=true ↔ HasCandidate f ∧ ¬HasExcluded f := target_iff f d .two
+
+theorem type_three_a (f : Formula) (d : Option Bool) :
+    target f d .threeA=true ↔ HasExcluded f ∧ CutEnergy.HasModel f ∧ d=some true := target_iff f d .threeA
+
+theorem type_three_b (f : Formula) (d : Option Bool) :
+    target f d .threeB=true ↔ HasExcluded f ∧ CutEnergy.HasModel f ∧ d=none := target_iff f d .threeB
+
+theorem type_four_a (f : Formula) (d : Option Bool) :
+    target f d .fourA=true ↔ HasCandidate f ∧ ¬CutEnergy.HasModel f ∧ d=some false := target_iff f d .fourA
+
+theorem type_four_b (f : Formula) (d : Option Bool) :
+    target f d .fourB=true ↔ HasCandidate f ∧ ¬CutEnergy.HasModel f ∧ d=none := target_iff f d .fourB
 
 def Kind.frontKnown : Kind → Bool
   | .threeB | .fourB => false

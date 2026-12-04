@@ -40,7 +40,7 @@ $$
 
 ## 原十四项证明义务进度表
 
-核对日期 **2026-12-03**。全稿有 **328 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
+核对日期 **2026-12-05**。全稿有 **437 条 TeX–Lean 映射**。按原义务登记的 **14 项法空间结果均已得证**，包括 **7 项双向等价、6 项充分回读和 1 项精确读数**，对应 2 项最初义务及 12 项追加义务或子义务。[义务定义](parts/targets.texinc#L140)
 
 表中列明回读的母体前件、实际已证的母体内容及其覆盖域。覆盖原量词的母体证明与已证正向回读合成时，原命题在回读处证毕。固定参数的接触通量、Maxwell 平衡及所列零场扰动子域的联合极限，均按已取得见证的范围登记。
 
@@ -65,7 +65,7 @@ $$
 
 ## 经典母命题 P=NP 的证明义务
 
-**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 63 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
+**原命题待证。** 已证 $\mathrm P\subseteq\mathrm{NP}$。另一方向要求每个 $\mathrm{NP}$ 语言均有覆盖全部输入的确定性多项式时间判定机。经 Cook–Levin 归约，一份覆盖全部 3-SAT 的统一确定性多项式见证即可完成原命题回读。下列各步在证明索引中合计 172 条映射，均归属这一项母命题。[正式登记](proof-index.md#pnp) · [纯 Lean 原命题](lean/GAlgebra/Complexity.lean)
 
 ### 经 3-SAT 归约的二型 G-PDE 证明过程
 
@@ -94,6 +94,78 @@ $$
 - **原变量代换与共同平移。** 短子句蕴含给出强制位和有符号等价，私有变量可逐赋值归结。各组子句的符号模式给出完整共同平移群。程序能恢复一类任意双位延拓的原式，并显式得到另一类零平移的剩余域。[二文字代换](proof-index.md#proof-thm-pnp-implication-quotient) · [私有变量消元](proof-index.md#proof-thm-pnp-private-resolution) · [共同平移群](proof-index.md#proof-thm-pnp-translation-quotient) · [同纤维双位延拓](proof-index.md#proof-thm-pnp-pair-fibre) · [无标签份额商](proof-index.md#proof-thm-pnp-share-inverse) · [零平移剩余域](proof-index.md#proof-thm-pnp-rigid-parity)
 
 - **仿射纤维与联合回代。** 高斯投影逐外部取值检验同时固定的一组原文字。独立代表搜索自动生成固定值。三角仿射选择可精确回代多个末端子句，固定子句数或控制实际中间表时可计入多项式预算。[仿射投影与钉位](proof-index.md#proof-thm-pnp-affine-fibre) · [独立代表及最小核心](proof-index.md#proof-thm-pnp-affine-transversal) · [环编码的原式恢复](proof-index.md#proof-thm-pnp-affine-ring) · [三角选择的回代](proof-index.md#proof-thm-pnp-affine-cascade) · [多子句联合回代](proof-index.md#proof-thm-pnp-boolean-pullback) · [满秩核心的模型数](proof-index.md#proof-thm-pnp-witness-span)
+
+六个等价分型场各有原公式的双向回读。一、二、三甲、四甲已有统一多项式求值，三乙与四乙在未决域上互补。自动找到使每条违反面的纤维余维至多一的共同方向后，可用高斯消元区分两端。[六个分型方程](proof-index.md#proof-thm-pnp-six-field) · [乙型与原命题](proof-index.md#proof-thm-pnp-six-separator) · [共同方向的自动求解](proof-index.md#proof-thm-pnp-six-directions) · [整族判定与维数边界](proof-index.md#proof-prop-pnp-six-directions-limit)
+
+共同仿射坐标能否把每个秩至多三的局部表准确还原为二元约束，已有完整的多项式识别。对没有共同坐标基的三元不全等分量，整体二次能量可以判否，缺边检验还可以写回等式并恢复原模型。任意固定秩的逐行观测即使全部仿射张满，剩余阈值仍与判定任意原始 3-SAT 等价。即使每个分量再允许补入任意固定条数的 NAE，正定检验的未决域仍可承载任意原式。[共同坐标的完整识别](proof-index.md#proof-thm-pnp-median-frame) · [固定观测秩的阈值等价](proof-index.md#proof-thm-pnp-median-girth) · [整体能量与写回](proof-index.md#proof-thm-pnp-median-energy)
+
+六行等式写回和至多两点的共享边界已判清上轮的 112、120 行原式，并覆盖规模增长的三点连通等式网。割多面体零面给出两种乙型的精确根。在九度高围长的实际未决域，严格正定的二阶矩和所有相容的三位边缘仍可与任意原问题并存。[双端边界与六行写回](proof-index.md#proof-thm-pnp-port-fibre) · [割多面体零面](proof-index.md#proof-thm-pnp-port-cutface) · [严格正定的未决域](proof-index.md#proof-thm-pnp-port-residual)
+
+私有投影在同一边界上取交，可恢复单个三位观测读不到的四位奇偶约束。两个 4096 子句的环面输入均从原式回放。任意固定的高围长及九度正定矩承诺内也有可解的两种乙型。另有无解族使任意小表边界选择都留下高秩的非线性分量。[投影与最细直和](proof-index.md#proof-thm-pnp-affine-port-factors) · [四端奇偶与平方和](proof-index.md#proof-thm-pnp-affine-port-parity) · [正定矩承诺内的可解族](proof-index.md#proof-thm-pnp-affine-port-girth) · [任意边界的秩下界](proof-index.md#proof-thm-pnp-affine-port-limit)
+
+从原子句检索四点分隔再合并边界，可在所有母名均为九度的高围长输入上恢复两种乙型。部分无解输入的普通归结反证需要指数长度，奇偶父方程仍可在多项式位时间内求解。加入该程序后的剩余域仍接受任意 3-SAT 的归约。[五块求值与原字拼接](proof-index.md#proof-thm-pnp-separator-evaluation) · [全九度高围长的可解族](proof-index.md#proof-thm-pnp-separator-regular) · [普通归结的宽度与长度下界](proof-index.md#proof-thm-pnp-separator-width) · [五块求值后的实际剩余域](proof-index.md#proof-thm-pnp-separator-limit)
+
+对单个超限五块，固定自满足部分字后重新检索原名图，可读出第一次分袋时尚不能取得的奇偶父方程。全九度、任意固定高围长和五点连通同时成立时也有两端可解族，剩余域仍承载任意 3-SAT。[删行后重算法空间边界](proof-index.md#proof-thm-pnp-return-field) · [五点连通未决域的两端回读](proof-index.md#proof-thm-pnp-return-connected)
+
+对同一原式按割的侧大小保留最小代价，可在低代价割数受限、或能付费化为森林的输入上求出两端。仿射三元系给出此前未决的有解与无解族。每点只有十个例外的近常权割阈值仍可承载任意 3-SAT。[基数与割代价的场根](proof-index.md#proof-thm-pnp-balanced-field) · [低代价割与森林的统一求值](proof-index.md#proof-thm-pnp-balanced-evaluate) · [仿射三元系中的两乙根](proof-index.md#proof-thm-pnp-balanced-steiner) · [近常权割的全域边界](proof-index.md#proof-thm-pnp-balanced-limit)
+
+对同一外部字保留成对自旋的最低值，可用整数递推精确检验。即使所有两位合并都失败，一组共享符号的多数位仍可把原式回读到二十七个坐标。三组等大且每对至多出现一次时，正文给出保证多数回读的精确缺行界，以及高围长九度原式上的局部边界。[两位最优关系的整数判据](proof-index.md#proof-thm-pnp-fold-envelope) · [多数纤维与缺行的精确界](proof-index.md#proof-thm-pnp-majority-round) · [无共同截面的两乙原根](proof-index.md#proof-thm-pnp-majority-latin) · [九位与十位的局部边界](proof-index.md#proof-thm-pnp-fold-limit)
+
+统一本地平手偏好后，可以同时删字并按原位长控制步数。向剩余名字传递的整数场可在高围长九正则条带上求出两端，在扩张图上任意次序仍会遇到指数多个场。全零是唯一一错字、其他低能字两两相对距离接近一半时，判零仍与一般 3-SAT 等价。[共同下降与联合翻转](proof-index.md#proof-thm-pnp-joint-settle) · [外部场的精确续接](proof-index.md#proof-thm-pnp-exterior-transfer) · [高围长条带的两端](proof-index.md#proof-thm-pnp-exterior-strip) · [任意次序的外部场下界](proof-index.md#proof-thm-pnp-exterior-limit) · [唯一一错原字与判定](proof-index.md#proof-thm-pnp-isolated-word)
+
+任意原式的模型数可读为三次布尔相位的带符号根值。三次项支撑互不相交，二次耦合只需五点以内的路径。在连通、所有名字正反均出现的输入上，逐外部字的截面秩对每种行分解都可超多项式；已有相消与删行可在部分原式上直接取得根值。[五点路径三次相位](proof-index.md#proof-thm-pnp-cubic-source) · [带符号场的截面秩](proof-index.md#proof-thm-pnp-cubic-transfer) · [仿射降次的最小余维](proof-index.md#proof-thm-pnp-cubic-sections) · [连通相位的全域边界](proof-index.md#proof-thm-pnp-cubic-grid) · [非零场与原模型投影](proof-index.md#proof-thm-pnp-cubic-support) · [任一次序的非零场障碍与奇偶修复](proof-index.md#proof-thm-pnp-cubic-parity-grid)
+
+每份原公式都有保计数的二次约束表示。消去公共平移后，可从交叉系数恢复有限域乘法。在固定余维的 Frobenius 二项式族上，稀疏迹判据统一读出肯否两端。若倒数项的迹可消去，在所证线性化右端上还可通过一个二次字符在任意余维精确计数。余维一时，每个非零组合的极化秩均为 $2r-2$，依然同时容许 $2^r$ 与零个原模型。[保计数的二次约束与公共平移](proof-index.md#proof-thm-pnp-quadratic-source) · [字符计数与秩阈值](proof-index.md#proof-thm-pnp-quadratic-characters) · [有限域乘法恢复](proof-index.md#proof-thm-pnp-quadratic-field) · [固定余维的稀疏迹判定](proof-index.md#proof-thm-pnp-quadratic-trace) · [不限余维的二次迹计数](proof-index.md#proof-thm-pnp-quadratic-parameter) · [余维一的正反端](proof-index.md#proof-thm-pnp-quadratic-sharp)
+
+极化的中心代数给出域乘法与平方零分量。域乘积允许任意跨分量仿射耦合，每个目标都有奇数个约化原像。平方零分量可以同时给出肯否两端。有符号颜色至多出现两次时可用完美匹配统一判定，放宽至三次即足以表示任意原式。[极化的中心代数](proof-index.md#proof-thm-pnp-polar-centroid) · [域乘积的奇数原像](proof-index.md#proof-thm-pnp-polar-field-product) · [平方零层的联合写回](proof-index.md#proof-thm-pnp-polar-dual-layer) · [平方零乘法的全域归约](proof-index.md#proof-thm-pnp-polar-dual-universal) · [有限秩奇偶约束](proof-index.md#proof-thm-pnp-polar-observation-closure) · [两次观测的匹配判定](proof-index.md#proof-thm-pnp-polar-observation-matching) · [三次观测的全域归约](proof-index.md#proof-thm-pnp-polar-three-occurrences)
+
+整数格与单位盒的交保留每个原模型。等模列基及删去固定数目坐标后等模的系统可统一判定。对一般原式，所有二坐标投影都相容，或每个原字都只差一个坐标越界，仍足以表示全部 3-SAT。[原模型与整数单位盒](proof-index.md#proof-thm-pnp-box-source) · [整数格的精确坐标像](proof-index.md#proof-thm-pnp-box-lattice) · [有理盒的多项式位判定](proof-index.md#proof-thm-pnp-box-rational) · [等模列基与定数删列](proof-index.md#proof-thm-pnp-box-equimodular) · [二坐标投影的界限](proof-index.md#proof-thm-pnp-box-pair-barrier) · [单个越界坐标的归约](proof-index.md#proof-thm-pnp-box-one-defect) · [三倍重数的原式证书](proof-index.md#proof-thm-pnp-box-residue)
+
+三个私有选择可投影为外部宽三子句，首真观测经改名与取补仍可恢复原式。整格的单温度热读数以常数误差分出原模型为空或非空。目标余类稀疏时可用素数筛判清；另一族原式用 $O(d)$ 个子句比较两个 $d$ 位字，每个阶小于 $2^d$ 的有限加法群都留下虚假的肯定读数。[私有选择的宽三投影](proof-index.md#proof-thm-pnp-choice-blocks) · [无标记的首真观测](proof-index.md#proof-thm-pnp-choice-inverse) · [原行传播证书](proof-index.md#proof-thm-pnp-choice-replay) · [整格最低能量](proof-index.md#proof-thm-pnp-choice-energy) · [单温度的热转移](proof-index.md#proof-thm-pnp-choice-heat) · [目标余类的稀疏求解](proof-index.md#proof-thm-pnp-choice-quotient) · [有限群的区分界](proof-index.md#proof-thm-pnp-choice-collision)
+
+互补文字的最小割给出原二次能量的下界，隐含的整张最小割面可用二文字蕴含检验。初始双倍割差为 $g$ 时，至多用 $O((d+1)2^g)$ 次割计算判定；所有输入仍可编码到割差线性的族。另从已核验的钝角超基求得整格最低点，并以九个原位证明任意正对角度量下都可能不存在这种基。[原式与整格的二次能量](proof-index.md#proof-thm-pnp-roof-source) · [互补割的整张最小面](proof-index.md#proof-thm-pnp-roof-face) · [持续钉位与割差预算](proof-index.md#proof-thm-pnp-roof-gap) · [长复制链的两种端点](proof-index.md#proof-thm-pnp-roof-wires) · [线性割差的全域归约](proof-index.md#proof-thm-pnp-roof-deficit) · [钝角格的最低点](proof-index.md#proof-thm-pnp-roof-voronoi) · [正对角度量的超基障碍](proof-index.md#proof-thm-pnp-roof-obstruction)
+
+三色位点在影点覆盖下可逐连通分量化为两份二文字系统的并。检验这个并的精确二文字外包后，允许在至多两个共享坐标上回传完整端口表，按每袋的未消相位支付位成本。即使顶点两侧均为匹配，剩余情形仍可编码任意 3-SAT。[三色位点的运输与钉位](proof-index.md#proof-thm-pnp-palette-source) · [影点覆盖的相位下降](proof-index.md#proof-thm-pnp-palette-shadow) · [二文字并的精确识别](proof-index.md#proof-thm-pnp-palette-union) · [共享双坐标的袋求值](proof-index.md#proof-thm-pnp-palette-bags) · [两侧匹配的全域归约](proof-index.md#proof-thm-pnp-palette-matching) · [无界相位的连通原式](proof-index.md#proof-thm-pnp-palette-shared)
+
+始终有解且每个二位投影都满的三位子域，单个同色边值仍能编码任意 3-SAT。单自旋消元可恢复任意宽排除行，四端奇偶门可在无界公共接口上统一写回。[三位边值的全部关系](proof-index.md#proof-thm-pnp-interface-three) · [任意宽不全等消元](proof-index.md#proof-thm-pnp-interface-elimination) · [同法向排除余类](proof-index.md#proof-thm-pnp-interface-cosets) · [始终可行的三位格](proof-index.md#proof-thm-pnp-interface-switch) · [无界奇偶接口](proof-index.md#proof-thm-pnp-interface-parity) · [紧行数时钟与原式回放](proof-index.md#proof-thm-pnp-interface-clock)
+
+给定逐行二维场可直接回读原模型。三维六方向即能为任意原式提供精确的逐行向量场，布尔整核仍保留母命题难度。低重数平衡行与整数能隙证书给出两端的确定性求解域。[二维相反对回读](proof-index.md#proof-thm-pnp-gram-plane) · [六方向相等线](proof-index.md#proof-thm-pnp-gram-wire) · [三维整核全域等价](proof-index.md#proof-thm-pnp-gram-universal) · [四面识别与匹配](proof-index.md#proof-thm-pnp-gram-matching) · [整数最少违行](proof-index.md#proof-thm-pnp-gram-minimum)
+
+四个已证型上卷为肯否入口，三乙与四乙上卷为可识别余域。区间场的最优残差具有精确离散谱。无环单规则头可用两条不交路径判清，反链合并还覆盖固定超额行数，单个多规则头在一般情形仍能编码任意原式。[六型上卷与写回](proof-index.md#proof-thm-pnp-interval-roll) · [区间场的精确谱](proof-index.md#proof-thm-pnp-interval-spectrum) · [双路径完全判据](proof-index.md#proof-thm-pnp-interval-paths) · [避路与最大可行集](proof-index.md#proof-thm-pnp-interval-avoid) · [反链合并与超额行数](proof-index.md#proof-thm-pnp-interval-frontier) · [两种无环全域归约](proof-index.md#proof-thm-pnp-interval-universal) · [共同半整数内点](proof-index.md#proof-thm-pnp-interval-half)
+
+由仓库根目录运行 `python scripts/pnp_median_frame.py source.cnf --receipt receipt.json`，可从原始 DIMACS 计算共同坐标并保存肯定或否定回执。在 Lean 包目录用 `lake env lean --run examples/MedianReplay.lean ../receipt.json --gate` 核验同一原式及冻结分型。直接从原子句试整体能量写回，可在根目录运行 `python scripts/pnp_nae_energy.py source.cnf`。
+
+从原 DIMACS 运行 `python scripts/pnp_nae_ports.py source.cnf` 可执行端口和共享边界求解，在 Lean 包目录用 `lake env lean --run examples/PortReplay.lean --gate source.json` 可复验给定的原字或局部推论证书。`python scripts/pnp_pair_moments.py source.cnf --matrix moments.json` 在九度高围长适用域内输出母坐标矩阵、共同分母和原物理位的复制映射。
+
+从原始三文字 DIMACS 运行 `python scripts/pnp_affine_ports.py source.cnf` 可执行边界取交和仿射直和求值。在 Lean 包目录用 `lake env lean --run examples/AffinePortReplay.lean --gate source.json` 可复验原赋值或经局部蕴含得到的奇偶反证。
+
+从原始三文字 DIMACS 运行 `python scripts/pnp_separator_blocks.py source.cnf` 可检索五块、恢复私有延拓并求解共同边界。 在同一原输入上运行 `python scripts/pnp_recompute_blocks.py source.cnf` 可在部分字写回后重新检索剩余图。
+
+`python scripts/pnp_balanced_cuts.py source.cnf` 从普通 DIMACS 求割代价场，输出 SAT、UNSAT 或 UNRESOLVED。
+
+`python scripts/pnp_spin_folds.py source.cnf` 检验两位最优关系。`python scripts/pnp_majority_cells.py source.cnf` 还检验整组多数。两个入口均从普通 DIMACS 输出 SAT、UNSAT 或 UNRESOLVED。
+
+`python scripts/pnp_exterior_fields.py source.cnf` 用共同下降、联合翻转与外部场输出 SAT、UNSAT 或 UNRESOLVED。`python scripts/pnp_one_violation.py source.cnf output.cnf --strength 2` 把同一判定写成唯一一错的等价实例，距离参数是至少为二的预定整数。
+
+`python scripts/pnp_cubic_phase.py source.cnf` 求模型数或报告超限。`--bounded-wires` 选择五点路径的保计数表示，`--connected-frame` 生成连通输入并只回读原判定位。
+
+`python scripts/pnp_quadratic_fibres.py source.cnf` 从未标注的原子句恢复二次约束和域乘法。程序返回可证的肯否位，有精确计数时同时输出该数，一般迹表默认检验参数余维至二，可消去倒数项的二次迹计数适用于任意余维。
+
+`python scripts/pnp_ring_fibres.py source.cnf --decision --witness` 从原子句恢复极化分量，给出可判的根值并输出可提升的原赋值。`python scripts/pnp_dual_numbers.py source.cnf output.cnf --three-occurrences` 把任意原式转换成每个有符号观测至多出现三次的平方零方程，再以唯一延拓的门写成原子句。
+
+`python scripts/pnp_lattice_fibres.py source.cnf --witness --certificate proof.json` 从原式恢复整数单位盒，肯定端可输出原赋值，模三矛盾可输出否定证书。用 `lake env lean --run examples/IntegerBoxReplay.lean proof.json` 从原行回放证书。`python scripts/pnp_dual_numbers.py source.cnf output.cnf --one-defect` 生成每个原字都具半整数提升和单个越界坐标提升的平方零方程。
+
+`python scripts/pnp_choice_projection.py source.cnf --witness --certificate choice.json` 从原行投影私有选择，肯定端输出原字，否定端可生成原子句传播证书。用 `lake env lean --run examples/ChoiceReplay.lean choice.json` 回放。`python scripts/pnp_syndrome_collision.py 16 compare.cnf` 生成有限群区分界的原式。整数盒入口可用 `--quotient-primes` 与 `--filter-modulus` 指定最终余类筛的范围。
+
+`python scripts/pnp_roof_cuts.py source.cnf --witness --certificate proof.json` 在原式上计算互补割。`--box` 改用同一原式的整格能量，`--split` 按原变量钉位后求解各分量，`--cut-limit` 限定流计算总数。`python scripts/pnp_voronoi_frame.py source.cnf --witness` 检验可从原式取得的钝角超基；可用 `--frame frame.json` 提供另一个整数原点、按向量列出的基及正权，程序核验原方程和格饱和性。
+
+`python scripts/pnp_palette_fibres.py source.cnf --witness` 从原行恢复三色位点并求有符号的相位边值。`--budget` 限定每个扇区和每袋的选择数；肯定端可返回原 SAT 字。`--from-sat` 将任意原式直接编译为两侧匹配图，`--exact` 用覆盖全部相位的预算求其精确根值。
+
+`python scripts/pnp_matching_boundary.py source.cnf --witness` 从原色图读取共享自旋、三位私域和奇偶约束。`--from-sat` 编译任意原三文字公式，`--exact` 允许不受中间行数上限约束的精确消元。`--ports 000` 读取总可行子域的指定同色边值，其结果等于原式的可满足位。
+
+`python scripts/pnp_spin_gram.py source.cnf --budget 1024` 从原公式生成四项平衡方程，核验六方向场并在给定限额内求布尔整核。`--write-field chart.json` 可导出方程和整数向量。`--read-field chart.json` 逐项对照原式重建的方程并核验外部场。
+
+`python scripts/pnp_interval_field.py source.cnf --compile one-head --budget 1024 --witness` 从原公式构造区间边值系统并按预算求根。`--compile depth-one` 生成深度一的等价系统。`--radius` 计算预算内的精确最小残差。
 
 ## 已证的补充核验
 

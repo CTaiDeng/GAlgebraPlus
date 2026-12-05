@@ -69,7 +69,7 @@ GAlgebraPlus 在同一 G 母体上组织八族的原题、证据与回读。第 
 1. **保结构上卷。** 投影域尚未构造出见证时，沿任务商把原题的对象、参数和初值送入 G 母体，保留原定义域、量词次序及允许的作用。
 2. **核验商坐标。** 两个状态属于同一商类，当且仅当它们在全部约定的未来测试中给出相同读数。所得任务商保持观察与后继，是所有满射精确表示的最粗共同像。[共同最粗任务商](GAlgebraPlus/parts/law.texinc#L73)
 3. **分型下卷求解。** 谱型求实际矩泛函的全称正性见证，加性数论按整数关系读取素数权重，流体求整周期方程的解，动理学读取边缘分布、接触通量与速度矩。解连同实际参数、所证方程或不等式及其适用域，构成该项母体命题的证书。[四类分型内核](GAlgebraPlus/parts/g_pde_chain.texinc#L4)
-4. **协变运输与反身统一闭合。** 纤维丛协变沿相容的纤维运输测试和证书，多复合反身使合法末态可用于下一次作用。统一估计须覆盖整个合法复合族。例如，在 Banach 空间中，若初始项 $h$ 和有序双线性算子 $\mathcal B$ 满足共同界 $\lVert h\rVert\le s$、$\lVert\mathcal B\rVert\le M$ 且 $4Ms<1$，则全部有序满二叉树的复合之和给出方程 $w=h+\mathcal B(w,w)$ 的解。[有序二叉复合的统一估计](GAlgebraPlus/parts/flow_periodic.texinc#L6)
+4. **协变运输与反身统一闭合。** 纤维丛协变沿相容的纤维运输测试和证书，多复合反身使合法末态可用于下一次作用。统一估计须覆盖整个合法复合族。例如，在 Banach 空间中，若初始项 $h$ 和有序双线性算子 $\mathcal B$ 满足共同界 $\lVert h\rVert\le s$、 $\lVert\mathcal B\rVert\le M$ 且 $4Ms<1$，则全部有序满二叉树的复合之和给出方程 $w=h+\mathcal B(w,w)$ 的解。[有序二叉复合的统一估计](GAlgebraPlus/parts/flow_periodic.texinc#L6)
 5. **跨域回读。** 将见证连同分型标签和覆盖域带回共同法状态。同一商坐标与随附证据须确定同一目标读数，保证回读与合法代表的选择无关。已证正向回读把这份见证用于原题。[联合纤维上的回读](GAlgebraPlus/parts/g_pde_chain.texinc#L32) · [共同证明链](GAlgebraPlus/parts/proof_guide.texinc#L15)
 
 ### 经典母命题 P=NP 的证明义务
@@ -91,19 +91,19 @@ Walsh 消元和变量换位在全部 3-CNF 上精确判定可满足性。活动�
 上述三部子句每条恰有一个负文字。翻转变量后，用 Horn 规则即可在多项式时间内判定这一整族及其单位约束。若输入带有由至多两个变量唯一确定的新输出，程序能从关联子句恢复其函数，消去后再逐门补回满足赋值。把这一步与显式表合在一起后，任意 3-SAT 仍可归约到给定多项式预算内返回未决的输入。[函数位消去与 Horn 求解](GAlgebraPlus/proof-index.md#proof-thm-pnp-wire-repair) · [未决域的归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-wire-residual)
 
 
-在同一母命题下，固定一台只返回已通过原子句核验的赋值的机器。对每个可满足的 3-CNF，已证存在长度至多 $2n\log_2\rho+O(\log(N+2))$ 的成功码，其中 $n$ 是实际变量数，$N$ 是原始位长，$\rho^3=\rho+1$、$\rho>1$。确定性搜索这一字典可判定全部输入。要从固定机器回读 $P=NP$，尚须对每个肯定输入证明存在程序 $u$ 和时钟 $t$，使 $2^{|u|}t$ 受同一个关于 $N$ 的多项式控制。[固定程序与原命题](GAlgebraPlus/proof-index.md#proof-thm-pnp-witness-clock) · [全域编码界](GAlgebraPlus/proof-index.md#proof-thm-pnp-model-code)
+在同一母命题下，固定一台只返回已通过原子句核验的赋值的机器。对每个可满足的 3-CNF，已证存在长度至多 $2n\log_2\rho+O(\log(N+2))$ 的成功码，其中 $n$ 是实际变量数， $N$ 是原始位长， $\rho^3=\rho+1$、 $\rho>1$。确定性搜索这一字典可判定全部输入。要从固定机器回读 $P=NP$，尚须对每个肯定输入证明存在程序 $u$ 和时钟 $t$，使 $2^{|u|}t$ 受同一个关于 $N$ 的多项式控制。[固定程序与原命题](GAlgebraPlus/proof-index.md#proof-thm-pnp-witness-clock) · [全域编码界](GAlgebraPlus/proof-index.md#proof-thm-pnp-model-code)
 
 块覆盖的汉明球搜索已能在所有合法三文字公式上判定两端，并返回可在原式验证的模型。对每个满足赋值，还能列出多项式多个正交方向，其中有一行与它一致的位数超过一半。经变量复制，只要能从每个可满足的放大公式在统一多项式时间内选中一行、使其相对某一模型的优势超过原变量数，即可逐位恢复模型并回读 $P=NP$。已证按违反子句最少选择方向会在一族 NP-完全的肯定输入上失败。[全域时间界](GAlgebraPlus/proof-index.md#proof-thm-pnp-hamming-cover) · [方向选择的等价式](GAlgebraPlus/proof-index.md#proof-thm-pnp-direction-choice) · [原式反例](GAlgebraPlus/proof-index.md#proof-prop-pnp-direction-score)
 
-从原子句还能精确算出某个位值的延拓数。先提取原变量满足的仿射方程，再计算仍可违反的 $s$ 条子句的相交数，所得判定位覆盖所有输入，位时间为 $2^s\operatorname{poly}(N)$。这个方法纠正了上述首位误判。已构造两份长度为 $L$ 的奇偶环公式，一份有解，另一份无解，但它们前 $L-1$ 阶的违反数矩逐阶相等。读取原式中的环边奇偶约束即可判定这一族。全输入的统一多项式时间见证仍待证。[原模型计数](GAlgebraPlus/proof-index.md#proof-thm-pnp-affine-face-count) · [同低阶矩的奇偶环](GAlgebraPlus/proof-index.md#proof-thm-pnp-cycle-moments)
+从原子句还能精确算出某个位值的延拓数。先提取原变量满足的仿射方程，再计算仍可违反的 $s$ 条子句的相交数，所得判定位覆盖所有输入，位时间为 $2^s\cdot\mathrm{poly}(N)$。这个方法纠正了上述首位误判。已构造两份长度为 $L$ 的奇偶环公式，一份有解，另一份无解，但它们前 $L-1$ 阶的违反数矩逐阶相等。读取原式中的环边奇偶约束即可判定这一族。全输入的统一多项式时间见证仍待证。[原模型计数](GAlgebraPlus/proof-index.md#proof-thm-pnp-affine-face-count) · [同低阶矩的奇偶环](GAlgebraPlus/proof-index.md#proof-thm-pnp-cycle-moments)
 
-从实际子句共享的变量可以识别六变量窗口。把窗口内所有赋值共有的奇偶方程加入全局系统，同一程序可读回任意简单符号图，允许变量重命名、极性翻转及子句重排。对于一般公式，设剩余子句数为 $s$，其坐标在仿射空间中只有 $r$ 个独立读数，固定窗口宽度下的精确计数时间改进为 $2^{\min(s,r)}\operatorname{poly}(N)$。已有无解输入使这一具体程序在任何固定坐标次序下实际访问指数多个节点。[窗口与符号图](GAlgebraPlus/proof-index.md#proof-thm-pnp-window-hull) · [投影计数](GAlgebraPlus/proof-index.md#proof-thm-pnp-observed-rank) · [全域下界与固定宽度归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-window-obstruction)
+从实际子句共享的变量可以识别六变量窗口。把窗口内所有赋值共有的奇偶方程加入全局系统，同一程序可读回任意简单符号图，允许变量重命名、极性翻转及子句重排。对于一般公式，设剩余子句数为 $s$，其坐标在仿射空间中只有 $r$ 个独立读数，固定窗口宽度下的精确计数时间改进为 $2^{\min(s,r)}\cdot\mathrm{poly}(N)$。已有无解输入使这一具体程序在任何固定坐标次序下实际访问指数多个节点。[窗口与符号图](GAlgebraPlus/proof-index.md#proof-thm-pnp-window-hull) · [投影计数](GAlgebraPlus/proof-index.md#proof-thm-pnp-observed-rank) · [全域下界与固定宽度归约](GAlgebraPlus/proof-index.md#proof-thm-pnp-window-obstruction)
 
-将全部子句同时写成非零双位读数，可得到一个全局奇偶校验方程。其唯一解的终值为正，当且仅当原式有模型。对有 $k$ 条独立校验的输入，精确求值使用 $2^k\operatorname{poly}(N)$ 位时间。子空间合并可以在多项式时间内判定整族相交平面。若每条子句恰含三个不同变量，且每个变量至少出现在三条子句中，上述字符求和程序会展开 $2^{3m-n}$ 项，$m$ 为子句数，$n$ 为变量数。[方程与唯一解](GAlgebraPlus/proof-index.md#proof-thm-pnp-syndrome-spectrum) · [实际程序的求和边界](GAlgebraPlus/proof-index.md#proof-thm-pnp-syndrome-raw-domain)
+将全部子句同时写成非零双位读数，可得到一个全局奇偶校验方程。其唯一解的终值为正，当且仅当原式有模型。对有 $k$ 条独立校验的输入，精确求值使用 $2^k\cdot\mathrm{poly}(N)$ 位时间。子空间合并可以在多项式时间内判定整族相交平面。若每条子句恰含三个不同变量，且每个变量至少出现在三条子句中，上述字符求和程序会展开 $2^{3m-n}$ 项， $m$ 为子句数， $n$ 为变量数。[方程与唯一解](GAlgebraPlus/proof-index.md#proof-thm-pnp-syndrome-spectrum) · [实际程序的求和边界](GAlgebraPlus/proof-index.md#proof-thm-pnp-syndrome-raw-domain)
 
-判定终值是否为正也可直接使用完美匹配。互补门可以同时写回，若所得父公式要求每行恰选一条边名，且每个名字连接两个行位置，单次一般图匹配即可判定。每份原赋值还对应一个精确的自旋能量下界，最小能量超过基线的量等于违反子句数的两倍。若从原输入取得的可定向嵌入亏格为 $g$，求值的位成本为 $4^g\operatorname{poly}(N)$。全域统一多项式见证待证。[匹配回读](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-matching) · [自旋能量](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-spin) · [互补门与父公式](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-parent)
+判定终值是否为正也可直接使用完美匹配。互补门可以同时写回，若所得父公式要求每行恰选一条边名，且每个名字连接两个行位置，单次一般图匹配即可判定。每份原赋值还对应一个精确的自旋能量下界，最小能量超过基线的量等于违反子句数的两倍。若从原输入取得的可定向嵌入亏格为 $g$，求值的位成本为 $4^g\cdot\mathrm{poly}(N)$。全域统一多项式见证待证。[匹配回读](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-matching) · [自旋能量](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-spin) · [互补门与父公式](GAlgebraPlus/proof-index.md#proof-thm-pnp-parity-parent)
 
-判定父公式时可以给原子句的违反事件加正权。若权重固定后存在使能量次模的坐标翻转，一次最小割即可区分可满足与不可满足。在零损失时，剩余网络还给出原变量上的全部模型。可把多个这样的子句块各自写成二文字约束，再求合取。已有到联合修复剩余域的任意源公式归约，其中每个否定像仍使当前程序试验全部 $2^n$ 个奇偶向量，$n$ 为像中的变量数。[最小割判定](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-energy) · [原模型投影](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-projection) · [实际程序的剩余域](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-residual)
+判定父公式时可以给原子句的违反事件加正权。若权重固定后存在使能量次模的坐标翻转，一次最小割即可区分可满足与不可满足。在零损失时，剩余网络还给出原变量上的全部模型。可把多个这样的子句块各自写成二文字约束，再求合取。已有到联合修复剩余域的任意源公式归约，其中每个否定像仍使当前程序试验全部 $2^n$ 个奇偶向量， $n$ 为像中的变量数。[最小割判定](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-energy) · [原模型投影](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-projection) · [实际程序的剩余域](GAlgebraPlus/proof-index.md#proof-thm-pnp-cut-residual)
 
 <a id="两族证明义务"></a>
 
@@ -171,7 +171,7 @@ Walsh 消元和变量换位在全部 3-CNF 上精确判定可满足性。活动�
 ### 动力学/PDE 族
 
 - **带光滑紧支外力的 Navier–Stokes 有限时间爆破（最初义务）**。对每个黏性系数 $\nu>0$，证明在 $\mathbb R^3$ 上存在从零初值出发、在 $0\le t<1$ 光滑且动能一致有界的不可压缩解。外力在 $\mathbb R^3\times(0,\infty)$ 上光滑紧支，且速度满足 $\limsup_{t\uparrow 1}\lVert u(t)\rVert_\infty=\infty$。[爆破目标与回读前提](GAlgebraPlus/parts/targets.texinc#L157)
-- **硬球到不可压缩 Navier–Stokes–Fourier 的幂律联合极限**。在三维环面上固定相容的近 Maxwell 制备和共同光滑时间窗 $[0,T]$，证明存在独立于硬球直径 $a$ 的 $0<\beta<1$ 和 $\kappa>0$，使 $\delta=a^\beta$、$R_a=a^{-\kappa}$ 时，$\mathbb E[N]a^2\sim\delta^{-1}$，归一化密度与速度矩在 $L^\infty([0,T];L_x^1)$ 中收敛到给定宏观解的密度与速度。联合极限包含三个子义务。[联合极限定义](GAlgebraPlus/parts/targets.texinc#L228)
+- **硬球到不可压缩 Navier–Stokes–Fourier 的幂律联合极限**。在三维环面上固定相容的近 Maxwell 制备和共同光滑时间窗 $[0,T]$，证明存在独立于硬球直径 $a$ 的 $0<\beta<1$ 和 $\kappa>0$，使 $\delta=a^\beta$、 $R_a=a^{-\kappa}$ 时， $\mathbb E[N]a^2\sim\delta^{-1}$，归一化密度与速度矩在 $L^\infty([0,T];L_x^1)$ 中收敛到给定宏观解的密度与速度。联合极限包含三个子义务。[联合极限定义](GAlgebraPlus/parts/targets.texinc#L228)
 
   - 硬球多体相流到 BBGKY 层级，在给定合法粒子参数与可积入射接触迹时精确读取接触通量。
   - BBGKY 层级到硬球玻尔兹曼方程，在同一制备和粒子时间窗上建立碰撞项与速度矩的极限。
@@ -207,10 +207,10 @@ $$
 
 数论族给出整数频率关系、谱矩和离散方向分布，动力学族给出速度、碰撞和合法控制场。按应用文章的分法，一阶控制针对状态和轨迹，二阶控制选择算子和参数，三阶控制考察现有控制能力的障碍与合法扩张。每份证书都须指明所控制的量和覆盖域。
 
-- **频带能量。** 对三维环面上的光滑无力不可压缩流，命题 10.10 用满足 $p+q=k$ 的输入对的数量、横向投影和速度模态给出跨带通量的分块上界。应用文章据此推出带外力时的衰减条件。记 $E_A$ 为有限对称频带 $A$ 的能量，$\mathcal D_A$ 为黏性耗散，$C_A(u)$ 为完整跨带通量绝对值的上界。若合法外力的带符号功率在光滑时间窗内满足 $\mathcal P_A\le\mathcal D_A-C_A(u)-\lambda E_A$，其中 $\lambda>0$，则 $E_A(t)\le E_A(0)e^{-\lambda t}$。[跨带通量估计](GAlgebraPlus/parts/kinetic_limit.texinc#L467) · [频带衰减推论](src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra%20的证书化混沌控制工具箱.md#22-指定频带能量衰减的充分条件)
+- **频带能量。** 对三维环面上的光滑无力不可压缩流，命题 10.10 用满足 $p+q=k$ 的输入对的数量、横向投影和速度模态给出跨带通量的分块上界。应用文章据此推出带外力时的衰减条件。记 $E_A$ 为有限对称频带 $A$ 的能量， $\mathcal D_A$ 为黏性耗散， $C_A(u)$ 为完整跨带通量绝对值的上界。若合法外力的带符号功率在光滑时间窗内满足 $\mathcal P_A\le\mathcal D_A-C_A(u)-\lambda E_A$，其中 $\lambda>0$，则 $E_A(t)\le E_A(0)e^{-\lambda t}$。[跨带通量估计](GAlgebraPlus/parts/kinetic_limit.texinc#L467) · [频带衰减推论](src/markdown/1795796342743_数论与动力学的联合应用价值：GAlgebra%20的证书化混沌控制工具箱.md#22-指定频带能量衰减的充分条件)
 - **最少控制方向。** 对给定的全空间精确缩放旋转周期，引理 9.63 选出权重 $\beta\in(0,1/2)$。用光滑紧支无散度控制场扩张周期线性化算子，使其在相应的加权空间内具有有界线性右逆。所需的最少控制方向数恰为该周期加权返回算子的增长空间维数，即 $m_{\min}=\dim E_+$。[有限控制与最小性](GAlgebraPlus/parts/flow_periodic.texinc#L4815)
 - **碰撞误差。** 在硬球速度网格上，整数球壳与模二同余确定保持动量和能量的出射对。球壳与均匀球面的角分布差异给出 Lipschitz 速度测试的单对角积分误差上界。在高斯速度权上界下，高度可除类有单独的加权预算，即只计入满足 $4^j\mid\lvert p-q\rvert^2$ 的网格指标对 $p,q$，其中 $j\ge1$。若该预算在指定时空残差范数中成立，且残差到未放大终端矩的稳定界为 $C_\delta$，则该类对宏观涨落的误差贡献由该预算乘以 $C_\delta\delta^{-3}$ 控制。[球壳角分布](GAlgebraPlus/parts/kinetic_limit.texinc#L518) · [高度可除类的误差预算](GAlgebraPlus/parts/kinetic_limit.texinc#L555)
-- **可达性障碍。** 在有限维线性复形中，设已有控制的像为 $S=\mathrm{im}\,B$，相容性检验 $D$ 满足 $DB=0$。同调商 $\ker D/S$ 记录相容目标的障碍类。增加满足 $DR=0$ 的控制 $R$ 后，消除的独立障碍数等于 $\dim((S+\mathrm{im}\,R)/S)$。若两组输入分别限于合法集合 $K,L$，实际可达集为 $B(K)+R(L)$。[兼容扩张的有效方向数](GAlgebraPlus/parts/coverage.texinc#L79) · [受约束的可达集](GAlgebraPlus/parts/repair.texinc#L10)
+- **可达性障碍。** 在有限维线性复形中，设已有控制的像为 $S=\mathrm{im}\thinspace B$，相容性检验 $D$ 满足 $DB=0$。同调商 $\ker D/S$ 记录相容目标的障碍类。增加满足 $DR=0$ 的控制 $R$ 后，消除的独立障碍数等于 $\dim((S+\mathrm{im}\thinspace R)/S)$。若两组输入分别限于合法集合 $K,L$，实际可达集为 $B(K)+R(L)$。[兼容扩张的有效方向数](GAlgebraPlus/parts/coverage.texinc#L79) · [受约束的可达集](GAlgebraPlus/parts/repair.texinc#L10)
 
 这些读数各有检验对象。频带通量度量跨尺度能量传递，动力学混沌考察轨迹敏感性等性质，动理学的传播混沌则考察多粒子极限中固定阶边缘分布能否趋于乘积分布。将算术谱证书用于另一动力系统时，还须验证运输在共同定义域上保持目标测试，并计入复合产生的误差。[纤维算子的协变与组合缺陷](GAlgebraPlus/parts/g_pde_chain.texinc#L68)
 
@@ -221,15 +221,15 @@ $$
 $$
 \bigl[\forall\rho\in Z_*(\pi),\ \Re\rho=\tfrac12\bigr]
 \quad\Longleftrightarrow\quad
-\bigl[\forall p\in\mathbb R[t],\
-  0\le\mathcal L_\pi(tp^2)\le\tfrac49\,\mathcal L_\pi(p^2)\bigr].
+\bigl[\forall p\in\mathbb R[t],\ 0\le\mathcal L_\pi(tp^2)
+  \le\tfrac49\thinspace\mathcal L_\pi(p^2)\bigr].
 $$
 
 矩正性成立时，同一矩泛函给出满足 $0\le T_\pi\le(4/9)I$ 的有界自伴算子。交换 $\pi$ 与其对偶保持同一组矩读数。定理 7.40 对整个秩域取全称，证明全族矩判据与全秩零点命题双向等价。覆盖全部秩、表示和实多项式的矩见证可以按指标限制到任一子族。若从 $n\ge2$ 的高秩结果出发，拼成全秩结论还须提供秩一基例。[正算子闭合](GAlgebraPlus/parts/spectral_moments.texinc#L76) · [全秩矩判据](GAlgebraPlus/parts/grand_riemann.texinc#L231) · [秩一与高秩的拼接](GAlgebraPlus/parts/grand_riemann.texinc#L4)
 
-给定全秩矩见证 $\Pi$，取导子为 $1$ 的平凡特征与零虚平移对应的秩一分量 $\Pi(1,\mathbf1)$。记经典 $\zeta$ 的预解式和矩泛函为 $R,\mathcal L$。该分量自对偶，完备函数的对偶乘积为 $\xi^2$，故 $R_{\mathbf1}=2R$、$\mathcal L_{\mathbf1}=2\mathcal L$。将两条矩不等式同除以 $2$，即得覆盖全部实多项式的 $\pi_\zeta$。若 $\Pi$ 及所用解析输入均从原始数学基础 $\Gamma_0$ 内蕴证得，$D_\zeta(\pi_\zeta)$ 就在同一次回读中给出经典黎曼猜想的无条件证明。[全秩见证的秩一限制](GAlgebraPlus/parts/grand_riemann.texinc#L231) · [经典矩判据的正向回读](GAlgebraPlus/parts/spectral_moments.texinc#L155)
+给定全秩矩见证 $\Pi$，取导子为 $1$ 的平凡特征与零虚平移对应的秩一分量 $\Pi(1,\mathbf1)$。记经典 $\zeta$ 的预解式和矩泛函为 $R,\mathcal L$。该分量自对偶，完备函数的对偶乘积为 $\xi^2$，故 $R_{\mathbf1}=2R$、 $\mathcal L_{\mathbf1}=2\mathcal L$。将两条矩不等式同除以 $2$，即得覆盖全部实多项式的 $\pi_\zeta$。若 $\Pi$ 及所用解析输入均从原始数学基础 $\Gamma_0$ 内蕴证得， $D_\zeta(\pi_\zeta)$ 就在同一次回读中给出经典黎曼猜想的无条件证明。[全秩见证的秩一限制](GAlgebraPlus/parts/grand_riemann.texinc#L231) · [经典矩判据的正向回读](GAlgebraPlus/parts/spectral_moments.texinc#L155)
 
-导子 $1$ 的主特征与其对偶在每个正整数上都取值 $1$，故 $L(s,\mathbf1)=\zeta(s)$。Lean 证明，对每个算术截断和每个测试多项式，平凡纤维的矩都等于经典矩的两倍。经典矩序列趋于 $x$ 当且仅当平凡纤维的矩序列趋于 $2x$。正文由局部一致收敛给出实际 $\xi$ 的 Taylor 系数。Lean 据此识别自对偶平方，对负对数导数取系数，再在 $tp^2$、$p^2$ 上特化同一个矩等式。[算术极限的等价](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean#L341) · [矩恒等式](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean#L418) · [秩一回读](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean#L429)
+导子 $1$ 的主特征与其对偶在每个正整数上都取值 $1$，故 $L(s,\mathbf1)=\zeta(s)$。Lean 证明，对每个算术截断和每个测试多项式，平凡纤维的矩都等于经典矩的两倍。经典矩序列趋于 $x$ 当且仅当平凡纤维的矩序列趋于 $2x$。正文由局部一致收敛给出实际 $\xi$ 的 Taylor 系数。Lean 据此识别自对偶平方，对负对数导数取系数，再在 $tp^2$、 $p^2$ 上特化同一个矩等式。[算术极限的等价](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean#L341) · [矩恒等式](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean#L418) · [秩一回读](GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean#L429)
 
 证明的复用价值也可以按任务核算。按专题文章的成本模型，若共同母体的一次构造与求解耗费 $C$，每项任务相对独立证明在扣除上卷、回读费用后平均节省 $b>0$，则 $N$ 项任务在 $Nb>C$ 时产生净节省。[证明复用的成本模型](src/markdown/1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra%20的高阶统一价值.md#42-两种证明组织方式的成本)
 

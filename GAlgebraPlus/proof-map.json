@@ -1862,7 +1862,22 @@
     "subject": "超越数",
     "acceptance": "原问已答",
     "scope": "任意非零且非一的代数底、代数无理指数及每个复对数分支。两个实际对数给出矛盾见证。",
-    "boundary": "已覆盖希尔伯特第 7 题的全部幂值。"
+    "boundary": "已覆盖希尔伯特第 7 题的全部幂值。",
+    "layered_status": {
+      "registered_statement": "第 7 项「超越数」；登记陈述：任意非零且非一的代数底、代数无理指数及每个复对数分支。两个实际对数给出矛盾见证。",
+      "original_statement": "经典原题「超越数」；原量词与边界：已覆盖希尔伯特第 7 题的全部幂值。",
+      "formalization_scope": "Lean 实际核验：Lean 核验从有理独立及代数依赖排除代数幂值。对实际复对数验证两个关系及应用 Baker 定理。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-transcendence；GAlgebra.Research.logarithm_exclusion",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验从有理独立与代数依赖排除代数幂值；正文对实际复对数验证两个关系并应用 Baker 定理。",
+      "readback_status": "充分回读已证：结论覆盖任意非零非一代数底、代数无理指数及每个复对数分支。",
+      "original_status": "希尔伯特第 7 题的全部幂值已覆盖，经典原命题证毕，登记为原问已答。",
+      "open_logical_obligations": "无。boundary 明确已覆盖全部幂值。",
+      "discharged_premises": "两个实际对数的矛盾关系已由正文解除；Baker 定理为所引经典输入。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-prime-density",
@@ -1874,7 +1889,7 @@
     "subject": "素数分布与黎曼型零点",
     "acceptance": "指定域已证",
     "scope": "每个充分大的二倍尺度上已有正比例偶数和平方窗的计数。对每个 Dirichlet 特征还覆盖 Re(s)=1 的全部正则点，本原完备纤维两边界全高度无零。",
-    "boundary": "全秩黎曼路线的内部待证义务是从原题算术数据证明每个合法秩、每个实际自守纤维对所有实多项式的局部化矩不等式。取得全称见证，已证判据即回读全秩零点结论。加性素数问题分别保留逐偶数、逐平方窗、孪生和可容许元组的原量词。",
+    "boundary": "全秩黎曼路线的内部未闭合义务是从原题算术数据证明每个合法秩、每个实际自守纤维对所有实多项式的局部化矩不等式。取得全称见证，已证判据即回读全秩零点结论。加性素数问题分别保留逐偶数、逐平方窗、孪生和可容许元组的原量词。",
     "intrinsic_readback": {
       "type": "A",
       "kind": "沿用既有回读",
@@ -1888,7 +1903,22 @@
         440532,
         440546
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 8 项「素数分布与黎曼型零点」；登记陈述：每个充分大的二倍尺度上已有正比例偶数和平方窗的计数。对每个 Dirichlet 特征还覆盖 Re(s)=1 的全部正则点，本原完备纤维两边界全高度无零。",
+      "original_statement": "经典原题「素数分布与黎曼型零点」；原量词与边界：全秩黎曼路线的内部未闭合义务是从原题算术数据证明每个合法秩、每个实际自守纤维对所有实多项式的局部化矩不等式。取得全称见证，已证判据即回读全秩零点结论。加性素数问题分别保留逐偶数、逐平方窗、孪生和可容许元组的原量词。",
+      "formalization_scope": "Lean 实际核验：Lean 核验低读数至多占一半时，由总量及二阶矩控制命中数。实际素数计数、筛界、素数定理与平方窗求和。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-08 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-prime-density；GAlgebra.Research.threshold_mass；thm:grh-localized-moments；prop:prime-additive-readback；event-08",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验低读数至多占一半时由总量与二阶矩控制命中数；实际素数计数、筛界与平方窗求和由正文承担。",
+      "readback_status": "充分回读已证：狄利克雷特征 Re(s)=1 全部正则点无零、本原完备纤维两边界全高度无零，以及各加性素数读数在各自指定域回读。全秩回读的前件尚未解除。",
+      "original_status": "指定域结论已证，不得登记为全秩黎曼原命题或加性素数全部原量词证毕。",
+      "open_logical_obligations": "从原题算术数据证明每个合法秩、每个实际自守纤维、对所有实多项式的局部化矩不等式；加性素数仍保留逐偶数、逐平方窗、孪生与可容许元组的原量词。",
+      "discharged_premises": "矩正性判据（充分回读定理）本身已证；Lean 的低读数命中界已解除。全称算术矩泛函的正性尚未解除，不得以判据已证替代。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-reciprocity",
@@ -1900,7 +1930,22 @@
     "subject": "一般互反律",
     "acceptance": "原问已答",
     "scope": "对所有数域及其有限阿贝尔扩张，由局部符号、全局范数核和 Frobenius 见证得到 Artin 互反；二次符号有整数格见证。",
-    "boundary": "原问按数域阿贝尔互反验收。"
+    "boundary": "原问按数域阿贝尔互反验收。",
+    "layered_status": {
+      "registered_statement": "第 9 项「一般互反律」；登记陈述：对所有数域及其有限阿贝尔扩张，由局部符号、全局范数核和 Frobenius 见证得到 Artin 互反；二次符号有整数格见证。",
+      "original_statement": "经典原题「一般互反律」；原量词与边界：原问按数域阿贝尔互反验收。",
+      "formalization_scope": "Lean 实际核验：Lean 核验有限矩形上无零点时两侧计数覆盖全部点。数域处的局部互反、全局范数核与二次符号的解析及算术识别。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-reciprocity；GAlgebra.Research.reciprocity_count",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验有限矩形无零点时两侧计数覆盖全部点；正文证明数域局部互反、全局范数核与二次符号的解析及算术识别。",
+      "readback_status": "充分回读已证：对所有数域及其有限阿贝尔扩张取得 Artin 互反，二次符号有整数格见证。",
+      "original_status": "经典原命题按数域阿贝尔互反证毕，登记为原问已答。",
+      "open_logical_obligations": "无。boundary 明确按数域阿贝尔互反验收。",
+      "discharged_premises": "有限矩形计数判据已由 Lean 解除；局部符号与 Frobenius 见证由正文完成。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-quadratic-forms",
@@ -1913,7 +1958,22 @@
     "subject": "数域上的二次型",
     "acceptance": "原问已答",
     "scope": "任意数域上的二次型由根基和非退化局部数据分类，对各地方皆表示的非零标量取得整体表示。",
-    "boundary": "原问按域上的分类和表示验收。整格的整等距须另给格条件。"
+    "boundary": "原问按域上的分类和表示验收。整格的整等距须另给格条件。",
+    "layered_status": {
+      "registered_statement": "第 11 项「数域上的二次型」；登记陈述：任意数域上的二次型由根基和非退化局部数据分类，对各地方皆表示的非零标量取得整体表示。",
+      "original_statement": "经典原题「数域上的二次型」；原量词与边界：原问按域上的分类和表示验收。整格的整等距须另给格条件。",
+      "formalization_scope": "Lean 实际核验：有理二元范数曲线的齐次表达和逆向代入均由内核核验。数域完备化、Witt 消去和 Hasse–Minkowski 的应用。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-quadratic-forms；GAlgebra.Research.norm_conic_coordinates；GAlgebra.Research.norm_conic_inverse",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验有理二元范数曲线的齐次表达与逆向代入；正文应用数域完备化、Witt 消去与 Hasse–Minkowski。",
+      "readback_status": "充分回读已证：任意数域上二次型由根基与局部数据分类，地方皆表示的非零标量取得整体表示。",
+      "original_status": "经典原命题按域上分类与表示证毕，登记为原问已答。",
+      "open_logical_obligations": "整格的整等距须另给格条件，属另行题面，非本题开放义务。",
+      "discharged_premises": "齐次表达与逆向代入已由 Lean 解除；Hasse–Minkowski 为所引经典输入。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-cyclotomic",
@@ -1938,7 +1998,22 @@
         440599,
         440614
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 12 项「阿贝尔扩张的显式生成」；登记陈述：有理域和虚二次域的全部有限阿贝尔扩张有特殊值生成。在含 μₙ 的任意数域，另取得给定分歧集外不分歧、指数整除 n 的最大阿贝尔扩张的有限根式表。在 Q(√5) 的二元根式实例中最大扩张次数为八。 全实数域的最大阿贝尔扩张另由 Brumer–Stark 单位及符号平方根生成，固定有限子扩张可压缩回读。",
+      "original_statement": "经典原题「阿贝尔扩张的显式生成」；原量词与边界：一般数域（含混合签名）上的解析生成族及其 Artin 作用公式；全实域构造使用跨素数的 p 进积分和相应单位根数据。",
+      "formalization_scope": "Lean 实际核验：Lean 核验有限模上幂作用的复合。圆分射线类域、虚二次复乘特殊值及子群平均生成固定域。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-12 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-cyclotomic；GAlgebra.Research.cyclotomic_exponent_composition；thm:research-artin-separation；event-12",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验有限模上幂作用的复合；圆分射线类域、复乘特殊值与子群平均生成由正文承担。",
+      "readback_status": "双向等价定理已证：解析值生成全域当且仅当共同稳定子平凡；结论覆盖有理域、虚二次域及含 μₙ 数域的指定扩张族。",
+      "original_status": "指定域结论已证，不得登记为一般数域（含混合签名）解析生成族的原命题证毕。",
+      "open_logical_obligations": "一般数域（含混合签名）上的解析生成族及其 Artin 作用公式；全实域构造中的跨素数 p 进积分与单位根数据。",
+      "discharged_premises": "解析值的代数性与 Artin 作用公式在已覆盖域内成立；有限模幂作用复合已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-bsd",
@@ -1964,7 +2039,22 @@
         440864,
         440880
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 27 项「BSD 猜想」；登记陈述：解析秩零、一的全部有理曲线及一条二同源下降实例。新增秩二、三的奇偶与中心导数判据，导子 5077 的实际曲线两秩均为三。 所有秩有高度计数和中心函数值的双向尺度判据。",
+      "original_statement": "经典原题「BSD 猜想」；原量词与边界：所有尚未取得独立算术秩与解析阶数的较高秩曲线。强 BSD 另含首项公式。",
+      "formalization_scope": "Lean 实际核验：Lean 核验独立点与 Selmer 维数夹逼及二同源指数的秩零解。实际曲线下降、模形式积分和低解析秩定理的调用。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-27 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-bsd；GAlgebra.Research.selmer_rank_sandwich；GAlgebra.Research.rank_zero_of_two_isogenies；thm:research-bsd-scale；event-27",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验独立点与 Selmer 维数夹逼及二同源指数的秩零解；实际曲线下降、模形式积分与低解析秩定理由正文调用。",
+      "readback_status": "双向等价定理已证：解析秩等于代数秩当且仅当四倍尺度商在无界尺度序列上进入指定窗口。",
+      "original_status": "解析秩零、一及导子 5077 的秩三实例等指定域结论已证；尚未取得独立算术秩与解析阶数的高秩曲线未覆盖，强 BSD 首项公式亦未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "所有尚未取得独立算术秩与解析阶数的较高秩曲线；强 BSD 的首项公式。",
+      "discharged_premises": "每条曲线的高度计数与中心函数值前件在已登记曲线上成立；Selmer 夹逼已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-langlands",
@@ -1991,7 +2081,22 @@
         441141,
         441158
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 42 项「Langlands 对应」；登记陈述：全部数域有限阶一维特征、有理椭圆曲线的二维伙伴、任意素数秩的循环单项诱导族均有实际对应及未分歧 Euler 因子。有限字典有充要条件。 全部无复乘有理椭圆曲线的各阶对称幂另有实际尖点伙伴与好处匹配。",
+      "original_statement": "经典原题「Langlands 对应」；原量词与边界：一般非单项表示和一般群的伙伴存在、逐处相容及函子性。",
+      "formalization_scope": "Lean 实际核验：核验幂作用、有限字典的充要条件及实例在模五时的实际点数。数域互反、二维模性及局部 Euler 因子的识别在。",
+      "textual_proof_scope": "正文承担：给出。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-42 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-langlands；GAlgebra.Research.cyclotomic_exponent_composition；GAlgebra.Research.elliptic_five_points；GAlgebra.Research.finite_dictionary_iff；thm:research-global-partner；event-42",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验幂作用、有限字典充要条件及实例模五实际点数；数域互反、二维模性与局部 Euler 因子识别在正文。",
+      "readback_status": "双向等价定理已证：在规定全局候选范畴内，存在通过所有原测试的同一伙伴当且仅当有限候选池覆盖每组有限测试。",
+      "original_status": "一维特征、有理椭圆曲线二维伙伴与循环单项诱导族的指定域结论已证；一般非单项表示和一般群的函子性尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "一般非单项表示和一般群伙伴的存在、逐处相容及函子性。",
+      "discharged_premises": "规定全局候选范畴中的有限候选池前件已给定；有限字典充要条件已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-kummer-radicals",
@@ -2057,7 +2162,22 @@
         440721,
         440738
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 19 项「变分解的正则性」；登记陈述：周期 Poisson 与解析统一椭圆自治标量极小元已覆盖；在整个一维退化 p 能量域，对任意端值和有界载荷构造通量解，证明并达到最佳 Hölder 指数。",
+      "original_statement": "经典原题「变分解的正则性」；原量词与边界：其他非自治、高维退化、向量值或奇异变分系统的正则性。",
+      "formalization_scope": "Lean 实际核验：Lean 核验各正有理特征值上的求解恒等式。周期 Fourier 求和、解析带及全体竞争者的能量差由。",
+      "textual_proof_scope": "正文承担：证明。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-19 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-elliptic；GAlgebra.Research.poisson_mode；thm:research-analytic-cubes；event-19",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验各正有理特征值上的求解恒等式；周期 Fourier 求和、解析带与能量差由正文承担。",
+      "readback_status": "双向等价定理已证：局部可积解有唯一解析代表当且仅当各紧含立方体的统一 Legendre 指数界成立。",
+      "original_status": "周期 Poisson 与一维退化 p 能量域结论已证；其他非自治、高维退化、向量值或奇异变分系统尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "其他非自治、高维退化、向量值或奇异变分系统的正则性。",
+      "discharged_premises": "统一指数界前件在已覆盖域内成立；求解恒等式已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-analytic-minimizer",
@@ -2091,7 +2211,22 @@
         440740,
         440756
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 20 项「边界值问题」；登记陈述：对任意 Hilbert 空间有界线性方程及边界迹，伴随估计与可解性等价，最佳常数给出最小解范数，覆盖共振和非闭值域，并保留强制型的直接解。",
+      "original_statement": "经典原题「边界值问题」；原量词与边界：具体原边值问题的约束闭性、抑制逃逸或集中所需的共同有限网，以及实际唯一性或反例。",
+      "formalization_scope": "Lean 实际核验：Lean 核验含强制性和有界性常数的一步平方范数估计。Riesz 表示、完备性和边界迹提升。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-20 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-boundary；GAlgebra.Research.coercive_step；thm:research-metric-boundary；event-20",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验含强制性与有界性常数的一步平方范数估计；Riesz 表示、完备性与边界迹提升由正文承担。",
+      "readback_status": "双向等价定理已证：原解存在当且仅当共同有限网检验通过，并用两份解与正分离量检验唯一性。",
+      "original_status": "任意 Hilbert 空间有界线性方程与边界迹的抽象结论已证；具体原边值问题的约束闭性等尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "具体原边值问题的约束闭性、抑制逃逸或集中所需的共同有限网，以及实际唯一性或反例。",
+      "discharged_premises": "完备解空间闭性与有限网前件在抽象域内成立；一步平方范数估计已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-monodromy",
@@ -2103,7 +2238,22 @@
     "subject": "指定单值群的线性微分方程",
     "acceptance": "原问已答（反例）",
     "scope": "任意球面穿孔表示有丛上对数联络。对强 Fuchs 题面，三个奇点的四维整数矩阵违反 Bolibrukh 必要条件。",
-    "boundary": "普遍平凡丛实现已被反例否定；可同时对角化的数据有显式实现。"
+    "boundary": "普遍平凡丛实现已被反例否定；可同时对角化的数据有显式实现。",
+    "layered_status": {
+      "registered_statement": "第 21 项「指定单值群的线性微分方程」；登记陈述：任意球面穿孔表示有丛上对数联络。对强 Fuchs 题面，三个奇点的四维整数矩阵违反 Bolibrukh 必要条件。",
+      "original_statement": "经典原题「指定单值群的线性微分方程」；原量词与边界：普遍平凡丛实现已被反例否定；可同时对角化的数据有显式实现。",
+      "formalization_scope": "Lean 实际核验：Lean 核验无穷点留数与有限留数之和为零。任意表示的平坦丛下降及对数延拓、可同时对角化的平凡丛构造在。",
+      "textual_proof_scope": "正文承担：完成。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-monodromy；GAlgebra.Research.residues_close",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验无穷点留数与有限留数之和为零；正文完成平坦丛下降、对数延拓与平凡丛构造。",
+      "readback_status": "反例回读已证：强 Fuchs 题面下三个奇点的四维整数矩阵违反 Bolibrukh 必要条件。",
+      "original_status": "普遍平凡丛实现的原断言已被反例否定；可同时对角化数据有显式实现。原问已答。",
+      "open_logical_obligations": "无（否定性结项）。任意球面穿孔表示有丛上对数联络为正面部分。",
+      "discharged_premises": "留数和为零已在 Lean 解除；可对角化数据的实现由正文给出。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-fuchs-obstruction",
@@ -2141,7 +2291,22 @@
         440790,
         440807
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 23 项「变分法」；登记陈述：强中点凸域有唯一极小元。任意有下界的度量约束作用量具有下半连续松弛及恢复列，子水平集相对紧时取得松弛极小元。双阱积分有保端点的具体恢复列。",
+      "original_statement": "经典原题「变分法」；原量词与边界：指定作用量的紧性、极小点回读无松弛间隙，以及相应奇点和边界估计。",
+      "formalization_scope": "Lean 实际核验：核验所有近极小点的中点亏损上界。极小列的统一直径、完备域内的存在唯一性和下半连续回读。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-23 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-variational；GAlgebra.Research.midpoint_deficit；thm:research-metric-variation；event-23",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验所有近极小点的中点亏损上界；统一直径、存在唯一性与下半连续回读由正文承担。",
+      "readback_status": "双向等价定理已证：给定有限下界被原问题达到当且仅当共同有限网检验通过。",
+      "original_status": "强中点凸域与松弛极小元结论已证；指定作用量的紧性、无松弛间隙与奇点边界估计尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "指定作用量的紧性、极小点回读无松弛间隙及相应奇点和边界估计。",
+      "discharged_premises": "作用量下半连续、有下界与有限网前件在已登记域内成立；中点亏损界已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-shear",
@@ -2166,7 +2331,22 @@
         440845,
         440862
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 26 项「Navier–Stokes 全局正则性」；登记陈述：剪切及平移不变初值以外，所有去均值临界 Sobolev 半阶范数小于黏性与环面常数之比的光滑无散三维周期数据，有全时解；有三组独立频率的实际见证。 任意光滑周期三维初值的时窗残差判据已双向证明，任意振幅 Beltrami 场的显式开邻域已取得全局见证。",
+      "original_statement": "经典原题「Navier–Stokes 全局正则性」；原量词与边界：任意三维大临界范数无散初值的端点控制。带紧支外力的爆破另需非零整周期解。",
+      "formalization_scope": "Lean 实际核验：Lean 核验剪切对流项的逐点代数消去。任意正黏性、任意光滑剪切态的热半群及三维唯一性。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-26 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-shear；GAlgebra.Research.shear_advection；thm:research-ns-residual；event-26",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验剪切对流项的逐点代数消去；任意正黏性剪切态的热半群与三维唯一性由正文承担。",
+      "readback_status": "双向等价定理已证：对每个光滑周期初值，逐时间窗的有理时空多项式残差预算条件等价于其全局光滑解存在。",
+      "original_status": "小临界范数数据、任意光滑周期初值的残差判据与 Beltrami 开邻域结论已证；任意三维大临界范数无散初值端点尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "任意三维大临界范数无散初值的端点控制；带紧支外力的爆破另需非零整周期解。",
+      "discharged_premises": "逐窗残差预算前件在已取得见证的初值上成立；剪切对流消去已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-planar-flow",
@@ -2208,7 +2388,22 @@
         441010,
         441027
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 35 项「微观可逆与宏观不可逆」；登记陈述：任意可逆保测系统与两次观测，对所有有限熵密度单调的充要条件是运输后的观测包含。面包师变换实际增加 min(j,m)log 2，观测投影漂移为一。",
+      "original_statement": "经典原题「微观可逆与宏观不可逆」；原量词与边界：其他指定物理系统须落实保测动力、观测映射与实际漂移。",
+      "formalization_scope": "Lean 实际核验：Lean 核验二点等权粗粒化的精确平方亏损。置换后的 Shannon 熵及等号条件在。",
+      "textual_proof_scope": "正文承担：用严格凹性证明。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-35 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-entropy；GAlgebra.Research.pair_averaging_loss；thm:research-observer-gap；event-35",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验二点等权粗粒化的精确平方亏损；置换后 Shannon 熵及等号条件由正文严格凹性证明。",
+      "readback_status": "双向等价定理已证：两观测空间整体间隔超阈当且仅当有实测单向单位向量超阈。",
+      "original_status": "任意可逆保测系统与两次观测的充要条件已证；其他指定物理系统须落实保测动力、观测映射与实际漂移，不登记为各系统原命题证毕。",
+      "open_logical_obligations": "其他指定物理系统的保测动力、观测映射与实际漂移。",
+      "discharged_premises": "同一协变空间中的宏观观测投影、完整模型与严格漂移阈值已给定；平方亏损已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-schur",
@@ -2233,7 +2428,22 @@
         441029,
         441046
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 36 项「多体动力学与微扰失效」；登记陈述：有限维任意秩消去块，乃至核和值域有闭补的有界算子，都有重建全部解的核参数。全连接自旋系统跨过临界强度时磁化极限从单点变两点，给出实际漂移。",
+      "original_statement": "经典原题「多体动力学与微扰失效」；原量词与边界：给定其他物理系统的实际压缩谱测度与策略覆盖；未被观测空间生成的正交补不由该测度确定。",
+      "formalization_scope": "Lean 实际核验：在互逆假设下对任意两个分量逐点双向消去并恢复，耦合不需小量界。谱参数与有界可逆性在。",
+      "textual_proof_scope": "正文承担：回读。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-36 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-schur；GAlgebra.Research.schur_fibre；thm:research-compressed-spectrum；event-36",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 在互逆假设下对任意两个分量逐点双向消去并恢复；谱参数与有界可逆性在正文回读。",
+      "readback_status": "精确读数已证：每个有界谱观测及最小生成动力学可在原观测空间精确恢复。",
+      "original_status": "有限维及闭补有界算子的核参数重建与压缩谱精确恢复已证；其他物理系统的压缩谱测度与策略覆盖尚未给出，不登记为各系统原命题证毕。",
+      "open_logical_obligations": "给定其他物理系统的实际压缩谱测度与策略覆盖；未被观测空间生成的正交补不由该测度确定。",
+      "discharged_premises": "自伴多体算子、等距观测嵌入及全部压缩谱测度已给定；逐点消去已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-ergodic",
@@ -2259,7 +2469,22 @@
         441066,
         441083
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 38 项「各态历经破缺」；登记陈述：任意可逆保测变换有不变投影判据。连续双阱 Hamilton 流在全部低正则能级有两个等权分支，高正则能级有一个；共同符号观测的不变投影距离为一。",
+      "original_statement": "经典原题「各态历经破缺」；原量词与边界：给定其他实际系统时，须识别原可达空间、终端目标、协变运输及超阈整体变化。",
+      "formalization_scope": "Lean 实际核验：核验任意长度的整数轨道和及构造周期差分原函数的双向判据。一般保测变换的 Hilbert 空间投影。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-38 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-ergodic；GAlgebra.Research.orbitSum；GAlgebra.Research.periodic_coboundary；thm:research-component-gap；event-38",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验任意长度整数轨道和与构造周期差分原函数的双向判据；一般保测变换的 Hilbert 投影由正文承担。",
+      "readback_status": "双向等价定理已证：单一遍历分量当且仅当两不变投影相等，否则间隔为一。",
+      "original_status": "任意可逆保测变换的投影判据与双阱 Hamilton 流指定能级结论已证；其他实际系统尚未识别，不登记为各系统原命题证毕。",
+      "open_logical_obligations": "给定其他实际系统时须识别原可达空间、终端目标、协变运输及超阈整体变化。",
+      "discharged_premises": "标准概率空间上的保测系统、实际不变代数及常量投影已给定；轨道和判据已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-entropy-observers",
@@ -2346,7 +2571,22 @@
     "subject": "多面体等分解",
     "acceptance": "原问已答（反例）",
     "scope": "立方体与同体积正四面体的 Dehn 不变量不同，排除所有有限合法剪拼链。",
-    "boundary": "原普遍断言由一对实际多面体否定。"
+    "boundary": "原普遍断言由一对实际多面体否定。",
+    "layered_status": {
+      "registered_statement": "第 3 项「多面体等分解」；登记陈述：立方体与同体积正四面体的 Dehn 不变量不同，排除所有有限合法剪拼链。",
+      "original_statement": "经典原题「多面体等分解」；原量词与边界：原普遍断言由一对实际多面体否定。",
+      "formalization_scope": "Lean 实际核验：Lean 核验不变量沿任意合法剪拼链及其逆保持。几何 Dehn 量的可加性、同体积实例与非零角类由。",
+      "textual_proof_scope": "正文承担：证明。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-dissection；GAlgebra.Research.Dissection；GAlgebra.Research.dissection_invariant",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验不变量沿任意合法剪拼链及其逆保持；正文证明 Dehn 量可加性、同体积实例与非零角类。",
+      "readback_status": "反例回读已证：等体积但 Dehn 不变量不同的实际多面体对排除所有有限合法剪拼链。",
+      "original_status": "经典原命题（等体积多面体皆有限等分解）已被反例否定，原问已答。否定性结论不要求再交付正面构造。",
+      "open_logical_obligations": "无。本项为否定性结项，开放义务已由反例消除。",
+      "discharged_premises": "不变量沿剪拼链保持已由 Lean 解除；几何 Dehn 量的可加性与具体角类由正文提供。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-projective-distance",
@@ -2378,7 +2618,22 @@
     "subject": "拓扑群的 Lie 结构",
     "acceptance": "原问已答",
     "scope": "每个 Hausdorff 局部欧氏群有唯一相容光滑群图册。小邻域排除商核，平移覆盖全群。全群第二可数恰当且仅当分量至多可数。",
-    "boundary": "局部欧氏群的原量词和两种流形可数性约定均已说明。"
+    "boundary": "局部欧氏群的原量词和两种流形可数性约定均已说明。",
+    "layered_status": {
+      "registered_statement": "第 5 项「拓扑群的 Lie 结构」；登记陈述：每个 Hausdorff 局部欧氏群有唯一相容光滑群图册。小邻域排除商核，平移覆盖全群。全群第二可数恰当且仅当分量至多可数。",
+      "original_statement": "经典原题「拓扑群的 Lie 结构」；原量词与边界：局部欧氏群的原量词和两种流形可数性约定均已说明。",
+      "formalization_scope": "Lean 实际核验：核验加法格商的小图中等类与点相等等价。一般局部欧氏群用无小子群及 Lie 商逼近定理回读。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-lie-group；GAlgebra.Research.lattice_chart",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验加法格商小图中的等类与点相等等价；正文用无小子群与 Lie 商逼近定理回读局部欧氏群。",
+      "readback_status": "充分回读已证：局部相容光滑群图册的唯一性与两种流形可数性约定回到局部欧氏群原量词。",
+      "original_status": "经典原命题证毕，登记为原问已答。",
+      "open_logical_obligations": "无。原量词与两种可数性约定均已在 scope 与 boundary 中说明。",
+      "discharged_premises": "小图等类判据已由 Lean 解除；平移覆盖全群与第二可数条件由正文完成。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-superposition",
@@ -2407,7 +2662,22 @@
         440616,
         440633
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 13 项「高次方程的函数表达」；登记陈述：在有限半代数选图、图内连续低元复合的协议中，任意给定次数复多项式的全部根含重数可回读，含所有分歧点；全局连续有序平方根有次数障碍。",
+      "original_statement": "经典原题「高次方程的函数表达」；原量词与边界：全局单值或限制图内函数为代数函数时，要按相应协议另行判断。",
+      "formalization_scope": "Lean 实际核验：Lean 对任意有限多项式表达给出二元树并核验求值。连续函数的普遍分解使用 Kolmogorov 定理。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-13 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-superposition；GAlgebra.Research.BinaryFormula；GAlgebra.Research.BinaryFormula.eval；GAlgebra.Research.polynomialFormula；GAlgebra.Research.monomial_eval；GAlgebra.Research.binary_polynomial；thm:research-root-specialization；event-13",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 对任意有限多项式表达给出二元树并核验求值；连续函数的普遍分解调用 Kolmogorov 定理。",
+      "readback_status": "双向等价定理已证：一般塔存在当且仅当全部次数至七的复系数纤维有保重数的同类有限图册。",
+      "original_status": "指定协议域结论已证；全局单值或限制图内函数为代数函数的情形尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "全局单值情形及图内函数限于代数函数时的协议判定。",
+      "discharged_premises": "分裂塔每步至多两参数的前件在一般七次式中成立；二元树求值已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-invariants",
@@ -2421,7 +2691,22 @@
     "subject": "不变量有限生成",
     "acceptance": "原问已答（反例）",
     "scope": "给出五元多项式环上的加法群作用，其不变环等于中间域与原环的交；一阶商中存在任意高次独立坐标。",
-    "boundary": "原普遍有限生成断言由该实际域交环否定。"
+    "boundary": "原普遍有限生成断言由该实际域交环否定。",
+    "layered_status": {
+      "registered_statement": "第 14 项「不变量有限生成」；登记陈述：给出五元多项式环上的加法群作用，其不变环等于中间域与原环的交；一阶商中存在任意高次独立坐标。",
+      "original_statement": "经典原题「不变量有限生成」；原量词与边界：原普遍有限生成断言由该实际域交环否定。",
+      "formalization_scope": "Lean 实际核验：对任意生成表达计算平方零一阶商坐标，核验超过给定支撑界的系数为零。导子不变量的两个结构输入及无穷反例族在。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-invariants；GAlgebra.Research.InvariantJet；GAlgebra.Research.BinaryFormula.inJets；GAlgebra.Research.invariant_jet_bound",
+      "intrinsic_status": "母空间逻辑已证：Lean 对任意生成表达计算平方零一阶商坐标并核验超支撑界系数为零；正文给出导子不变量的两个结构输入与无穷反例族。",
+      "readback_status": "反例回读已证：五元多项式环的加法群作用给出不变环为域交，且一阶商含任意高次独立坐标。",
+      "original_status": "原普遍有限生成断言已由实际域交环否定，原问已答（反例）。",
+      "open_logical_obligations": "无。否定性结论已由反例闭合。",
+      "discharged_premises": "一阶商坐标的支撑界已在 Lean 解除；两个结构输入由正文提供。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-schubert",
@@ -2455,7 +2740,22 @@
         440670,
         440685
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 16 项「代数曲线与曲面拓扑」；登记陈述：任意固定次数的实射影平面曲线与三维射影空间中曲面有全系数的有限拓扑图册。光滑平面曲线以嵌套森林和伪直线去重；已有显式极限环构造。",
+      "original_statement": "经典原题「代数曲线与曲面拓扑」；原量词与边界：固定次数任意平面多项式向量场的极限环数上界与位置。曲面图册允许重复代表。",
+      "formalization_scope": "Lean 实际核验：Lean 核验半径平方和角向速度的两条多项式恒等式。实卵形的单调分区、周期轨道排尽与双曲性。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-16 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-limit-cycles；GAlgebra.Research.radial_flow；thm:research-return-tubes；event-16",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验半径平方和与角向速度的两条多项式恒等式；实卵形单调分区、周期轨道排尽与双曲性由正文承担。",
+      "readback_status": "双向等价定理已证：给定通过首次返回、实根与轨道隔离检验的互不相交管，极限环数目与管数目双向等价。",
+      "original_status": "指定次数与显式构造域结论已证；固定次数任意平面多项式向量场的极限环数上界与位置尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "固定次数任意平面多项式向量场的极限环数上界与位置。",
+      "discharged_premises": "管判据的前件在已构造实例中成立；两条多项式恒等式已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-squares",
@@ -2467,7 +2767,22 @@
     "subject": "有理函数平方和表示",
     "acceptance": "原问已答",
     "scope": "任意多个实变元，非负多项式及在有定义实点处处非负的有理函数均在原分式域内有有限平方和表示。",
-    "boundary": "已覆盖有理函数情形，分母零点按原定义域处理。"
+    "boundary": "已覆盖有理函数情形，分母零点按原定义域处理。",
+    "layered_status": {
+      "registered_statement": "第 17 项「有理函数平方和表示」；登记陈述：任意多个实变元，非负多项式及在有定义实点处处非负的有理函数均在原分式域内有有限平方和表示。",
+      "original_statement": "经典原题「有理函数平方和表示」；原量词与边界：已覆盖有理函数情形，分母零点按原定义域处理。",
+      "formalization_scope": "Lean 实际核验：核验两平方和的乘法恒等式。预序的分离、实闭域量词消去、通分及有理函数的原域回读在。",
+      "textual_proof_scope": "正文承担：证明。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-squares；GAlgebra.Research.squares_product",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验两平方和的乘法恒等式；正文证明预序分离、实闭域量词消去、通分与原分式域回读。",
+      "readback_status": "充分回读已证：任意多个实变元的非负多项式及有定义实点处处非负的有理函数在原分式域内有有限平方和表示。",
+      "original_status": "经典原命题证毕，登记为原问已答。",
+      "open_logical_obligations": "无。分母零点按原定义域处理，已覆盖。",
+      "discharged_premises": "乘法恒等式已由 Lean 解除；实闭域量词消去为所引经典输入。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-tiling",
@@ -2494,7 +2809,22 @@
         440704,
         440719
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 18 项「空间铺砌与最优配置」；登记陈述：已有铺砌群、格和三维等球结果。任意紧凸实体及紧朝向集都有统一双侧容器密度界和达到最优大球真极限的实际堆积；半代数输入可给任意精度。",
+      "original_statement": "经典原题「空间铺砌与最优配置」；原量词与边界：指定形体的精确最优密度与最优构型分类，包括正四面体等情形。",
+      "formalization_scope": "Lean 实际核验：核验整数格坐标的唯一余量读数和任意有限胞腔的修正体积界。晶体群有限性、三维球堆积的局部估计与达到格。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-18 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-tiling；GAlgebra.Research.lattice_tile；GAlgebra.Research.transitive_factor；GAlgebra.Research.packing_volume_bound；thm:research-packing-dual；event-18",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验整数格坐标唯一余量读数与任意有限胞腔修正体积界；晶体群有限性、三维球堆积局部估计由正文承担。",
+      "readback_status": "充分回读已证：最优上密度等于不变测度最大平均，也等于所有有限余边界修正的极小上界。",
+      "original_status": "指定形体与统一双侧密度界结论已证；指定形体的精确最优密度与最优构型分类尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "正四面体等指定形体的精确最优密度与最优构型分类。",
+      "discharged_premises": "紧凸体与允许旋转的协议前件在已登记域内成立；修正体积界已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-uniformization",
@@ -2506,7 +2836,22 @@
     "subject": "解析关系单值化",
     "acceptance": "原问已答",
     "scope": "所有连通第二可数 Riemann 曲面的万有覆盖统一为球面、平面或圆盘；可沿全部路径延拓的芽单值，上方函数有确切下降判据。",
-    "boundary": "原问按单复变量关系的正规化曲面验收。"
+    "boundary": "原问按单复变量关系的正规化曲面验收。",
+    "layered_status": {
+      "registered_statement": "第 22 项「解析关系单值化」；登记陈述：所有连通第二可数 Riemann 曲面的万有覆盖统一为球面、平面或圆盘；可沿全部路径延拓的芽单值，上方函数有确切下降判据。",
+      "original_statement": "经典原题「解析关系单值化」；原量词与边界：原问按单复变量关系的正规化曲面验收。",
+      "formalization_scope": "Lean 实际核验：对任意覆盖变换指标核验纤维读数下降的双向判据。解析延拓、亏格零、归一化单叶图紧性和三种标准域由。",
+      "textual_proof_scope": "正文承担：证明。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-uniformization；GAlgebra.Research.deck_descent",
+      "intrinsic_status": "母空间逻辑已证：Lean 对任意覆盖变换指标核验纤维读数下降的双向判据；正文证明解析延拓、亏格零与三种标准域。",
+      "readback_status": "充分回读已证：所有连通第二可数 Riemann 曲面的万有覆盖统一为球面、平面或圆盘，芽单值有确切下降判据。",
+      "original_status": "经典原命题按单复变量关系的正规化曲面证毕，登记为原问已答。",
+      "open_logical_obligations": "无。boundary 明确按正规化曲面验收。",
+      "discharged_premises": "下降双向判据已在 Lean 解除；单叶图紧性由正文完成。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-hodge",
@@ -2532,7 +2877,22 @@
         440809,
         440824
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 24 项「Hodge 猜想」；登记陈述：除子、曲线、所列低维情形及射影空间乘积有实际代数代表。全域命题与所有偶数复维簇的中间本原有理 Hodge 类有代数代表等价。固定簇、嵌入及余维后有共同次数判据。判别式一的 Weil 型四维阿贝尔簇及其各次幂已有代数性见证。",
+      "original_statement": "经典原题「Hodge 猜想」；原量词与边界：对一般簇取得覆盖该余维全部有理 Hodge 类的满秩循环矩阵。全域亦可经所有偶维中间本原类的代数代表回读。",
+      "formalization_scope": "Lean 实际核验：核验原上同调中余核零的等价及给定代数代表的求和回读。除子、曲线、低维全域及射影空间乘积的实际循环由。",
+      "textual_proof_scope": "正文承担：构造。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-24 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-hodge；GAlgebra.Research.cycle_obstruction；GAlgebra.Research.realise_cycle_sum；thm:research-hodge-chow；event-24",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验原上同调中余核零的等价及给定代数代表的求和回读；除子、曲线、低维全域及射影空间乘积的实际循环由正文构造。",
+      "readback_status": "双向等价定理已证：固定簇、嵌入与余维后，每个有理 Hodge 类有代数代表当且仅当存在共同次数上界 D 使次数至多 D 的实际循环类矩阵 Gram 行列式为正。",
+      "original_status": "除子、曲线、所列低维情形及射影空间乘积的指定域结论已证；一般簇的全域 Hodge 猜想尚未覆盖，不登记为原命题证毕。",
+      "open_logical_obligations": "对一般簇取得覆盖该余维全部有理 Hodge 类的满秩循环矩阵；或取得所有偶维中间本原类的代数代表以完成全域回读。",
+      "discharged_premises": "固定簇的有限次数上界前件在已构造循环中成立；余核零等价与求和回读已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-continuous-projective",
@@ -2544,7 +2904,22 @@
     "subject": "距离几何",
     "acceptance": "原问已答",
     "scope": "任意维实凸射影图中的全部连续直线最短距离，由光滑 Hamel 数据的非退化局部一致极限生成并识别；给出严格三角、闭球紧性和射影图册的运输判据。",
-    "boundary": "原问按连续实射影距离的标准题面验收。"
+    "boundary": "原问按连续实射影距离的标准题面验收。",
+    "layered_status": {
+      "registered_statement": "第 4 项「距离几何」；登记陈述：任意维实凸射影图中的全部连续直线最短距离，由光滑 Hamel 数据的非退化局部一致极限生成并识别；给出严格三角、闭球紧性和射影图册的运输判据。",
+      "original_statement": "经典原题「距离几何」；原量词与边界：原问按连续实射影距离的标准题面验收。",
+      "formalization_scope": "Lean 实际核验：核验任意精度端点误差下的线段相加回读。",
+      "textual_proof_scope": "正文承担：由仿射平滑、沿线微分及 Hamel 识别给出所有连续度量的生成与运输。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-continuous-projective；GAlgebra.Research.segment_limit",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验任意精度端点误差下的线段相加回读；正文由仿射平滑、沿线微分与 Hamel 识别给出全部连续度量的生成和运输。",
+      "readback_status": "充分回读已证：严格三角、闭球紧性与射影图册运输判据回到连续实射影距离的标准题面。",
+      "original_status": "经典原命题按连续实射影距离的标准题面证毕，登记为原问已答。",
+      "open_logical_obligations": "无。boundary 已声明原问按标准题面验收。",
+      "discharged_premises": "线段相加回读在任意精度端点误差下已由 Lean 解除；Hamel 识别与极限生成由正文完成。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-refined-intersection",
@@ -2556,7 +2931,22 @@
     "subject": "Schubert 枚举几何",
     "acceptance": "原问已答",
     "scope": "固定 Schubert 几何范畴的任意位置用精化交类处理横截点、适当交重数及过量交；真一参数族给出守恒范围。五个一般复圆锥的公切圆锥恰有 3264 条。",
-    "boundary": "原问按交点数、重数和同调运输的严格基础验收。各历史枚举数须给其具体几何输入。"
+    "boundary": "原问按交点数、重数和同调运输的严格基础验收。各历史枚举数须给其具体几何输入。",
+    "layered_status": {
+      "registered_statement": "第 15 项「Schubert 枚举几何」；登记陈述：固定 Schubert 几何范畴的任意位置用精化交类处理横截点、适当交重数及过量交；真一参数族给出守恒范围。五个一般复圆锥的公切圆锥恰有 3264 条。",
+      "original_statement": "经典原题「Schubert 枚举几何」；原量词与边界：原问按交点数、重数和同调运输的严格基础验收。各历史枚举数须给其具体几何输入。",
+      "formalization_scope": "Lean 实际核验：在精化特化与真推前的相容律下，核验任意分量表的纤维总度数。法锥、过量丛、Tor 重数及适用边界由。",
+      "textual_proof_scope": "正文承担：给出。",
+      "cross_validation_status": "未登记独立原空间交叉验证；此缺项不构成已闭合母空间证明的附加前提。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-refined-intersection；GAlgebra.Research.fibre_degrees",
+      "intrinsic_status": "母空间逻辑已证：Lean 在精化特化与真推前相容律下核验任意分量表的纤维总度数；正文给出法锥、过量丛、Tor 重数及适用边界。",
+      "readback_status": "充分回读已证：固定 Schubert 几何范畴的任意位置由精化交类处理横截点与重数；五个一般圆锥的公切圆锥恰有 3264 条。",
+      "original_status": "经典原命题按交点数、重数与同调运输的严格基础证毕，登记为原问已答。",
+      "open_logical_obligations": "各历史枚举数须给其具体几何输入，属实例层职责。",
+      "discharged_premises": "纤维总度数恒等式已由 Lean 解除；真一参数族的守恒范围由正文完成。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-five-conics",
@@ -2765,7 +3155,22 @@
         440496,
         440513
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 6 项「物理学公理化」；登记陈述：任意给定物理扇区、合法接口边、动作及观测；同步变号的两扇区取得显式重建。",
+      "original_statement": "经典原题「物理学公理化」；原量词与边界：实际各扇区的可检验公理、尺度极限和观察对应仍须按指定物理系统提供。",
+      "formalization_scope": "Lean 实际核验：任意值域的唯一商因子、一步作用的下降及无限制长度的实验串回读。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-06 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-physics-sectors；GAlgebra.Research.Physics.sector_gluing；GAlgebra.Research.Physics.sector_dynamics_iff；thm:research-physics-sectors；event-06",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验任意值域唯一商因子、一步作用下降与无限制长度实验串回读；同步变号两扇区有显式重建。",
+      "readback_status": "双向等价定理已证：共同商定律存在唯一且保持任意有限实验串，反向推出全部逐边条件。",
+      "original_status": "双向等价定理已证；实际各扇区的可检验公理、尺度极限与观察对应仍须按指定物理系统提供，故不登记为各具体扇区的原命题证毕。",
+      "open_logical_obligations": "各具体物理扇区的可检验公理、尺度极限和观察对应尚未提供。此为原空间交叉验证职责，不属于母空间逻辑未闭合义务。",
+      "discharged_premises": "逐边观测相等与两端同商类的前件在已登记扇区内成立；重建方向由 Lean 核验。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-physics-yang-mills",
@@ -2781,7 +3186,7 @@
     "subject": "Yang–Mills 存在性与质量缺口",
     "acceptance": "双向等价已证",
     "scope": "在已识别的连续理论上，稠密源的逐测试收敛给出谱隙充要判据。反射 Gram 核有归一化正极限、非零中心化态和满足对称、收缩及零时连续条件的时间平移时，可重建连续时间能量。无限维对角模型得到精确隙，单方格得到转移谱隙。",
-    "boundary": "四维原题待证的是，对每个紧单规范群 G，存在符合原题公理的非平凡四维连续 Yang–Mills 理论，且存在该理论的正谱隙 m_G > 0。沿本判据证明时，同一个 m_G 覆盖该理论的全部隙内测试。",
+    "boundary": "四维原题尚未纳入本项登记陈述的结论是，对每个紧单规范群 G，存在符合原题公理的非平凡四维连续 Yang–Mills 理论，且存在该理论的正谱隙 m_G > 0。沿本判据证明时，同一个 m_G 覆盖该理论的全部隙内测试。",
     "intrinsic_readback": {
       "type": "AB",
       "kind": "双向等价",
@@ -2795,7 +3200,22 @@
         440826,
         440843
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 25 项「Yang–Mills 存在性与质量缺口」；登记陈述：在已识别的连续理论上，稠密源的逐测试收敛给出谱隙充要判据。反射 Gram 核有归一化正极限、非零中心化态和满足对称、收缩及零时连续条件的时间平移时，可重建连续时间能量。无限维对角模型得到精确隙，单方格得到转移谱隙。",
+      "original_statement": "经典原题「Yang–Mills 存在性与质量缺口」；原量词与边界：四维原题尚未纳入本项登记陈述的结论是，对每个紧单规范群 G，存在符合原题公理的非平凡四维连续 Yang–Mills 理论，且存在该理论的正谱隙 m_G > 0。沿本判据证明时，同一个 m_G 覆盖该理论的全部隙内测试。",
+      "formalization_scope": "Lean 实际核验：内核核验一般系数的逐测试极限等价、语义能量界、单方格规范化与转移谱。",
+      "textual_proof_scope": "正文承担：用谱定理完成连续算子回读。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-25 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-physics-yang-mills；GAlgebra.Research.Physics.spectral_cut_iff；GAlgebra.Research.Physics.vacuum_energy_bound；GAlgebra.Research.Physics.plaquette_gauge；GAlgebra.Research.Physics.plaquette_transfer；GAlgebra.Research.Physics.no_uniform_plaquette_gap；thm:research-physics-yang-mills；thm:research-physics-reconst…",
+      "intrinsic_status": "母空间内蕴部分已证：Lean 核验一般系数的逐测试极限等价、语义能量界、单方格规范化与转移谱；正文用谱定理完成连续算子回读。",
+      "readback_status": "双向等价定理已证：连续能谱在隙内开区间为空当且仅当对每个测试、每个正精度和每个起始尺度都有不早于该尺度的一项读数低于该精度。",
+      "original_status": "已识别连续理论上的谱隙判据已证；四维原题对每个紧单规范群 G 的存在性与正谱隙 m_G>0 尚不属于本项登记陈述，不登记为原命题证毕。",
+      "open_logical_obligations": "对每个紧单规范群 G，构造符合原题公理的非平凡四维连续 Yang–Mills 理论并证明其正谱隙 m_G>0；同一 m_G 覆盖该理论全部隙内测试。",
+      "discharged_premises": "连续理论识别、正阈值与稠密源前件在已识别理论上成立；逐测试极限等价已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-physics-measurement",
@@ -2822,7 +3242,22 @@
         440918,
         440937
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 30 项「量子引力与测量」；登记陈述：合法双能级密度矩阵、二值 Lüders 操作、实几何指针；给出非零相干开放邻域内的严格反事实损伤和稳定停机。",
+      "original_statement": "经典原题「量子引力与测量」；原量词与边界：实际量子引力理论的离散态、连续几何、动力学及可观测量对应须另行构造和验证。",
+      "formalization_scope": "Lean 实际核验：内核核验去相干、平方损伤、固定点、相反相位的不可区分性与几何读数。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-30 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-physics-measurement；GAlgebra.Research.Physics.luders_readback；GAlgebra.Research.Physics.phase_pair；GAlgebra.Research.Physics.geometry_pointer；thm:research-physics-measurement；event-30",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验去相干、平方损伤、固定点、相反相位不可区分性与几何读数。",
+      "readback_status": "精确读数已证：联合几何均值为 g+(1-p)h，平方损伤为 2(c²+d²)，第二次去相干保持终态。",
+      "original_status": "二能级 Lüders 测量与实几何指针的精确读数已证；实际量子引力理论的离散态、连续几何与可观测量对应尚未构造，不登记为物理原命题证毕。",
+      "open_logical_obligations": "实际量子引力理论的离散态、连续几何、动力学及可观测量对应的独立构造与验证。",
+      "discharged_premises": "同一制备仅切换测量操作、两个几何指针分支及 Born 权重已给定；读数为 Lean 内核核验。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-physics-radiation",
@@ -2850,7 +3285,22 @@
         440939,
         440955
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 31 项「黑洞信息」；登记陈述：固定正文的有限等距编码、可访问的辐射基和对角相位校正，恢复判据覆盖任意编码态及其参考系。交换编码完整恢复，内部留下正交标签的编码丢失相位。",
+      "original_statement": "经典原题「黑洞信息」；原量词与边界：实际形成与蒸发的引力演化及其辐射边界代数、物理内积和编码对应仍须给出。",
+      "formalization_scope": "Lean 实际核验：内核核验振幅偏迹、含参考系的原标识及相位校正判据和两种环境。任意解码的必要性由。",
+      "textual_proof_scope": "正文承担：的迹距离收缩给出。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-31 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-physics-radiation；GAlgebra.Research.Physics.exterior_gram；GAlgebra.Research.Physics.exterior_recovery_iff；GAlgebra.Research.Physics.phase_corrected_recovery_iff；GAlgebra.Research.Physics.radiation_examples；thm:research-physics-radiation；event-31",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验振幅偏迹、含参考系的原标识与相位校正判据及两种环境；任意解码必要性由正文迹距离收缩给出。",
+      "readback_status": "双向等价定理已证：全部编码态连同参考系可经对角校正恢复当且仅当逐对校正后的环境 Gram 元均为一。",
+      "original_status": "固定有限等距编码与辐射基的恢复判据已证；实际形成与蒸发的引力演化及辐射边界代数尚未给出，不登记为物理原命题证毕。",
+      "open_logical_obligations": "实际形成与蒸发的引力演化、辐射边界代数、物理内积和编码对应。",
+      "discharged_premises": "内部环境振幅、辐射基标识与对角幺正校正已给定；Gram 判据已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-physics-wigner",
@@ -2877,7 +3327,22 @@
         441085,
         441099
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 39 项「Wigner 数学有效性问题」；登记陈述：同一实验接口上的两个系统以全部有限实验预测刻画行为等价。二维特例固定转移矩阵 M 和线性传感器，候选序列满足由 M 的迹与行列式确定的同一二阶递推时，前两次读数相同即等价于所有后继读数相同。",
+      "original_statement": "经典原题「Wigner 数学有效性问题」；原量词与边界：新的经验对象须取得独立的物理标定、动力学及观测误差控制。",
+      "formalization_scope": "Lean 实际核验：内核核验两系统的共同行为商，以及固定二维转移与相应二阶标量递推之间的交织和两样本判据。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-39 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-physics-wigner；GAlgebra.Research.Physics.common_prediction_iff；GAlgebra.Research.Physics.recurrence_exact；GAlgebra.Research.Physics.two_samples_iff；thm:research-physics-wigner；event-39",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验两系统共同行为商及固定二维转移与二阶标量递推的交织和两样本判据。",
+      "readback_status": "双向等价定理已证：行为商同类等价于全部有限实验预测一致；二维模型与指定标量递推等价于两次初始采样相符。",
+      "original_status": "同一实验接口上的行为等价判据已证；新的经验对象须独立物理标定，不登记为经验原命题证毕。",
+      "open_logical_obligations": "新经验对象的独立物理标定、动力学及观测误差控制。",
+      "discharged_premises": "原动作、观测与合法实验串已给定；二维特例的矩阵与线性传感器已固定。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "prop:research-physics-events",
@@ -2923,7 +3388,22 @@
         440404,
         440422
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 1 项「连续统假设」；登记陈述：一阶 ZFC 及同一语言中的 CH，元理论从两个相对模型回读两个不可证方向。",
+      "original_statement": "经典原题「连续统假设」；原量词与边界：结论相对于 ZFC 相容性。本包核验模型到不可证的推理，力迫与可构造宇宙取自所引文献。",
+      "formalization_scope": "Lean 实际核验：从正反模型和可靠性排除两个证明方向。实际 ZFC 扩展的相对相容性及一阶完备性在。",
+      "textual_proof_scope": "正文承担：调用。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-01 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-continuum；GAlgebra.Research.Logic.independent_of_models；thm:research-continuum；event-01",
+      "intrinsic_status": "母空间逻辑已证：Lean 的 GAlgebra.Research.Logic.independent_of_models 核验从两个相对模型到不可证结论的推理；正文调用一阶完备性与相对相容性构造。",
+      "readback_status": "相对独立性回读已证：两方向不可证结论在同一阶语言 CH 上回读。回读定理本身已证，不等于 ZFC 内绝对证明 CH 或其否定。",
+      "original_status": "相对独立性结论已证：在 ZFC 相容的元理论前提下，ZFC 既不能证 CH 也不能证其否定；原题按相对独立性结项，不登记为绝对证毕。",
+      "open_logical_obligations": "力迫与可构造宇宙的相对相容性构造取自所引经典文献，本包未独立形式化；ZFC 相容性本身不在 ZFC 内可证，属元理论前提。",
+      "discharged_premises": "模型到不可证的标准推理已由 Lean 解除；两种扩理论的相对相容性以所引经典构造为已证输入。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-consistency",
@@ -2951,7 +3431,22 @@
         440424,
         440441
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 2 项「算术相容性」；登记陈述：标准自然数模型及带参数归纳，内部界限适用于满足所列条件的相容理论。",
+      "original_statement": "经典原题「算术相容性」；原量词与边界：正文给出一阶语法的模型论证。Lean 核验浅嵌入和 Löb 推导，希尔伯特原纲领要求的有穷主义基础另议。",
+      "formalization_scope": "Lean 实际核验：核验带参数归纳的自然数浅嵌入可靠性、Löb 推导和内部相容性界限。完整 PA 的语法解释。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-02 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-consistency；GAlgebra.Research.Logic.arithmetic_sound；GAlgebra.Research.Logic.arithmetic_consistent；GAlgebra.Research.Logic.loeb；GAlgebra.Research.Logic.consistency_boundary；thm:research-consistency；event-02",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验带参数归纳的自然数浅嵌入可靠性、Löb 推导与内部相容性界限；完整 PA 语法解释在正文。",
+      "readback_status": "相容性界限回读已证：元理论得到 PA 相容性，对象理论内推不出自身的标准相容句。",
+      "original_status": "相容性界限结论已证。希尔伯特原纲领要求的有穷主义基础另议，故不登记为原纲领完整证毕。",
+      "open_logical_obligations": "希尔伯特原纲领的有穷主义基础实现尚未完成；完整 PA 语法解释由正文承担，未进入 Lean 形式化。",
+      "discharged_premises": "浅嵌入可靠性、Löb 推导与内部界限三项前提已在 Lean 内核解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-diophantine",
@@ -2977,7 +3472,22 @@
         440564,
         440580
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 10 项「丢番图方程可判定性」；登记陈述：自然数根以整数四平方和编码，原量词覆盖任意有限元数；核验从可计算归约到否定答案。",
+      "original_statement": "经典原题「丢番图方程可判定性」；原量词与边界：MRDP 和四平方定理是正文调用的经典输入。指定方程可另验正、负证书。",
+      "formalization_scope": "Lean 实际核验：核验可执行归约的复合与对角排除。整数方程的原域化由。",
+      "textual_proof_scope": "正文承担：调用 MRDP 与四平方定理。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-10 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-diophantine；GAlgebra.Research.Logic.diophantine_reduction；GAlgebra.Research.Logic.diagonal_undecidable；thm:research-diophantine；event-10",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验可执行归约的复合与对角排除；正文调用 MRDP 与四平方定理完成整数方程原域化。",
+      "readback_status": "不可判定性回读已证：不存在判定任意整数系数多元多项式有无整数根的总算法。",
+      "original_status": "不可判定性结论已证，登记为原问已答（否定性结项）。",
+      "open_logical_obligations": "指定方程的正负证书可另验；此为实例层职责，不构成原命题附加前提。",
+      "discharged_premises": "有效多项式编码、可执行复合与对角排除已在 Lean 解除；MRDP 与四平方定理为所引经典输入。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-incompleteness",
@@ -3003,7 +3513,22 @@
         440882,
         440898
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 28 项「Gödel 不完备性解耦」；登记陈述：固定对角句和逐数可检验的证明码。Rosser 句的两个不可证方向与其标准模型真值分别验收。",
+      "original_statement": "经典原题「Gödel 不完备性解耦」；原量词与边界：算术的语法编码、逐数表示与对角引理见所引经典证明。可执行证明搜索的超时只能报告已搜前缀。",
+      "formalization_scope": "Lean 实际核验：核验 Rosser 两组有界检验的排除步骤及可靠解释下的 Gödel 真值。对角编码取经典输入。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-28 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-incompleteness；GAlgebra.Research.Logic.rosser_exclusion；GAlgebra.Research.Logic.diagonal_truth；thm:research-incompleteness；event-28",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验 Rosser 两组有界检验的排除步骤及可靠解释下的 Gödel 真值；对角编码取经典输入。",
+      "readback_status": "不可证性回读已证：Rosser 句正反两方向均不可证；对可靠解释另取得标准 Gödel 句真值。",
+      "original_status": "不可证性结论已证，登记为原命题在回读处结项。",
+      "open_logical_obligations": "可执行证明搜索的超时只能报告已搜前缀，属实例层记录，不构成开放逻辑义务。",
+      "discharged_premises": "一致且有效公理化并含 Robinson 算术的前件已登记；可靠解释为真值结论的附加前提，未被删除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-halting",
@@ -3029,7 +3554,22 @@
         440900,
         440916
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 29 项「图灵停机问题」；登记陈述：对角机排除全域判定；单机正例由轨迹回读，否定端可取全部可达态为见证。",
+      "original_statement": "经典原题「图灵停机问题」；原量词与边界：一般可达不变域未必可判定。单个有限前缀本身不能证成无限不停止。",
+      "formalization_scope": "Lean 实际核验：从可执行分支编译构造矛盾。用全部可达态证明逐时刻不停机与封闭不变域等价。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-29 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-halting；GAlgebra.Research.Logic.diagonal_undecidable；GAlgebra.Research.Logic.nonhalting_iff_invariant；thm:research-halting；event-29",
+      "intrinsic_status": "母空间逻辑已证：Lean 从可执行分支编译构造对角矛盾，并用全部可达态证明逐时刻不停机与封闭不变域等价。",
+      "readback_status": "不可判定性回读已证：无全停的通用停机判定器；单机无限避开停止集等价于存在封闭安全不变域。",
+      "original_status": "图灵停机不可判定性结论已证，登记为原命题在回读处结项。",
+      "open_logical_obligations": "一般可达不变域未必可判定；单个有限前缀不能证成无限不停止，两者均为边界而非开放义务。",
+      "discharged_premises": "程序可编译布尔分支与循环的前件已登记；对角排除已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-complexity",
@@ -3056,7 +3596,22 @@
         441048,
         441064
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 37 项「Kolmogorov–Chaitin 算法信息边界」；登记陈述：短程序计数覆盖每个字长。有界长度的实际证明搜索器给出依赖理论及编码的门槛。",
+      "original_statement": "经典原题「Kolmogorov–Chaitin 算法信息边界」；原量词与边界：不提供对每个字的最短描述算法。程序大小及所枚举证明以指定描述机和理论为准。",
+      "formalization_scope": "Lean 实际核验：核验每个长度的计数、最短描述排除及证明搜索的全阈值上界。自定界程序的长度估计。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-37 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-complexity；GAlgebra.Research.Logic.incompressible_word；GAlgebra.Research.Logic.description_exclusion；GAlgebra.Research.Logic.proof_search_ceiling；thm:research-complexity；event-37",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验每个字长的计数、最短描述排除及证明搜索的全阈值上界；自定界程序长度估计在正文。",
+      "readback_status": "描述长度界回读已证：每个长度均有不可压缩字，每个这样的理论都有其可证具体复杂度下界的统一上限。",
+      "original_status": "描述长度界结论已证；不提供对每个字的最短描述算法，此为非原命题义务，不因此降级已证结论。",
+      "open_logical_obligations": "无。不提供逐字最短描述算法是题面边界而非开放义务。",
+      "discharged_premises": "固定通用描述机、有效证明枚举与可靠下界条件已登记；全阈值上界已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-landscape",
@@ -3083,7 +3638,22 @@
         440974,
         440991
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 33 项「蛋白质折叠的组合爆炸」；登记陈述：有限分层图自动取得达到性。两选择分层图有显式最优路径，反射吸收链有线性到达时间界。",
+      "original_statement": "经典原题「蛋白质折叠的组合爆炸」；原量词与边界：实际蛋白的构象空间、势能、转移速率和实验终态对应须由该系统提供。",
+      "formalization_scope": "Lean 实际核验：核验任意图路径的势下界、在最小代价达到时的充要性及有理生存概率部分和估计。",
+      "textual_proof_scope": "正文承担：取单调极限。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-33 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-landscape；GAlgebra.Research.Life.walk_bound；GAlgebra.Research.Life.landscape_duality；GAlgebra.Research.Life.hitting_time_bound；thm:research-landscape；event-33",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验任意图路径势下界、最小代价达到的充要性及有理生存概率部分和估计；正文取单调极限。",
+      "readback_status": "双向等价定理已证：路径最优当且仅当有端点取等的可行势；生存概率部分和受控推出平均首次到达时间上界。",
+      "original_status": "有限分层图与显式最优路径结论已证；实际蛋白的构象空间、势能、转移速率与实验终态对应尚未提供，不登记为物理原命题证毕。",
+      "open_logical_obligations": "实际蛋白的构象空间、势能、转移速率和实验终态对应由该系统提供。",
+      "discharged_premises": "合法路径、最小代价达到与统一正漂移前件已在指定图与链上解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-emergence",
@@ -3109,7 +3679,22 @@
         441101,
         441118
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 40 项「复杂涌现」；登记陈述：给定有限 Markov 链和满射宏观变量，同一纤维的各代表向每个宏观块的一步转移质量相等，恰可定义保持所有时刻预测的唯一宏观核。Lean 对有理观测核验交织，并精确算出双位翻转例的三个宏观状态的转移。",
+      "original_statement": "经典原题「复杂涌现」；原量词与边界：具体系统的宏观变量、实际转移核及二者的标定由该系统确定。",
+      "formalization_scope": "Lean 实际核验：对有理观测核验唯一后继算子和所有时间步的交换式，并算出双位翻转的三个宏观转移。有限实核。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-40 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-emergence；GAlgebra.Research.Life.lumping_iff；GAlgebra.Research.Life.two_bit_transition；thm:research-emergence；event-40",
+      "intrinsic_status": "母空间逻辑已证：Lean 对有理观测核验唯一后继算子与所有时间步交换式，并算出双位翻转三个宏观转移；有限实核在正文。",
+      "readback_status": "双向等价定理已证：存在唯一保持所有时刻和所有宏观观测的转移核当且仅当块和一致。",
+      "original_status": "给定有限 Markov 链与满射宏观变量的判据已证；具体系统的宏观变量、转移核及标定由该系统确定，不登记为各系统原命题证毕。",
+      "open_logical_obligations": "具体系统的宏观变量、实际转移核及二者的标定。",
+      "discharged_premises": "满射宏观变量、原 Markov 核与一步转移质量纤维一致性已给定；交织式已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-grounding",
@@ -3134,7 +3719,22 @@
         440957,
         440972
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 32 项「符号接地」；登记陈述：任意探针族与值域，双位符号示例给出缺来源时冲突及补入约定后的全域解码。",
+      "original_statement": "经典原题「符号接地」；原量词与边界：外部所指对象及来源真实性需要独立标定。唯一性只量化实际取得的观测包。",
+      "formalization_scope": "Lean 实际核验：核验任意探针和目标上的异目标分离与实际包上唯一解码的两个方向。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-32 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-grounding；GAlgebra.Research.Information.grounding_iff；thm:research-grounding；event-32",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验任意探针与目标上的异目标分离与实际包上唯一解码的两个方向。",
+      "readback_status": "双向等价定理已证：探针分离每一对异目标世界当且仅当所有实际观测包上存在唯一正确解码。",
+      "original_status": "给定真实来源约束与全部合法世界的判据已证；外部所指对象及来源真实性需独立标定，不登记为经验原命题证毕。",
+      "open_logical_obligations": "外部所指对象及来源真实性的独立标定；唯一性仅量化实际取得的观测包。",
+      "discharged_premises": "真实来源约束、全部合法世界、观测探针和指定指称或真值已给定。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-semantic-entropy",
@@ -3159,7 +3759,22 @@
         440993,
         441008
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 34 项「Shannon 信息的语义盲区」；登记陈述：正文对有限实概率证明条件熵为零与正确解码的等价，并给出消息熵相同、目标相反的例子。Lean 核验非负有理权上的支持判据及零质量行的处置。",
+      "original_statement": "经典原题「Shannon 信息的语义盲区」；原量词与边界：具体语义标签与来源在联合分布中指定，消息边际分布本身不足以辨识目标。",
+      "formalization_scope": "Lean 实际核验：核验非负有理联合质量的无碰撞判据和零行处理。有限实分布的条件熵等价及相反解码例。",
+      "textual_proof_scope": "正文承担：。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-34 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-semantic-entropy；GAlgebra.Research.Information.semantic_collision_iff；thm:research-semantic-entropy；event-34",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验非负有理联合质量的无碰撞判据与零行处理；正文证明有限实分布的条件熵等价及相反解码例。",
+      "readback_status": "双向等价定理已证：条件熵为零、正支撑内无异标签碰撞、原对象上零误差解码三者等价。",
+      "original_status": "有限联合分布与非负有理权上的等价定理已证；具体语义标签与来源须在联合分布中指定，不另行登记为经验原命题证毕。",
+      "open_logical_obligations": "具体语义标签与来源的指定；消息边际分布本身不足以辨识目标，属边界说明。",
+      "discharged_premises": "有限熵结论的归一化要求与零概率行返回空已明确；无碰撞判据已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-report",
@@ -3186,7 +3801,22 @@
         441205,
         441224
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 44 项「意识硬问题」；登记陈述：回读覆盖固定动作与报告系统的所有良基自适应实验。四态主动回写例中，终态合并两个前态，终态读数和预先存档的一位可唯一恢复前态。",
+      "original_statement": "经典原题「意识硬问题」；原量词与边界：现象体验与可观察模型变量的对应仍需独立证据。",
+      "formalization_scope": "Lean 实际核验：对良基自适应实验和动作串证明双向等价，给出全协议下同报告且潜在位相反的一对状态。",
+      "textual_proof_scope": "正文承担题面所述数学推导。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-44 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-report；GAlgebra.Research.Information.script_read；GAlgebra.Research.Information.adaptive_iff；GAlgebra.Research.Information.hidden_report；thm:research-report；event-44",
+      "intrinsic_status": "母空间逻辑已证：Lean 对良基自适应实验和动作串证明双向等价，并给出全协议下同报告且潜在位相反的一对状态。",
+      "readback_status": "双向等价定理已证：全部自适应实验不可区分等价于全部有限动作串不可区分；四态主动回写例给出唯一恢复。",
+      "original_status": "固定动作与报告系统上的可观察判据已证；现象体验与可观察模型变量的对应仍需独立证据，不登记为意识原命题证毕。",
+      "open_logical_obligations": "现象体验与可观察模型变量对应的独立证据。此为经验交叉验证职责，不属于母空间逻辑未闭合义务。",
+      "discharged_premises": "固定确定性动作与报告及良基观测树前件已给定；自适应与有限串等价已在 Lean 解除。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-arrow",
@@ -3212,7 +3842,22 @@
         441120,
         441139
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 41 项「Arrow 社会选择不可能性」；登记陈述：分割决胜联盟并扩张有序对，对每个合法规则取得独裁者的存在性。两人反馈例另验偏好变化的因果作用。",
+      "original_statement": "经典原题「Arrow 社会选择不可能性」；原量词与边界：独裁者结论按所列原公理和严格个人剖面成立。反馈结论限于另行指定的干预模型。",
+      "formalization_scope": "Lean 实际核验：从成对规则、全体一致和社会传递推出胜集扩张及单人独裁。在。",
+      "textual_proof_scope": "正文承担：中由任意严格个人剖面取得成对规则。",
+      "cross_validation_status": "回读事件已在 proof-index.md#event-41 独立登记；有限模型回执只覆盖该登记窗，不替代母空间逻辑证明。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-arrow；GAlgebra.Research.Governance.field_expansion；GAlgebra.Research.Governance.arrow_dictator；thm:research-arrow；event-41",
+      "intrinsic_status": "母空间逻辑已证：Lean 从成对规则、全体一致与社会传递推出胜集扩张及单人独裁；正文由任意严格个人剖面取得成对规则。",
+      "readback_status": "不可能性回读已证：存在固定选民，其全部严格比较决定社会严格比较，所列条件与非独裁性不能并立。",
+      "original_status": "不可能性结论已证，登记为原命题在回读处结项。",
+      "open_logical_obligations": "反馈结论限于另行指定的干预模型，属独立题面，不构成 Arrow 原命题开放义务。",
+      "discharged_premises": "有限非空选民、至少三项、严格个人排序的无约束域及两条社会选择公理已给定。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "thm:research-viability",
@@ -3255,7 +3900,22 @@
           "type": "C"
         }
       ]
-    }
+    },
+    "layered_status": {
+      "registered_statement": "第 43 项「高阶符号演化的约束相容性」；登记陈述：任意扰动的共同选择器，有限系统的排除阶数及三态例。三个事件键各有独立回执，编号只计一次。",
+      "original_statement": "经典原题「高阶符号演化的约束相容性」；原量词与边界：实际治理系统的合法转移、版本及时序由输入确定。缺少独立中间快照时只能登记从 B 到 C。",
+      "formalization_scope": "Lean 实际核验：核验最大可行域的不动点、无记忆选择、有限截面与三态例。有限下降步数由。",
+      "textual_proof_scope": "正文承担：的基数论证得到。",
+      "cross_validation_status": "事件回执已独立登记：B（键 0）、AB（键 1）、C（键 2）；见 proof-index.md#event-43。",
+      "implementation_status": "无与本母命题直接对应的独立工程实现义务；实例回执另按事件表登记。",
+      "evidence_refs": "thm:research-viability；GAlgebra.Research.Governance.viability_fixed；GAlgebra.Research.Governance.safe_selector；GAlgebra.Research.Governance.viable_at_horizon；GAlgebra.Research.Governance.stable_horizon_iff；GAlgebra.Research.Governance.capacity_example；thm:research-viability；event-43",
+      "intrinsic_status": "母空间逻辑已证：Lean 核验最大可行域不动点、无记忆选择、有限截面与三态例；有限下降步数由正文基数论证得到。B、AB、C 三事件键各有独立回执但母题只计一次。",
+      "readback_status": "双向等价定理已证：最大可行域满足不动点等式与存在鲁棒安全策略等价；有限状态取得稳定域和有限失败证书。",
+      "original_status": "指定硬约束、合法动作、全部扰动与演化下的相容性判据已证；实际治理系统的合法转移、版本及时序由输入确定，不登记为具体系统原命题证毕。",
+      "open_logical_obligations": "缺少独立中间快照时只能登记从 B 到 C；实际治理系统的合法转移、版本及时序须由输入确定。此为事件回执边界，不属于母空间逻辑未闭合义务。",
+      "discharged_premises": "指定硬约束、合法动作、全部扰动和演化已给定；有限域另取稳定下降截面。"
+    },
+    "mother_verdict": "已得证"
   },
   {
     "label": "prop:research-remaining-events",
@@ -3285,7 +3945,22 @@
       "family": "数理逻辑、可计算性与算法信息族",
       "status": "待证",
       "witness": "同一台确定性机器在全部合法 3-CNF 上正确判定，在原始位长的同一多项式时间内停机。"
-    }
+    },
+    "layered_status": {
+      "registered_statement": "母命题 P=NP；经典原题登记见 def:p-equals-np，机器、时钟与语言类由 Lean 定义。",
+      "original_statement": "∃ A ∃ C>0 ∃ d，∀ F∈3-CNF：A(F)=SAT(F) ∧ T_A(F)≤C(1+|F|)^d，且机器、常数与指数独立于具体输入。",
+      "formalization_scope": "Lean 实际核验：有限状态机、有限带字母、统一多项式时钟、P⊆NP 与 P=NP 等价重述；各分型推导按覆盖域登记。",
+      "textual_proof_scope": "正文承担 Cook–Levin 完全性、3-SAT 归约、共同法空间与 G-PDE 分型推导；不替代反向包含证明。",
+      "cross_validation_status": "Sat* 实例回执与三阶表算例按 PNP 名下证明步骤登记，不构成母命题证毕依据。",
+      "implementation_status": "求解器与算例已有历史回执；工程兑现不升级 P=NP 母命题状态。",
+      "evidence_refs": "def:p-equals-np；GAlgebra.Complexity.Machine；GAlgebra.Complexity.run；GAlgebra.Complexity.InP；GAlgebra.Complexity.InNP；GAlgebra.Complexity.PEqualsNP；proof-index.md#pnp",
+      "intrinsic_status": "局部推导已证：确定性包含、反向包含等价、二型 G-PDE、三阶表、单格求值等均按各自覆盖域登记为 PNP 名下证明步骤；统一确定性多项式时间算法本身尚未内蕴得证。",
+      "readback_status": "局部正向回读已证：P⊆NP 与 P=NP 等价于 NP⊆P 的形式命题在 Lean 中成立；3-SAT 各分型回读按覆盖域登记。不得由等价定理替代反向包含的证明。",
+      "original_status": "待证。最终义务为存在机器 A、常数 C>0、指数 d，使对所有 F∈3-CNF 有 A(F)=SAT(F) 且 T_A(F)≤C(1+|F|)^d，且机器、常数、指数独立于具体输入。局部成果不得升级该母命题状态。",
+      "open_logical_obligations": "证明 NP⊆P：构造对全部合法 3-CNF 正确判定且位长统一多项式有界的单一确定性机器。各局部剩余域的结论均须在此之前解除。",
+      "discharged_premises": "确定性包含与等价重述已在 Lean 解除；各中间推导的前提按其覆盖域登记，未解除者保留为 PNP 内部逻辑义务。"
+    },
+    "mother_verdict": "待证"
   },
   {
     "label": "prop:p-equals-np-inclusion",

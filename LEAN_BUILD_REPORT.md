@@ -71,7 +71,7 @@
 
 **法空间内蕴回读不构成经典原题的附加条件。** 在原题假设内证得覆盖完整量词的母体见证，再施用同一输入上的已证正向回读，即证毕经典原题。定理 11.7 将原始类型化任务的可判定验收与同一合法图册中的行等式、列权符号和标量门禁逐项对照。[验收标准](GAlgebraPlus/README.md#验收标准) · [正式稿](GAlgebraPlus/parts/plus_engine.texinc) · [Lean 对照定理](GAlgebraPlus/lean/GAlgebra/PlusTheory.lean)
 
-有理原子输入可在零轮搜索中认证两种局部化平方和对任意有理值测试非负。秩一第零截断的上侧余量为 $-11/135$，该截断对任意权向量都无法通过。全秩黎曼的矩判据已证。该路线内部待证的是每个合法秩、每个实际自守纤维对所有实多项式的矩不等式。高斯极向算例在 $1\le X\le2$ 上的整段下界为 56，对应 Bernstein 权 $(56,80,96)$。实际周期中心的投影、逆界和共同窗随任务登记。[全秩回读](GAlgebraPlus/proof-index.md#proof-thm-grh-family-readback) · [任务与适用域](GAlgebraPlus/README.md#纯-lean-求解与理论对照) · [十四项登记](GAlgebraPlus/README.md#原十四项证明义务进度表)
+有理原子输入可在零轮搜索中认证两种局部化平方和对任意有理值测试非负。秩一第零截断的上侧余量为 $-11/135$，该截断对任意权向量都无法通过。全秩黎曼的矩判据已证。该路线尚未纳入本项登记陈述的是每个合法秩、每个实际自守纤维对所有实多项式的矩不等式。高斯极向算例在 $1\le X\le2$ 上的整段下界为 56，对应 Bernstein 权 $(56,80,96)$。实际周期中心的投影、逆界和共同窗随任务登记。[全秩回读](GAlgebraPlus/proof-index.md#proof-thm-grh-family-readback) · [任务与适用域](GAlgebraPlus/README.md#纯-lean-求解与理论对照) · [十四项登记](GAlgebraPlus/README.md#原十四项证明义务进度表)
 
 继承的秩一声明、有限算术抽样另行运行。高度 192 的有限窗口抽样得到 `some (74, 84)`，变号检查得到 `some [true]`。[核验输出](LEAN_BUILD_EVIDENCE.txt#L6586)
 
@@ -79,7 +79,7 @@
 
 33 个母题有 35 条事件登记，分别为 18 个 A、5 个 B、8 个 AB、4 个 C。三个漂移模型、五个物理模型与其余十五个模型合计产生 23 份完整回执，覆盖 21 个母题。第 43 项占三个事件键。其余 12 条登记依赖所列协议、来源及有符号的原子观测。[分族统计](GAlgebraPlus/proof-index.md#各族的事件与有限模型) · [第 43 项](GAlgebraPlus/proof-index.md#event-43)
 
-1371 个受审声明包括定理、定义和结构。映射表注明内核负责的步骤、正文的数学论证和经典输入。连续统假设条目由已给的两端模型回读不可证性，整数多项式条目调用丢番图表示定理。Yang–Mills 的谱隙判据已在识别出的理论和逐测试收敛下证成。四维原题待证的是对每个紧单规范群 $G$，存在符合公理的非平凡四维连续理论，且该理论有正谱隙 $m_G>0$。[连续统假设](GAlgebraPlus/proof-index.md#fos-01) · [丢番图判定](GAlgebraPlus/proof-index.md#fos-10) · [Yang–Mills](GAlgebraPlus/proof-index.md#fos-25)
+1371 个受审声明包括定理、定义和结构。映射表注明内核负责的步骤、正文的数学论证和经典输入。连续统假设条目由已给的两端模型回读不可证性，整数多项式条目调用丢番图表示定理。Yang–Mills 的谱隙判据已在识别出的理论和逐测试收敛下证成。四维原题尚未纳入本项登记陈述的是对每个紧单规范群 $G$，存在符合公理的非平凡四维连续理论，且该理论有正谱隙 $m_G>0$。[连续统假设](GAlgebraPlus/proof-index.md#fos-01) · [丢番图判定](GAlgebraPlus/proof-index.md#fos-10) · [Yang–Mills](GAlgebraPlus/proof-index.md#fos-25)
 
 项目另列的经典母命题 $P=NP$ 目前待证。以下 3-SAT 推导与 G-PDE 构造均为这项母命题的中间结果。[母命题与验收](GAlgebraPlus/proof-index.md#pnp)
 

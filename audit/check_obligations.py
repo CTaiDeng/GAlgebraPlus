@@ -8,6 +8,8 @@ import re
 parser = ArgumentParser(description="Check the fourteen original results, the 44 source subjects and the separate P=NP obligation against the manuscript and build evidence.")
 parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
 parser.add_argument("--receipt", type=Path)
+parser.add_argument("--evidence", type=Path, help="Evidence file for this work tree; defaults to the archived LEAN_BUILD_EVIDENCE.txt")
+parser.add_argument("--pdf", type=Path, help="Rebuilt PDF entity for this work tree; defaults to the archived root PDF")
 args = parser.parse_args()
 if not __debug__:
     parser.error("Run without -O so all verification checks are active.")
@@ -81,7 +83,7 @@ for path in sorted((project / "parts").glob("*.texinc")):
         end = body.index(r"\end{remark}", start) + len(r"\end{remark}")
         blocks[endpoint] = path, body.count("\n", 0, start) + 1, body[start:end]
 assert set(blocks) == set(need)
-evidence = read(root / "LEAN_BUILD_EVIDENCE.txt")
+evidence = read((args.evidence or root / "LEAN_BUILD_EVIDENCE.txt").resolve())
 checksums = re.findall(r"^([a-f0-9]{64})  ([^\r\n]+)$", evidence, re.M)
 lean = project / "lean"
 expected = [*lean.rglob("*.lean"),
@@ -196,7 +198,7 @@ for idx, ((key, kind, refs, symbol, scope), (line, cols), (sn, heading)) in enum
     out_rows.append({"id": idx, "entry": heading, "kind": kind, "status": status, "scope": scope, "register_line": line, "evidence": locations})
 counts = Counter(r["kind"] for r in out_rows)
 assert counts == {eq: 7, impl: 6, exact: 1}
-pdf = root / "GAlgebraPlus_lawspace_proofs.pdf"
+pdf = (args.pdf or root / "GAlgebraPlus_lawspace_proofs.pdf").resolve()
 digest = sha256(pdf.read_bytes()).hexdigest()
 assert re.search(r"^配套正式稿 PDF [1-9]\d* 页，SHA-256 " + digest, evidence, re.M)
 baseline = re.search(r"^Git 基线 [^\n]*，提交 ([a-f0-9]{40})$", evidence, re.M)
@@ -292,10 +294,14 @@ kinetic_proof = next(b[0] for b in checker.PROOF_BLOCK.finditer(kinetic_text)
 assert all(term in kinetic_proof for term in
            (r"\epsilon_\delta=o(\delta)", r"\beta<1/2", r"\lambda b_a/\delta", "零场", "生成树", "硬球相流", "质量亏损"))
 registered = list(maps.values())
+layered = checker.check_layered_status(registered)
+assert len(layered) == 45
 pnp, pnp_steps = checker.pnp_obligation(registered, checker.manuscript_locations(registered, project), project)
 result = {"baseline": baseline[1],
           "project_obligations": [{**pnp, "steps": [r["label"] for r in pnp_steps]}],
           "mother_count": len(subjects) + 1,
+          "layered_status_count": len(layered),
+          "layered_original_status": {r.get("mother", "PNP"): r["layered_status"]["original_status"] for r in layered},
           "acceptance": (checker.READBACK_PRINCIPLE + "在原题的基础和假设内证得覆盖完整量词的母体见证 π，"
                          "在同一输入上施用已证正向回读 D，原命题即在 D(π) 处证毕。"
                          "双向等价按两个方向的证明结项，充分回读按所证蕴含结项，精确读数按适用域内的等式结项。"),

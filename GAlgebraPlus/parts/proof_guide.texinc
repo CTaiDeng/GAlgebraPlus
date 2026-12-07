@@ -1,6 +1,12 @@
 \section{法空间证明链与回读验收}
 \label{sec:proof-guide}
 
+\begin{remark}[证明语义的分层与形式化范围]
+母空间内蕴证明、充分回读或双向等价、经典原命题在回读处证毕、原空间交叉验证、实例回执、工程兑现与 Lean 形式化覆盖是彼此独立的登记层级，不得相互替代，也不得因某一层级缺失而否定另一层级已闭合的结论。已经由 \(\Gamma_0\) 内蕴证成的母体命题按已证引理登记，不再列为原命题的开放假设。原空间交叉验证属于附加核验职责，不是母空间逻辑证明成立的前提。
+以内核实际类型为依据：\lean{GAlgebra.translate_proof} 逐叶与逐节点运输推导，保留 \texttt{leaf}、\texttt{node} 与原推导前提；\lean{GAlgebra.Formula.formula_transport} 在满射 \texttt{onto} 与原子谓词双向等价 \texttt{atoms} 下运输 \texttt{atom}、\texttt{bot}、\texttt{conj}、\texttt{impl}、\texttt{all}、\texttt{ex} 六种联结词与量词，未覆盖析取、否定与等号；\lean{GAlgebra.discharge_open_hypotheses} 的 \texttt{filled} 必须给出新前提在原始基础内的实际推导；\lean{GAlgebra.frozen_domain_cannot_be_widened} 给出已证域不能自动扩大的反例存在性，不是逐实例验证义务。\texttt{\#print axioms} 无额外公理不意味着定理没有普通前提，内核通过也不自动证明形式命题与自然语言原题等价。
+无穷任务域按实际采用的归纳、统一估计与极限交换等有限结构机制验收。已证 \(\Gamma_0\vdash\forall n,Q(n)\) 的状态由全称定理确定，不由已计算到的最大阶数确定；有限阶段结果冻结其覆盖域。严格区分 \(\forall n\,\exists C_n\) 与 \(\exists C\,\forall n\)。存在性命题按合法存在性证明结项，除非原题明确要求显式构造、有效可计算性或统一复杂度；\(P=NP\) 的统一多项式时间界属于其原命题内部义务，不转移到实例验证层。
+\end{remark}
+
 \subsection{共同证明链}
 
 \[
@@ -38,7 +44,7 @@
       {\Gamma_0\vdash D_\sigma(i)(\pi_\sigma(i)):P_\sigma(i)}}
  \qquad (i\in\mathcal I_\sigma).
 \]
-见证覆盖原题全部量词时，\(M_\sigma\) 已是 \(\Gamma_0\) 中的引理，经典原命题在同一次回读处证毕。仅证得回读定理时按其蕴含结项，全域见证列作该路线内部待证的内容。
+见证覆盖原题全部量词时，\(M_\sigma\) 已是 \(\Gamma_0\) 中的引理，经典原命题在同一次回读处证毕。仅证得回读定理时按其蕴含结项，全域见证列作该路线内部未闭合的义务。
 原命题要求存在性时，交付同一回读所得的存在性结论。
 原命题要求显式构造时，构造随同一回读交付。
 

@@ -1,5 +1,8 @@
 \subsection{经典母命题 \texorpdfstring{\(\mathrm P=\mathrm{NP}\)}{P=NP} 的证明义务}
 \label{sec:p-equals-np}
+\begin{remark}[唯一母命题与分层状态]
+本项在四十五项母命题中只计一次。确定性包含与等价重述、3-SAT 分型、二型 G-PDE、三阶表和单格求值均作为本项名下的证明步骤登记，按各自覆盖域验收。局部复杂度定理、能力扩张与分型回读既不得降格为未证，也不得升级最终母命题。最终义务为存在机器 \(A\)、常数 \(C>0\) 与指数 \(d\)，使 \(A(F)=\operatorname{SAT}(F)\) 且 \(T_A(F)\le C(1+\lvert F\rvert)^d\) 对所有 \(F\in 3\text{-CNF}\) 成立，且机器、常数与指数独立于具体输入。统一多项式时间界属于本项内部数学义务，不转移到实例验证层。
+\end{remark}
 \begin{definition}[经典复杂度类相等的原命题]\label{def:p-equals-np}
 在数理逻辑、可计算性与算法信息族中，项目另登记一项经典母命题，标识为 PNP。
 取全部有限二进制串上的语言。确定性多项式时间可判定的语言构成 \(\mathrm P\)，

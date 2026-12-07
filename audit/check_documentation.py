@@ -9,11 +9,12 @@ import subprocess
 import unicodedata
 from urllib.parse import unquote, urlsplit
 
-from check_mapping import READBACK_PRINCIPLE, read_json, research_families
+from check_mapping import LAYER_PRINCIPLE, READBACK_PRINCIPLE, check_layered_status, read_json, research_families
 
 ROOT = Path(__file__).resolve().parents[1]
 LINK = re.compile(r"\]\((?:<([^>\n]+)>|((?:\\.|[^()\s]|\([^()\s]*\))+))\)")
 LINE_RANGE = re.compile(r"L(\d+)(?:-L?(\d+))?")
+BANNED_PHRASING = ("待见证", "尚需实际见证", "仍需原域见证", "全域见证尚缺")
 
 
 @cache
@@ -95,6 +96,37 @@ def check_article(path: Path) -> None:
             and all(s.startswith(f"## {i}. ") for i, s in enumerate(sections, 1))
             and rows.count("$$") % 2 == 0 and "**许可声明 (License)**" in rows):
         raise ValueError(f"Research article format: {path.relative_to(ROOT)}")
+
+
+def check_semantic_vocabulary(path: Path) -> None:
+    """拒绝把不同证明层级混为一谈的歧义见证表述。"""
+    for number, line in prose(path):
+        for phrase in BANNED_PHRASING:
+            if phrase in line:
+                raise ValueError(f"{path.relative_to(ROOT)}:{number} ambiguous witness phrasing: {phrase}")
+
+
+def check_layered_documentation() -> int:
+    """检查 45 项分层状态已经进入生成产物，且入口文档指向同一来源。"""
+    mapping = read_json(ROOT / "GAlgebraPlus" / "proof-map.json")
+    layered = check_layered_status(mapping)
+    index = "\n".join(lines(ROOT / "GAlgebraPlus" / "proof-index.md"))
+    if "## 四十五项母命题的分层证明状态" not in index or '<a id="分层证明状态"></a>' not in index:
+        raise ValueError("proof-index.md: missing layered status section")
+    for number in range(1, 45):
+        if f'<a id="layer-{number:02d}"></a>' not in index:
+            raise ValueError(f"proof-index.md: missing layered anchor {number:02d}")
+    if '<a id="layer-pnp"></a>' not in index:
+        raise ValueError("proof-index.md: missing PNP layered anchor")
+    agents = "\n".join(line for _, line in prose(ROOT / "AGENTS.md"))
+    if f"**{LAYER_PRINCIPLE}**" not in agents:
+        raise ValueError("AGENTS.md: missing layered proof semantics")
+    for path, relative in ((ROOT / "README.md", "GAlgebraPlus/proof-index.md#分层证明状态"),
+                           (ROOT / "GAlgebraPlus/README.md", "proof-index.md#分层证明状态")):
+        body = "\n".join(line for _, line in prose(path))
+        if "分层证明状态" not in body or relative not in body:
+            raise ValueError(f"{path.relative_to(ROOT)}: missing link to the layered status table")
+    return len(layered)
 
 
 def check_mapping_totals(path: Path, mapping: list[dict]) -> None:
@@ -196,6 +228,7 @@ def main() -> None:
     article_count = 0
     for path in documents:
         check_pnp_hierarchy(path)
+        check_semantic_vocabulary(path)
         if path.parent == ROOT / "src/markdown":
             check_article(path)
             article_count += 1
@@ -220,6 +253,7 @@ def main() -> None:
     if len(audits) != 1:
         raise SystemExit("Expected exactly one repository-wide proof obligation article.")
     check_obligation_article(audits[0])
+    layered_count = check_layered_documentation()
     notice = f"**{READBACK_PRINCIPLE}**"
     for path in (ROOT / "README.md", ROOT / "GAlgebraPlus/README.md", ROOT / "AGENTS.md", audits[0]):
         if not any(notice in line for _, line in prose(path)):
@@ -227,7 +261,7 @@ def main() -> None:
         if not any("proof-index.md#pnp)" in line for _, line in prose(path)):
             raise SystemExit(f"Missing the single P=NP parent record in {path.relative_to(ROOT)}.")
     print(f"{len(documents)} active Markdown documents, {link_count} local links and "
-          f"{article_count} research article formats verified.")
+          f"{article_count} research article formats verified; {layered_count} layered mother statuses linked.")
     if args.fingerprints or args.check_archive:
         inputs = sorted([*documents, Path(__file__).resolve()], key=lambda p: p.relative_to(ROOT).as_posix())
         manifest = [f"DOC {sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}" for p in inputs]

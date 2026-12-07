@@ -1,5 +1,8 @@
 \section{物理基础与量子理论族}
 \label{sec:research-physics}
+\begin{remark}[本族的分层登记]
+本节各母题按证明索引的分层状态表分别登记内蕴证明、回读定理、原命题状态、开放逻辑义务与交叉验证。第 \(25\) 项的谱隙充要判据已证，四维原题对每个紧单规范群的非平凡理论与正谱隙 \(m_G\) 尚不属于本项登记陈述；第 \(30\) 项给出二能级测量的精确读数，实际量子引力理论的对应关系另属原空间交叉验证职责，不以缺少该验证而降级已闭合的读数。
+\end{remark}
 本节处理第 \(6,25,30,31,39\) 号母题。每项先固定原观测、允许的操作和回读域，再从母体上的计算取得结论。
 五个汇编事件均有实际模型及可由 Lean 内核重算的有符号回执，见本节末尾。事件类型和原对象的定理分别验收。
 
@@ -62,7 +65,7 @@
 反过来，对任意 \(\eta>0\) 可取 \(0<p\le1/4\) 且 \(2p<\eta\)，逐格正性本身给出的统一下界为零。
 上述规范轨道、特征模式和反例族均已核验。\lean{Research.Physics.plaquette_gauge}，
 \lean{Research.Physics.plaquette_transfer}，\lean{Research.Physics.no_uniform_plaquette_gap}。
-\par\noindent\textbf{四维原题的待证结论}是对每个紧单规范群 \(G\)，在 \(\RR^4\) 上存在符合公理的非平凡 Yang--Mills 理论，且该理论有某个正谱隙 \(m_G>0\)。
+\par\noindent\textbf{四维原题尚未纳入本项登记陈述的结论}是对每个紧单规范群 \(G\)，在 \(\RR^4\) 上存在符合公理的非平凡 Yang--Mills 理论，且该理论有某个正谱隙 \(m_G>0\)。
 沿本判据证明时，同一理论的全部隙内测试共用这个 \(m_G\)。在原假设内回读出上述存在性和谱隙，即完成\href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Jaffe--Witten 原题}的证明。
 \end{proof}
 

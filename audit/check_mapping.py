@@ -10,6 +10,16 @@ import tomllib
 
 HERE = Path(__file__).resolve().parents[1] / "GAlgebraPlus"
 READBACK_PRINCIPLE = "法空间内蕴回读不构成经典原题的附加条件。"
+LAYER_PRINCIPLE = (
+    "母空间内蕴证明、充分回读或双向等价、原命题在回读处证毕、原空间交叉验证与工程兑现"
+    "是彼此独立的登记层级，不得相互替代，也不得因某一层级缺失而否定另一层级已闭合的结论。"
+)
+LAYER_KEYS = (
+    "registered_statement", "original_statement", "intrinsic_status", "readback_status",
+    "original_status", "open_logical_obligations", "discharged_premises",
+    "formalization_scope", "textual_proof_scope", "cross_validation_status",
+    "implementation_status", "evidence_refs",
+)
 PARTS = HERE / "parts"
 MANUSCRIPT = HERE.parent / "GAlgebraPlus_lawspace_proofs.tex"
 LEAN = HERE / "lean"
@@ -321,6 +331,124 @@ def check_proof_dependencies(
     return finite_labels
 
 
+def _text_fields(value):
+    """收集登记数据中的全部字符串，用于「待证」关键字的作用域约束。"""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for child in value.values():
+            yield from _text_fields(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _text_fields(child)
+
+
+def check_layered_status(mapping: list[dict]) -> list[dict]:
+    """检查 45 项母命题的分层登记一致性，并给出六类文档负对照。
+
+    本函数只检查登记结构与证据关联，不判定任意数学证明的真实性。
+    """
+    targets = [row for row in mapping if "mother" in row or "project_obligation" in row]
+    ids = sorted(row["mother"] for row in targets if "mother" in row)
+    pnp = [row for row in targets if row.get("project_obligation", {}).get("id") == "PNP"]
+    if ids != list(range(1, 45)) or len(pnp) != 1 or len(targets) != 45:
+        raise ValueError("Layered status requires 44 unique mothers plus the single PNP mother")
+    verdicts = Counter(row.get("mother_verdict") for row in targets)
+    if verdicts != Counter({"已得证": 44, "待证": 1}):
+        raise ValueError(f"Mother verdicts must be 44 proven plus 1 open (PNP): {dict(verdicts)}")
+    for row in targets:
+        number = row.get("mother", "PNP")
+        # 关键字作用域：「待证」仅用于唯一 PNP 母命题。44 项已得证母题的
+        # 任何登记字段（含 boundary、note 与 12 个分层字段）均不得出现该词；
+        # 向更强经典结论扩展的覆盖边界使用「未闭合义务」等术语。
+        if "project_obligation" not in row:
+            hits = [text[:40] for text in _text_fields(row) if "待证" in text]
+            if hits:
+                raise ValueError(f"{number}: '待证' reserved for PNP; found in {hits}")
+        expected_verdict = "待证" if "project_obligation" in row else "已得证"
+        if row.get("mother_verdict") != expected_verdict:
+            raise ValueError(f"{number}: mother verdict {row.get('mother_verdict')} != {expected_verdict}")
+        status = row.get("layered_status")
+        if not isinstance(status, dict):
+            raise ValueError(f"{number}: missing layered_status")
+        if missing := [key for key in LAYER_KEYS if not status.get(key)]:
+            raise ValueError(f"{number}: incomplete layered status {missing}")
+        original = status["original_status"]
+        claims_done = "证毕" in original and "不登记" not in original and "不得登记" not in original
+        if claims_done:
+            # 负对照一：仅有等价定理或缺少前提解除依据，不得登记原命题证毕。
+            if "证毕" in status["readback_status"] and "尚未" in status["open_logical_obligations"]:
+                raise ValueError(f"{number}: equivalence alone cannot close the original statement")
+            if "尚未" in status["open_logical_obligations"] and "解除" not in status["discharged_premises"]:
+                raise ValueError(f"{number}: undischarged premise blocks unconditional reading")
+            # 负对照二：声称证毕必须能定位母体证明与回读证据。
+            if row["label"] not in status["evidence_refs"]:
+                raise ValueError(f"{number}: original-status claim lacks a locatable evidence reference")
+        # 负对照三：有限实例回执不得替代全称证明。
+        if "实例回执" in original and "证毕" in original and "不" not in original:
+            raise ValueError(f"{number}: finite instance evidence cannot close a universal statement")
+        # 负对照四：原始 boundary 中的未闭合内容不得在分层登记中被无依据删除。
+        if status["open_logical_obligations"].startswith("无。") and any(
+            token in row.get("boundary", "") for token in ("未闭合", "尚未", "另需", "须另行")
+        ):
+            raise ValueError(f"{number}: open obligation removed without a discharge record")
+        # 负对照五：PNP 局部成果不得升级唯一母命题。
+        if "project_obligation" in row and "待证" not in original:
+            raise ValueError("PNP: local derivations cannot upgrade the single mother proposition")
+        # 负对照六：正文证明不得无依据登记为完整 Lean 形式化。
+        if "正文" in status["textual_proof_scope"] and "Lean 实际核验" not in status["formalization_scope"]:
+            raise ValueError(f"{number}: textual proof registered without a Lean scope record")
+        # 规则三：母空间逻辑未闭合义务与原空间交叉验证待完成分列，不共用字段。
+        if "待证" in status["cross_validation_status"] and "不" not in status["cross_validation_status"]:
+            raise ValueError(f"{number}: cross validation recorded as a logical obligation")
+        # 规则五：已证回读定理不得登记为未证，但也不得替代内蕴证明。
+        if "已证" in status["readback_status"] and "尚未证明" in original and "不" not in original:
+            raise ValueError(f"{number}: proved readback registered as unproved")
+        # 规则七：无穷量词证明不得附加强制逐实例枚举义务。
+        if any(token in status["open_logical_obligations"] for token in ("逐一枚举", "逐个实例回执", "全部实例回执")):
+            raise ValueError(f"{number}: instance enumeration imposed on a universal proof")
+        # 负对照：已证全称定理不得因缺少实例回执被降级。
+        if "实例回执" in original and any(t in original for t in ("未证", "降级")) and "不" not in original:
+            raise ValueError(f"{number}: universal theorem downgraded for missing instance receipts")
+    return targets
+
+
+def layered_proof_rows(targets: list[dict]) -> list[str]:
+    """渲染证明层级表：内蕴、回读、原命题与开放义务。"""
+    lines = [
+        "| 编号与母题 | 母空间内蕴证明状态 | 回读定理状态 | 经典原命题状态 | 尚未解除的内部逻辑义务 |",
+        "| --- | --- | --- | --- | --- |",
+    ]
+    for row in sorted(targets, key=lambda r: (r.get("mother", 45))):
+        number = row.get("mother", "PNP")
+        status = row["layered_status"]
+        title = f"{number} {row.get('subject', 'P=NP')}（母命题{row.get('mother_verdict')}）"
+        anchor = f'<a id="layer-{number:02d}"></a>' if isinstance(number, int) else '<a id="layer-pnp"></a>'
+        link = f"#proof-{row['label'].replace(':', '-')}" if "project_obligation" in row else f"#fos-{number:02d}"
+        lines.append(
+            f"| {anchor}[{title}]({link}) | {status['intrinsic_status']} | {status['readback_status']} | "
+            f"{status['original_status']} | {status['open_logical_obligations']} |"
+        )
+    return lines
+
+
+def layered_coverage_rows(targets: list[dict]) -> list[str]:
+    """渲染覆盖与验证表：形式化范围、正文范围、交叉验证、工程兑现与证据。"""
+    lines = [
+        "| 编号 | Lean 实际核验范围 | TeX 正文承担范围 | 原空间交叉验证 | 工程兑现 | 证据定位与已解除前提 |",
+        "| --- | --- | --- | --- | --- | --- |",
+    ]
+    for row in sorted(targets, key=lambda r: (r.get("mother", 45))):
+        number = row.get("mother", "PNP")
+        status = row["layered_status"]
+        lines.append(
+            f"| {number} | {status['formalization_scope']} | {status['textual_proof_scope']} | "
+            f"{status['cross_validation_status']} | {status['implementation_status']} | "
+            f"{status['evidence_refs']}。已解除前提：{status['discharged_premises']} |"
+        )
+    return lines
+
+
 def tex_refs(labels: list[str]) -> str:
     return r"、\allowbreak ".join(r"\ref{" + label + "}" for label in labels)
 
@@ -352,6 +480,8 @@ Lean 名称均在 \lean{GAlgebra} 命名空间。文件与行号见配套索引�
 所用声明的类型及公理依赖在 \lean{Audit.lean} 中检查。
 最后一列按实际声明类型标明 Lean 核验的结论及正文的证明环节。
 附在 \(\mathrm P=\mathrm{NP}\) 母命题下的各条推导均可由「PNP 证明步骤」回到原题。
+\smallskip
+\noindent 四十五项母命题的内蕴证明、回读定理、原命题状态、开放逻辑义务、形式化范围与原空间交叉验证由同一证明映射元数据的 \texttt{layered\_status} 字段逐项登记，生成于配套证明索引的分层证明状态表。内核通过只核定本表所列声明的类型与公理依赖，不自动证明形式命题与自然语言原题等价；正文承担的连续分析另行登记，原空间交叉验证未完成不扣减已闭合的母空间结论。
 \small
 \begin{longtable}{@{}P{.09\textwidth}P{.55\textwidth}P{.29\textwidth}@{}}
 \toprule 正文 & Lean 声明 & 证明覆盖\\\midrule
@@ -661,6 +791,22 @@ def make_index(
             evidence = f" · [分型前提](#event-{n:02})" if "intrinsic_readback" in row else ""
             lines.append(f'| <a id="fos-{n:02}"></a>{n} {" · ".join(links)}{evidence} | '
                          f"{row['acceptance']} | {row['scope']} | {row['boundary']} |")
+    layered = [row for row in mapping if "mother" in row or "project_obligation" in row]
+    lines.extend([
+        "", '<a id="分层证明状态"></a>', "", "## 四十五项母命题的分层证明状态", "",
+        f"**{LAYER_PRINCIPLE}** 本表由 `proof-map.json` 的 `layered_status` 字段生成，"
+        "与 `proof-index.md`、`mapping.texinc` 共用同一元数据来源。"
+        "**母命题严格计 45 项：44 项基础母题均已按各自登记的定理陈述得证，唯一待证母命题为 P=NP。**"
+        "「指定域已证」「双向等价已证」「精确读数」等是各项的验收类型与覆盖域，不改变各项已得证的登记状态；"
+        "尚未解除的内部逻辑义务描述的是向更强经典原题结论扩展时的覆盖边界，不改变该项母命题已得证的统计状态。"
+        "原十四项、G-PDE 能力边界与 A/B/AB/C 事件均按自身层级登记，不重复计数。", "",
+        "### 证明层级与开放义务", "",
+    ])
+    lines.extend(layered_proof_rows(layered))
+    lines.extend(["", "### 形式化范围与独立交叉验证", "",
+                  "Lean 核验范围与 TeX 正文证明范围分别登记。有限模型回执只覆盖所列登记窗，"
+                  "不作为全称数学命题成立的依据；交叉验证未完成不否定已闭合的母空间证明。", ""])
+    lines.extend(layered_coverage_rows(layered))
     lines.extend(["", '<a id="十五项内蕴回读验收"></a>', '<a id="二十项内蕴回读验收"></a>', "", "## 三十三项内蕴回读验收", "",
                   "35 个事件登记包含 18 个 A、5 个 B、8 个 AB、4 个 C。第 43 项的三个事件键分别取 0、1、2，母题计一次。"
                   "事件类型刻画指定实验窗。下表列出原对象回读定理的前件及结论。在原题假设内证成前件，即可在同一输入上施用回读。"
@@ -730,6 +876,7 @@ def main() -> None:
         raise ValueError("Design input digest mismatch")
     declarations = read_lean_declarations()
     finite_labels = check_proof_dependencies(mapping, declarations)
+    layered = check_layered_status(mapping)
     mapping.sort(key=lambda row: row["label"] in finite_labels)
     families = research_families(mapping)
     readme = HERE.parent / "README.md"
@@ -747,7 +894,8 @@ def main() -> None:
             raise ValueError(f"Generated file differs: {path.name}")
     proofs = sum(kind == "theorem" for kind, _, _ in declarations.values())
     print(f"{len(source_map['references'])} public references, {len(mapping)} TeX mappings, "
-          f"{proofs} Lean theorems, 0 main-route dependencies on finite zeta verification")
+          f"{proofs} Lean theorems, 0 main-route dependencies on finite zeta verification, "
+          f"{len(layered)} layered mother statuses")
 
 
 if __name__ == "__main__":

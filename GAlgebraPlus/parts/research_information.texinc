@@ -1,7 +1,7 @@
 \section{信息、语义与认知族}
 \label{sec:research-information}
-\begin{remark}[本族的分层登记]
-本节各母题按证明索引的分层状态表分别登记内蕴证明、回读定理、原命题状态、开放逻辑义务与交叉验证。探针分离与零误差解码的等价、条件熵判据及自适应实验不可区分判据均按已给定的来源约束与有限域结项；外部所指对象的真实性标定和现象体验与可观察变量的对应属独立经验职责，不因未完成而否定已闭合的数学判据。
+\begin{remark}[题面与证据范围]
+来源约束与探针见定理~\ref{thm:research-grounding}，有限联合分布的解码判据见定理~\ref{thm:research-semantic-entropy}，自适应实验与报告函数见定理~\ref{thm:research-report}。外部所指对象的真实性及现象体验与可观察变量的对应分别需要经验依据。
 \end{remark}
 
 \begin{theorem}[32，符号接地的分离与唯一解码]\label{thm:research-grounding}

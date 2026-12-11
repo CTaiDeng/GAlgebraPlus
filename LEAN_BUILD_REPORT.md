@@ -1,5 +1,21 @@
 # GAlgebraPlus 纯 Lean 构建与核验报告
 
+## 2026-12-12 公开仓正文与证据字段复核
+
+本次以公开仓工作树为输入。45 项研究对象的映射分列给定前提、Lean 定理、TeX 标签、开放数学义务、交叉验证与运行记录。第 20 项的 `coercive_step` 可按声明参数与返回类型检查；Hilbert 空间的唯一解和闭约束下的同时有限检验分别定位到正文定理。[字段与示例](GAlgebraPlus/README.md#前提与证据字段)
+
+独立目录的 128 份 Lean 源文件、工具链声明与 Lake 配置已和工作树逐字节比对。在该目录复用构建缓存执行 `lake build`，重放 `lean/Audit.lean`，并运行 `leanchecker GAlgebra`、`leanchecker GAlgebraPlus` 与 `leanchecker Audit`。1,371 个声明的类型与公理输出同归档逐行一致。正式稿经三轮编译为 384 页，469 条映射的定理编号已对照本次编译的标签核验。[声明索引](GAlgebraPlus/proof-index.md#研究对象证据索引) · [当前输入与 PDF 指纹](audit/evidence-index.sha256)
+
+在公开仓根目录分别运行 `python -B audit/check_obligations.py` 与 `python -B audit/check_obligations.py --evidence LEAN_BUILD_EVIDENCE.txt`，均使用当前清单核验同一历史内核输出，生成的 JSON 回执逐字节一致。指定其他证据文件时，按该文件所附清单核对。
+
+## 2026-12-11 公开仓证据索引复核
+
+本次从公开仓提交 `5ffcc53`（`v4.1.0-2-g5ffcc53`）的工作树取材。在独立目录复制该仓的 Lean 源码、Lake 配置和工具链声明，以 Lean 4.36.0 运行 `lake build`（281 个作业），并分别运行 `lake env leanchecker GAlgebra`、`lake env leanchecker GAlgebraPlus` 和 `lake env leanchecker Audit`。四条命令均返回 0。重新运行 `lean/Audit.lean` 后，1,371 个声明的类型与公理输出同 12 月 5 日归档逐行一致。第 8 项的两条 `#check`、两条 `#print` 和两条 `#print axioms` 亦在该副本重放。[秩一回读命令](GAlgebraPlus/README.md#秩一回读) · [类型及公理归档](LEAN_BUILD_EVIDENCE.txt#L184)
+
+12 月 11 日编译的正式稿共 385 页。索引以最终 LaTeX 标签定位 469 条映射，按八族编号与 PNP 汇集为 45 项研究对象。第 8 项的秩一回读见正式稿定理 7.40，PNP 的定义见正式稿定义 16.9。[对象索引](GAlgebraPlus/proof-index.md#研究对象证据索引) · [正式稿](GAlgebraPlus_lawspace_proofs.pdf) · [本版输入与 PDF 指纹](audit/evidence-index.sha256)
+
+## 2026-12-05 独立构建归档
+
 核验日期为 **2026-12-05（北京时间）**。在提交 `eaa55b5` 的工作树上，以 Lean 4.36.0 从独立副本清洁构建并重放内核。正式稿共 383 页。归档 277 项输入，独立副本的 132 项 Lean 源码及构建输入和 18 份实例与工作树逐字节相同。[完整输入清单](LEAN_BUILD_EVIDENCE.txt#L6857)
 
 本轮按可用的原观测和成本核验 G-PDE 求解能力。Poisson 边值问题给出源项范数的紧误差界。可数构形上的正线性输运给出稳定而全域不可计算的长期读数。有限仿射场的终值歧义及最少联合观测数可由原行计算，逐个原始探针的查询预算另有紧界。七项一般定理不占用 PNP 推导编号。[独立复核与原始输入](LEAN_BUILD_EVIDENCE.txt#L31732)
@@ -125,7 +141,7 @@ Lean 对任意有限元数证明，六个与或输出使保持模型的一致运
 
 全仓证据链审计逐题列出已得见证与原问范围，文档复核同时比对八族归属、验收类型及每题的主定理、补充定理和事件链接。[全仓证据链审计](src/markdown/1795704572379_GAlgebraPlus%20所有证明义务的证据链审计.md#3-八个研究族的四十四项母题)
 
-逐份文档和复核脚本的摘要以 `DOC` 开头，随原始证据归档。在仓库根目录运行 `python -B audit/check_documentation.py --check-archive` 可复验这些输入。[核验输出](LEAN_BUILD_EVIDENCE.txt#L34794)
+逐份文档和复核脚本的摘要以 `DOC` 开头，随原始证据归档。本节链接保留该次归档的指纹。当前入口文档由 `python -B audit/check_documentation.py --check-archive` 对照本版清单复核。[核验输出](LEAN_BUILD_EVIDENCE.txt#L34794)
 
 ## 公理依赖
 

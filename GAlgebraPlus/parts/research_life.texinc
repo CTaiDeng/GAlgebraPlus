@@ -1,7 +1,7 @@
 \section{生命与复杂系统族}
 \label{sec:research-life}
-\begin{remark}[本族的分层登记]
-本节各母题按证明索引的分层状态表分别登记内蕴证明、回读定理、原命题状态、开放逻辑义务与交叉验证。有限分层图的路径最优判据与 Markov 合并的充要条件已证；实际蛋白的构象空间、势能、转移速率和具体系统的宏观变量对应须由该系统提供，属原空间交叉验证职责，不构成已闭合母空间结论的附加前提。
+\begin{remark}[题面与证据范围]
+分层图的路径判据见定理~\ref{thm:research-landscape}，Markov 核的合并条件见定理~\ref{thm:research-emergence}。应用于实际蛋白时，构象空间、势能与转移速率取自具体系统；宏观变量的对应关系另行标定。
 \end{remark}
 
 \begin{theorem}[33，构象路径的最优性与首次到达时间]\label{thm:research-landscape}

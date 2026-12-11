@@ -107,11 +107,11 @@ def check_semantic_vocabulary(path: Path) -> None:
 
 
 def check_layered_documentation() -> int:
-    """检查 45 项分层状态已经进入生成产物，且入口文档指向同一来源。"""
+    """检查 45 项研究对象已经进入证据索引，且入口文档指向同一来源。"""
     mapping = read_json(ROOT / "GAlgebraPlus" / "proof-map.json")
     layered = check_layered_status(mapping)
     index = "\n".join(lines(ROOT / "GAlgebraPlus" / "proof-index.md"))
-    if "## 四十五项母命题的分层证明状态" not in index or '<a id="分层证明状态"></a>' not in index:
+    if "## 研究对象证据索引" not in index or '<a id="分层证明状态"></a>' not in index:
         raise ValueError("proof-index.md: missing layered status section")
     for number in range(1, 45):
         if f'<a id="layer-{number:02d}"></a>' not in index:
@@ -121,10 +121,10 @@ def check_layered_documentation() -> int:
     agents = "\n".join(line for _, line in prose(ROOT / "AGENTS.md"))
     if f"**{LAYER_PRINCIPLE}**" not in agents:
         raise ValueError("AGENTS.md: missing layered proof semantics")
-    for path, relative in ((ROOT / "README.md", "GAlgebraPlus/proof-index.md#分层证明状态"),
-                           (ROOT / "GAlgebraPlus/README.md", "proof-index.md#分层证明状态")):
+    for path, relative in ((ROOT / "README.md", "GAlgebraPlus/proof-index.md#研究对象证据索引"),
+                           (ROOT / "GAlgebraPlus/README.md", "proof-index.md#研究对象证据索引")):
         body = "\n".join(line for _, line in prose(path))
-        if "分层证明状态" not in body or relative not in body:
+        if relative not in body:
             raise ValueError(f"{path.relative_to(ROOT)}: missing link to the layered status table")
     return len(layered)
 
@@ -159,13 +159,17 @@ def check_mapping_totals(path: Path, mapping: list[dict]) -> None:
         raise ValueError(f"{path.name}: mapping inventory or P=NP derivations differ from proof-map.json")
 
 
+def evidence_kind(legacy: str) -> str:
+    """Translate the result labels used in the dated obligation article."""
+    return {"原问已答": "原题结论", "原问已答（反例）": "反例"}.get(legacy, legacy.removesuffix("已证"))
+
+
 def check_obligation_article(path: Path) -> None:
     mapping = read_json(ROOT / "GAlgebraPlus/proof-map.json")
     check_mapping_totals(path, mapping)
     derivations = sum(item.get("proof_for") == "PNP" for item in mapping)
     counts = (
         (ROOT / "LEAN_BUILD_REPORT.md", r"当前登记为 1 项待证母命题、(\d+) 条所属推导"),
-        (ROOT / "GAlgebraPlus/README.md", r"在证明索引中合计 (\d+) 条映射"),
         (ROOT / "GAlgebraPlus/proof-index.md", r"本项的 (\d+) 条中间推导"),
         (path, r"(\d+) 条中间推导都以 \x60proof_for:"),
     )
@@ -204,7 +208,7 @@ def check_obligation_article(path: Path) -> None:
                 if f"[{event['type']} 型事件]({expected[-1]})" not in cells[4]:
                     raise ValueError(f"{path.name}:{number}: incorrect event type for subject {n}")
             urls = [m[1] or m[2] for m in LINK.finditer(cells[4])]
-            if (cells[0] != f"[{n} {main['subject']}]({index}fos-{n:02})" or cells[1] != main["acceptance"]
+            if (cells[0] != f"[{n} {main['subject']}]({index}fos-{n:02})" or evidence_kind(cells[1]) != main["acceptance"]
                     or not all(cells[2:4]) or urls[:1] != expected[:1] or Counter(urls) != Counter(expected)):
                 raise ValueError(f"{path.name}:{number}: evidence or acceptance differs for subject {n}")
             seen[family].append(n)
@@ -217,7 +221,7 @@ def check_obligation_article(path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fingerprints", action="store_true", help="Print the document audit inputs and SHA-256 values.")
-    parser.add_argument("--check-archive", action="store_true", help="Compare document audit inputs to the published evidence.")
+    parser.add_argument("--check-archive", action="store_true", help="Compare document audit inputs to the current evidence-index manifest.")
     args = parser.parse_args()
     names = subprocess.check_output(
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.md"], cwd=ROOT,
@@ -256,19 +260,19 @@ def main() -> None:
     layered_count = check_layered_documentation()
     notice = f"**{READBACK_PRINCIPLE}**"
     for path in (ROOT / "README.md", ROOT / "GAlgebraPlus/README.md", ROOT / "AGENTS.md", audits[0]):
-        if not any(notice in line for _, line in prose(path)):
+        if path in (ROOT / "AGENTS.md", audits[0]) and not any(notice in line for _, line in prose(path)):
             raise SystemExit(f"Missing emphasized classical readback rule in {path.relative_to(ROOT)}.")
         if not any("proof-index.md#pnp)" in line for _, line in prose(path)):
             raise SystemExit(f"Missing the single P=NP parent record in {path.relative_to(ROOT)}.")
     print(f"{len(documents)} active Markdown documents, {link_count} local links and "
-          f"{article_count} research article formats verified; {layered_count} layered mother statuses linked.")
+          f"{article_count} research article formats verified; {layered_count} research object records linked.")
     if args.fingerprints or args.check_archive:
         inputs = sorted([*documents, Path(__file__).resolve()], key=lambda p: p.relative_to(ROOT).as_posix())
         manifest = [f"DOC {sha256(p.read_bytes()).hexdigest()}  {p.relative_to(ROOT).as_posix()}" for p in inputs]
         if args.check_archive:
-            archived = [s for s in lines(ROOT / "LEAN_BUILD_EVIDENCE.txt") if s.startswith("DOC ")]
+            archived = [s for s in lines(ROOT / "audit/evidence-index.sha256") if s.startswith("DOC ")]
             if archived != manifest:
-                raise SystemExit("Document audit fingerprints differ from LEAN_BUILD_EVIDENCE.txt.")
+                raise SystemExit("Document audit fingerprints differ from audit/evidence-index.sha256.")
             print(f"{len(inputs)} document audit fingerprints match the archive.")
         if args.fingerprints:
             print("\n".join(manifest))

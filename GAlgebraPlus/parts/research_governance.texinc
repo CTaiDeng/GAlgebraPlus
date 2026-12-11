@@ -1,7 +1,7 @@
 \section{社会选择与约束治理族}
 \label{sec:research-governance}
-\begin{remark}[本族的分层登记与事件口径]
-本节各母题按证明索引的分层状态表分别登记内蕴证明、回读定理、原命题状态、开放逻辑义务与交叉验证。第 \(43\) 项的 B、AB、C 三个事件键各有独立回执，但母题编号只计一次；缺少独立中间快照时只登记从 B 到 C。Arrow 不可能性按所列原公理与严格个人剖面结项，反馈结论限于另行指定的干预模型。
+\begin{remark}[题面与证据范围]
+第 \(41\) 项的选民、公理和严格排序域见定理~\ref{thm:research-arrow}，反馈另取指定干预模型。第 \(43\) 项的 B、AB、C 分别对应独立事件键；缺少独立中间快照时，回执只记录从 B 到 C 的变化。
 \end{remark}
 
 \begin{theorem}[41，有限选民的 Arrow 不可能性]\label{thm:research-arrow}

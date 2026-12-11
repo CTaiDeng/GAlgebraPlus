@@ -25,7 +25,7 @@ Lean 名称均在 \lean{GAlgebra} 命名空间。文件与行号见配套索引�
 最后一列按实际声明类型标明 Lean 核验的结论及正文的证明环节。
 附在 \(\mathrm P=\mathrm{NP}\) 母命题下的各条推导均可由「PNP 证明步骤」回到原题。
 \smallskip
-\noindent 四十五项母命题的内蕴证明、回读定理、原命题状态、开放逻辑义务、形式化范围与原空间交叉验证由同一证明映射元数据的 \texttt{layered\_status} 字段逐项登记，生成于配套证明索引的分层证明状态表。内核通过只核定本表所列声明的类型与公理依赖，不自动证明形式命题与自然语言原题等价；正文承担的连续分析另行登记，原空间交叉验证未完成不扣减已闭合的母空间结论。
+\noindent 配套索引按研究对象列出正文标签、Lean 声明的源码、类型与公理输出。解析输入及回读前提见各条正文。
 \small
 \begin{longtable}{@{}P{.09\textwidth}P{.55\textwidth}P{.29\textwidth}@{}}
 \toprule 正文 & Lean 声明 & 证明覆盖\\\midrule

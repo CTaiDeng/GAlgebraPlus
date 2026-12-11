@@ -4,13 +4,13 @@
 
 [![ORCID](https://orcid.org/sites/default/files/images/orcid_16x16.png) 0009-0008-3013-6626](https://orcid.org/0009-0008-3013-6626)
 
-以下列出本项目参考资料对应的 Zenodo 来源与引用。引用条目采用所提供的发布版本信息，本地文档路径均相对于项目根目录。
+以下列出本项目参考资料对应的 Zenodo 来源与引用。引用条目采用所提供的发布版本信息，本地文档链接相对于本页。
 
 ### 纯粹数学
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17651584.svg)](https://doi.org/10.5281/zenodo.17651584)
 
-- 本地文档：[Pub_GFramework_PureMath.tex](project_docs/G_Framework/Pub_GFramework_PureMath.tex)
+- 本地文档：[Pub_GFramework_PureMath.tex](G_Framework/Pub_GFramework_PureMath.tex)
 - 来源：[Zenodo 记录 17651584](https://zenodo.org/records/17651584)
 - 版本说明：下列引用为 v1.0；本地 TeX 文件的 `\date` 标注为 Version 1.1, 2025。
 
@@ -22,7 +22,7 @@ Gao, Z. (2025). Meta-Mathematical Theory based on Pan-Logic Analysis and Pan-Ite
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17686133.svg)](https://doi.org/10.5281/zenodo.17686133)
 
-- 本地文档：[Pub_GFramework_AppMath_Vol1.tex](project_docs/G_Framework/Pub_GFramework_AppMath_Vol1.tex)
+- 本地文档：[Pub_GFramework_AppMath_Vol1.tex](G_Framework/Pub_GFramework_AppMath_Vol1.tex)
 - 来源：[Zenodo 记录 17686133](https://zenodo.org/records/17686133)
 - 版本说明：下列引用为 v1.2；本地 TeX 文件的 `\date` 标注为 Version 1.3, 2025。
 
@@ -34,7 +34,7 @@ Gao, Z. (2025). GaoZheng G-Framework and GaoZheng G-Algebra: Applied Mathematics
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17744672.svg)](https://doi.org/10.5281/zenodo.17744672)
 
-- 本地文档：[Pub_GFramework_AppMath_Vol2.tex](project_docs/G_Framework/Pub_GFramework_AppMath_Vol2.tex)
+- 本地文档：[Pub_GFramework_AppMath_Vol2.tex](G_Framework/Pub_GFramework_AppMath_Vol2.tex)
 - 来源：[Zenodo 记录 17744672](https://zenodo.org/records/17744672)
 
 #### Citation
@@ -45,7 +45,7 @@ Gao, Z. (2025). GaoZheng G-Framework and GaoZheng G-Algebra: Applied Mathematics
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17762295.svg)](https://doi.org/10.5281/zenodo.17762295)
 
-- 本地文档：[Pub_GFramework_AppMath_Vol3.tex](project_docs/G_Framework/Pub_GFramework_AppMath_Vol3.tex)
+- 本地文档：[Pub_GFramework_AppMath_Vol3.tex](G_Framework/Pub_GFramework_AppMath_Vol3.tex)
 - 来源：[Zenodo 记录 17762295](https://zenodo.org/records/17762295)
 
 #### Citation
@@ -67,8 +67,8 @@ Gao, Z. (2026). Meta-Mathematical Theory based on Pan-Logic Analysis and Pan-Ite
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24175031.svg)](https://doi.org/10.5281/zenodo.24175031)
 
-- 统一综述：[G_Framework_Unified_Synthesis_ZH.tex](project_docs/G_Framework_Unified_Synthesis_ZH.tex) 
-- 异构演化治理：[G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex](project_docs/G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex) 
+- 统一综述：[G_Framework_Unified_Synthesis_ZH.tex](G_Framework_Unified_Synthesis_ZH.tex)
+- 异构演化治理：[G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex](G_Framework_Lawspace_Heterogeneous_Governance_ZH.tex)
 - 来源：[Zenodo 记录 24175031](https://zenodo.org/records/24175031)
 - 引用版本：v1.1。
 

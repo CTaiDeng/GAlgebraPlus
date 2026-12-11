@@ -16,7 +16,7 @@ LAYER_PRINCIPLE = (
 )
 LAYER_KEYS = (
     "registered_statement", "original_statement", "intrinsic_status", "readback_status",
-    "original_status", "open_logical_obligations", "discharged_premises",
+    "original_status", "open_logical_obligations", "given_premises", "discharged_premises",
     "formalization_scope", "textual_proof_scope", "cross_validation_status",
     "implementation_status", "evidence_refs",
 )
@@ -158,7 +158,7 @@ def research_families(mapping: list[dict], package: Path = HERE) -> list[tuple[s
     registered = [row for row in mapping if "mother" in row]
     if sorted(wanted) != list(range(1, 45)) or sorted(r["mother"] for r in registered) != sorted(wanted):
         raise ValueError("Each of the 44 subjects in the eight research families needs one acceptance entry")
-    for outcome, ending in [("原问已答", "获得肯定答案"), ("原问已答（反例）", "由反例回答")]:
+    for outcome, ending in [("原题结论", "获得肯定答案"), ("反例", "由反例回答")]:
         printed = re.search(r"编号\s*\\\(([\d,]+)\\\)\s*" + ending, tex)
         expected = sorted(r["mother"] for r in registered if r["acceptance"] == outcome)
         if printed is None or list(map(int, printed[1].split(","))) != expected:
@@ -331,122 +331,114 @@ def check_proof_dependencies(
     return finite_labels
 
 
-def _text_fields(value):
-    """收集登记数据中的全部字符串，用于「待证」关键字的作用域约束。"""
-    if isinstance(value, str):
-        yield value
-    elif isinstance(value, dict):
-        for child in value.values():
-            yield from _text_fields(child)
-    elif isinstance(value, list):
-        for child in value:
-            yield from _text_fields(child)
+def distinct_strings(values: object) -> bool:
+    return (isinstance(values, list) and all(isinstance(s, str) and s.strip() for s in values)
+            and len(values) == len(set(values)))
 
 
-def check_layered_status(mapping: list[dict]) -> list[dict]:
-    """检查 45 项母命题的分层登记一致性，并给出六类文档负对照。
-
-    本函数只检查登记结构与证据关联，不判定任意数学证明的真实性。
-    """
+def check_layered_status(mapping: list[dict], declarations=None) -> list[dict]:
+    """Validate the identities, evidence and scope of the registered research objects."""
     targets = [row for row in mapping if "mother" in row or "project_obligation" in row]
+    by_label = {row["label"]: row for row in mapping}
+    if declarations is None:
+        declarations = read_lean_declarations()
     ids = sorted(row["mother"] for row in targets if "mother" in row)
-    pnp = [row for row in targets if row.get("project_obligation", {}).get("id") == "PNP"]
-    if ids != list(range(1, 45)) or len(pnp) != 1 or len(targets) != 45:
-        raise ValueError("Layered status requires 44 unique mothers plus the single PNP mother")
-    verdicts = Counter(row.get("mother_verdict") for row in targets)
-    if verdicts != Counter({"已得证": 44, "待证": 1}):
-        raise ValueError(f"Mother verdicts must be 44 proven plus 1 open (PNP): {dict(verdicts)}")
+    parents = [row for row in targets if "project_obligation" in row]
+    if ids != list(range(1, 45)) or len(parents) != 1 or len(targets) != 45:
+        raise ValueError("Expected subjects 1–44 and one PNP parent")
     for row in targets:
-        number = row.get("mother", "PNP")
-        # 关键字作用域：「待证」仅用于唯一 PNP 母命题。44 项已得证母题的
-        # 任何登记字段（含 boundary、note 与 12 个分层字段）均不得出现该词；
-        # 向更强经典结论扩展的覆盖边界使用「未闭合义务」等术语。
-        if "project_obligation" not in row:
-            hits = [text[:40] for text in _text_fields(row) if "待证" in text]
-            if hits:
-                raise ValueError(f"{number}: '待证' reserved for PNP; found in {hits}")
-        expected_verdict = "待证" if "project_obligation" in row else "已得证"
-        if row.get("mother_verdict") != expected_verdict:
-            raise ValueError(f"{number}: mother verdict {row.get('mother_verdict')} != {expected_verdict}")
-        status = row.get("layered_status")
-        if not isinstance(status, dict):
-            raise ValueError(f"{number}: missing layered_status")
-        if missing := [key for key in LAYER_KEYS if not status.get(key)]:
-            raise ValueError(f"{number}: incomplete layered status {missing}")
-        original = status["original_status"]
-        claims_done = "证毕" in original and "不登记" not in original and "不得登记" not in original
-        if claims_done:
-            # 负对照一：仅有等价定理或缺少前提解除依据，不得登记原命题证毕。
-            if "证毕" in status["readback_status"] and "尚未" in status["open_logical_obligations"]:
-                raise ValueError(f"{number}: equivalence alone cannot close the original statement")
-            if "尚未" in status["open_logical_obligations"] and "解除" not in status["discharged_premises"]:
-                raise ValueError(f"{number}: undischarged premise blocks unconditional reading")
-            # 负对照二：声称证毕必须能定位母体证明与回读证据。
-            if row["label"] not in status["evidence_refs"]:
-                raise ValueError(f"{number}: original-status claim lacks a locatable evidence reference")
-        # 负对照三：有限实例回执不得替代全称证明。
-        if "实例回执" in original and "证毕" in original and "不" not in original:
-            raise ValueError(f"{number}: finite instance evidence cannot close a universal statement")
-        # 负对照四：原始 boundary 中的未闭合内容不得在分层登记中被无依据删除。
-        if status["open_logical_obligations"].startswith("无。") and any(
-            token in row.get("boundary", "") for token in ("未闭合", "尚未", "另需", "须另行")
-        ):
-            raise ValueError(f"{number}: open obligation removed without a discharge record")
-        # 负对照五：PNP 局部成果不得升级唯一母命题。
-        if "project_obligation" in row and "待证" not in original:
-            raise ValueError("PNP: local derivations cannot upgrade the single mother proposition")
-        # 负对照六：正文证明不得无依据登记为完整 Lean 形式化。
-        if "正文" in status["textual_proof_scope"] and "Lean 实际核验" not in status["formalization_scope"]:
-            raise ValueError(f"{number}: textual proof registered without a Lean scope record")
-        # 规则三：母空间逻辑未闭合义务与原空间交叉验证待完成分列，不共用字段。
-        if "待证" in status["cross_validation_status"] and "不" not in status["cross_validation_status"]:
-            raise ValueError(f"{number}: cross validation recorded as a logical obligation")
-        # 规则五：已证回读定理不得登记为未证，但也不得替代内蕴证明。
-        if "已证" in status["readback_status"] and "尚未证明" in original and "不" not in original:
-            raise ValueError(f"{number}: proved readback registered as unproved")
-        # 规则七：无穷量词证明不得附加强制逐实例枚举义务。
-        if any(token in status["open_logical_obligations"] for token in ("逐一枚举", "逐个实例回执", "全部实例回执")):
-            raise ValueError(f"{number}: instance enumeration imposed on a universal proof")
-        # 负对照：已证全称定理不得因缺少实例回执被降级。
-        if "实例回执" in original and any(t in original for t in ("未证", "降级")) and "不" not in original:
-            raise ValueError(f"{number}: universal theorem downgraded for missing instance receipts")
+        status = row["layered_status"]
+        lists = ("open_logical_obligations", "given_premises")
+        if missing := [key for key in LAYER_KEYS if key not in status or (key not in lists and not status[key])]:
+            raise ValueError(f"{row['label']}: missing scope fields {missing}")
+        refs = status["evidence_refs"]
+        if not distinct_strings(refs) or set(refs) - by_label.keys():
+            raise ValueError(f"{row['label']}: invalid or repeated evidence reference")
+        if not all(distinct_strings(status[key]) for key in lists):
+            raise ValueError(f"{row['label']}: expected lists of premises and logical obligations")
+        cross = status["cross_validation_status"]
+        event = f"proof-index.md#event-{row['mother']:02d}" if "intrinsic_readback" in row else None
+        if (not isinstance(cross, dict) or set(cross) != {"event", "requirements"}
+                or cross["event"] != event or not distinct_strings(cross["requirements"])):
+            raise ValueError(f"{row['label']}: invalid cross-validation record")
+        evidence = status["discharged_premises"]
+        if not isinstance(evidence, dict) or set(evidence) != {"lean", "tex"}:
+            raise ValueError(f"{row['label']}: expected separate Lean and manuscript evidence")
+        names = {name for ref in refs for name in by_label[ref]["lean"]}
+        if (not distinct_strings(evidence["lean"]) or not distinct_strings(evidence["tex"])
+                or not (evidence["lean"] or evidence["tex"])
+                or any(name not in names or name not in declarations or declarations[name][0] != "theorem"
+                       for name in evidence["lean"])):
+            raise ValueError(f"{row['label']}: invalid premise evidence")
+        if any(ref not in refs or not ref.startswith(("thm:", "prop:", "lem:", "cor:"))
+               for ref in evidence["tex"]):
+            raise ValueError(f"{row['label']}: invalid manuscript result")
+        expected = [row["label"], *row.get("intrinsic_readback", {}).get("labels", [])]
+        if "mother" in row:
+            n = row["mother"]
+            expected.extend(r["label"] for r in mapping if r.get("supplements") == n)
+            if n == 8:
+                expected.extend(["thm:grh-family-readback", "thm:xi-moment-readback"])
+            if status["formalization_scope"] != row["lean"] or status["textual_proof_scope"] != refs:
+                raise ValueError(f"{n}: inconsistent Lean or manuscript scope")
+            if status["registered_statement"] != row["scope"] or status["original_status"] != row["boundary"]:
+                raise ValueError(f"{n}: scope or original quantifiers differ from the subject record")
+        else:
+            expected.append("prop:p-equals-np-inclusion")
+            pnp = row["project_obligation"]
+            if (pnp["id"] != "PNP" or pnp["status"] != "待证"
+                    or status["open_logical_obligations"] != [pnp["witness"]]):
+                raise ValueError("PNP: missing uniform witness obligation")
+            for key in ("original_status", "intrinsic_status", "readback_status"):
+                if not any(status[key] in by_label[ref]["lean"] for ref in refs):
+                    raise ValueError(f"PNP: unmapped declaration in {key}")
+        if set(expected) != set(refs):
+            raise ValueError(f"{row['label']}: incorrect subject or readback references")
     return targets
 
 
-def layered_proof_rows(targets: list[dict]) -> list[str]:
-    """渲染证明层级表：内蕴、回读、原命题与开放义务。"""
-    lines = [
-        "| 编号与母题 | 母空间内蕴证明状态 | 回读定理状态 | 经典原命题状态 | 尚未解除的内部逻辑义务 |",
-        "| --- | --- | --- | --- | --- |",
-    ]
-    for row in sorted(targets, key=lambda r: (r.get("mother", 45))):
-        number = row.get("mother", "PNP")
-        status = row["layered_status"]
-        title = f"{number} {row.get('subject', 'P=NP')}（母命题{row.get('mother_verdict')}）"
-        anchor = f'<a id="layer-{number:02d}"></a>' if isinstance(number, int) else '<a id="layer-pnp"></a>'
-        link = f"#proof-{row['label'].replace(':', '-')}" if "project_obligation" in row else f"#fos-{number:02d}"
-        lines.append(
-            f"| {anchor}[{title}]({link}) | {status['intrinsic_status']} | {status['readback_status']} | "
-            f"{status['original_status']} | {status['open_logical_obligations']} |"
-        )
-    return lines
+def kernel_output_locations(replay: Path | None = None) -> dict[str, dict[str, int]]:
+    """Locate #check and #print axioms in the archived Audit.lean run only."""
+    path = HERE.parent / "LEAN_BUILD_EVIDENCE.txt"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = lines.index("$ lake env lean lean/Audit.lean") + 1
+    checks, axioms = {}, {}
+    for number, line in enumerate(lines[start:], start + 1):
+        if line.startswith("$ "):
+            break
+        if line.startswith("GAlgebra."):
+            name = line.split()[0].split(".{")[0]
+            target = checks
+        elif match := re.match(r"'(GAlgebra\.[^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[)", line):
+            name = match[1]
+            target = axioms
+        else:
+            continue
+        if name in target:
+            raise ValueError(f"Repeated Lean output for {name} at line {number}")
+        target[name] = number
+    if replay is not None:
+        last = max(axioms.values())
+        while last < len(lines) and lines[last].startswith(" "):
+            last += 1
+        recorded = lines[min(checks.values()) - 1:last]
+        if replay.read_text(encoding="utf-8-sig").splitlines() != recorded:
+            raise ValueError("Fresh Audit.lean output differs from the archived types or axioms")
+    if checks.keys() != axioms.keys():
+        raise ValueError("Incomplete Lean type or axiom output")
+    return {name: {"check": line, "axioms": axioms[name]} for name, line in checks.items()}
 
 
-def layered_coverage_rows(targets: list[dict]) -> list[str]:
-    """渲染覆盖与验证表：形式化范围、正文范围、交叉验证、工程兑现与证据。"""
-    lines = [
-        "| 编号 | Lean 实际核验范围 | TeX 正文承担范围 | 原空间交叉验证 | 工程兑现 | 证据定位与已解除前提 |",
-        "| --- | --- | --- | --- | --- | --- |",
-    ]
-    for row in sorted(targets, key=lambda r: (r.get("mother", 45))):
-        number = row.get("mother", "PNP")
-        status = row["layered_status"]
-        lines.append(
-            f"| {number} | {status['formalization_scope']} | {status['textual_proof_scope']} | "
-            f"{status['cross_validation_status']} | {status['implementation_status']} | "
-            f"{status['evidence_refs']}。已解除前提：{status['discharged_premises']} |"
-        )
-    return lines
+def declaration_evidence(row: dict, declarations: dict) -> str:
+    records = row["verification"]
+    output = records["output"]
+    links = []
+    for name in row["lean"]:
+        kind, file, line = declarations[name]
+        record = records["declarations"][name]
+        links.append(f"{kind} [`{name}`](lean/GAlgebra/{file}#L{line}) "
+                     f"[类型]({output}#L{record['check']}) · [公理]({output}#L{record['axioms']})")
+    return "<br>".join(links)
 
 
 def tex_refs(labels: list[str]) -> str:
@@ -481,7 +473,7 @@ Lean 名称均在 \lean{GAlgebra} 命名空间。文件与行号见配套索引�
 最后一列按实际声明类型标明 Lean 核验的结论及正文的证明环节。
 附在 \(\mathrm P=\mathrm{NP}\) 母命题下的各条推导均可由「PNP 证明步骤」回到原题。
 \smallskip
-\noindent 四十五项母命题的内蕴证明、回读定理、原命题状态、开放逻辑义务、形式化范围与原空间交叉验证由同一证明映射元数据的 \texttt{layered\_status} 字段逐项登记，生成于配套证明索引的分层证明状态表。内核通过只核定本表所列声明的类型与公理依赖，不自动证明形式命题与自然语言原题等价；正文承担的连续分析另行登记，原空间交叉验证未完成不扣减已闭合的母空间结论。
+\noindent 配套索引按研究对象列出正文标签、Lean 声明的源码、类型与公理输出。解析输入及回读前提见各条正文。
 \small
 \begin{longtable}{@{}P{.09\textwidth}P{.55\textwidth}P{.29\textwidth}@{}}
 \toprule 正文 & Lean 声明 & 证明覆盖\\\midrule
@@ -690,64 +682,21 @@ def make_index(
     pnp, steps = pnp_obligation(mapping, locations)
     lines = [
         "# 正文与 Lean 声明索引", "",
-        "按编号查母题的题面、已得见证和原问边界。定理表逐条列出正文使用的数学输入、Lean 声明及其证明范围。"
+        "[45 项研究对象](#研究对象证据索引)按正文标签连接 Lean 源码、类型和公理输出。"
         "原十四项按具体原命题和量词登记。[十四项进度表](README.md#原十四项证明义务进度表) · "
         "[定理与核验范围](#定理构造与核验范围) · [正文引用位置](#正文引用位置)", "",
         "## G-PDE 求解能力边界", "",
         "2026-12-05 收尾。主线按合法输入、富结构、读数与成本逐项验收。固定观测的同纤维反例界定该表示的读出能力，"
         "经典复杂度命题随特定全域位成本结论回读。[七项一般定理](parts/solver_boundary.texinc) · [整场回读与精度的四项定理](parts/joint_readback.texinc) · [总能量与最优仪器的六项定理](parts/energy_readback.texinc) · [原态替换和奇异谱的四项定理](parts/mode_order.texinc)", "",
         '<a id="pnp"></a>', "", "## 经典母命题 P=NP 的证明义务", "",
-        f"**原命题{pnp['status']}。** 项目在{pnp['family']}另登记一项经典母命题。与基础障碍谱的 44 项合计 45 项。"
-        f"本项母体见证为{pnp['witness']}[原题](#proof-def-p-equals-np) · [正向回读](#proof-prop-p-equals-np-inclusion)", "",
+        f"目标定义为 `GAlgebra.Complexity.PEqualsNP`。3-SAT 归约所取见证为{pnp['witness']}"
+        "[目标定义](#proof-def-p-equals-np) · [包含与等价的类型](#proof-prop-p-equals-np-inclusion)", "",
         "### 经 3-SAT 归约的二型 G-PDE 证明过程", "",
-        f"本项的 {len(steps)} 条中间推导均归入母命题 PNP。其结果按各自的覆盖域验收，义务总表只计一次 $P=NP$。"
-        "[确定性包含与正向回读](#proof-prop-p-equals-np-inclusion) · [正交消元](#proof-thm-sat-walsh-readback) · "
-        "[换位修复](#proof-thm-sat-orbit-readback) · [容量回读](#proof-thm-sat-capacity-matching) · "
-        "[零残差判据](#proof-thm-sat-method-compactness) · [固定时钟反例](#proof-prop-sat-shadow-residual) · "
-        "[误判语言归约](#proof-thm-sat-residual-complete) · [障碍方程的唯一解](#proof-thm-sat-eikonal-unique) · "
-        "[多项式时间求值与原命题](#proof-thm-sat-eikonal-uniform) · [最小割求值](#proof-thm-sat-eikonal-cut) · "
-        "[剩余域的图割边界](#proof-prop-sat-eikonal-boundary) · "
-        "[三阶表](#proof-thm-pnp-signature) · [单格归约](#proof-thm-pnp-one-cell) · [四面更新](#proof-thm-pnp-four-faces) · "
-        "[仿射消元与拼接](#proof-thm-pnp-affine-join) · [显式表的宽度下界](#proof-prop-pnp-join-width) · "
-        "[任意元数的投影约束](#proof-thm-pnp-gate-projection) · [函数位消去与 Horn 求解](#proof-thm-pnp-wire-repair) · "
-        "[合成程序的未决域](#proof-thm-pnp-wire-residual) · [固定程序的全域判据](#proof-thm-pnp-witness-clock) · "
-        "[全部肯定输入的编码界](#proof-thm-pnp-model-code) · [直接编码的长度下界](#proof-prop-pnp-witness-limit) · "
-        "[汉明球全域时间界](#proof-thm-pnp-hamming-cover) · [正交方向选择](#proof-thm-pnp-direction-choice) · "
-        "[子句计数规则的误判域](#proof-prop-pnp-direction-score) · [原模型与仿射计数](#proof-thm-pnp-affine-face-count) · "
-        "[截断证书的数量界](#proof-thm-pnp-bonferroni-limit) · [互异支撑归约](#proof-prop-pnp-free-cubic) · "
-        "[低阶矩相同的奇偶环](#proof-thm-pnp-cycle-moments) · [原子句窗口的仿射闭合](#proof-thm-pnp-window-hull) · "
-        "[可见坐标计数](#proof-thm-pnp-observed-rank) · [局部仿射闭合的未决域](#proof-thm-pnp-window-obstruction) · "
-        "[校验方程与精确解](#proof-thm-pnp-syndrome-spectrum) · [子空间合并与四点修复](#proof-thm-pnp-syndrome-fusion) · "
-        "[实际原式的求和下界](#proof-thm-pnp-syndrome-raw-domain) · [局部自由的校验码](#proof-thm-pnp-syndrome-code-distance) · "
-        "[判定位与完美匹配](#proof-thm-pnp-parity-matching) · [无损图表示](#proof-thm-pnp-parity-graphic) · "
-        "[原式自旋能量](#proof-thm-pnp-parity-spin) · [全部校验值的正性](#proof-thm-pnp-parity-support) · "
-        "[互补门写回与父公式求值](#proof-thm-pnp-parity-parent) · "
-        "[带权零损失与最小割](#proof-thm-pnp-cut-energy) · [最大支集及二文字投影](#proof-thm-pnp-cut-projection) · [多数投影的覆盖下界](#proof-thm-pnp-cut-majority) · [部分赋值与匹配剥离](#proof-thm-pnp-cut-fixing) · [联合修复的剩余域](#proof-thm-pnp-cut-residual) · "
-        "[边界表的逐赋值回读](#proof-thm-pnp-boundary-table) · [割点分解与位成本](#proof-thm-pnp-boundary-blocks) · [整立方体的延拓](#proof-thm-pnp-boundary-cube) · [局部最大支集](#proof-thm-pnp-scoped-fixing) · [非空修复的全支集归约](#proof-thm-pnp-fixing-support) · "
-        "[二文字代换](#proof-thm-pnp-implication-quotient) · [私有变量消元](#proof-thm-pnp-private-resolution) · [共同平移群](#proof-thm-pnp-translation-quotient) · [同纤维双位延拓](#proof-thm-pnp-pair-fibre) · [无标签份额商](#proof-thm-pnp-share-inverse) · [零平移剩余域](#proof-thm-pnp-rigid-parity) · "
-        "[仿射投影与钉位](#proof-thm-pnp-affine-fibre) · [独立代表及最小核心](#proof-thm-pnp-affine-transversal) · [环编码的原式恢复](#proof-thm-pnp-affine-ring) · [三角选择的回代](#proof-thm-pnp-affine-cascade) · [多子句联合回代](#proof-thm-pnp-boolean-pullback) · [满秩核心的模型数](#proof-thm-pnp-witness-span) · "
-        "[六个分型方程](#proof-thm-pnp-six-field) · [乙型与原命题](#proof-thm-pnp-six-separator) · [共同方向的自动求解](#proof-thm-pnp-six-directions) · [整族判定与维数边界](#proof-prop-pnp-six-directions-limit) · "
-        "[逐纤维平移商](#proof-thm-pnp-median-period) · [共同坐标的完整识别](#proof-thm-pnp-median-frame) · [在原式上解两乙型](#proof-thm-pnp-median-source) · [大围长等值端口](#proof-thm-pnp-median-port) · [固定观测秩的阈值等价](#proof-thm-pnp-median-girth) · [整体能量与写回](#proof-thm-pnp-median-energy) · "
-        "[双端边界与六行写回](#proof-thm-pnp-port-fibre) · [三点连通等式网](#proof-thm-pnp-port-woven) · [割多面体零面](#proof-thm-pnp-port-cutface) · [高围长有理二阶矩](#proof-thm-pnp-port-wave) · [九度双端归约](#proof-thm-pnp-port-degree) · [严格正定的未决域](#proof-thm-pnp-port-residual) · "
-        "[投影与最细直和](#proof-thm-pnp-affine-port-factors) · [四端奇偶与平方和](#proof-thm-pnp-affine-port-parity) · [正定矩承诺内的可解族](#proof-thm-pnp-affine-port-girth) · [任意边界的秩下界](#proof-thm-pnp-affine-port-limit) · "
-        "[五块求值与原字拼接](#proof-thm-pnp-separator-evaluation) · [全九度高围长的可解族](#proof-thm-pnp-separator-regular) · [普通归结的宽度与长度下界](#proof-thm-pnp-separator-width) · [五块求值后的实际剩余域](#proof-thm-pnp-separator-limit) · "
-        "[删行后重算法空间边界](#proof-thm-pnp-return-field) · [五点连通未决域的两端回读](#proof-thm-pnp-return-connected) · "
-        "[基数与割代价的场根](#proof-thm-pnp-balanced-field) · [低代价割与森林的统一求值](#proof-thm-pnp-balanced-evaluate) · [仿射三元系中的两乙根](#proof-thm-pnp-balanced-steiner) · [近常权割的全域边界](#proof-thm-pnp-balanced-limit) · "
-        "[两位最优关系的整数判据](#proof-thm-pnp-fold-envelope) · [多数纤维与缺行的精确界](#proof-thm-pnp-majority-round) · [无共同截面的两乙原根](#proof-thm-pnp-majority-latin) · [九位与十位的局部边界](#proof-thm-pnp-fold-limit) · "
-        "[共同下降与联合翻转](#proof-thm-pnp-joint-settle) · [外部场的精确续接](#proof-thm-pnp-exterior-transfer) · [高围长条带的两端](#proof-thm-pnp-exterior-strip) · [任意次序的外部场下界](#proof-thm-pnp-exterior-limit) · [唯一一错原字与判定](#proof-thm-pnp-isolated-word) · "
-        "[五点路径三次相位](#proof-thm-pnp-cubic-source) · [带符号场的截面秩](#proof-thm-pnp-cubic-transfer) · [仿射降次的最小余维](#proof-thm-pnp-cubic-sections) · [连通相位的全域边界](#proof-thm-pnp-cubic-grid) · [非零场与原模型投影](#proof-thm-pnp-cubic-support) · [任一次序的非零场障碍与奇偶修复](#proof-thm-pnp-cubic-parity-grid) · "
-        "[保计数的二次约束与公共平移](#proof-thm-pnp-quadratic-source) · [字符计数与秩阈值](#proof-thm-pnp-quadratic-characters) · [有限域乘法恢复](#proof-thm-pnp-quadratic-field) · [固定余维的稀疏迹判定](#proof-thm-pnp-quadratic-trace) · [不限余维的二次迹计数](#proof-thm-pnp-quadratic-parameter) · [余维一的正反端](#proof-thm-pnp-quadratic-sharp) · "
-        "[极化的中心代数](#proof-thm-pnp-polar-centroid) · [域乘积的奇数原像](#proof-thm-pnp-polar-field-product) · [平方零层的联合写回](#proof-thm-pnp-polar-dual-layer) · [平方零乘法的全域归约](#proof-thm-pnp-polar-dual-universal) · [有限秩奇偶约束](#proof-thm-pnp-polar-observation-closure) · [两次观测的匹配判定](#proof-thm-pnp-polar-observation-matching) · [三次观测的全域归约](#proof-thm-pnp-polar-three-occurrences) · "
-        "[原模型与整数单位盒](#proof-thm-pnp-box-source) · [整数格的精确坐标像](#proof-thm-pnp-box-lattice) · [有理盒的多项式位判定](#proof-thm-pnp-box-rational) · [等模列基与定数删列](#proof-thm-pnp-box-equimodular) · [二坐标投影的界限](#proof-thm-pnp-box-pair-barrier) · [单个越界坐标的归约](#proof-thm-pnp-box-one-defect) · [三倍重数的原式证书](#proof-thm-pnp-box-residue) · "
-        "[私有选择的宽三投影](#proof-thm-pnp-choice-blocks) · [无标记的首真观测](#proof-thm-pnp-choice-inverse) · [原行传播证书](#proof-thm-pnp-choice-replay) · [整格最低能量](#proof-thm-pnp-choice-energy) · [单温度的热转移](#proof-thm-pnp-choice-heat) · [目标余类的稀疏求解](#proof-thm-pnp-choice-quotient) · [有限群的区分界](#proof-thm-pnp-choice-collision) · "
-        "[原式与整格的二次能量](#proof-thm-pnp-roof-source) · [互补割的整张最小面](#proof-thm-pnp-roof-face) · [持续钉位与割差预算](#proof-thm-pnp-roof-gap) · [长复制链的两种端点](#proof-thm-pnp-roof-wires) · [线性割差的全域归约](#proof-thm-pnp-roof-deficit) · [钝角格的最低点](#proof-thm-pnp-roof-voronoi) · [正对角度量的超基障碍](#proof-thm-pnp-roof-obstruction) · "
-        "[三色位点的运输与钉位](#proof-thm-pnp-palette-source) · [影点覆盖的相位下降](#proof-thm-pnp-palette-shadow) · [二文字并的精确识别](#proof-thm-pnp-palette-union) · [共享双坐标的袋求值](#proof-thm-pnp-palette-bags) · [两侧匹配的全域归约](#proof-thm-pnp-palette-matching) · [无界相位的连通原式](#proof-thm-pnp-palette-shared) · "
-        "[三位边值的全部关系](#proof-thm-pnp-interface-three) · [任意宽不全等消元](#proof-thm-pnp-interface-elimination) · [同法向排除余类](#proof-thm-pnp-interface-cosets) · [始终可行的三位格](#proof-thm-pnp-interface-switch) · [无界奇偶接口](#proof-thm-pnp-interface-parity) · [紧行数时钟与原式回放](#proof-thm-pnp-interface-clock) · "
-        "[二维相反对回读](#proof-thm-pnp-gram-plane) · [六方向相等线](#proof-thm-pnp-gram-wire) · [三维整核全域等价](#proof-thm-pnp-gram-universal) · [四面识别与匹配](#proof-thm-pnp-gram-matching) · [整数最少违行](#proof-thm-pnp-gram-minimum) · "
-        "[六型上卷与写回](#proof-thm-pnp-interval-roll) · [区间场的精确谱](#proof-thm-pnp-interval-spectrum) · [双路径完全判据](#proof-thm-pnp-interval-paths) · [避路与最大可行集](#proof-thm-pnp-interval-avoid) · [反链合并与超额行数](#proof-thm-pnp-interval-frontier) · [两种无环全域归约](#proof-thm-pnp-interval-universal) · [共同半整数内点](#proof-thm-pnp-interval-half) · "
-        "[四点距离场的变分等值](#proof-thm-pnp-metric-projection) · [近远边的精确半径](#proof-thm-pnp-metric-parity) · [两端口的最短路复合](#proof-thm-pnp-metric-glue) · [七状态锐间隔](#proof-thm-pnp-metric-seven) · [对径整数权不等式](#proof-thm-pnp-metric-hyper) · [真度量随附的全域归约](#proof-thm-pnp-metric-proper) · [Poisson 整场误差的两档等价](#proof-thm-pnp-joint-poisson) · [原表预算与共同余域](#proof-thm-pnp-joint-budget) · [总能量标定的紧窗口](#proof-thm-pnp-energy-window) · [原分量与两端写回](#proof-thm-pnp-energy-return) · [互补截面与最终回执](#proof-thm-pnp-ordered-return)", "",
+        f"本项的 {len(steps)} 条中间推导在定理表中以 [PNP 证明步骤](#proof-def-p-equals-np) 标记。"
+        "[方向选择](#proof-thm-pnp-direction-choice) · [全域时间界](#proof-thm-pnp-witness-clock) · "
+        "[剩余域与原式回读](#proof-thm-pnp-ordered-return)", "",
         "## 八个研究族与四十四个母题", "",
-        "全部 44 个母题均有逐项证明和验收记录。每个编号以下列研究对象为主归属，跨族引用沿用该编号。"
+        "编号 1 至 44 的主归属见下表，跨族引用沿用同一编号。"
         + manuscript_link(*locations["prop:research-partition"], "正式稿分类与覆盖证明"), "",
         family_table(families), "",
         "相对原十四项具体义务，第 8 项和第 26 项已有直接对应。前三族净增 24 个母题，物理族增加 5 个，其余四族增加 13 个，累计净增 42 个母题。"
@@ -755,7 +704,7 @@ def make_index(
         "[八族逐项验收](#八族逐项验收) · [逐项事件与前提](#三十三项内蕴回读验收)", "",
         "## 各族的事件与有限模型", "",
         "母题按编号计一次，事件按该编号下的登记窗计数。最后一列只统计 Lean 从具体模型构造出整份有符号回执的登记窗。", "",
-        "| 研究族 | 已验收母题 | 有事件的母题 | 登记事件 | 有限模型回执 |", "| --- | ---: | ---: | ---: | ---: |",
+        "| 研究族 | 编号数 | 有事件的母题 | 登记事件 | 有限模型回执 |", "| --- | ---: | ---: | ---: | ---: |",
     ]
     publications = {item["key"]: item for item in source_map["references"]}
     proof_map = {item["label"]: item for item in mapping}
@@ -773,40 +722,29 @@ def make_index(
     lines.extend(["", f"{totals[3]} 份有限模型回执覆盖 {len(models)} 个母题。下列 "
                   f"{len(conditional)} 项在各自的登记窗上使用通用充要定理，实际回放须给齐协议与逐叶凭据。"
                   + "、".join(f"[{n}](#event-{n:02})" for n in conditional) + "。"])
-    lines.extend(["", '<a id="前三族逐项验收"></a>', '<a id="四族逐项验收"></a>', "", "## 八族逐项验收", "",
-                  f"**{READBACK_PRINCIPLE}** 在原题假设内证得覆盖原量词的母体见证并施用已证正向回读，原题即在同一次回读处证毕。"
-                  "每个母题登记一次。原问指本行明确指定的数学题面。指定域记录实际取得见证的输入。"
-                  "依赖的经典定理与 Lean 的核验范围见正文及下方映射。[原题验收标准](README.md#验收标准)",
-                  "原有十四项结果及硬球联合极限的补充见[专项进度表](README.md#原十四项证明义务进度表)。"])
+    lines.extend(["", '<a id="前三族逐项验收"></a>', '<a id="四族逐项验收"></a>',
+                  '<a id="八族逐项验收"></a>', '<a id="分层证明状态"></a>',
+                  '<a id="四十五项母命题的分层证明状态"></a>',
+                  '<a id="证明层级与开放义务"></a>', '<a id="形式化范围与独立交叉验证"></a>', "",
+                  "## 研究对象证据索引", "",
+                  "正文标签链接到 TeX 定理及其证明。下方各映射列出 Lean 声明全名、源码、"
+                  "`#check` 类型与 `#print axioms` 输出。事件另列适用窗、前提与回读。"
+                  "[机器映射的字段与第 20 项示例](README.md#前提与证据字段) · "
+                  "[秩一回读的检查命令](README.md#秩一回读) · [PNP](#layer-pnp)"])
     completed = [(family, ids) for family, ids in families if family in RESEARCH_PARTS]
     for family, ids in completed:
         lines.extend(["", f"### {family}", "",
-                      "| 编号与母题 | 验收结论 | 已取得的见证与适用域 | 原问题的其余范围 |",
-                      "| --- | --- | --- | --- |"])
+                      "| 编号与对象 | 正文定理及对应声明 | 事件 |", "| --- | --- | --- |"])
         for n in ids:
             row = subjects[n]
-            links = [manuscript_link(*locations[row["label"]], row["subject"])]
-            links.extend(manuscript_link(*locations[r["label"]], r["supplement"])
-                         for r in mapping if r.get("supplements") == n)
-            evidence = f" · [分型前提](#event-{n:02})" if "intrinsic_readback" in row else ""
-            lines.append(f'| <a id="fos-{n:02}"></a>{n} {" · ".join(links)}{evidence} | '
-                         f"{row['acceptance']} | {row['scope']} | {row['boundary']} |")
-    layered = [row for row in mapping if "mother" in row or "project_obligation" in row]
-    lines.extend([
-        "", '<a id="分层证明状态"></a>', "", "## 四十五项母命题的分层证明状态", "",
-        f"**{LAYER_PRINCIPLE}** 本表由 `proof-map.json` 的 `layered_status` 字段生成，"
-        "与 `proof-index.md`、`mapping.texinc` 共用同一元数据来源。"
-        "**母命题严格计 45 项：44 项基础母题均已按各自登记的定理陈述得证，唯一待证母命题为 P=NP。**"
-        "「指定域已证」「双向等价已证」「精确读数」等是各项的验收类型与覆盖域，不改变各项已得证的登记状态；"
-        "尚未解除的内部逻辑义务描述的是向更强经典原题结论扩展时的覆盖边界，不改变该项母命题已得证的统计状态。"
-        "原十四项、G-PDE 能力边界与 A/B/AB/C 事件均按自身层级登记，不重复计数。", "",
-        "### 证明层级与开放义务", "",
-    ])
-    lines.extend(layered_proof_rows(layered))
-    lines.extend(["", "### 形式化范围与独立交叉验证", "",
-                  "Lean 核验范围与 TeX 正文证明范围分别登记。有限模型回执只覆盖所列登记窗，"
-                  "不作为全称数学命题成立的依据；交叉验证未完成不否定已闭合的母空间证明。", ""])
-    lines.extend(layered_coverage_rows(layered))
+            refs = row["layered_status"]["evidence_refs"]
+            links = "<br>".join(f"[{proof_map[ref]['tex']['number']} · `{ref}`](#proof-{ref.replace(':', '-')})" for ref in refs)
+            event = f"[前件与回读](#event-{n:02})" if "intrinsic_readback" in row else "—"
+            lines.append(f'| <a id="fos-{n:02}"></a><a id="layer-{n:02}"></a>{n} {row["subject"]} | {links} | {event} |')
+    lines.extend(["", '<a id="layer-pnp"></a>', "", "### PNP", "",
+                  "[`GAlgebra.Complexity.PEqualsNP`](#proof-def-p-equals-np) · "
+                  "[`GAlgebra.Complexity.equality_iff_np_subset_p`](#proof-prop-p-equals-np-inclusion) · "
+                  "[3-SAT 归约与统一位成本前提](#pnp)"])
     lines.extend(["", '<a id="十五项内蕴回读验收"></a>', '<a id="二十项内蕴回读验收"></a>', "", "## 三十三项内蕴回读验收", "",
                   "35 个事件登记包含 18 个 A、5 个 B、8 个 AB、4 个 C。第 43 项的三个事件键分别取 0、1、2，母题计一次。"
                   "事件类型刻画指定实验窗。下表列出原对象回读定理的前件及结论。在原题假设内证成前件，即可在同一输入上施用回读。"
@@ -841,7 +779,7 @@ def make_index(
     ])
     for row in mapping:
         label = row["label"]
-        link = manuscript_link(*locations[label], label)
+        link = manuscript_link(*locations[label], f"{row['tex']['number']} · {label}")
         sources = "<br>".join([*(public_location(item) for item in publications.values() if label in item["labels"]),
                                *inline.get(label, [])])
         if not sources:
@@ -850,7 +788,7 @@ def make_index(
         if row.get("proof_for") == "PNP":
             scope += "[PNP 证明步骤](#pnp)。"
         anchor = "proof-" + label.replace(":", "-")
-        lines.append(f'| <a id="{anchor}"></a>{link} | {sources} | {lean_links(declarations, row["lean"])} | {scope}{row["note"]} |')
+        lines.append(f'| <a id="{anchor}"></a>{link} | {sources} | {declaration_evidence(row, declarations)} | {scope}{row["note"]} |')
     lines.extend(["", "## Plus 内化构造的原稿定位", "",
                   "| 汇编及原文件 | 汇编行与原稿锚点 | 实际用途与正文 |", "| --- | --- | --- |"])
     for item in source_map["collections"]:
@@ -866,6 +804,8 @@ def main() -> None:
     parser.add_argument("--write", action="store_true", help="Regenerate the family table, index, appendix and audit")
     parser.add_argument("--source-dir", type=Path, help="Also verify collection bytes, original members and section anchors")
     parser.add_argument("--design-file", type=Path, help="Also verify the design conversation against the recorded input")
+    parser.add_argument("--lean-output", type=Path, help="Compare a fresh UTF-8 Audit.lean run with every archived type and axiom")
+    parser.add_argument("--tex-aux", type=Path, help="Verify or refresh the printed theorem numbers from the compiled manuscript")
     args = parser.parse_args()
     mapping = read_json(HERE / "proof-map.json")
     source_map = read_json(HERE / "sources.json")
@@ -875,12 +815,31 @@ def main() -> None:
     if args.design_file and hashlib.sha256(args.design_file.read_bytes()).hexdigest() != source_map["design_input"]["sha256"]:
         raise ValueError("Design input digest mismatch")
     declarations = read_lean_declarations()
+    printed = {}
+    if args.tex_aux:
+        printed = dict(re.findall(r"^\\newlabel\{([^{}]+)\}\{\{([^{}]+)\}", args.tex_aux.read_text(encoding="utf-8"), re.M))
+        if missing := locations.keys() - printed.keys():
+            raise ValueError(f"Missing printed TeX numbers: {sorted(missing)}")
+    output_lines = kernel_output_locations(args.lean_output)
+    if set(output_lines) != {name for row in mapping for name in row["lean"]}:
+        raise ValueError("Mapped declarations differ from archived Lean output")
+    for row in mapping:
+        label = row["label"]
+        file, line = locations[label]
+        number = printed.get(label) if args.tex_aux else row.get("tex", {}).get("number")
+        if not number:
+            raise ValueError(f"{label}: compile the manuscript and pass --tex-aux")
+        row["tex"] = {"number": number, "source": f"{file}#L{line}"}
+        row["verification"] = {"output": "../LEAN_BUILD_EVIDENCE.txt",
+                               "declarations": {name: output_lines[name] for name in row["lean"]}}
+    map_json = json.dumps(mapping, ensure_ascii=False, indent=2) + "\n"
     finite_labels = check_proof_dependencies(mapping, declarations)
-    layered = check_layered_status(mapping)
+    layered = check_layered_status(mapping, declarations)
     mapping.sort(key=lambda row: row["label"] in finite_labels)
     families = research_families(mapping)
     readme = HERE.parent / "README.md"
     outputs = {
+        HERE / "proof-map.json": map_json,
         readme: replace_family_table(readme, family_table(families, "GAlgebraPlus/proof-index.md")),
         TEX_MAP: make_tex(source_map, mapping, finite_labels),
         LEAN_AUDIT: make_lean_audit(["GAlgebra", FINITE_ZETA_MODULE], mapping),
@@ -895,7 +854,7 @@ def main() -> None:
     proofs = sum(kind == "theorem" for kind, _, _ in declarations.values())
     print(f"{len(source_map['references'])} public references, {len(mapping)} TeX mappings, "
           f"{proofs} Lean theorems, 0 main-route dependencies on finite zeta verification, "
-          f"{len(layered)} layered mother statuses")
+          f"{len(layered)} research object records")
 
 
 if __name__ == "__main__":

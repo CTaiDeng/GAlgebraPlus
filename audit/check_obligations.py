@@ -83,8 +83,17 @@ for path in sorted((project / "parts").glob("*.texinc")):
         end = body.index(r"\end{remark}", start) + len(r"\end{remark}")
         blocks[endpoint] = path, body.count("\n", 0, start) + 1, body[start:end]
 assert set(blocks) == set(need)
-evidence = read((args.evidence or root / "LEAN_BUILD_EVIDENCE.txt").resolve())
-checksums = re.findall(r"^([a-f0-9]{64})  ([^\r\n]+)$", evidence, re.M)
+archive_path = (root / "LEAN_BUILD_EVIDENCE.txt").resolve()
+evidence_path = (args.evidence or archive_path).resolve()
+evidence = read(evidence_path)
+# Explicitly passing the standard transcript uses the same edition manifest as the default.
+if evidence_path == archive_path:
+    manifest = read(root / "audit/evidence-index.sha256")
+    digest = sha256(archive_path.read_bytes()).hexdigest()
+    assert f"TRANSCRIPT {digest}  LEAN_BUILD_EVIDENCE.txt" in manifest
+else:
+    manifest = evidence
+checksums = re.findall(r"^([a-f0-9]{64})  ([^\r\n]+)$", manifest, re.M)
 lean = project / "lean"
 expected = [*lean.rglob("*.lean"),
             *(project / name for name in (".gitignore", "lean-toolchain", "lakefile.toml", "lake-manifest.json")),
@@ -146,7 +155,7 @@ assert len(checksums) == len(names) and {p for _, p in checksums} == names, "Aud
 for h, relative in checksums:
     assert sha256((root / relative).read_bytes()).hexdigest() == h, relative
 inputs = "".join(f"{h}  {name}\n" for h, name in sorted(checksums, key=lambda row: row[1]))
-assert "输入集合 SHA-256 " + sha256(inputs.encode()).hexdigest() in evidence
+assert "输入集合 SHA-256 " + sha256(inputs.encode()).hexdigest() in manifest
 decls = {n for r in maps.values() for n in r["lean"]}
 audit_names = re.findall(
     r"^'(GAlgebra\.[^'\r\n]+)' (?:does not depend on any axioms|depends on axioms:\s*"
@@ -172,13 +181,16 @@ assert len(table) == len(rows) == len(sections) == len(summary_rows) == 14
 out_rows = []
 for idx, ((key, kind, refs, symbol, scope), (line, cols), (sn, heading)) in enumerate(zip(rows, table, sections), 1):
     assert len(cols) == 6 and key in cols[1] and int(sn) == idx, key
-    status = status_text(cols[-1])
-    expected_status = "原域内精确读数已证" if kind == exact else kind + "已证"
-    if "prop:kinetic-equilibrium-joint" in refs:
-        expected_status += "。平衡及所列零场扰动子域的原命题已证"
-    assert status == expected_status, f"{key}：登记为「{status}」，对应定理的结项为「{expected_status}」"
+    expected_links = [
+        "parts/kinetic_limit.texinc#L" + str(blocks[ref][1]) if ref == endpoint
+        else "proof-index.md#proof-" + ref.replace(":", "-") for ref in refs
+    ]
+    assert re.findall(r"\]\(([^)]+)\)", cols[-1]) == expected_links, f"{key}: evidence links differ"
     summary = summary_rows[idx - 1]
-    assert len(summary) == 5 and key in summary[1] and status_text(summary[3]) == status, f"{key}：文章汇总表与专项登记不一致"
+    status = "原域内精确读数已证" if kind == exact else kind + "已证"
+    if "prop:kinetic-equilibrium-joint" in refs:
+        status += "。平衡及所列零场扰动子域的原命题已证"
+    assert len(summary) == 5 and key in summary[1] and status_text(summary[3]) == status, key
     assert symbol in "".join(cols) and re.search(r"\[.+?\]\(.+?\)", cols[4]), key
     section = article.split(f"### 2.{idx} {heading}\n", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
     assert all(need[ref] and all(test in blocks[ref][2] for test in need[ref]) for ref in refs), key
@@ -200,7 +212,7 @@ counts = Counter(r["kind"] for r in out_rows)
 assert counts == {eq: 7, impl: 6, exact: 1}
 pdf = (args.pdf or root / "GAlgebraPlus_lawspace_proofs.pdf").resolve()
 digest = sha256(pdf.read_bytes()).hexdigest()
-assert re.search(r"^配套正式稿 PDF [1-9]\d* 页，SHA-256 " + digest, evidence, re.M)
+assert re.search(r"^配套正式稿 PDF [1-9]\d* 页，SHA-256 " + digest, manifest, re.M)
 baseline = re.search(r"^Git 基线 [^\n]*，提交 ([a-f0-9]{40})$", evidence, re.M)
 assert baseline, "Missing Git baseline in the archived evidence"
 families = checker.research_families(list(maps.values()), project)
@@ -253,7 +265,7 @@ assert "物理族五项的独立正负对照" in evidence
 for r in physics_rows:
     typ, kind, required = physics_checks[r["id"]]
     result = r["intrinsic_readback"]
-    assert (result["type"], result["kind"], r["acceptance"]) == (typ, kind, kind + "已证")
+    assert (result["type"], result["kind"], r["acceptance"]) == (typ, kind, kind)
     assert {"GAlgebra.Research.Physics." + name for name in required} <= set(r["lean"])
     assert f"FOS-{r['id']:02} negative rejected" in evidence
 physics_event = maps["prop:research-physics-events"]
@@ -278,7 +290,7 @@ additional = {
 for n, (names, trials) in additional.items():
     row = subjects[n]
     assert {"GAlgebra.Research." + name for name in names.split()} <= set(row["lean"]), n
-    assert row["acceptance"] == row["intrinsic_readback"]["kind"] + "已证", n
+    assert row["acceptance"] == row["intrinsic_readback"]["kind"], n
     for trial in trials:
         assert f"FOS-{n:02}/{trial}: replay verified, opposite rejected" in evidence, (n, trial)
 remaining_event = maps["prop:research-remaining-events"]
@@ -294,8 +306,22 @@ kinetic_proof = next(b[0] for b in checker.PROOF_BLOCK.finditer(kinetic_text)
 assert all(term in kinetic_proof for term in
            (r"\epsilon_\delta=o(\delta)", r"\beta<1/2", r"\lambda b_a/\delta", "零场", "生成树", "硬球相流", "质量亏损"))
 registered = list(maps.values())
-layered = checker.check_layered_status(registered)
+layered = checker.check_layered_status(registered, checker.read_lean_declarations(project))
 assert len(layered) == 45
+# Cross-check the current subject inventory against the mathematical and instance records.
+for n in (2, 8, 12, 13, 16, 18, 19, 20, 23, 24, 25, 26, 27, 42):
+    assert subjects[n]["layered_status"]["open_logical_obligations"], (n, "missing mathematical obligation")
+for n in (6, 10, 15, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 43, 44):
+    scope = subjects[n]["layered_status"]
+    assert not scope["open_logical_obligations"] and scope["cross_validation_status"]["requirements"], n
+search = subjects[28]["layered_status"]
+assert not search["open_logical_obligations"] and "超时" in search["implementation_status"]
+boundary = subjects[20]["layered_status"]
+assert boundary["discharged_premises"] == {
+    "lean": ["GAlgebra.Research.coercive_step"],
+    "tex": ["thm:research-boundary", "thm:research-metric-boundary"],
+}
+assert all(name in " ".join(boundary["given_premises"]) for name in ("coercive", "bounded", "positive"))
 pnp, pnp_steps = checker.pnp_obligation(registered, checker.manuscript_locations(registered, project), project)
 result = {"baseline": baseline[1],
           "project_obligations": [{**pnp, "steps": [r["label"] for r in pnp_steps]}],

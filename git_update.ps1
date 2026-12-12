@@ -2,16 +2,18 @@
 # SPDX-License-Identifier: Apache-2.0
 # Full license: LICENSE (repository root)
 
-# 用法：.\git_update.ps1 [-Message update] [-TrackedOnly] [-IncludeExcluded] [-NoPush] [-Remote origin] [-Branch master]
-# 默认行为：自动刷新 .gitattributes 审查白名单，然后提交并推送全部变更。
-# -IncludeExcluded 为旧版兼容参数；现在全部路径默认都会被 stage。
+# Usage: .\git_update.ps1 [-Message update] [-TrackedOnly] [-IncludeExcluded] [-NoPush] [-Remote origin] [-Branch main]
+# Refresh the review whitelist, then commit and push all changes. -IncludeExcluded is kept for compatibility.
+# For signed OpenPGP commits, use user.signingkey or a unique match for the committer email.
+# .\git_update.ps1 -CheckSigningKey only looks up the OpenPGP signing certificate, without signing or staging.
 param(
     [string]$Message = "update",
     [string]$Remote = "",
     [string]$Branch = "",
     [switch]$TrackedOnly,
     [switch]$IncludeExcluded,
-    [switch]$NoPush
+    [switch]$NoPush,
+    [switch]$CheckSigningKey
 )
 
 $ErrorActionPreference = "Stop"
@@ -223,6 +225,8 @@ function Invoke-Git {
                     # streams open and cause WaitForExit to hang.
                     $ErrorActionPreference = "Continue"
                     $gitProc = Start-Process -FilePath $gitExe -ArgumentList $argLine -NoNewWindow -PassThru
+                    # Windows PowerShell 5.1 needs a retained handle to read ExitCode after exit.
+                    [void]$gitProc.Handle
                     $exited = $gitProc.WaitForExit($timeoutMs)
                     if (-not $exited) {
                         try { $gitProc.Kill($true) } catch { try { $gitProc.Kill() } catch { } }
@@ -256,6 +260,7 @@ function Invoke-Git {
                     # A generous 30-minute timeout is still applied so interactive prompts that cannot
                     # proceed (e.g. pinentry with no GUI) eventually surface as errors instead of hanging.
                     $proc = Start-Process -FilePath $gitExe -ArgumentList $argLine -NoNewWindow -PassThru -RedirectStandardOutput $stdoutPath -RedirectStandardError $stderrPath
+                    [void]$proc.Handle
                     $exited = $proc.WaitForExit($timeoutMs)
                     if (-not $exited) {
                         try { $proc.Kill() } catch { }
@@ -292,7 +297,7 @@ function Invoke-Git {
     finally {
         $ErrorActionPreference = $prevEap
     }
-    if ($null -eq $code) { $code = $LASTEXITCODE }
+    if ($null -eq $code) { throw "Could not read the Git process exit code." }
 
     $lines = @()
     foreach ($o in @($out)) {
@@ -569,6 +574,87 @@ function Update-ReviewWhitelistAttributes {
     Set-ManagedBlock -Path $srcAttributes -BeginMarker $srcBlock[0] -EndMarker $srcBlock[$srcBlock.Count - 1] -BlockLines $srcBlock
 }
 
+function Resolve-OpenPgpProgram {
+    # Git accepts both names. The last setting in configuration order wins.
+    $setting = & git config --get-regexp '^gpg\.(openpgp\.)?program$' | Select-Object -Last 1
+    if ($setting) {
+        $program = ($setting -split ' ', 2)[1]
+    } else {
+        # Prefer Kleopatra's GnuPG installation over Git for Windows' bundled gpg.
+        $program = 'gpg.exe'
+        foreach ($registryKey in @('HKLM:\SOFTWARE\WOW6432Node\GnuPG', 'HKLM:\SOFTWARE\GnuPG')) {
+            $dir = Get-ItemPropertyValue -LiteralPath $registryKey -Name 'Install Directory' -ErrorAction SilentlyContinue
+            if ($dir -and (Test-Path -LiteralPath "$dir\bin\gpg.exe" -PathType Leaf)) {
+                $program = "$dir\bin\gpg.exe"
+                break
+            }
+        }
+    }
+    $command = Get-Command -Name $program -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if (-not $command) { throw "Cannot find '$program'. Check Git's gpg.program or install Gpg4win." }
+    return $command.Path
+}
+
+function Resolve-OpenPgpSigningKey {
+    $program = Resolve-OpenPgpProgram
+    $selector = & git config --get user.signingkey
+    if ($selector) { $selector = $selector.Trim() }
+    if (-not $selector) {
+        $identity = & git var GIT_COMMITTER_IDENT
+        if (-not $identity -or $identity -notmatch '<[^<>]+>') {
+            throw "Set user.signingkey or configure a Git committer email."
+        }
+        $selector = $Matches[0]  # GnuPG matches <email> exactly.
+    } elseif ($selector -match '^(0x)?([0-9a-f]{4}\s*)+!?$') {
+        $selector = $selector -replace '\s', ''  # Grouped key IDs copied from Kleopatra.
+    }
+
+    Write-Step "checking OpenPGP signing key '$selector' with $program"
+    $listing = & $program --batch --no-tty --with-colons --with-fingerprint --list-secret-keys -- $selector
+    if ($LASTEXITCODE -ne 0) {
+        throw "GnuPG could not find a secret key for '$selector'. Check Kleopatra, GNUPGHOME and user.signingkey."
+    }
+
+    # In GnuPG's colon format 'S' covers the certificate, 's' the individual key.
+    # A primary key may be offline while its signing subkey is available.
+    $forced = $selector.EndsWith('!')
+    $keyId = $selector.TrimEnd('!') -replace '^0x', ''
+    $candidates = @{}
+    $primary = $null
+    $key = $null
+    foreach ($line in $listing) {
+        if ($line -match '^(sec|ssb):') {
+            $key = $line.Split(':')
+            continue
+        }
+        if (-not $key -or $line -notmatch '^fpr:') { continue }
+        $fingerprint = $line.Split(':')[9]
+        if ($key[0] -eq 'sec') {
+            $primary = $null
+            if ($key[11] -cmatch 'S' -and $key[11] -cnotmatch 'D' -and $key[1] -notmatch '[ired]') {
+                $primary = $fingerprint
+                $primaryId = $key[4]
+            }
+        }
+        if (-not $primary -or $key[1] -match '[ired]' -or $key[11] -cnotmatch 's' -or $key[14] -eq '#') {
+            continue
+        }
+        if ($forced) {
+            # A trailing ! explicitly pins one key, including when it is a subkey.
+            if ($fingerprint -eq $keyId -or $key[4] -eq $keyId -or $key[4].Substring(8) -eq $keyId) {
+                $candidates["$fingerprint!"] = $key[4]
+            }
+        } else {
+            $candidates[$primary] = $primaryId
+        }
+    }
+    if ($candidates.Count -eq 0) { throw "No usable OpenPGP signing key for '$selector'. Check key validity and signing capability in Kleopatra." }
+    if ($candidates.Count -gt 1) { throw "Multiple signing certificates match '$selector'. Set user.signingkey to the intended full fingerprint." }
+    $selected = @($candidates.Keys)[0]
+    Write-Step ("OpenPGP key ID {0}, fingerprint {1}" -f $candidates[$selected], $selected.TrimEnd('!'))
+    return @{ Program = $program; Fingerprint = $selected }
+}
+
 function Ensure-GitLongPaths {
     param([string]$RepoRoot)
 
@@ -594,6 +680,13 @@ try {
     $dotGit = Join-Path $repoRoot ".git"
     if (-not (Test-Path -LiteralPath $dotGit)) {
         throw ("Not inside a git repository: '{0}' has no .git metadata." -f $repoRoot)
+    }
+
+    if ($CheckSigningKey) {
+        $format = & git config --get gpg.format
+        if ($format -and $format -ne 'openpgp') { throw "Git is configured for '$format', not OpenPGP." }
+        Resolve-OpenPgpSigningKey | Out-Null
+        return
     }
 
     Write-Step "checking git repository..."
@@ -658,8 +751,17 @@ try {
     }
 
     if ($hasStaged) {
+        $commitArgs = @('-C', $repoRoot)
+        $sign = & git config --bool --get commit.gpgsign
+        $format = & git config --get gpg.format
+        if ($sign -eq 'true' -and (-not $format -or $format -eq 'openpgp')) {
+            $signing = Resolve-OpenPgpSigningKey
+            $commitArgs += @('-c', "gpg.program=$($signing.Program)", 'commit', "--gpg-sign=$($signing.Fingerprint)")
+        } else {
+            $commitArgs += 'commit'
+        }
         Write-Step ("committing: message='{0}'" -f $Message)
-        Invoke-Git -Args @("-C", $repoRoot, "commit", "-m", $Message) | Out-Null
+        Invoke-Git -Args ($commitArgs + @('-m', $Message)) | Out-Null
     } else {
         Write-Step "no staged changes; skip commit"
     }

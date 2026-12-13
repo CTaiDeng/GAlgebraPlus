@@ -12,3 +12,4 @@ __pycache__/
 artifacts
 tmp
 .workbuddy-ai
+/.agents/skills/

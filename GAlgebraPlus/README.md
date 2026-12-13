@@ -25,7 +25,12 @@ import GAlgebra.GrandRiemann
 
 ## 前提与证据字段
 
-在 `proof-map.json` 中按 `mother` 编号或 `project_obligation.id` 定位对象。`layered_status.given_premises` 摘列调用时给定的前提；完整参数和量词见各声明的类型。`discharged_premises.lean` 引用可调用的 Lean 定理，`discharged_premises.tex` 引用正文定理标签。`open_logical_obligations` 列出向所登记的目标推广时仍需证明的数学事项。具体系统的观测或实例要求列在 `cross_validation_status.requirements`，搜索超时等运行记录列在 `implementation_status`。[机器映射](proof-map.json)
+在 [机器映射](proof-map.json) 中按 `mother` 编号或 `project_obligation.id` 定位对象。下列字段均位于 `layered_status`。
+
+- `formalization_scope` 列出八族各对象主映射中的 Lean 声明。PNP 的该字段涵盖目标定义、包含关系与等价重述。沿 `evidence_refs` 中的正文标签查找对应映射的 `lean` 列表，可查阅各条关联声明。
+- `given_premises` 摘列调用时给定的前提，空数组表示未单独摘录。完整参数和量词见各声明的实际类型。
+- `discharged_premises.lean` 和 `discharged_premises.tex` 分别引用相关 Lean 定理和正文标签。具体消去了哪些前提，以相应证明项和正文推导为准。
+- `open_logical_obligations` 列出向所登记的目标推广时仍需证明的数学事项。具体系统的观测或实例要求列在 `cross_validation_status.requirements`，事件凭据要求或搜索超时等运行记录列在 `implementation_status`。
 
 第 20 项的 `coercive_step` 接收 `coercive`、`bounded`、`positive`，返回有理数上的一步不等式。正文定理 `thm:research-boundary` 在非零实 Hilbert 空间上由强制性与有界性推出唯一解和范数界。`thm:research-metric-boundary` 取完备度量空间、稠密试验域和闭约束，从同时有限网见证可回读共同解。[Lean 类型](../LEAN_BUILD_EVIDENCE.txt#L869) · [公理输出](../LEAN_BUILD_EVIDENCE.txt#L5317) · [强制双线性型](parts/research_dynamics.texinc#L47) · [同时有限检验](parts/research_dynamics.texinc#L481)
 

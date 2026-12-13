@@ -4,7 +4,7 @@
 
 [![ORCID](https://orcid.org/sites/default/files/images/orcid_16x16.png) 0009-0008-3013-6626](https://orcid.org/0009-0008-3013-6626)
 
-以下列出本项目参考资料对应的 Zenodo 来源与引用。引用条目采用所提供的发布版本信息，本地文档链接相对于本页。
+以下列出本项目及其参考资料的 Zenodo 记录与引用。引用条目采用所提供的发布版本信息，本地文档链接相对于本页。
 
 ### 纯粹数学
 
@@ -75,3 +75,13 @@ Gao, Z. (2026). Meta-Mathematical Theory based on Pan-Logic Analysis and Pan-Ite
 #### Citation
 
 Gao, Z. (2026). Meta-Mathematical Theory based on Pan-Logic Analysis and Pan-Iterative Analysis (GaoZheng G-Framework) and the Principal-Bundle-Based Generalized Noncommutative Lie Algebra (GaoZheng G-Algebra) 统一数学结构、计算范式与异构演化治理:任务保持、同伦修复及率—商统一 (Version v1.1). Zenodo. [https://doi.org/10.5281/zenodo.24175031](https://doi.org/10.5281/zenodo.24175031)
+
+### GAlgebraPlus v4.2
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142287.svg)](https://doi.org/10.5281/zenodo.25142287)
+
+- [正式稿 PDF](../GAlgebraPlus_lawspace_proofs.pdf) · [v4.2.0 源码](https://github.com/CTaiDeng/GAlgebraPlus/tree/v4.2.0) · [Zenodo 记录 25142287](https://zenodo.org/records/25142287)
+
+#### Citation
+
+Gao, Z. (2026). G 代数法空间富结构下的统一数学证明框架与 G-PDE 求解能力边界:八族障碍谱、分型求解、协变运输、证书化回读与 Lean 形式化(A Unified Mathematical Proof Framework and the Limits of G-PDE Solving Capability in Rich G-Algebra Law Spaces: Obstruction Spectra across Eight Research Families, Type-Specific Solution Methods, Covariant Transport, Certified Readback, and Lean Formalization) (Version v4.2). Zenodo. [https://doi.org/10.5281/zenodo.25142287](https://doi.org/10.5281/zenodo.25142287)

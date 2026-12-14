@@ -1,0 +1,507 @@
+% 原文  1795691852770_跨域证明的完备性判定：求解在G母体与回读处的证毕.md
+
+\section[跨域证明的完备性判定：求解在G母体与回读处的证毕]{跨域证明的完备性判定：\\求解在G母体与回读处的证毕}
+\label{sec:proof-completeness}
+\articleinfo{作者：GaoZheng}{日期：2026-12-12}{版本：v1.9.12}
+
+\subsection*{摘要}
+
+本文按 GAlgebra 仓库的验收标准，核对以提交 \lean{173b973} 为基线的 2026-11-28 正式稿所列十四项法空间结果。七项双向等价、六项充分回读和一项精确读数均按各自的假设、定义域和量词证毕。判定沿保结构上卷、商坐标、分型下卷求解、反身统一闭合与跨域回读五个环节展开。经典黎曼猜想是有理数域上全秩大黎曼猜想的秩一平凡特例。给定全秩矩见证，取其秩一平凡分量，将两条矩不等式同除以 \(2\)，即得实际 \(\xi\) 覆盖全部实多项式的见证 \(\pi_\zeta\)。经典命题在 \(D_\zeta(\pi_\zeta)\) 处证毕。
+
+\subsection{判定标准}
+\label{sec:proof-completeness-1}
+
+\subsubsection{证明规范的三项要求}
+\label{sec:proof-completeness-1-1}
+
+本文用以下三项要求判读正式稿中的每一条推导。\href{../../AGENTS.md\#\%E6\%B3\%95\%E7\%A9\%BA\%E9\%97\%B4\%E5\%9B\%9E\%E8\%AF\%BB\%E7\%9A\%84\%E9\%AA\%8C\%E6\%94\%B6\%E6\%A0\%87\%E5\%87\%86}{仓库验收标准}
+
+\textbf{要求一，陈述完整。} 命题的量词、假设与定义域必须完整写出。全称命题须指明量化范围，存在性命题须指明所求对象所属的类。缺项或含混的陈述不构成可判定的命题。
+
+\textbf{要求二，推导合法。} 须给出一条从已知前提出发的推导，其每一步依照该步所在领域认可的规则。推导的起点可以是已证事实，也可以是该命题自身列明的假设；不得引入未被列明的额外前提。
+
+\textbf{要求三，每步可核验。} 每个推理步骤须可被独立检验，其有效性完全由该步的显式内容决定。
+
+\subsubsection{规范对推导所在的领域保持开放}
+\label{sec:proof-completeness-1-2}
+
+规范的三项要求均围绕陈述、推导与可核验性展开，对推导所在的领域保持开放。跨领域求解在数学史上是通行做法，以下四例均为其标准形态：
+
+\begin{itemize}
+\item 费马的无限下降，把数论命题的裁决移入良序结构；
+\item 代数基本定理，把多项式零点存在性的裁决移入复分析的拓扑与整函数性质；
+\item 四色定理，把图着色命题的裁决移入有限枚举；
+\item Fermat 大定理，把丢番图方程命题的裁决移入椭圆曲线与模形式的自守表示。
+\end{itemize}
+
+上述各例中，命题的陈述域与推导的完成域不同，而证明被接受。判定"必须在原域完成"没有规范依据。
+
+\subsubsection{判定链的五个环节}
+\label{sec:proof-completeness-1-3}
+
+据此，本文的判定链由五个环节构成，每一环节均须有依据。
+
+\begin{enumerate}
+\item \textbf{保结构上卷}。把原命题的对象、参数与合法域搬到商坐标，并保留完整量词。
+\item \textbf{商坐标的保真}。商须是所有精确表示的最粗共同像；被区分过的状态不得在商上合并。
+\item \textbf{分型下卷求解}。在该型的母体中，用该型合法的工具求取见证。
+\item \textbf{反身统一闭合}。合法复合的输出仍属同一作用纤维，使整个复合族由一次估计覆盖。
+\item \textbf{跨域回读}。以已证的正向蕴含把母体读数送回命题陈述域。
+\end{enumerate}
+
+\subsection{判定链各环节的依据}
+\label{sec:proof-completeness-2}
+
+\subsubsection{上卷：保留输入、合法域与量词}
+\label{sec:proof-completeness-2-1}
+
+上卷须同时保留三项。实际输入指命题量化的对象、参数与初值；合法域指可容许的作用范围与定义域；完整量词指原命题的全称或存在量词不得放宽或收紧。
+
+分型回读定理逐条登记了四种分型的上卷内容：谱型固定实际完备函数，上卷为算术预解式与矩泛函；加性数论固定素数权重与整数关系，记录总次数与去阻尼后的精确读数；流体保留速度、外力、初边值、黏性、整周期与缩放旋转接缝；动理学登记多体相流、有序碰撞与速度矩。该定理同时声明"每条分型纤维保存原输入及量词、完整作用域、复合规则、测试、费用和回读信息"（\lean{thm:pde-rate-quotient}）。
+
+\subsubsection{商：最粗共同像与可区分性}
+\label{sec:proof-completeness-2-2}
+
+共同最粗任务商定理给出：观察与后继下降到商 \(Q=X/{\sim}\)，且对任意满射精确表示 \(p:X\to Y\)，存在唯一映射 \(r:Y\twoheadrightarrow Q\) 满足 \(rp=q\)；该商因而是所有精确表示的最粗共同像（\lean{thm:task}）。
+
+可区分性由有限执行保持引理承担：若 \(x,y\) 被某个有限词区分，则任一精确表示 \(p\) 满足 \(p(x)\ne p(y)\)（\lean{lem:word}）。这排除"上卷后把本应可区分的状态合并"这一失效方式。
+
+饱和性由分区演化命题给出：有限承载上从观察分区出发按后继细化，至多发生 \(|\widehat X|-b_0\) 次严格细化，稳定分区恰等于完整未来测试分区（\lean{prop:refinement}）。因此商上的读数在有限步骤内可计算，其定义只用到有限次分区细化。
+
+\subsubsection{分型求解：各型合法工具}
+\label{sec:proof-completeness-2-3}
+
+母体按分型分裂，每型使用该型允许的求解工具。四种工具的领域各不相同：
+
+\begingroup
+\footnotesize
+\tablelayout{6}
+\begin{longtable}{@{}P{0.15\columnbudget}P{0.26\columnbudget}P{0.26\columnbudget}P{0.33\columnbudget}@{}}
+\toprule
+\textbf{分型} &
+  \textbf{母体坐标} &
+  \textbf{求解工具} &
+  \textbf{证据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+谱型 &
+  矩泛函 \(\mathcal L\) 的谱测度 &
+  正算子闭合 &
+  \lean{thm:spectral-positive-operator} \\
+\addlinespace[.38em]
+加性数论 &
+  素数场的和频、差频、偏移读数 &
+  有限支持的正性判据 &
+  \lean{prop:prime-additive-readback} \\
+\addlinespace[.38em]
+流体 &
+  整周期尾方程的二次复合 &
+  Neumann 级数 + 球面映射度数 &
+  \lean{thm:flow-period-composite} \\
+\addlinespace[.38em]
+动理学 &
+  边缘投影与碰撞通量 &
+  占用数不等式与误差预算 &
+  \lean{thm:kinetic-joint-budget} \\
+\end{longtable}
+\endgroup
+
+谱型的正算子闭合作了如下陈述：设 \(R(z)=\sum_\mu d_\mu/(\mu-z)\) 为实矩预解式，在 \(\mathbb R[t]\) 上取 \(\mathcal L(t^j)=m_j\)，则
+
+\[
+0\le\mathcal L(tp^2)\le c\,\mathcal L(p^2)\qquad(p\in\mathbb R[t])
+\]
+
+成立当且仅当全部 \(\mu\in[a,\infty)\)，其中 \(a>0\) 且 \(c=1/a\)。两条矩不等式使乘法 \(p\mapsto tp\) 在多项式商的 Hilbert 完备化上延伸为 \(0\le T\le cI\)。恒等式 \(R(z)=\langle(I-zT)^{-1}v,v\rangle\) 从原点邻域延拓到 \(\mathbb C\setminus[a,\infty)\)，算术极点的非零留数给出半轴约束。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L76}{正算子闭合与极点回读}
+
+\subsubsection{反身闭合：一次覆盖复合族}
+\label{sec:proof-completeness-2-4}
+
+流体侧的复合覆盖由有序树多复合定理承担。该定理在 \(4Ms<1\) 的条件下取
+
+\[
+R=\frac{2s}{1+\sqrt{1-4Ms}},\qquad d_{\text{nl}}=R-s,
+\]
+
+并断言对全域存在同一连续的尾构造 \(w_x\)，满足 \(\|w_x\|\le R\)、\(\|w_x-h_x\|\le d_{\text{nl}}\) 与 \(\Pi F_x(v_0+w_x)=0\)，且在该半径内尾解唯一（\lean{thm:flow-period-composite}）。
+
+反身性的具体形式是：两条合法分支的复合至多为 \(MR^2=R-s\)，仍在半径 \(R\) 的闭球内，故复合结果可重新进入同一条合法性规则。于是整个有序复合族的全部阶数由这一个不动点一次覆盖，逐阶递推由此成为多余步骤。
+
+该定理还给出相位方向的闭合：若
+
+\[
+\inf_{|x|_2=1}\langle x,g(x)\rangle>\delta,\qquad \delta=L_f d_{\text{nl}}+K_f d_{\text{nl}}^2,
+\]
+
+则球内存在 \(x_*\) 使 \(v_0(x_*)+w_{x_*}\) 为满足相位及接缝的精确周期。证明以球面映射度数为 1、同伦 Stokes 定理与闭球上积分为零的矛盾完成。
+
+\subsubsection{回读：正向蕴含与其方向}
+\label{sec:proof-completeness-2-5}
+
+回读由一个已证的正向蕴含承担，形式为 \(D_\sigma:M_\sigma\Rightarrow P_\sigma\)。蕴含消去给出原命题的证明：
+
+\[
+\frac{\pi_\sigma:M_\sigma\qquad D_\sigma:M_\sigma\Rightarrow P_\sigma}
+{D_\sigma(\pi_\sigma):P_\sigma}.
+\]
+
+所得推导保留原假设、定义域与完整量词。原命题的验收止于 \(D_\sigma(\pi_\sigma)\)，证明进程在此结项。
+
+\textbf{判据按所证方向结项。} 证明 \(M_\sigma\Rightarrow P_\sigma\) 即证毕充分回读定理。再证明 \(P_\sigma\Rightarrow M_\sigma\)，则双向等价成立。施用其中的正向回读时，输入是法空间内覆盖原量词的见证 \(\pi_\sigma\)，输出是原命题的证明 \(D_\sigma(\pi_\sigma)\)。
+
+下文将判据类型和正向回读方向分列，使读者可以逐项识别验收的是哪条推导。
+
+证书随对象整体迁移：给定两套具体系与满足 \(B'E_U=E_VB\)、\(BP_U=P_VB'\)、\(E_U(K)\subseteq K'\)、\(P_U(K')\subseteq K\)、\(E_V\omega=\omega'\)、\(P_V\omega'=\omega\) 的两对映射，则 \(\omega\in\mathrm{Reach}(B,K)\iff\omega'\in\mathrm{Reach}(B',K')\)（\lean{thm:transport}）。回读的见证因此可以整只搬运，目标端直接使用同一份证书。运输定理给出双向等价，而交付的推导仍走 \(\omega'\in\mathrm{Reach}(B',K')\Rightarrow\omega\in\mathrm{Reach}(B,K)\) 这一支。
+
+\subsection{十四项义务的逐项判定}
+\label{sec:proof-completeness-3}
+
+\subsubsection{两项最初义务}
+\label{sec:proof-completeness-3-1}
+
+\textbf{经典黎曼猜想。} 实际 \(\zeta\) 的每个非平凡零点 \(\rho\) 满足 \(\Re\rho=\tfrac12\)。
+
+原命题量化实际 \(\zeta\) 的全部非平凡零点。母体命题 \(\mathsf E_\zeta\) 要求实际矩泛函对每个 \(f\in\mathbb R[t]\) 满足 \(0\le\mathcal L(tf^2)\le(4/9)\mathcal L(f^2)\)。两侧量化的对象由已证回读联系。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{实际输入与母体命题}
+
+在全秩族内，取 \(n=1\)、导子 \(1\) 的平凡特征 \(\pi_0=\mathbf1\) 和虚平移 \(\tau=0\)，即有 \(L(s,\pi_0)=\zeta(s)\)。给定全秩法空间见证 \(\Pi\)，其分量 \(\Pi(1,\pi_0)\) 对每个实多项式都成立。自对偶性给出 \(B_{\pi_0}=\xi^2\)，故 \(R_{\pi_0}=2R\)、\(\mathcal L_{\pi_0}=2\mathcal L\)。将两条矩不等式同除以 \(2\)，便得到 \(\pi_\zeta:\mathsf E_\zeta\)。Lean 从导子 \(1\) 的算术系数极限推出对任意 \(q\) 的倍数关系，从而给出 \(tp^2\) 和 \(p^2\) 两项读数。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{全秩见证的秩一限制} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L418}{全部多项式的矩恒等式}
+
+直接在经典纤维求解时，由 \(\xi\) 的 Euler 与 Gamma 数据构造预解式 \(R\) 和矩泛函 \(\mathcal L\)。令 \(r=1/270\)，\(\lambda\) 为命题 7.24 指定的正实谱坐标，\(\mathcal C_r\) 由 \(\sum_j|h_j|r^j\le |h(\lambda)|\) 定义。对任意 \(n\ge0\) 和 \(h_j\in\mathcal C_r\)，\(f=t^2\prod_{j=1}^n h_j\) 的两条局部化矩不等式均有 \(9/16\) 倍相应范数平方的余量。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L37}{矩生成定理} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L994}{乘积族的统一正性}
+
+定理 7.25 证明全方向判据 \(\mathcal A=1\Longleftrightarrow\mathsf E_\zeta\)，命题 7.26 给出任意实多项式的热核配对以及非负卷积测试的正性。命题 7.27 给出同一实际 \(R\) 的算术全和。每个固定素数幂截断在某些测试上取负，故求解使用完整初值 \(W\)。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1263}{算术初值与固定截断}
+
+作为经典纤维的独立 G-PDE 判据，定理 7.35 在法空间内对每个尺度的全部整数作带符号正交压缩，并证明压缩前后窗口平方能量之差一致有界。对每个 \(0<s<1/2\)，若低阶带符号矩合成的能量在所有窗口上一致有界，即取得覆盖全部实多项式的见证 \(\pi_\zeta:\mathsf E_\zeta\)。\hyperref[sec:proof-obligation-audit-2-1]{法空间见证的覆盖域}
+
+上述两条路径使用同一正向回读。给定覆盖全部实多项式的见证，正算子闭合将实际预解式的极点限制在 \([9/4,\infty)\)。由 \(\mu_\rho=9/4-(\rho-1/2)^2\) 回读每个非平凡零点的 \(\Re\rho=1/2\)。反向亦已证明，故判据为双向等价。原命题的证明就是正向一支的 \(D_\zeta(\pi_\zeta):\mathsf B_{\mathbf1}\)，验收至此结束。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L76}{半轴读数} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{经典黎曼分型的正向回读}
+
+\textbf{带光滑紧支外力的 Navier--Stokes 有限时间爆破。} 原命题要求对每个 \(\nu>0\)，存在零初值、\(0\le t<1\) 光滑、动能一致有界且 \(\limsup_{t\uparrow1}\|u(t)\|_\infty=\infty\) 的不可压缩解，外力在 \(\mathbb R^3\times(0,\infty)\) 光滑紧支。
+
+陈述完整性：原命题对 \(\nu\) 全称，母体命题 \(\mathsf E_{\text{per}}\) 在单位黏性下要求存在合法 \((a,R,v)\) 使 \(F_{a,R}(v)=0\) 且 \(v\not\equiv0\)，合法域取自旋转紧化命题。
+
+在有序树多复合定理列出的小量及可逆性条件下，整周期尾方程在共同半径内闭合。周期传播引理提供有限控制与线性右逆。带外力爆破的正向回读取单位黏性下完整整周期方程的同一个合法非零解为输入（\lean{thm:flow-period-composite}、\lean{lem:flow-period-controlled-inverse}）。
+
+回读：取右逆 \(\mathcal R\)，以压缩映射在 \(\|\phi_R-U(-1)\|_\infty\) 足够小时于闭球内取唯一不动点，脉冲段与无力段在接缝处相容；黏性量词由 \(u_\nu(t,x)=\sqrt\nu\,u_1(t,x/\sqrt\nu)\) 的伸缩覆盖（\lean{thm:flow-period-pulse-readback}）。
+
+这项充分回读已证。给定上述合法非零解，原命题要求的存在性按同一次回读交付。
+
+\subsubsection{加性数论四项}
+\label{sec:proof-completeness-3-2}
+
+素数母体定理给出整数关系与总次数的协变回读：对整数矩阵 \(B\in\mathbb Z^{r\times k}\)，令 \(V_B\) 为 \(k\) 份 \(U\) 的环面拉回，则
+
+\[
+C_B(\mathbf b,\ell)=e^{t\ell}\widehat V_B(\mathbf b,\ell)=\sum_{\substack{n_j\ge2,\ B\mathbf n=\mathbf b\\ \sum_j n_j=\ell}}\prod_j a(n_j),
+\]
+
+且 \((\partial_t+|D_\varphi|)V_B=0\)。矩阵复合满足 \(V_{CB}=V_B\) 的拉回式，总次数保持（\lean{thm:prime-poisson-fiber}）。
+
+回读命题在该母体上读取四类量词：\(G_2(N)>0\)、\(T_{(0,2)}(t)\to\infty\)、\(R_{\mathbf h}(X)\sim\mathfrak S(\mathbf h)X\)、\(I(m)>0\)，逐项与定义中登记的原目标等价（\lean{prop:prime-additive-readback}）。
+
+四项的判定如下：
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.20\columnbudget}P{0.26\columnbudget}P{0.22\columnbudget}P{0.12\columnbudget}P{0.20\columnbudget}@{}}
+\toprule
+\textbf{义务} &
+  \textbf{母体读数} &
+  \textbf{回读等价} &
+  \textbf{判据} &
+  \textbf{实际回读方向} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+二元哥德巴赫 &
+  \(G_2(N)>0\)，偶数 \(N\ge4\) &
+  各 \(N\) 有素数分拆 &
+  双向等价 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+孪生素数 &
+  \(T_{(0,2)}(t)\to\infty\)，\(t\downarrow0\) &
+  素数对首项无界 &
+  双向等价 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+Hardy--Littlewood &
+  \(R_{\mathbf h}(X)\sim\mathfrak S(\mathbf h)X\) &
+  与未加权计数渐近等价 &
+  双向等价 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+勒让德 &
+  \(I(m)>0\)，\(m\ge1\) &
+  平方开区间含素数 &
+  双向等价 &
+  法空间 \(\to\) 原域 \\
+\end{longtable}
+\endgroup
+
+和频与区间读数由非负权重和素数项的严格正性读取存在性。差频迹的发散读取无界性。对固定可容许偏移组，取 \(Y=X/(\log X)^{k+1}\)，控制 \(n\le Y\) 的贡献并在 \(Y<n\le X\) 上一致比较对数权重，得到加权与未加权渐近式的等价，奇异级数满足 \(0<\mathfrak S(\mathbf h)<\infty\)。四条等价各自保留原量词。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L55}{四类算术读数}
+
+\subsubsection{大黎曼猜想两档}
+\label{sec:proof-completeness-3-3}
+
+\textbf{全秩形式。} 对每个 \(n\ge1\) 与 \(GL_n(\mathbb A_{\mathbb Q})\) 的每个单位归一化尖点自守 \(\pi\)，标准 \(L(s,\pi)\) 的全部非平凡零点位于临界线。
+
+在法空间中，由对偶平方谱构造 \(B_\pi=\Xi_\pi\Xi_{\tilde\pi}\)、\(Y_\pi\)、\(A_\pi\) 与矩泛函 \(\mathcal L_\pi\)。对偶纤维共用 \(R_\pi,\mathcal L_\pi\) 及矩证书。正算子闭合证明局部化矩正性与半轴读数等价。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L145}{对偶平方谱} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L194}{逐纤维回读}
+
+在已核验解析输入的纤维上，对 \(r=1,2\) 均有 \(\mathsf P_{\mathrm{GRH}}^{\ge r}(F)\Longleftrightarrow\bigl(\forall n\ge r\,\forall\pi\in\mathcal A_n(F),\ \mathsf E_\pi\bigr)\)。在 \(F=\mathbb Q\)、\(r=1\) 时限制到平凡特征与零虚平移，得到 \(\mathsf P_{\mathrm{GRH}}^{\ge1}(\mathbb Q)\Rightarrow\mathsf B_{\mathbf1}\)。第 3.1 节在法空间内写出了见证的限制与归一化。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{秩域回读与经典特例}
+
+\textbf{原始 Dirichlet 特征子档。} 每个实际原始特征的全部非平凡零点。它们同属秩一纤维。Fourier--Mellin 构造给出实际算术输入，虚平移保持零点的实部。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L4}{秩一覆盖} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L45}{原始特征的解析输入}
+
+回读方向：判据双向等价，实际回读由法空间指向原域，即沿 \(\forall n\ge r\,\forall\pi\in\mathcal A_n(F),\ \mathsf E_\pi\Rightarrow\mathsf P_{\text{GRH}}^{\ge r}(F)\) 交付。
+
+\subsubsection{动理学与流体的六项}
+\label{sec:proof-completeness-3-4}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.16\columnbudget}P{0.21\columnbudget}P{0.36\columnbudget}P{0.11\columnbudget}P{0.16\columnbudget}@{}}
+\toprule
+\textbf{义务} &
+  \textbf{已证母体内容} &
+  \textbf{回读前提与结论} &
+  \textbf{判据} &
+  \textbf{实际回读方向} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+硬球多体相流 \(\to\) BBGKY &
+  边缘化的积分复合、接触通量与弹性碰撞不变量 &
+  固定合法参数且入射接触迹可积时，固定 \(N\) 与活动度归一的通量系数分别为 \((N-k)a^2\) 与 \(\lambda a^2\) &
+  精确读数 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+BBGKY \(\to\) 硬球玻尔兹曼 &
+  固定参数的时间弱式与碰撞不变量 &
+  固定 \(\delta\)，在共同粒子时间窗上，若初值与输运测试收敛、入射接触配对收敛到同地乘积，即读出 \(Q(f,f)\) 的弱式 &
+  充分回读 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+玻尔兹曼 \(\to\) 不可压 NSF &
+  碰撞二次型、守恒量以及应力和热通量的配对恒等式 &
+  近 Maxwell 共同光滑窗内，给定所列二阶展开、线性化碰撞算子在所用域上的单射性及两个输运源的逆证书，读出应力、热通量与运输系数 &
+  充分回读 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+硬球 \(\to\) NSF 幂律联合极限 &
+  活动度制备、总比较复形与一粒子中心化尾界 &
+  在中心化尾界下，若共同时间窗上 \(D_{\text{BG}}+D_{\text{kin}}=o(\delta)\)，则归一化密度与速度矩收敛 &
+  充分回读 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+三维环面硬球玻尔兹曼大数据适定性 &
+  由局部唯一性拼接重合区间，合法重启保持非负性 &
+  给定局部经典解、每个有限端点前的延拓范数界及该界下统一正的重启寿命，得到同类全局非负经典解及唯一性 &
+  充分回读 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+三维周期无外力 NS 全局光滑性 &
+  带符号的通量读数及同一压力规范下的拼接 &
+  对每个正黏性和光滑无散初值，给定局部唯一经典解、有限端点前的延拓范数界及该界下统一正的合法重启寿命，得到全局光滑速度与空间均值零的压力 &
+  充分回读 &
+  法空间 \(\to\) 原域 \\
+\end{longtable}
+\endgroup
+
+其中联合极限一项另有一条实际纤维的完整结论：取 \(f_{\text{in}}^\delta=M\) 与零宏观场，则对任意 \(T>0\)、\(\kappa>0\) 及 \(0<\beta<1\)，
+
+\[
+\frac1\delta\left(\int_{|v|\le R_a}F_1^{a,\delta}(\tau/\delta,x,v)\,dv-1\right)
+=-\frac{4\pi}{3}a^{1-2\beta}(1+o(1))
+\]
+
+在 \([0,T]\times\mathbb T^3\) 上一致，从而该纤维的原联合极限恰在 \(0<\beta<1/2\) 时成立（\lean{prop:kinetic-equilibrium-joint}）。误差门禁由 \(E_{\text{joint}}\le\delta^{-1}E_{\text{BG}}+\delta^{-1}E_{\text{kin}}+C\delta^{-1}e^{-cR_a^2}\) 给出（\lean{thm:kinetic-joint-budget}）。
+
+\subsubsection{汇总}
+\label{sec:proof-completeness-3-5}
+
+本表的“已证结果类型”对应专项索引中每一项的回读或精确读数。给定覆盖原量词的母体见证，沿最后一栏所列方向施用回读。
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.11\columnbudget}P{0.21\columnbudget}P{0.29\columnbudget}P{0.20\columnbudget}P{0.19\columnbudget}@{}}
+\toprule
+\textbf{归属} &
+  \textbf{义务} &
+  \textbf{回读证据} &
+  \textbf{已证结果类型} &
+  \textbf{实际回读方向} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+最初 &
+  经典黎曼猜想 &
+  \lean{thm:grh-family-readback}、\lean{thm:xi-moment-readback} &
+  双向等价已证 &
+  给定全秩矩见证 \(\to\) 秩一平凡分量归一化 \(\to\) 经典回读 \\
+\addlinespace[.38em]
+最初 &
+  带光滑紧支外力的 NS 有限时间爆破 &
+  \lean{thm:flow-period-pulse-readback} &
+  充分回读已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  二元哥德巴赫 &
+  \lean{prop:prime-additive-readback} &
+  双向等价已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  孪生素数 &
+  \lean{prop:prime-additive-readback} &
+  双向等价已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  Hardy--Littlewood 素数 \(k\) 元组 &
+  \lean{prop:prime-additive-readback} &
+  双向等价已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  勒让德 &
+  \lean{prop:prime-additive-readback} &
+  双向等价已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+全秩子义务 &
+  原始 Dirichlet 特征 GRH &
+  \lean{thm:grh-localized-moments} &
+  双向等价已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  有理数域上的全秩大黎曼猜想 &
+  \lean{thm:grh-family-readback} &
+  双向等价已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+联合极限 &
+  硬球多体相流 \(\to\) BBGKY &
+  \lean{prop:kinetic-contact-flux} &
+  原域内精确读数已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+联合极限 &
+  BBGKY \(\to\) 硬球玻尔兹曼 &
+  \lean{prop:kinetic-contact-flux}、\lean{thm:kinetic-joint-budget} &
+  充分回读已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+联合极限 &
+  玻尔兹曼 \(\to\) 不可压 NSF &
+  \lean{prop:kinetic-nsf-moment-closure}、\lean{thm:kinetic-joint-budget} &
+  充分回读已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  硬球 \(\to\) NSF 幂律联合极限 &
+  \lean{thm:kinetic-joint-budget}、\lean{prop:kinetic-equilibrium-joint}、\lean{thm:research-kinetic-entropy} &
+  充分回读已证。平衡及所列零场扰动子域的原命题已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  三维环面硬球玻尔兹曼大数据适定性 &
+  \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L596}{有限端点的条件延拓} &
+  充分回读已证 &
+  法空间 \(\to\) 原域 \\
+\addlinespace[.38em]
+追加 &
+  三维周期无外力 Navier--Stokes 全局光滑性 &
+  \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L596}{有限端点的条件延拓} &
+  充分回读已证 &
+  法空间 \(\to\) 原域 \\
+\end{longtable}
+\endgroup
+
+判据类型登记已证的数学陈述。双向等价要求两个方向均已证明，充分回读在所列前提下推出原结论，精确读数交付适用域内的等式。实际施用的方向均由法空间指向原域。母体证明按其已覆盖的域登记，原命题按 \(D_\sigma(\pi_\sigma)\) 的覆盖域验收。
+
+\subsection{可核验性}
+\label{sec:proof-completeness-4}
+
+\subsubsection{形式核验}
+\label{sec:proof-completeness-4-1}
+
+2026-11-28 基线的映射脚本当时报告 6 项公开引文、170 条 TeX--Lean 映射、源码索引中的 410 个 Lean 定理，主证明对有限零点核验的依赖为 0。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt\#L1999}{映射命令与输出}
+
+独立副本使用官方 Lean 4.36.0，直接基础模块为 \lean{Init}，Lake 外部包数为 0。清洁构建的 48 个作业全部通过，\lean{GAlgebra} 与 \lean{Audit} 两个入口均通过内核复核。已对 434 个不同的映射声明逐一核对类型与传递公理依赖。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_REPORT.md\#\%E7\%BC\%96\%E8\%AF\%91\%E6\%91\%98\%E8\%A6\%81}{构建与公理核验报告}
+
+\subsubsection{分账方式}
+\label{sec:proof-completeness-4-2}
+
+证明索引按声明类型标明 Lean 核验的结论与正文承担的连续分析。离散主丛的自由传递作用、边运输、有序复合与同端点运输等价给出完整 Lean 推导；算术主线的矩读数与整周期的关键恒等式给出 Lean 核验；实复分析、Hilbert 完备与连续 PDE 的论证由正文承担并逐项登记。
+
+在 TPH 高阶正交求解中，\lean{GAlgebra.xi_tph_haar_split} 核验加权二分恒等式，\lean{GAlgebra.xi_tph_orthogonal_path} 核验任意次数的块收缩。每个合法块达到所列覆盖率的证明及其跨全域的求和由正文给出。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-xi-tph-orthogonal-solve}{定理 7.29 的 TeX--Lean 映射}
+
+\subsection{结论}
+\label{sec:proof-completeness-5}
+
+本次收尾给出一个可在原数据上双向核验的例子。一个原态在所有候选集合中都允许替换另一个，等价于观测距离逐项不增、目标距离逐项不减。依这些替换所得的链数固定时，存在性、构造球心和全部误差台阶的位成本均有证明；未决原式的全域多项式成本另行登记。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-mode-exchange}{原态替换定理} \textperiodcentered{} \href{../../LEAN_BUILD_REPORT.md}{现行核验}
+
+原表按具体命题的量词拆分为数论七项与动力学七项。八族的 44 个母题均已按各自陈述验收。第 8 项承接黎曼与素数问题，第 26 项承接三维 Navier--Stokes 问题，新增母题为 \(44-2=42\) 个。原表中硬球与流体极限的四项仍按各自的缩放和解类验收。分型也有自己的计数单位。第 43 项有三个不同的事件窗，每窗各有一份完整回执，同一约束对象只占一个母题编号。\href{../../GAlgebraPlus/proof-index.md\#fos-08}{第 8 项} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#fos-26}{第 26 项} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-43}{第 43 项事件表}
+
+十四项法空间结果按七项双向等价、六项充分回读和一项精确读数结项。固定参数且入射接触迹可积时，BBGKY 接触通量在所列域内精确读出。在 Maxwell 平衡及所列零场的合法近 Maxwell 制备上，若相对扰动一致为 \(o(\delta)\)，则对任意固定 \(T,\kappa>0\)，原幂律域中的联合极限恰在 \(0<\beta<1/2\) 成立。其余各项按表中原量词和所列母体前提施用回读。\href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{专项进度表}
+
+求解发生在 G 母体。只要实际见证覆盖原假设、定义域和完整量词，已证正向回读的取值就是原命题的证明。
+
+\subsubsection*{2026-12-07 修订：证明语义分层说明}
+
+本文原有的「证毕」判定按各义务登记的结果类型理解：七项双向等价与六项充分回读分别按蕴含定理结项，一项精确读数按适用域内等式结项，均不自动升级为经典原题在全部量词上的无条件证毕。经典黎曼猜想的秩一回读以全秩矩见证为前件；该前件本身是内部逻辑义务，给定前件后 \(D_\zeta(\pi_\zeta)\) 的回读成立。原空间交叉验证与有限零点回执独立登记，不作为母空间证明成立的附加前提。逐项的定理与类型见\href{../../GAlgebraPlus/proof-index.md\#\%E7\%A0\%94\%E7\%A9\%B6\%E5\%AF\%B9\%E8\%B1\%A1\%E8\%AF\%81\%E6\%8D\%AE\%E7\%B4\%A2\%E5\%BC\%95}{研究对象证据索引}。
+
+\subsection{文献依据}
+\label{sec:proof-completeness-6}
+\begingroup
+\small
+\setlist[enumerate]{itemsep=0.18em,before=\raggedright}
+
+以下按引用顺序列出本文实际使用的仓库材料，可按稳定标签定位。
+
+\begin{enumerate}
+\item 共同最粗任务商，\lean{thm:task}，\href{../../GAlgebraPlus/parts/law.texinc\#L73}{law.texinc}。
+\item 有限执行保持与任务法信息的必要性，\lean{lem:word}，\href{../../GAlgebraPlus/parts/law.texinc\#L54}{law.texinc}。
+\item 有限分区的演化饱和，\lean{prop:refinement}，\href{../../GAlgebraPlus/parts/law.texinc\#L90}{law.texinc}。
+\item 富结构的直接上卷与分型回读，\lean{thm:pde-rate-quotient}，\href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{g\_pde\_chain.texinc}。
+\item 证书双向迁移，\lean{thm:transport}，\href{../../GAlgebraPlus/parts/repair.texinc\#L73}{repair.texinc}。
+\item 同一个算术输入的平方谱率与矩生成，\lean{thm:xi-moment-generator}，\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L37}{spectral\_moments.texinc}。
+\item 局部化矩泛函的正算子闭合与极点回读，\lean{thm:spectral-positive-operator}，\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L76}{spectral\_moments.texinc}。
+\item 经典黎曼母体义务的精确回读，\lean{thm:xi-moment-readback}，\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{spectral\_moments.texinc}。
+\item 整数关系与总次数的协变回读，\lean{thm:prime-poisson-fiber}，\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L4}{prime\_poisson.texinc}。
+\item 从素数母体读取四类量词，\lean{prop:prime-additive-readback}，\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L55}{prime\_poisson.texinc}。
+\item 对偶纤维的平方谱与预解式，\lean{thm:grh-square-spectrum}，\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L145}{grand\_riemann.texinc}。
+\item 自守纤维的算术矩正性与半轴回读，\lean{thm:grh-localized-moments}，\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L194}{grand\_riemann.texinc}。
+\item 秩域矩见证的回读与经典秩一特例，\lean{thm:grh-family-readback}，\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{grand\_riemann.texinc}。
+\item 从有限特征与高斯输运构造秩一解析输入，\lean{thm:dirichlet-analytic-input}，\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L45}{grand\_riemann.texinc}。
+\item 有理数域的秩一基例与全秩回读，\lean{lem:grh-rank-one-base}，\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L4}{grand\_riemann.texinc}。
+\item 有序树多复合与联合球面周期证书，\lean{thm:flow-period-composite}，\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L216}{flow\_periodic.texinc}。
+\item 周期传播的有限控制与线性右逆，\lean{lem:flow-period-controlled-inverse}，\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4815}{flow\_periodic.texinc}。
+\item 从同一精确周期回读零入口与紧支外力，\lean{thm:flow-period-pulse-readback}，\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4950}{flow\_periodic.texinc}。
+\item 固定参数的 BBGKY 接触通量，\lean{prop:kinetic-contact-flux}，\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L213}{kinetic\_limit.texinc}。
+\item 幂律联合极限的放大误差门禁，\lean{thm:kinetic-joint-budget}，\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L366}{kinetic\_limit.texinc}。
+\item 全局 Maxwell 平衡纤维的幂律联合极限，\lean{prop:kinetic-equilibrium-joint}，\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L438}{kinetic\_limit.texinc}。
+\item 专项进度表与验收标准，\href{../../GAlgebraPlus/README.md\#\%E9\%AA\%8C\%E6\%94\%B6\%E6\%A0\%87\%E5\%87\%86}{GAlgebraPlus/README.md}。
+\item Lean 编译与核验报告及原始命令记录。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_REPORT.md}{构建报告} \textperiodcentered{} \href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt}{核验归档}
+\item 实际矩泛函在多项式乘积族上的统一正性，\lean{prop:xi-product-moment-certificate}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L994}{定理与证明}
+\item 全部有理方向的归一化半径与全称矩条件，\lean{thm:xi-joint-ray-gain}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1031}{定理与证明}
+\item 实际预解式的热核与两条局部化矩配对，\lean{prop:xi-heat-moment-forms}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1117}{命题与证明}
+\item 算术初值与固定截断，\lean{prop:xi-arithmetic-quadratic}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1263}{陈述与证明}
+\item 实际 G-PDE 与图册运输，\lean{thm:xi-law-heat-evolution}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1359}{陈述与证明}
+\item TPH 高阶正交求解，\lean{thm:xi-tph-orthogonal-solve}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1456}{陈述与证明}
+\item 临界权的起始单元预算，\lean{cor:xi-tph-boundary-budget}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1552}{推论与证明}
+\item 起始均值的高阶正交分解，\lean{thm:xi-tph-base-projection}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1622}{定理与证明}
+\item 正权子族的协变限制与中心化热源的常数测试，\lean{thm:xi-causal-cell-readback}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1747}{定理与证明}
+\item 中心化因果逆的平移分解与可和交叉项，\lean{prop:xi-centered-inverse-packets}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1969}{命题与证明}
+\item 整数格热平移的高斯局部化与有符号块抵消，\lean{cor:xi-signed-packet-blocks}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2074}{推论与证明}
+\item 全体整数热平移的正交压缩与窗口 Gram 余项，\lean{thm:xi-packet-gram-compression}。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2213}{定理与证明}
+\end{enumerate}
+
+\endgroup

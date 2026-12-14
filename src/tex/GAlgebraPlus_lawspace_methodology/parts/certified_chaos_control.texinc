@@ -1,0 +1,268 @@
+% 原文  1795796342743_数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱.md
+
+\section[数论与动力学的联合应用价值：GAlgebra 的证书化混沌控制工具箱]{数论与动力学的联合应用价值：\\GAlgebra 的证书化混沌控制工具箱}
+\label{sec:certified-chaos-control}
+\articleinfo{作者：GaoZheng}{日期：2026-12-12}{版本：v1.0.5}
+
+\subsection*{摘要}
+
+周期流中，一个频带能从其他频带获得多少能量？给定精确周期，至少需要多少个独立控制方向？离散碰撞的角度误差会在宏观读数中放大多少？GAlgebra 的数论族提供整数关系、谱分解和离散分布的读数，动力学族把这些读数接入带符号通量、周期传播和碰撞积分。本文将两族在 G 法空间内的分工概括为\textbf{证书化混沌控制工具箱}。其中，跨带通量上界、给定周期的最小控制维数、整数球壳的误差预算和相容扩张消除的障碍维数均有正式稿依据。本文从通量上界推出指定频带能量指数衰减的充分条件，并按控制对象区分状态、算子与控制能力三个层次。
+
+\subsection{数论族与动力学族如何共用一个读数}
+\label{sec:certified-chaos-control-1}
+
+在八族分类中，本文的周期流体例子归入动力学/PDE 族（含变分与统计力学）的第 26 项。整数频率关系是从数论族（含算术几何）引入的工具。硬球到流体的联合极限按原动理学子义务登记，与第 6 项物理学公理化有跨族联系。\href{../../GAlgebraPlus/proof-index.md\#\%E5\%85\%AB\%E4\%B8\%AA\%E7\%A0\%94\%E7\%A9\%B6\%E6\%97\%8F\%E4\%B8\%8E\%E5\%9B\%9B\%E5\%8D\%81\%E5\%9B\%9B\%E4\%B8\%AA\%E6\%AF\%8D\%E9\%A2\%98}{八族母题总表} \textperiodcentered{} \href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{原十四项进度表}
+
+对频率相互作用，数论首先回答哪些输入落到同一个输出、具有怎样的相位关系、以何种权重相加。谱矩与正性可以约束这些读数，高阶正交分解留下可估计的余项。动力学进一步给出每个输入的实际振幅、非线性演化方程、能量传递的方向，以及哪些干预满足方程、守恒律和输入约束。例如，识别全部满足 \(p+q=k\) 的频率对之后，仍须代入实际速度系数，才能读出能量流入还是流出目标频带。
+
+G 代数把实际输入、合法域和原量词沿任务商上卷到 G 母体，按谱型、加性数论、流体或动理学纤维分型下卷求解，再以纤维丛协变与多复合反身在整个合法复合族上闭合。设 \(\pi_\sigma\) 是覆盖原量词的母体命题 \(M_\sigma\) 的证明，\(D_\sigma\) 是从 \(M_\sigma\) 到原命题 \(P_\sigma\) 的已证正向回读，且保留原假设、定义域和完整量词，则 \(D_\sigma(\pi_\sigma)\) 就给出 \(P_\sigma\) 的证明。本文所称的控制证书，也须说明目标读数、实际见证和覆盖域，使干预前后的状态能够用同一个目标检验。
+
+\begingroup
+\small
+\tablelayout{4}
+\begin{longtable}{@{}P{0.23\columnbudget}P{0.35\columnbudget}P{0.42\columnbudget}@{}}
+\toprule
+\textbf{所需能力} &
+  \textbf{数学工具} &
+  \textbf{可以核验的量或对象} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+复杂频谱识别 &
+  谱矩、素数 Poisson 场、热图册 &
+  实际算术输入在指定测试下的谱读数 \\
+\addlinespace[.38em]
+频率相互作用识别 &
+  整数加法纤维、和频与差频 &
+  满足指定整数关系的输入组及其权重 \\
+\addlinespace[.38em]
+高频与高阶信息压缩 &
+  TPH 高阶正交复合、窗口 Gram 余项 &
+  谱型纤维的投影余项与算术窗口的 Gram 误差界 \\
+\addlinespace[.38em]
+能量级联分析 &
+  Fourier 三元组、带符号通量 &
+  流出指定频带的净通量及其分块上界 \\
+\addlinespace[.38em]
+非线性演化求解 &
+  G 母体 PDE、有序双线性算子 &
+  保留运算次序的解与余项 \\
+\addlinespace[.38em]
+不稳定方向识别 &
+  加权周期返回算子、谱投影 &
+  给定周期和权重的增长空间 \\
+\addlinespace[.38em]
+最小控制方向选择 &
+  有限控制场、有界线性右逆 &
+  覆盖该增长空间所需的独立方向数 \\
+\addlinespace[.38em]
+微观相互作用刻画 &
+  硬球碰撞、整数球壳、同余类 &
+  保持动量与能量的出射对及其角分布 \\
+\addlinespace[.38em]
+微观至宏观的误差控制 &
+  BBGKY 层级、Boltzmann 方程、Navier--Stokes--Fourier 回读 &
+  共同时间窗内密度矩与速度矩的误差 \\
+\addlinespace[.38em]
+任意深度的复合控制 &
+  多复合反身、有序复合的统一收敛界 &
+  在共同输入界和算子界下覆盖全部复合深度 \\
+\addlinespace[.38em]
+控制障碍修复 &
+  同调商、Hodge 算子、合法扩张 &
+  现有操作遗漏的相容方向与扩张消除的类 \\
+\addlinespace[.38em]
+控制结果核验 &
+  任务商、协变运输、正向回读 &
+  同一输入、原量词与目标读数之间的证明 \\
+\end{longtable}
+\endgroup
+
+\subsection{整数加法纤维给出频带控制预算}
+\label{sec:certified-chaos-control-2}
+
+\subsubsection{从素数权到速度模态}
+\label{sec:certified-chaos-control-2-1}
+
+定理 7.41 取实际素数权 \(a(n)=\mathbf 1_{\mathbb P}(n)\log n\)。在素数 Poisson 场的乘积中，固定整数关系 \(B\mathbf n=\mathbf b\) 与总次数 \(\sum_j n_j=\ell\)，对应的 Fourier 系数消去 Poisson 阻尼后，恰等于该纤维上 \(\prod_j a(n_j)\) 的和。周期流体的二次对流项使用同一整数加法投影，并由实际速度模态赋权。
+
+具体地，命题 10.10 在三维环面上取实值、光滑、无外力的不可压缩周期流，以 \(e^{2\pi i k\cdot x}\) 为 Fourier 基。对有限对称频带 \(A\subset\mathbb Z^3\)，定义三元组贡献与向外通量
+
+\[
+\tau(p,q,k)=2\pi\operatorname{Re}\!\left[
+ i(\widehat u_p\cdot q)(\widehat u_q\cdot\overline{\widehat u_k})\right],
+\qquad
+\Phi_A=\sum_{\substack{k\in A,\ q\notin A\\p+q=k}}\tau(p,q,k).
+\]
+
+当 \(q,k\) 同在 \(A\) 内，\(\tau(-p,k,q)=-\tau(p,q,k)\) 使带内交换成对相消。对有限频带 \(P,Q,K\)，令 \(M_{P,Q,K}\) 为同一输出的最大有序输入对数，\(D_{P,Q,K}\) 为不可压缩条件允许的最大横向投影长度，即
+
+\[
+M_{P,Q,K}=\max_{k\in K}\#\{(p,q)\in P\times Q:p+q=k\},
+\qquad
+D_{P,Q,K}=
+\max_{\substack{p\in P\setminus\{0\},\ q\in Q\\p+q\in K}}
+ \left|\operatorname{proj}_{p^\perp}q\right|.
+\]
+
+空作用域取上界零。不可压缩性给出 \(\widehat u_p\cdot p=0\)，故只有 \(q\) 的横向分量能参与耦合。先在每个输出纤维上使用 Cauchy--Schwarz 不等式，再对输出求和，就得到原命题的跨带块估计
+
+\[
+\left|\sum_{\substack{p\in P,\ q\in Q\setminus A\\p+q=k\in K\cap A}}
+  \tau(p,q,k)\right|
+\le 2\pi D_{P,Q,K}\sqrt{M_{P,Q,K}}\,
+ \lVert\widehat u\rVert_{\ell^2(P)}
+ \lVert\widehat u\rVert_{\ell^2(Q)}
+ \lVert\widehat u\rVert_{\ell^2(K)}.
+\]
+
+这个上界把整数关系的重数、频率方向和三个速度块的振幅分别列出。例如，一个跨带块中若每对相互作用的 \(p,q\) 均共线，每个横向投影都为零，整个块的通量也为零。在有横向耦合的块中，通量的符号由三元组的相位与速度系数决定。
+
+\subsubsection{指定频带能量衰减的充分条件}
+\label{sec:certified-chaos-control-2-2}
+
+本文把命题 10.10 的非线性通量估计用于带外力的同一方程。取黏性 \(\nu>0\)，在给定光滑解存在的时段 \([0,T]\) 内，令 \(f\) 为合法外力。沿用上述通量的向外符号。频带能量 \(E_A\)、黏性耗散 \(\mathcal D_A\) 和带符号的外力功率 \(\mathcal P_A\) 满足
+
+\[
+\begin{aligned}
+E_A&=\tfrac12\sum_{k\in A}|\widehat u_k|^2,\\
+\mathcal D_A&=4\pi^2\nu\sum_{k\in A}|k|^2|\widehat u_k|^2,\\
+\mathcal P_A&=\operatorname{Re}\sum_{k\in A}\widehat f_k\cdot\overline{\widehat u_k},\\
+\frac{dE_A}{dt}&=-\mathcal D_A-\Phi_A+\mathcal P_A .
+\end{aligned}
+\]
+
+用分块上界覆盖全部跨带项，得到 \(|\Phi_A|\le C_A(u)\)。采用频率截断计算时，\(C_A(u)\) 须计入截断以外的通量余项。若存在 \(\lambda>0\)，所选控制在该时段内几乎处处满足
+
+\[
+\mathcal P_A\le\mathcal D_A-C_A(u)-\lambda E_A,
+\]
+
+则 \(dE_A/dt\le-\lambda E_A\)，因而 \(e^{\lambda t}E_A(t)\) 单调不增。由初值得到
+
+\[
+E_A(t)\le E_A(0)e^{-\lambda t},\qquad 0\le t\le T .
+\]
+
+这给出了保证目标衰减率的一种功率预算。若预算上界为负，满足它的控制会从目标频带提取能量。将该推论用于具体设备，还须根据允许的控制场、振幅和支撑范围，证明这个功率预算可达。
+
+\subsection{周期增长空间决定最小控制方向数}
+\label{sec:certified-chaos-control-3}
+
+引理 9.63 固定全空间的一个精确缩放旋转周期 \(U\) 和入口 \(\sigma=-1\)。令 \(E\) 为 \(\mathbb R^3\) 上在无穷远趋零的连续无散度场，采用上确界范数。引理选出一个 \(\beta\in(0,1/2)\)，在加权路径空间 \(X_\beta\) 上求解，其中
+
+\[
+X_\beta=\left\{w\in C([-1,0);E):
+  \sup_{-1\le\sigma<0}(-\sigma)^\beta\lVert w(\sigma)\rVert_\infty<\infty\right\}.
+\]
+
+把一个周期末的场旋回入口坐标，得到该权重的返回算子 \(M\)。其谱在单位圆两侧分离。取原证明给出的 \(r_-<1<r_+\)，用预解式的围道积分得到衰减与增长投影
+
+\[
+P_-=\frac{1}{2\pi i}\oint_{|z|=r_-}(zI-M)^{-1}\,dz,\qquad
+P_+=I-P_-,\qquad E=E_-\oplus E_+,\quad E_\pm=P_\pm E .
+\]
+
+其中 \(E_+\) 有限维。对限制算子 \(M_\pm=M|_{E_\pm}\) 有 \(\lVert M_-^n\rVert\le C r_-^n\) 和 \(\lVert M_+^{-n}\rVert\le C r_+^{-n}\)。这两个估计分别控制衰减分量的正向传播和增长分量的反向传播。
+
+令 \(\Psi c=\sum_{j=1}^m c_j\psi_j\)，控制场 \(\psi_j\) 光滑、紧支且无散度。为说明必要性，只需考察任意入口 \(g\in E\) 的自由热传播源。各周期的源差为零，路径有界就要求 \(P_+(g+\Psi c)=0\)。由于 \(g\) 任意，\(P_+\Psi\) 必须满射到 \(E_+\)，故 \(m\ge\dim E_+\)。
+
+反过来，由稠密性可取 \(d=\dim E_+\) 个合法控制场，使其投影构成 \(E_+\) 的一组基。对一般有界源，正反两个方向的几何级数确定所需的增长分量入口，再用这组基实现它。记 \(J\) 为从入口出发的热传播，\(\mathcal B\) 为投影热双线性项，则映射
+
+\[
+(w,c)\longmapsto w+\mathcal B(U,w)+\mathcal B(w,U)-J\Psi c
+\]
+
+具有从 \(X_\beta\) 到 \(X_\beta\times\mathbb R^d\) 的有界线性右逆。因此，对\textbf{同一周期、选定权重和上述控制场类}，最小控制方向数恰为 \(m_{\min}=\dim E_+\)。实际选场时，只需检验候选控制场投影后能否在增长空间中构成一组基，即可判定这组场是否以最少方向实现该右逆。
+
+\subsection{整数球壳如何进入微观至宏观的误差预算}
+\label{sec:certified-chaos-control-4}
+
+命题 10.11 取网格速度 \(\eta p,\eta q\)，其中 \(p,q\in\mathbb Z^3\)。记 \(m=p+q\)、\(n=|p-q|^2>0\)、\(R=\eta\sqrt n\)。下式将保持总动量和能量的每一组有序出射对 \((p',q')\) 与整数球壳上的一个点对应起来。
+
+\[
+\mathcal S_{m,n}=\{r'\in\mathbb Z^3:|r'|^2=n,\ r'\equiv m\pmod 2\},
+\qquad p'=(m+r')/2,\quad q'=(m-r')/2 .
+\]
+
+令 \(\nu_{m,n}\) 为球壳方向 \(r'/\sqrt n\) 的等权概率，\(\nu_{\mathrm{sph}}\) 为球面均匀概率。以弦长计算 Lipschitz 常数，定义角差异度 \(\Delta_{m,n}=\sup_{\operatorname{Lip}(\phi)\le1}|\int\phi\,d(\nu_{m,n}-\nu_{\mathrm{sph}})|\)。连续硬球出射通量的总量为 \(\pi R\)。让离散角平均取同一总量，对两粒子的测试增量取平均，则每对碰撞对速度测试 \(\psi\) 的角积分误差满足
+
+\[
+E_{\mathrm{pair}}(\psi)\le
+  \frac{\pi}{2}\operatorname{Lip}(\psi)R^2\Delta_{m,n}.
+\]
+
+逐对守恒与角积分精度可以分别核验。例如 \(j\ge1\)、\(n=4^j\) 且 \(m\equiv0\pmod 2\) 时，球壳只有六个坐标轴方向，\(\Delta_{m,n}\ge1/10\)。命题 10.12 进一步证明，若 \(0<\eta\le1\) 且固定位置、时刻的速度权满足 \(0\le f_p\le C e^{-c|\eta p|^2}\)，则所有 \(4^j\mid |p-q|^2\) 的碰撞对合计满足
+
+\[
+E_j=
+\sum_{\substack{p,q\in\mathbb Z^3,\ p\ne q\\4^j\mid |p-q|^2}}
+ \eta^6 f_p f_q\,|\eta(p-q)|^2\Delta_{p+q,|p-q|^2}
+ \le C'(2^{-3j}+\eta^3).
+\]
+
+原因在于 \(4^j\mid |p-q|^2\) 强制 \(p\equiv q\pmod{2^j}\)，从而限制了这些碰撞对在加权总和中的份额。若上述界在指定的时空残差范数中也以同阶成立，且从碰撞残差到未放大的终端矩误差具有稳定上界 \(C_\delta\)，则\textbf{高度可除类}对宏观误差的贡献满足
+
+\[
+E_{\mathrm{macro}}^{(j)}
+ \le C C_\delta\delta^{-3}(2^{-3j}+\eta^3).
+\]
+
+其中 \(\delta^{-2}\) 来自宏观时间方程的碰撞系数，\(\delta^{-1}\) 来自终端涨落的读数。这个估计可以直接指导网格选择。例如，若 \(C_\delta=O(\delta^{-q_*})\)，使 \(\eta+2^{-j}=o(\delta^{1+q_*/3})\) 就足以让高度可除类的贡献趋零。若要控制全部角误差，须将同一被加项对所有 \(p\ne q\) 求和得到 \(\mathcal A_\eta\)，并在指定范数下证明 \(C_\delta\delta^{-3}\lVert\mathcal A_\eta\rVert\to0\)。速度求积和粒子相关性各有自己的误差项。
+
+定理 10.7 给出联合回读的尺度要求。在同一制备、共同粒子时间窗 \(0\le s\le T/\delta\) 和定理所列的中心化尾界下，令 \(D_{\mathrm{BG}}\)、\(D_{\mathrm{kin}}\) 分别为一粒子边缘到 Boltzmann 解、Boltzmann 解到宏观提升的未加权 \(L^\infty_s L^1_{x,v}\) 误差。\(D_{\mathrm{BG}}+D_{\mathrm{kin}}=o(\delta)\) 足以回读归一化的密度矩和速度矩。这样，给定宏观精度便可向下追问，哪些球壳、网格和稳定性估计消耗了误差预算。
+
+\subsection{控制能力本身的障碍与修复}
+\label{sec:certified-chaos-control-5}
+
+在有限维实内积复形 \(C_2\xrightarrow{B}C_1\xrightarrow{D}C_0\) 中，\(DB=0\)。把 \(B\) 解释为当前控制操作，把 \(D\) 解释为相容性检验。则 \(Z=\ker D\) 是合法残差空间，\(S=\operatorname{im}B\) 是当前能够生成的方向。商空间 \(H_1=Z/S\) 记录每个合法残差扣除已有控制后的障碍类。定理 4.5 给出可直接求出的调和代表
+
+\[
+\Delta_1=D^*D+BB^*,\qquad
+\ker\Delta_1=Z\cap S^\perp\cong H_1 .
+\]
+
+增加控制操作 \(R\) 时，须有 \(DR=0\) 以保留相容性。令 \(T=S+\operatorname{im}R\)，扩张后的障碍商为 \(H_1^+=Z/T\)。自然映射 \(Z/S\to Z/T\) 的核恰为 \(T/S\)。定理 4.6 因而给出
+
+\[
+\dim H_1-\dim H_1^+
+   =\dim\bigl((S+\operatorname{im}R)/S\bigr).
+\]
+
+等式右侧只计入相对已有操作新增的独立方向，左侧正好计数被消除的线性障碍。若控制系数还受幅值、符号或整数限制，定理 5.2 给出实际可达集 \(\operatorname{Reach}(B^+,K\times L)=B(K)+R(L)\)，其中 \(B^+(u,w)=Bu+Rw\)，\(K,L\) 分别是两类输入的合法系数集。例如取 \(Bu=u\)、\(Rw=-w\)、\(u,w\ge0\)。旧操作只能生成非负数，加入 \(R\) 后可达集成为整个实轴。线性秩仍为一，新增目标 \(-1\) 的合法见证是 \((u,w)=(0,1)\)。
+
+\subsection{三个控制层次与应用价值}
+\label{sec:certified-chaos-control-6}
+
+测量预算也能在固定偏微分方程上取得锋利下界。在一维零边值 Poisson 的一阶源先验单位球上，用联合增益至多一的线性探针测梯度，最优仪器为前若干余弦系数，总噪声能量 \(1/8\) 时一次测量的最优平方误差为 \(11/32\)，两次为 \(3/10\)。该结论量化源场估计的观测成本；本文的非线性流体控制仍按各自的方程与许可操作验收。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-energy-instruments}{最优仪器及原场见证}
+
+按控制对象，本文把上述结果整理为三个层次。\textbf{一阶控制}针对状态和演化轨迹，例如用带符号功率抑制目标频带的能量增长。\textbf{二阶控制}针对控制算子、参数与相互作用结构，例如依据周期返回算子的增长投影选择最少的控制场。\textbf{三阶控制}针对控制体系自身的能力与障碍，例如用 \(T/S\) 确定一次合法扩张究竟消除了哪些不可达方向。这一分类是本文对应用的解释，维数等式及可达集公式的证明见正式稿。
+
+在这个意义下，混沌控制可以包括识别、预测、抑制、引导、维持，以及在合法输入下构造所需的复杂演化。每种任务都有自己的检验对象。动力学混沌按具体系统的轨迹敏感性等判据检验，湍流的跨尺度传递可由频带通量测量，动理学的传播混沌则考察多粒子极限中固定阶边缘分布是否趋于相应的乘积分布。一次频带能量衰减的证书所覆盖的观测量就是该频带的能量。
+
+由此可以从四个方面评价 GAlgebra。\textbf{基础数学}提供富结构、广义代数、任务商、同伦与同调。\textbf{统一证明}以分型求解、协变运输和反身闭合保持原量词，直至正向回读。\textbf{数论与动力学的联合控制}把整数关系、谱投影与误差界转化为功率、维数和精度预算。\textbf{控制能力演化}研究如何识别障碍、合法扩张，并把已核验的操作和见证运输到保留相同结构的新任务。
+
+这些应用的见证可以对照八族登记。第 26 项的全时间结论逐个光滑初值检验残差或延拓条件，给定频带上的衰减证书只控制该频带。第 36 项的多体漂移则有一个可回放的四态自旋模型，其两端投影由固定模型独立算出。将读数用于其他动力系统时，仍须给出实际状态、可实施的输入、时间窗和观测误差。\href{../../GAlgebraPlus/proof-index.md\#fos-26}{第 26 项的全时间判据} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-36}{第 36 项的模型与回执}
+
+核心源码的体量提供了一个可复算的背景。在仓库修订 \lean{8eac1d8} 中，按 Git 对象字节数统计，正式稿主文件为 5,403 字节，18 个 TeX 分节合计 681,241 字节，22 个 Lean 源文件合计 338,615 字节，共 1,025,259 字节，低于 1 MiB（1,048,576 字节）。评价其应用价值，更有辨识力的问题是，同一份形式结构能为多种实际输入交付哪些可核验的控制量。本文具体给出了跨带通量、周期控制维数、碰撞误差与障碍维数四种读数。
+
+\subsubsection*{2026-12-07 修订：应用读数的登记层级}
+
+本文给出的跨带通量、控制维数、误差预算与障碍维数属于母空间内蕴证明与实例求解层。将其用于具体动力系统时所需的实际状态、输入、时间窗和观测误差属原空间交叉验证职责，独立登记且不构成已闭合数学结论的附加前提。由原始数学基础内蕴构造的全秩矩见证仍是内部逻辑义务；有限高度或有限输入回执不替代全称量词证明。四十五项研究对象的正文与形式化依据见\href{../../GAlgebraPlus/proof-index.md\#\%E7\%A0\%94\%E7\%A9\%B6\%E5\%AF\%B9\%E8\%B1\%A1\%E8\%AF\%81\%E6\%8D\%AE\%E7\%B4\%A2\%E5\%BC\%95}{研究对象证据索引}。
+
+\subsection{文献依据}
+\label{sec:certified-chaos-control-7}
+\begingroup
+\small
+\setlist[enumerate]{itemsep=0.18em,before=\raggedright}
+
+\begin{enumerate}
+\item 正式稿的 \lean{thm:pde-rate-quotient} 记录分型纤维保存的实际输入与回读信息，证明导读给出母体见证与正向回读的验收式。有序复合引理在共同界 \(\lVert h\rVert\le s\)、\(\lVert\mathcal B\rVert\le M\)、\(4Ms<1\) 下控制全部有序满二叉树。\href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{分型回读} \textperiodcentered{} \href{../../GAlgebraPlus/parts/proof_guide.texinc\#L34}{原量词的验收式} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L6}{有序复合引理}
+\item 定理 7.41（\lean{thm:prime-poisson-fiber}）给出整数关系与总次数上的加权和。谱型纤维、TPH 高阶正交复合和窗口 Gram 余项分别给出第 1 节表中算术谱读数与压缩的适用域。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L4}{整数关系与总次数} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1359}{谱型纤维与热演化} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1456}{TPH 正交复合} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2213}{窗口 Gram 余项}
+\item 命题 10.10（\lean{prop:lattice-ns-flux}）给出无力周期流的跨带通量恒等式与分块上界。引理 9.63（\lean{lem:flow-period-controlled-inverse}）给出精确周期的有限控制、线性右逆与最小性。\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L467}{频带通量} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4815}{周期控制引理} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4939}{控制场的选取与最小性证明}
+\item 命题 10.11（\lean{prop:lattice-collision-angles}）与命题 10.12（\lean{prop:lattice-collision-divisible}）分别给出单对角误差与高度可除类的加权预算。定理 10.7（\lean{thm:kinetic-joint-budget}）说明共同时间窗上两段误差怎样传递到宏观矩。\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L518}{球壳角分布} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L555}{高度可除类预算} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L366}{联合极限误差界}
+\item 定理 4.5（\lean{thm:hodge}）、定理 4.6（\lean{thm:rank}）和定理 5.2（\lean{thm:repair}）分别定位调和代表、兼容扩张消除的独立障碍及受约束修复像。\href{../../GAlgebraPlus/parts/coverage.texinc\#L64}{链上 Hodge 公式} \textperiodcentered{} \href{../../GAlgebraPlus/parts/coverage.texinc\#L79}{有效方向数} \textperiodcentered{} \href{../../GAlgebraPlus/parts/repair.texinc\#L10}{受约束的修复像} \textperiodcentered{} \href{../../GAlgebraPlus/parts/repair.texinc\#L24}{非负控制系数的例子}
+\end{enumerate}
+
+\endgroup

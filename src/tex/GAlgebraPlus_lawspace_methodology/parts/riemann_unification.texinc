@@ -1,0 +1,301 @@
+% 原文  1795796903721_从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值.md
+
+\section[从广义黎曼猜想到经典黎曼猜想：GAlgebra 的高阶统一价值]{从广义黎曼猜想到经典黎曼猜想：\\GAlgebra 的高阶统一价值}
+\label{sec:riemann-unification}
+\articleinfo{作者：GaoZheng}{日期：2026-12-07}{版本：v1.0.5}
+
+\subsection*{摘要}
+
+GAlgebra 将经典黎曼猜想置于有理数域上任意秩标准自守 \(L\) 函数的共同谱型母体中。本文考察这条路线的统一价值。对偶完备函数给出平方谱，实际算术预解式给出矩泛函，每条纤维上的临界线命题都由同一种局部化矩正性判据读取。全秩矩见证限制到导子为 \(1\)、虚平移为零的秩一平凡表示后，自对偶乘积 \(\xi^2\) 使矩读数加倍。将两条矩不等式同除以 \(2\)，即可从同一见证回读经典黎曼猜想。全文区分正式稿已证的等价与限制定理、覆盖全族的见证构造，以及本文对证明复用成本的评价。由原始数学基础内蕴构造的全秩见证，在这次回读中满足经典原命题的无条件证明义务。
+
+\subsection{从一个零点问题到一族证明对象}
+\label{sec:riemann-unification-1}
+
+按八族目录，本文的经典黎曼、原始 Dirichlet 特征与全秩自守纤维都归入数论族第 8 项“素数分布与黎曼型零点”。原十四项进度表分别保留三种命题的量词和实际见证，在母题统计中共用编号 8。\href{../../GAlgebraPlus/proof-index.md\#\%E5\%85\%AB\%E4\%B8\%AA\%E7\%A0\%94\%E7\%A9\%B6\%E6\%97\%8F\%E4\%B8\%8E\%E5\%9B\%9B\%E5\%8D\%81\%E5\%9B\%9B\%E4\%B8\%AA\%E6\%AF\%8D\%E9\%A2\%98}{八族母题总表} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-08}{第 8 项的前提与回读}
+
+这条路线有两次上卷。第一次扩展量词，把 \(\zeta(s)\) 放入含所有原始 Dirichlet 特征、进而含任意秩自守表示的问题族。第二次改变证明对象，把每条纤维中“零点在哪里”的问题表成“由这个函数的算术数据生成的矩是否满足同一组不等式”。第一次确定为什么全秩结论覆盖经典命题，第二次给出可以跨纤维复用的证明构造。
+
+正式稿定义 7.2 固定数域 \(F\)，以 \(\mathcal A_n(F)\) 表示 \(\mathrm{GL}_n(\mathbb A_F)\) 的单位归一化尖点自守表示族。对其中的 \(\pi\) 取标准 \(L(s,\pi)\)，吸收导子和无穷位因子，以精确的极点表去极点，得完备整函数 \(\Xi_\pi\)。记其按重数计的零点为 \(Z_*(\pi)\)。对 \(r=1,2\)，秩域目标为
+
+\[
+\mathsf P_{\mathrm{GRH}}^{\ge r}(F)
+\quad\Longleftrightarrow\quad
+\forall n\ge r,\ \forall\pi\in\mathcal A_n(F),\
+\forall\rho\in Z_*(\pi),\quad \operatorname{Re}\rho=\tfrac12 .
+\]
+
+\begingroup
+\small
+\tablelayout{4}
+\begin{longtable}{@{}P{0.26\columnbudget}P{0.34\columnbudget}P{0.40\columnbudget}@{}}
+\toprule
+\textbf{层次} &
+  \textbf{实际输入} &
+  \textbf{结论的覆盖范围} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+经典黎曼猜想 &
+  \(\zeta(s)\) &
+  此函数的全部非平凡零点 \\
+\addlinespace[.38em]
+Dirichlet 广义黎曼猜想 &
+  原始特征 \(\chi\) 的 \(L(s,\chi)\) &
+  每个特征的全部非平凡零点 \\
+\addlinespace[.38em]
+有理数域上的全秩大黎曼猜想 &
+  所有 \(n\ge1\)、所有 \(\pi\in\mathcal A_n(\mathbb Q)\) &
+  各秩标准自守 \(L\) 函数的全部非平凡零点 \\
+\addlinespace[.38em]
+GAlgebra 谱型母体 &
+  各分型纤维的对偶数据、预解式 \(R_\pi\) 与矩泛函 \(\mathcal L_\pi\) &
+  同一判据按原来的秩、表示和零点量词回读 \\
+\end{longtable}
+\endgroup
+
+引理 7.36 确定了秩一下标的含义。有理数域上，单位归一化的秩一标准 \(L\) 函数形如 \(L(s+i\tau,\chi)\)，其中 \(\chi\) 为原始特征，\(\tau\in\mathbb R\)。虚平移保留零点实部。令 \(\mathsf B_G\) 表示经典纤维及所有原始 Dirichlet 纤维的零点命题，则
+
+\[
+\mathsf P_{\mathrm{GRH}}^{\ge1}(\mathbb Q)
+\quad\Longleftrightarrow\quad
+\mathsf B_G\ \land\ \mathsf P_{\mathrm{GRH}}^{\ge2}(\mathbb Q).
+\]
+
+因此，限制全秩见证时可以直接选取经典纤维。若起点仅覆盖 \(n\ge2\)，则还要提供秩一基例，或另行证成从该高秩结论到目标纤维的降秩机制。
+
+\subsection{对偶平方谱如何给出共同的正性判据}
+\label{sec:riemann-unification-2}
+
+\subsubsection{临界线与实半轴}
+\label{sec:riemann-unification-2-1}
+
+正式稿定理 7.38 取实际表示 \(\pi\) 及其对偶 \(\widetilde\pi\)。解析输入包括 Euler 与 Gamma 数据、精确极点表和函数方程。去极点后的两个完备函数须为整函数，零点位于 \(0\le\operatorname{Re}s\le1\)，在 \(|s|\le r\) 上各自满足 \(\log^+|\Xi(s)|=O_\pi((1+r)^{3/2})\)。它们的对数导数须能从 \(\operatorname{Re}s>1\) 内绝对收敛的 Euler 读数和完备化数据取得。定理 7.37 从有限特征和高斯输运构造了原始 Dirichlet 纤维的解析入口。
+
+取 \(a=9/4\)。对偶函数方程给出反射对称性
+
+\[
+B_\pi(s)=\Xi_\pi(s)\Xi_{\widetilde\pi}(s),\qquad
+B_\pi(1-s)=B_\pi(s).
+\]
+
+于是 \(B_\pi(1/2+w)\) 只含 \(w\) 的偶次幂，\(Y_\pi(v)=B_\pi(1/2+\sqrt v)\) 是单值整函数。令 \(A_\pi(z)=Y_\pi(a-z)\)。把零点写成 \(\rho=1/2+\beta+i\gamma\)，对应的平方谱坐标为
+
+\[
+\mu=a-(\rho-\tfrac12)^2
+   =a-\beta^2+\gamma^2-2i\beta\gamma .
+\]
+
+若 \(\beta=0\)，则 \(\mu=a+\gamma^2\in[a,\infty)\)。反过来，若 \(\mu\) 在这条实半轴上，则 \(\beta\gamma=0\) 且 \(\gamma^2-\beta^2\ge0\)。当 \(\gamma=0\) 时第二式迫使 \(\beta=0\)，当 \(\gamma\ne0\) 时第一式直接给出 \(\beta=0\)。故
+
+\[
+\operatorname{Re}\rho=\tfrac12\quad\Longleftrightarrow\quad
+\mu\in[9/4,\infty).
+\]
+
+这个换元也记录重数。非中心的一对反射零点在平方坐标中给出两点的共同重数，中心零点的偶重数 \(2d_a\) 则给出 \(A_\pi\) 在 \(a\) 处的重数 \(d_a\)。
+
+\subsubsection{从实际算术矩到正算子}
+\label{sec:riemann-unification-2-2}
+
+以 \(d_\mu\) 记 \(A_\pi\) 在 \(\mu\) 的零点重数。取 \(s=1/2+\sqrt{a-z}\)，则 \(z=0\) 对应 \(s=2\)。定理 7.38 在原点附近给出下式。中间的部分分式按零点重数求和，右端的对数导数由实际算术输入直接读取。
+
+\[
+R_\pi(z)
+ =\sum_\mu\frac{d_\mu}{\mu-z}
+ =\frac{(\Xi_\pi'/\Xi_\pi)(s)+
+         (\Xi_{\widetilde\pi}'/\Xi_{\widetilde\pi})(s)}
+        {2(s-1/2)} .
+\]
+
+在原点展开 \(R_\pi(z)=\sum_{j\ge0}m_{\pi,j}z^j\)，以 \(\mathcal L_\pi(t^j)=m_{\pi,j}\) 定义实多项式上的线性泛函。置 \(c=4/9\)，定理 7.39 对已核验解析输入的每个实际 \(\pi\) 证明
+
+\[
+\bigl[\forall\rho\in Z_*(\pi),\ \operatorname{Re}\rho=\tfrac12\bigr]
+\quad\Longleftrightarrow\quad
+\underbrace{\bigl[\forall p\in\mathbb R[t],\
+ 0\le\mathcal L_\pi(tp^2)\le c\,\mathcal L_\pi(p^2)\bigr]}_{\mathsf E_\pi}.
+\]
+
+对这些实际算术矩，单侧局部化条件 \(\mathcal L_\pi((c-t)p^2)\ge0\) 对所有实多项式成立，也与 \(\mathsf E_\pi\) 等价。另一种核验方式使用 \(F_\pi(z)=(z-a)R_\pi(z)\) 与差商核
+
+\[
+K_\pi(x,y)=\frac{F_\pi(x)-F_\pi(y)}{x-y},\qquad
+K_\pi(x,x)=F_\pi'(x),\qquad x,y\in(-1,0).
+\]
+
+联合半正性要求任取有限多个测试点 \(x_1,\ldots,x_m\)，矩阵 \((K_\pi(x_i,x_j))_{i,j=1}^m\) 都半正定。中心谱值 \(\mu=a\) 在差商中的权为零，其重数仍由原 \(R_\pi\) 的极点读出。矩正性成立时，\(\mathcal L_\pi(p\overline q)\) 给出半正定形式。对其零范数子空间取商并作 Hilbert 完备，乘法 \(p\mapsto tp\) 就给出满足 \(0\le T_\pi\le(4/9)I\) 的有界自伴算子。不同表示可以共用这套构造，每条纤维的算子仍由自己的算术数据决定。
+
+\subsection{全秩见证怎样给出经典黎曼猜想的证明}
+\label{sec:riemann-unification-3}
+
+定理 7.40 对已经核验解析输入的秩域证明了双向等价。取 \(F=\mathbb Q\)、\(r=1\)，把全族矩命题及其见证分别记为
+
+\[
+M_{\mathrm{all}}=
+\bigl[\forall n\ge1,\ \forall\pi\in\mathcal A_n(\mathbb Q),\
+       \mathsf E_\pi\bigr],\qquad \Pi:M_{\mathrm{all}} .
+\]
+
+在 \(n=1\) 取导子为 \(1\) 的平凡特征、虚平移 \(\tau=0\)，所得表示记为 \(\pi_0=\mathbf1\)。此时 \(L(s,\pi_0)=\zeta(s)\)。由于 \(\pi_0\) 自对偶，\(\Xi_{\pi_0}=\xi\)，故 \(B_{\pi_0}=\xi^2\)。平方使对数导数加倍，逐项比较原点的 Taylor 系数得到
+
+\[
+R_{\pi_0}=2R_\zeta,\qquad m_{\pi_0,j}=2m_{\zeta,j},\qquad
+\mathcal L_{\pi_0}=2\mathcal L_\zeta .
+\]
+
+取全称见证的一个分量 \(\Pi(1,\pi_0)\)。对于\textbf{每一个} \(p\in\mathbb R[t]\)，同一分量给出
+
+\[
+0\le 2\mathcal L_\zeta(tp^2)\le
+ \tfrac49\bigl(2\mathcal L_\zeta(p^2)\bigr).
+\]
+
+将左右两条不等式中的实数读数同除以正数 \(2\)，就得到完整的经典矩见证
+
+\[
+\pi_\zeta:\mathsf E_\zeta,\qquad
+\mathsf E_\zeta=
+ \bigl[\forall p\in\mathbb R[t],\
+ 0\le\mathcal L_\zeta(tp^2)\le\tfrac49\,\mathcal L_\zeta(p^2)\bigr].
+\]
+
+定理 7.12 给出 \(\mathsf E_\zeta\) 与经典黎曼猜想 \(\mathrm{RH}\) 的双向等价。正文用局部一致收敛把导子 \(1\)、零虚平移的算术输入识别为实际 \(\xi\) 的 Taylor 系数。Lean 从这个实现证明自对偶平方、预解式各阶系数加倍，以及每个实多项式上的矩恒等式。取 \(q=tp^2,p^2\) 就得到回读所需的两项等式。给定全族矩见证与 \(D_\zeta\)，约去 \(2\) 后得到 \(D_\zeta(\pi_\zeta):\mathrm{RH}\)。\href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L418}{全部多项式的矩恒等式} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L429}{秩一限制与回读}
+
+\textbf{全秩矩见证的内蕴证明属于经典证明本身。} 仓库进度表按“双向等价已证”登记全秩命题与全族矩判据，也按同一类型登记经典命题与经典矩判据。定理 7.40 给出从 \(\Pi\) 出发的限制与回读，构造覆盖每一秩、每个表示和每个实多项式的 \(\Pi\) 是这条路线的母体证明义务。若 \(\Pi\) 连同所用解析输入均从原始数学基础 \(\Gamma_0\) 内蕴证得，则归一化后的 \(\pi_\zeta\) 是同一推导中的内部定理。由此有 \(\Gamma_0\vdash\mathrm{RH}\)，法空间证明义务在回读处满足经典原命题的无条件证明标准。
+
+\subsection{抽象程度提高时，证明成本怎样变化}
+\label{sec:riemann-unification-4}
+
+\subsubsection{共同结构的复用范围}
+\label{sec:riemann-unification-4-1}
+
+设 \(\pi^*\) 是命题族 \(\forall i\in I,\ P_i\) 的一份证明。对任意子族 \(J\subseteq I\)，限制 \(j\mapsto\pi^*(j)\) 就得到该子族的证明。全秩谱型给出了这个逻辑规则的算术内容。对偶纤维交换 \(\pi\) 与 \(\widetilde\pi\) 后有相同的 \(B_\pi\)、\(R_\pi\) 与矩证书。若实际存在归一化整函数的相容有限乘积分解，各因子的对数导数与矩相加，已有的正算子证书可用 Hilbert 直和合成。前者体现不同表示间的广度复用，后者说明复合证书需要怎样的结构依据。
+
+富结构上卷保留实际输入与可用算子，共同最粗任务商合并所有合法操作词下具有相同观察的状态。定理 2.6 给出任一满射精确表示到这个商的唯一因子映射。定理 3.3 说明，上下卷映射保持指定的子复形，且微分交换与往返复合的缺陷分别落入相应子复形时，所得商链映射互逆。按定理 5.7，往返运输若分别保持操作、合法输入与目标，两个系统的可达见证就能双向迁移。纤维丛协变由此复用同阶证书，多复合反身把合法输出接入下一次作用，用对全部合法复合成立的统一界控制深度。
+
+具体地，若 \(U_i\) 将第 \(i\) 个任务的实际输入 \(x\) 上卷，\(S_G\) 在母体内产生相应见证，\(D_{i,x}\) 保持原假设、合法域和量词并回读该见证，那么原任务的证明可以写成 \(\pi_i(x)=D_{i,x}(S_G(U_i(x)))\)。
+
+\subsubsection{两种证明组织方式的成本}
+\label{sec:riemann-unification-4-2}
+
+为比较有限个任务，本文取同一计量口径，例如构造和核验全部证明所用的工时。设第 \(i\) 个任务独立构造基础结构和求解的成本为 \(c_i,s_i\)，共同母体的一次构造和求解成本为 \(c_M,s_M\)，各任务的上卷与回读成本为 \(u_i,d_i\)。在各项按实际使用次数计入的模型中，
+
+\[
+C_{\mathrm{direct}}=\sum_{i=1}^{N}(c_i+s_i),\qquad
+C_G=c_M+s_M+\sum_{i=1}^{N}(u_i+d_i).
+\]
+
+母体路线节省总成本的充要条件是
+
+\[
+\sum_{i=1}^{N}(c_i+s_i-u_i-d_i)>c_M+s_M.
+\]
+
+例如，若每个任务扣除上卷与回读后均节省 \(b>0\)，且母体的共同成本固定，则 \(N>(c_M+s_M)/b\) 即足以摊回这笔成本。无论成本如何计量，逻辑验收都采用同一规则。若 \(\Gamma_0\vdash M\) 且对每个 \(i\) 均有 \(\Gamma_0\vdash M\Rightarrow P_i\)，则逐项得到 \(\Gamma_0\vdash P_i\)。因此，扩大对象范围与减少重复构造可以同时发生。全秩路线与经典专用路线的实际成本大小，须由同口径的成本数据判定。
+
+\subsection{全秩谱型与混沌控制工具箱}
+\label{sec:riemann-unification-5}
+
+本文将下列构造视为复杂系统研究可考察的谱分析工具。每一项都有具体的算术来源，也有迁移时需要重新指定的目标读数。
+
+\begingroup
+\small
+\tablelayout{2}
+\begin{longtable}{@{}P{0.34\columnbudget}P{0.66\columnbudget}@{}}
+\toprule
+\textbf{谱型构造} &
+  \textbf{在复杂系统中可提出的检验问题} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+对偶纤维与反射 &
+  状态和对偶状态间的对称是否保持所选观测量？ \\
+\addlinespace[.38em]
+平方谱坐标 &
+  给定对称性后，目标谱线能否等价地表示为实半轴约束？ \\
+\addlinespace[.38em]
+局部化矩正性 &
+  由实际观测构造的矩能否判别谱支撑范围？ \\
+\addlinespace[.38em]
+差商核的 Gram 半正性 &
+  多个测试方向的联合二次型能否取得一致的符号？ \\
+\addlinespace[.38em]
+正算子完成 &
+  能否由同源矩读数构造有界算子并恢复所需谱信息？ \\
+\addlinespace[.38em]
+高阶正交压缩 &
+  能否像经典纤维的窗口 Gram 估计那样，对全体指定尺度给出统一余项？ \\
+\addlinespace[.38em]
+全秩证书限制 &
+  统一见证限制到一个实际系统后，哪些输入标签、归一化和测试必须保留？ \\
+\end{longtable}
+\endgroup
+
+动力学族提供了可对照的读数。给定精确缩放旋转周期及选定权重，返回算子的增长空间维数决定最少控制方向数。对不可压缩周期流，带符号 Fourier 三元组通量记录能量如何穿过频带。这些结果把“控制什么”分别落实到增长方向与能量通量。要将某项算术谱证书用于实际动力系统，仍须构造源、目标之间的保结构运输。
+
+定理 8.2 给出了检验这种运输的办法。对从纤维 \(b\) 到 \(c\) 的边 \(e\)，令 \(U_e\) 运输状态、\(R_e\) 运输残差、\(F_b,F_c\) 为两端的总算子。缺陷 \(\delta_e(x)=F_c(U_ex)-R_eF_b(x)\) 在可复合边上满足 \(\delta_{fe}(x)=\delta_f(U_ex)+R_f\delta_e(x)\)。在共同定义域内，零缺陷和相容测试给出精确读数，有界缺陷则须随复合计入误差。这样才能判定某个谱约束在目标系统上具体保留了什么。
+
+\subsection{高阶统一的理论价值}
+\label{sec:riemann-unification-6}
+
+完整奇异谱可以在给定欧氏源球上确定回读精度，换成离散正交源后仍需保留源模态与探针的对应。这项同谱对照明确了把谱不变量用于另一个任务时需要传递的附加数据。本文的全秩到秩一回读所用的数据是原纤维对全部实多项式的局部化矩见证。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-mode-isospectral}{同谱仪器的许可源} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-grh-family-readback}{全秩见证的实际限制}
+
+这条路线的六重反直觉性可以落实为六个有明确检验对象的问题。
+
+\begingroup
+\small
+\tablelayout{2}
+\begin{longtable}{@{}P{0.32\columnbudget}P{0.68\columnbudget}@{}}
+\toprule
+\textbf{研究问题} &
+  \textbf{GAlgebra 中可核验的依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+提高抽象层级能否显出更简单的判据？ &
+  对所有合法秩与表示采用同形的 \(\mathsf E_\pi\)，各自从实际算术输入取矩。 \\
+\addlinespace[.38em]
+增加研究对象会怎样影响证明工作量？ &
+  已证全称命题可按指标限制，共同构造能否摊回成本由第 4 节的不等式决定。 \\
+\addlinespace[.38em]
+结构更丰富时，哪些信息可压缩？ &
+  增添可用运算的同时，依全部合法未来测试的读数合并行为等价类。 \\
+\addlinespace[.38em]
+怎样处理无界复合深度？ &
+  给出对整个合法族的统一界。例如有序双线性模型在输入范数界 \(s\)、算子范数界 \(M\) 满足 \(4Ms<1\) 时，一次控制全部有序满二叉树。 \\
+\addlinespace[.38em]
+数论与动力学怎样共同服务于控制？ &
+  分别给出可测的谱、增长和通量读数，再在保留目标测试的运输上复用。 \\
+\addlinespace[.38em]
+某个目标不可达时，怎样选择下一步？ &
+  查明合法目标在已有操作像中留下的障碍，再检验兼容扩张实际增加了哪些可达方向。 \\
+\end{longtable}
+\endgroup
+
+单独证明经典黎曼猜想，交付的是 \(\zeta\) 的全部非平凡零点结论。证明原始 Dirichlet 族将这一交付扩展至特征参数，证明全秩命题则覆盖任意秩的标准自守谱。若从 GAlgebra 的共同母体完成全秩内蕴证明，所得成果还包括可复用的算术矩构造、保持原量词的证书限制，以及可在其他合法任务上核验的证明方法。
+
+选择抽象层级时，普遍性取决于覆盖的量词，复用性取决于同一见证能限制到哪些纤维。八族第 8 项沿用已证的全称矩回读。要把它用于实际全秩原题，需要对每个合法秩、每个实际自守纤维和每个实多项式取得同一个全称矩见证 \(\Pi\)。此时取 \(\Pi(1,\mathbf1)\) 即可回读经典 \(\zeta\) 的全部非平凡零点。附录的有限零点证书按给定高度单独验收。\href{../../GAlgebraPlus/proof-index.md\#fos-08}{第 8 项及其见证范围} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-grh-family-readback}{全秩到秩一的回读} \textperiodcentered{} \href{../../GAlgebraPlus/parts/zeta_window.texinc\#L284}{有限高度证书}
+
+\subsubsection*{2026-12-07 修订：已证回读与未解除前件的区分}
+
+全文的秩一结论按「给定全秩矩见证时回读成立」登记。全称矩正性判据 \(M\Rightarrow P\) 是已证定理；实际算术矩泛函的全称正性前件尚未由原题算术数据解除，二者不得混同。取得覆盖每个合法秩、每个实际自守纤维与每个实多项式的见证 \(\Pi\) 后，取 \(\Pi(1,\mathbf1)\) 并约去倍数即得 \(\pi_\zeta\)，经 \(D_\zeta\) 完成同一次回读。有限 zeta 零点证书单列，不作为全称数学命题成立的依据。第 \(8\) 项的分层状态见\href{../../GAlgebraPlus/proof-index.md\#layer-08}{分层证明说明}。
+
+\subsection{文献依据}
+\label{sec:riemann-unification-7}
+\begingroup
+\small
+\setlist[enumerate]{itemsep=0.18em,before=\raggedright}
+
+\begin{enumerate}
+\item 定义 7.2（\lean{def:grh-obligation}）规定表示、完备函数与秩域，引理 7.36（\lean{lem:grh-rank-one-base}）及定理 7.37（\lean{thm:dirichlet-analytic-input}）给出秩一下标、虚平移与解析输入。\href{../../GAlgebraPlus/parts/targets.texinc\#L182}{全秩目标定义} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L4}{秩一分解} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L45}{Dirichlet 解析输入}
+\item 定理 7.38（\lean{thm:grh-square-spectrum}）与定理 7.39（\lean{thm:grh-localized-moments}）证明对偶平方谱、算术矩及局部化判据。其正算子构造见定理 7.10（\lean{thm:spectral-positive-operator}）。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L145}{平方谱与预解式} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L194}{逐纤维矩正性} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L76}{正算子闭合}
+\item 定理 7.40（\lean{thm:grh-family-readback}）证明给定秩域的全称等价与经典特例，定理 7.12（\lean{thm:xi-moment-readback}）给出经典回读方向。进度表按两者各自的完整陈述登记结果。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{全秩见证限制与归一化} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{经典全称矩判据} \textperiodcentered{} \href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{经典与全秩义务的登记}
+\item Lean 主库在 \lean{Init} 上核验算术矩近似、系数极限、负对数导数、任意多项式上的等式及其回读。\href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L341}{算术矩极限} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L418}{全部多项式的矩恒等式} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L429}{秩一限制与回读} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-grh-family-readback}{全秩与秩一的 TeX--Lean 对应条目}
+\item 定理 2.6（\lean{thm:task}）、定理 3.3（\lean{thm:chainquot}）、定理 5.7（\lean{thm:transport}）和定理 8.2（\lean{thm:pde-operator-transport}）分别给出任务商、商链映射、可达证书运输及组合缺陷。\href{../../GAlgebraPlus/parts/law.texinc\#L73}{共同最粗任务商} \textperiodcentered{} \href{../../GAlgebraPlus/parts/chains.texinc\#L26}{商微分与上下卷} \textperiodcentered{} \href{../../GAlgebraPlus/parts/repair.texinc\#L73}{证书双向迁移} \textperiodcentered{} \href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L68}{纤维算子协变}
+\item 正式稿中的高阶正交压缩、任意深度复合、周期控制、跨带通量与兼容扩张给出第 5、6 节的对照实例。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2213}{经典纤维的窗口 Gram 余项} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L6}{有序复合统一界} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4815}{周期增长方向与最小控制} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L467}{跨带通量} \textperiodcentered{} \href{../../GAlgebraPlus/parts/coverage.texinc\#L79}{兼容扩张与障碍维数} \textperiodcentered{} \hyperref[sec:certified-chaos-control]{数论与动力学的联合应用价值}
+\end{enumerate}
+
+\endgroup

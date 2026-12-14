@@ -1,0 +1,1042 @@
+% 原文  1795704572379_GAlgebraPlus 所有证明义务的证据链审计.md
+
+\section{GAlgebraPlus 所有证明义务的证据链审计}
+\label{sec:proof-obligation-audit}
+\articleinfo{作者：GaoZheng}{日期：2026-12-12}{版本：v2.40.2}
+
+\subsection*{摘要}
+
+\begin{quote}
+\textbf{法空间内蕴回读不构成经典原题的附加条件。} 在原题的数学基础与原始假设中证得覆盖完整量词的见证 \(\pi_\sigma\)，同一输入上的已证正向回读 \(D_\sigma\) 便给出经典原题的证明 \(D_\sigma(\pi_\sigma)\)。经典原题条目分别列明已证判据，以及仍待内部证明覆盖的量词。\href{../../GAlgebraPlus/README.md\#\%E9\%AA\%8C\%E6\%94\%B6\%E6\%A0\%87\%E5\%87\%86}{原题验收标准}
+\end{quote}
+
+本文审计 GAlgebraPlus 已登记的全部证明义务，逐项核对原题量词、母体前提、已经取得的见证，以及正向回读实际交付的结论。原十四项按具体命题登记，七项双向等价、六项充分回读和一项精确读数均按各自陈述证毕。基础障碍谱按研究对象登记八族 44 个唯一母题，其中第 8、26 项直接承接原表，按此口径净增 42 个母题。第 3 节逐项列出 44 项主定理、38 条归属明确的补充映射与各题的原问边界。
+
+研究主线为基于 G 代数法空间富结构的 G-PDE 求解能力边界。经典复杂度是有限输入族上统一位成本的一个推论方向。\href{../../GAlgebraPlus/parts/solver_boundary.texinc}{能力边界}
+
+固定实际收到的单份报告时，整场最优估计可在任意维数下多项式精确求得。预先对所有报告求最坏误差，固定精度有多项式方案，而精确阈值在同一一维 Poisson 边界律上已是 NP 完全。两份冻结未决的原式有相同的 2047 个模态及全部 511 阶以内的极值，完整的误差则不同。此前已判定这两份原式，本轮核对的是整场回读能力。\href{../../GAlgebraPlus/parts/joint_readback.texinc}{最优误差及原精度} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_joint_poisson.texinc}{同一原式的回放}
+
+同一 Poisson 方程改用总能量噪声后，一阶源先验下的完整场误差可按相邻频率精确计算，有限仪器数的最优曲线也覆盖总增益受限的自适应选测。有限正交源库另有逆三次量级的标定半径窗口，两份 700、704 行原式通过冻结判门与原行证书分别核验。\href{../../GAlgebraPlus/parts/energy_readback.texinc}{最优观测协议} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_energy_poisson.texinc}{严格标定与两端原式}
+
+本次收尾把成对原距离的全上下文替换、最佳球心的接触支持，以及等谱仪器在不同源先验下的精确误差纳入正文。新增的两份原公式已在冻结判门上核验并从原行独立回放，分别并入肯定域和否定域。一般余域的成本命题继续登记在原母题下。\href{../../GAlgebraPlus/parts/mode_order.texinc}{四项边界定理} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_ordered_modes.texinc}{原式回放}
+
+33 个母题另有 35 条分型事件登记。23 份完整回执由具体有限模型构造，覆盖 21 个母题。其余 12 条的实际回放需要逐项给定协议和观测凭据。正文与 Lean 的分工以 469 条映射和 1371 个受审声明核对。项目另登记数理逻辑、可计算性与算法信息族的经典母命题 \(P=NP\)，合计 45 项母命题。第 5 节核对这一项的中间推导和未取得的全域见证。\href{../../GAlgebraPlus/proof-index.md\#pnp}{PNP 的原题与验收}
+
+\subsection{共同证据链}
+\label{sec:proof-obligation-audit-1}
+
+第 2 节按具体命题追踪原十四项的回读，第 3 节按研究对象列出八族的验收结果。一个母题可以有多个等价判据、已证特例和分型事件，均沿用同一母题编号。第 4 节列出实际重放的事件及其输入。\hyperref[sec:proof-obligation-audit-2]{原十四项} \textperiodcentered{} \hyperref[sec:proof-obligation-audit-3]{八族逐项审计} \textperiodcentered{} \hyperref[sec:proof-obligation-audit-4]{事件与有限证书}
+
+原命题给定实际输入、合法域和完整量词。合法输入经任务商上卷到 G 母体，在相应内核中下卷分型、求解并闭合。所得见证连同分型和覆盖域回到共同法状态，由已证的正向回读交付结果。\href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{直接上卷与分型回读} \textperiodcentered{} \href{../../GAlgebraPlus/parts/proof_guide.texinc\#L4}{正式稿的证明指引}
+
+\[
+\begin{gathered}
+\text{原域的实际输入、合法域与量词}
+\xrightarrow{\text{任务商上卷}} ([x],e)\ \text{进入 G 母体}\\
+\xrightarrow{\text{下卷分型}} \text{分型方程与测试}
+\xrightarrow{\text{求解、协变与反身闭合}} \pi_\sigma:M_\sigma\\
+\xrightarrow{\text{见证随分型与覆盖域上卷}} \text{共同法状态中的证据}
+\xrightarrow{D_\sigma} D_\sigma(\pi_\sigma):P_\sigma .
+\end{gathered}
+\]
+
+\subsubsection{任务商与分型}
+\label{sec:proof-obligation-audit-1-1}
+
+任务商 \(q_\sigma\) 作用于原命题指定的合法输入 \(x\)。按全部约定的未来测试形成商类。后继与观察分别满足 \(q_\sigma\Phi_a=\bar\Phi_a q_\sigma\) 和 \(o_\sigma=\bar o_\sigma q_\sigma\)。回读使用商坐标与随附证据的联合像。具有相同 \(q_\sigma(x)\) 和 \(e_\sigma(x)\) 的合法代表给出相同目标读数时，回读在联合像上良定义。\href{../../GAlgebraPlus/parts/law.texinc\#L73}{共同最粗任务商 \lean{thm:task}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L32}{联合纤维的回读良定义}
+
+共同法对象保存作用、相容数据、合法性、测试和证书。谱型下卷到预解式与矩测试，加性数论下卷到关系与总次数，流体下卷到有序热复合与接缝残差，动理学下卷到边缘、接触边界与速度矩。各型在各自合法域内求解。\href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{分型内核 \lean{thm:pde-rate-quotient}}
+
+\subsubsection{见证上卷与正向回读}
+\label{sec:proof-obligation-audit-1-2}
+
+分型证据连同标签、实际参数、所证方程及覆盖域回到共同法状态。分离和的嵌入与投影满足 \(p_\ell i_\ell=\mathrm{id}\)，使同一见证可以按原型取回。跨图册复合时，候选运输 \(U_e\) 与残差运输 \(R_e\) 满足组合缺陷式 \(\delta_{fe}(x)=\delta_f(U_e x)+R_f\delta_e(x)\)。它给出了沿合法复合核对整份证据的读数条件。\href{../../GAlgebraPlus/parts/law.texinc\#L43}{分型嵌入与投影} \textperiodcentered{} \href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L68}{协变运输 \lean{thm:pde-operator-transport}}
+
+记 \(\Gamma_0\) 为原题认可的数学基础与原始假设。在 \(\Gamma_0\) 内取得覆盖全部原量词的母体见证后，于同一实际输入和定义域施用已证回读，可得
+
+\[
+\frac{\Gamma_0\vdash\pi_\sigma:M_\sigma\qquad\Gamma_0\vdash D_\sigma:(M_\sigma\Rightarrow P_\sigma)}
+{\Gamma_0\vdash D_\sigma(\pi_\sigma):P_\sigma}.
+\]
+
+这次推导把 \(M_\sigma\) 用作已证引理，最终开放假设全部属于 \(\Gamma_0\)。原题要求存在性时，同一次回读交付存在性结论。只有 \(D_\sigma\) 已证时，登记为充分回读定理。两个方向均已证时，登记为双向等价。精确读数按适用域内的等式结项。第 2.12 节的硬球联合极限已经取得平衡及所列零场扰动子域的见证，原结论在这两个子域内按已证验收。\href{../../GAlgebraPlus/parts/proof_guide.texinc\#L32}{回读验收规则} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/Proof.lean\#L40}{消去已证前提的 Lean 声明} \textperiodcentered{} \href{../../GAlgebraPlus/parts/targets.texinc\#L107}{证明图与前提消去 \lean{thm:proof}}
+
+\subsection{原十四项具体义务的证据链}
+\label{sec:proof-obligation-audit-2}
+
+第 2.1、2.3 至 2.8 节的七项已证双向等价。第 2.2、2.10 至 2.14 节的六项已证从所列母体前提到原结论的充分回读。第 2.9 节在原硬球接触边界给出精确读数。第 2.12 节还在 Maxwell 平衡与所列零宏观场小扰动子域取得了联合极限的实际见证。\href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{原十四项的假设、见证和回读方向}
+
+\subsubsection{经典黎曼猜想}
+\label{sec:proof-obligation-audit-2-1}
+
+经典黎曼猜想是有理数域上全秩大黎曼猜想的特例。在法空间内，对给定的全秩矩见证 \(\Pi\) 取秩一、导子 \(1\) 的平凡特征 \(\pi_0=\mathbf1\) 与零虚平移。此时 \(L(s,\pi_0)=\zeta(s)\)，自对偶性给出 \(B_{\pi_0}=\xi^2\)、\(R_{\pi_0}=2R\) 和 \(\mathcal L_{\pi_0}=2\mathcal L\)。将 \(\Pi(1,\pi_0)\) 对每个实多项式给出的两条不等式同除以 \(2\)，便得到 \(\pi_\zeta:\mathsf E_\zeta\)。经典命题在 \(D_\zeta(\pi_\zeta)\) 处证毕。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{全秩见证的限制 \lean{thm:grh-family-readback}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{经典矩回读}
+
+经典纤维的实际输入是 \(\zeta\) 的 Euler 数据和 \(\xi\) 的完备化，目标量词覆盖全部非平凡零点。上卷保留反射关系与零点重数。用 \(Z_+\) 记正高度的非平凡零点集，取平方谱坐标
+
+\[
+\mu_\rho=\tfrac94-(\rho-\tfrac12)^2,\qquad
+R(z)=\sum_{\rho\in Z_+}\frac{d_\rho}{\mu_\rho-z},\qquad
+\mathcal L(t^j)=[z^j]R(z),
+\]
+
+其中 \(d_\rho\) 为相应重数。谱型下卷在同一个实际泛函上求取母体命题 \(\mathsf E_\zeta\)，即对每个实多项式 \(p\) 有 \(0\le\mathcal L(tp^2)\le\tfrac49\mathcal L(p^2)\)。全阶矩阵、负侧差商核、二项矩与有理方向判据都归于这一个谱型义务。母体证明上卷后，正算子完成保持同一预解式，解析延拓与非零留数将 \(\mu_\rho\) 限制在实半轴 \([9/4,\infty)\)，再回读全部非平凡零点的 \(\Re\rho=\tfrac12\)。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L37}{实际矩生成 \lean{thm:xi-moment-generator}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L76}{正算子闭合 \lean{thm:spectral-positive-operator}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{全称矩判据 \lean{thm:xi-moment-readback}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L204}{差商核判据}
+
+在经典纤维内直接求解时，各项 G-PDE 估计按自身的假设与覆盖域独立登记。指定指数域上的二项矩正性和有理方向的临界带包络依各自的指数范围成立。对 \(f=t^2\prod_{j=1}^n h_j\)，若每个 \(h_j\in\mathcal C_{1/270}\)，则两条局部化矩不等式分别至少有 \(9/16\) 倍相应范数平方的余量，对所有 \(n\ge0\) 有效。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L565}{指数域正性} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L930}{半径包络} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L994}{乘积族 \lean{prop:xi-product-moment-certificate}}
+
+全称矩条件的精确判据直接在 \(R\) 的极点上取得。对正整数 \(p,q\) 记 \(E_{p,q}=(M_{p,q}\operatorname{rad}S_{p,q})^{-1}\)，则
+
+\[
+\mathcal A=\sup_{p,q\ge1}E_{p,q}^{1/(p+q)},\qquad
+\mathcal A=1\ \Longleftrightarrow\ \mathsf E_\zeta .
+\]
+
+定理 7.25 从实际 \(R\) 得到 \(p\le111q\) 上所有重复次数的单位增益界，并将全方向判据缩至 \(p>119q\)。命题 7.26 对任意多项式给出精确热核配对，对非负卷积测试给出正性。命题 7.27 进一步证明，任意固定素数幂截断在某些测试上为负，实际全和在文中指定测试族上严格为正。这条 G-PDE 路径使用完整的算术初值 \(W\)。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L839}{有理方向判据} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1031}{全方向判据} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1117}{热核与局部化矩} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1263}{算术初值与固定截断}
+
+定理 7.28 从实际初值求得 G-PDE 热解。定理 7.29 和 7.31 给出 TPH 高阶分量的全正权平方界 \(C_*4^{-k}\) 和 \(B4^{-k}/k!\)。推论 7.30 取得 \(\varepsilon\ge1/2\) 的完整能量。定理 7.32 证明小正权上的常数测试足以构造全称见证。命题 7.33 取得全部平移对角能量，推论 7.34 取得远隔指标以及每尺度至多选 \(R^{2s}e^{\kappa\sqrt{\log R}}\) 个相近首指标时的区间估计。定理 7.35 覆盖全体整数和全部指标对。每个尺度 \(R=2^j\) 保留 \(O((j+1)/\log(2+j))\) 个带符号矩，窗口 Gram 误差的迹范数对所有尺度集合一致。两端都保留实际符号后，整块平方能量的现有上界含 \(R^{1-2s}e^{-2c\sqrt{\log R}}\)，对每个固定 \(0<s<1/2\) 仍随尺度增长。若全体低阶块按实际符号合成后有窗口统一上界，这条路径也给出同一全称见证 \(\pi_\zeta:\mathsf E_\zeta\)。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1359}{实际 G-PDE 与图册运输} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1456}{TPH 高阶正交求解} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1552}{临界权的 TPH 起始预算} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1622}{起始均值的高阶正交分解} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1747}{权纤维运输与常数测试} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1969}{中心化因果逆与有符号交叉项} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2074}{热平移的高斯局部化与有符号块抵消} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2213}{全体整数的正交压缩与 Gram 余项}
+
+\subsubsection{带光滑紧支外力的 Navier--Stokes 有限时间爆破}
+\label{sec:proof-obligation-audit-2-2}
+
+原任务固定全空间、零初值、爆破时刻 \(1\)、有界动能与外力的光滑紧支条件，黏性量词为每个 \(\nu>0\)。上卷保留缩放旋转接缝及远场读数。下卷到单位黏性的合法周期图册，求取同一 \((a,R,v)\) 上的 \(F_{a,R}(v)=0\) 与 \(v\not\equiv0\)。在 \(F_{a,R}(v)=v+Q_{a,R}(v,v)\) 中，二次项包含热传播和接缝复合。整周期尾解在共同小量与可逆性条件下由全部有序树的和一次取得。\href{../../GAlgebraPlus/parts/targets.texinc\#L157}{原量词与母体存在性} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L114}{热传播与接缝} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L216}{有序树与球面证书 \lean{thm:flow-period-composite}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L780}{合法旋转图册}
+
+在所列前提下，时间高阶和空间尾可在同一轨迹上精确闭合。有限均值和一阶动量读数的联合定理还给出选定测试同时消失及非零样点下端。上卷保留同一轨迹的这些证据。正式等式将整个残差读作 \(F_S(-w/q)=q^{-2}H_S(e)\)，其中 \(q\) 是振幅归一所用的标量。其余有限读数仍由 \(H_S(e)\) 表示。终端母体命题是合法图册中完整非零根的存在性。球面余量给出取得整根的一种充分证书。\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4255}{完整有限残差恒等式} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4584}{同一轨迹的联合闭合 \lean{thm:flow-joint-low-feedback}}
+
+正向回读以同一合法非零周期 \(U\) 为前提。控制右逆、紧支脉冲与无力尾段拼接给出零初值、有界动能及有限时峰值发散。对单位黏性解施加 \(u_\nu(t,x)=\sqrt{\nu}\,u_1(t,x/\sqrt{\nu})\) 及配套的压力和外力伸缩，覆盖全部 \(\nu>0\)。本项按 \(\mathsf E_{\rm per}\Rightarrow\mathsf P_{\rm NS}\) 结项。对 \(\mathsf E_{\rm per}\) 的法空间见证施用该回读，即证毕题设的爆破存在性。\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4815}{周期传播的控制右逆} \textperiodcentered{} \href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4950}{紧支脉冲和全部黏性的回读 \lean{thm:flow-period-pulse-readback}}
+
+\subsubsection{二元哥德巴赫猜想}
+\label{sec:proof-obligation-audit-2-3}
+
+本项与第 2.4 至 2.6 节共用实际素数权重 \(a(n)=\mathbf 1_{\mathbb P}(n)\log n\)。任务商保留整数关系 \(B\mathbf n=\mathbf b\) 与总次数 \(\ell=\sum_j n_j\)。下卷后，母体 \(U\) 及其关系乘积 \(V_B\) 的 Poisson 方程已求解，去阻尼读数为
+
+\[
+C_B(\mathbf b,\ell)=e^{t\ell}\widehat V_B(\mathbf b,\ell)
+=\sum_{\substack{B\mathbf n=\mathbf b\\\sum_j n_j=\ell}}\prod_j a(n_j).
+\]
+
+证据上卷时，关系矩阵可协变合并并保留总次数。对有限总次数 \(\ell\le L\)，截断到 \(n\le L\) 已给出精确读数。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L4}{素数 Poisson 母体与关系合并 \lean{thm:prime-poisson-fiber}}
+
+固定偶数 \(N\ge4\)，下卷到 \(B=(1,1)\) 与 \((\mathbf b,\ell)=(N,N)\)。同一个母体系数 \(G_2(N)\) 严格为正时，从非负有限和中取一个正项，即回读 \(p+q=N\) 的素数见证。精确系数与逐指标回读已证。直接代入给出 \(G_2(4)=(\log2)^2>0\)，故 \(N=4\) 在回读处证毕。整个偶数域的母体证据要求每个偶数 \(N\ge4\) 的 \(G_2(N)>0\)。正文的主弧与小弧共同余量定理给出一种全尾充分证书。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L55}{和频回读} \textperiodcentered{} \href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L114}{统一余量}
+
+\subsubsection{孪生素数猜想}
+\label{sec:proof-obligation-audit-2-4}
+
+上卷保留差分关系 \((-1,1)\mathbf n=2\) 和任意给定的阈值 \(X\)。在同一素数母体内下卷到差频 \(2\) 的 Abel 迹
+
+\[
+T_{(0,2)}(t)=\widehat{\lvert U(t,\cdot)\rvert^2}(2)
+=\sum_{\substack{p\in\mathbb P\\p+2\in\mathbb P}}
+\log p\,\log(p+2)\,e^{-t(2p+2)}.
+\]
+
+当这一迹在 \(t\downarrow0\) 时发散，任意有限首段 \(p\le X\) 的贡献有界，故必有一个 \(p>X\) 的正项。发散证据随差频和全尾覆盖域上卷，再由这一读数得到全部阈值的结论。Abel 迹公式、全尾增量的充分定理与下节的偏移继承均已证。实际回读的覆盖由同一迹的全尾证据承担。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L67}{差频及单调读数} \textperiodcentered{} \href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L114}{尺度增长}
+
+\subsubsection{Hardy--Littlewood 素数 \texorpdfstring{\(k\)}{k} 元组猜想}
+\label{sec:proof-obligation-audit-2-5}
+
+对每个固定、互异、可容许且首项为 \(0\) 的 \(\mathbf h\)，上卷保留偏移和可容许性的模素数测试。下卷后，关系及总次数 \(kn+\sum_j h_j\) 共同确定基点 \(n\)。实际加权计数 \(R_{\mathbf h}(X)\) 的恒等式、奇异级数 \(\mathfrak S(\mathbf h)\) 的正性和去素数幂误差 \(o_{\mathbf h}(X)\) 已证。该纤维的主项见证 \(R_{\mathbf h}(X)=\mathfrak S(\mathbf h)X+o_{\mathbf h}(X)\) 一经上卷，同一证明回读普通计数的渐近 \(\mathfrak S(\mathbf h)X/(\log X)^k\)。余项按每个固定偏移组验收。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L73}{固定偏移与去权证明} \textperiodcentered{} \href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L138}{去素数幂界}
+
+偏移 \((0,2)\) 的证据还可沿已证的母体恒等式
+
+\[
+T_{(0,2)}(t)=e^{-2t}(2t)\int_0^\infty e^{-2tX}R_{(0,2)}(X)\,dX
+\]
+
+运输到差频纤维。在该偏移的主项成立时，推出 \((2t)T_{(0,2)}(t)\to\mathfrak S(0,2)>0\)，再沿第 2.4 节的投影回读孪生素数结论。同一份偏移证据由此服务两项投影。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L186}{统一回读与素数元组继承 \lean{thm:arithmetic-family-readback}}
+
+\subsubsection{勒让德猜想}
+\label{sec:proof-obligation-audit-2-6}
+
+固定整数 \(m\ge1\)，保留开区间的两个严格端点，下卷到 \(m^2<n<(m+1)^2\) 上的去阻尼系数和 \(I(m)\)。正性证据随同一窗口上卷，从非负和中的正项回读该区间含素数。精确窗口公式与逐窗口回读已证。直接代入给出 \(I(1)=\log2+\log3>0\)，对应窗口已在回读处证毕。完整窗口族按 \(\forall m\ge1,\ I(m)>0\) 的母体证据覆盖。\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L55}{区间投影及正性回读 \lean{prop:prime-additive-readback}}
+
+\subsubsection{原始 Dirichlet 特征的广义黎曼猜想}
+\label{sec:proof-obligation-audit-2-7}
+
+输入固定为每个实际原始特征 \(\chi\)，保留导子、奇偶性、对偶与全部非平凡零点。高斯和及 Fourier--Mellin 输运已从有限特征构造 \(\Lambda_\chi\) 的整延拓、函数方程和增长条件。下卷到对偶平方谱 \(B_\chi=\Xi_\chi\Xi_{\bar\chi}\)、预解式 \(R_\chi\) 与矩泛函 \(\mathcal L_\chi\)。母体命题 \(\mathsf E_\chi\) 量化全部实多项式。所列差商核的联合半正性也可给出该命题的见证。证据上卷时保留对偶标签和中心重数，正算子半轴读数再回到该特征全部零点的实部。实际秩一解析输入与逐纤维等价均已证。给定 \(\mathsf E_\chi\) 的见证，正向回读即证毕该特征的临界线命题。导子 \(1\) 的平凡特征取零虚平移即为第 2.1 节的经典纤维。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L45}{秩一解析输入} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L145}{对偶平方谱} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L194}{局部化矩回读 \lean{thm:grh-localized-moments}}
+
+\subsubsection{有理数域上的全秩大黎曼猜想}
+\label{sec:proof-obligation-audit-2-8}
+
+原量词是 \(\forall n\ge1\,\forall\pi\in\mathcal A_n(\mathbb Q)\,\forall\rho\in Z_*(\pi)\)。商和证书保留 \((n,\pi,\tilde\pi)\)、实际完备化与重数。秩一经原始特征和平凡特征的虚平移覆盖。高秩按逐纤维核验的 Euler、Gamma、极点表、对偶函数方程及增长数据下卷。交换 \(\pi,\tilde\pi\) 保持同一个 \(R_\pi,\mathcal L_\pi\)，因此可以共用正性证据。反过来，给定全秩矩见证 \(\Pi\)，第 2.1 节所用的正性证据直接取自 \(\Pi(1,\mathbf1)\)。分型证据上卷后，按秩拼接并逐纤维施用 \(D_\pi\)，保留三个层次的原量词。给定解析输入的全秩判据与拼接已证。全秩结论在上述分量上的特化给出 \(\mathsf P_{\mathrm{GRH}}^{\ge1}(\mathbb Q)\Rightarrow\mathsf B_{\mathbf1}\)。整族见证须覆盖所有秩和每一合法纤维。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L4}{秩一覆盖} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L130}{高秩解析输入项} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{全秩拼接 \lean{thm:grh-family-readback}}
+
+\subsubsection{硬球多体相流到 BBGKY}
+\label{sec:proof-obligation-audit-2-9}
+
+固定合法粒子参数和 \(j\le k\le N\)，上卷保存同一多体密度、有限可积入射迹、可见与隐蔽标签及两种归一。下卷后，Fubini 给出 \(P_{k,j}P_{N,k}=P_{N,j}\)。接触面面积元与法向速度相乘得到 \(a^2h_+\)，弹性反射保存动量和能量。上卷时将标签计数与同一入射迹绑定。固定 \(N\) 的系数利用本文制备下隐蔽标签的可交换性，巨正则读数用 \((N)_k(N-k)=(N)_{k+1}\) 并携带活动度归一。在所列合法密度、入射迹及测试条件内，\((N-k)a^2\) 和 \(\lambda a^2=\delta^{-1}\) 两种接触系数精确回读，\textbf{该适用域内的原任务已证毕}。\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L213}{接触通量 \lean{prop:kinetic-contact-flux}} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/KineticLimit.lean\#L81}{Lean 声明 \lean{GAlgebra.kinetic_elastic_pair_balance}}
+
+\subsubsection{BBGKY 到硬球玻尔兹曼}
+\label{sec:proof-obligation-audit-2-10}
+
+固定 \(\delta\) 和共同粒子时间窗 \(0\le s\le T/\delta\)，上卷第 2.9 节的入射迹，保留初值、输运和碰撞增量三类弱测试。下卷后，在三类读数于同一制备上分别收敛、入射接触配对读到同地乘积 \(f(s,x,v)f(s,x,w)\) 时，以同一弱式取极限。证据上卷后，\(k=1\) 回读 \(Q(f,f)\) 及碰撞系数 \(\delta^{-1}\)，同时保持质量、动量和能量的不变量。固定参数弱式与这条充分回读已证。\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L238}{入射接触到碰撞弱式}
+
+本文由插入公式与相流平衡不变性进一步合成一个实际平衡纤维。取 \(f_{\rm in}=M\)，归一的二粒子密度在合法侧等于 \(M(v)M(w)\) 乘两球并集的空占位概率。该概率与 \(1\) 之差至多 \(2\lambda\lvert B_a\rvert=O(a/\delta)\)，同一上界保留到入射迹。平衡不变性使它覆盖整个时间窗，固定 \(\delta\) 时趋于零。于是该纤维的初值、输运和接触配对均读取 \(f=M\)，弱式给出 \(Q(M,M)=0\)。这份平衡证据在该纤维上已完成回读。\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L47}{双标签插入公式} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L84}{平衡相流不变性}
+
+\subsubsection{玻尔兹曼到不可压缩 Navier--Stokes--Fourier}
+\label{sec:proof-obligation-audit-2-11}
+
+上卷固定同一近 Maxwell 解族、宏观时间窗和碰撞归一，保留展开 \(f=M(1+\delta g+\delta^2h)+o(\delta^2)\) 的测试意义、\(\nabla\cdot u=0\) 及 \(\rho+\vartheta=0\)。下卷到线性化碰撞算子 \(L\) 在守恒模正交补上的方程。给定该域的单射性与两个输运源 \(A,B\) 的逆证据，同一二阶分量满足
+
+\[
+(I-\Pi)h=(I-\Pi)(g^2/2)-L^{-1}(A:\nabla u+B\cdot\nabla\vartheta).
+\]
+
+上卷携带碰撞平方型、逆的旋转与反射协变性及守恒矩配对。正向回读给出应力、热通量和输运系数 \(\nu=\langle A,L^{-1}A\rangle_M/10\)、\(\kappa_{\rm th}=2\langle B,L^{-1}B\rangle_M/15\)。闭合公式与充分回读已证，适用于具有上述展开和逆证据的共同解族。\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L308}{碰撞逆与输运系数 \lean{prop:kinetic-nsf-moment-closure}}
+
+\subsubsection{硬球到 NSF 的幂律联合极限}
+\label{sec:proof-obligation-audit-2-12}
+
+先固定同一制备与光滑宏观窗 \([0,T]\)，再取与 \(a\) 无关的 \(0<\beta<1\) 和 \(\kappa>0\)，保留 \(\delta=a^\beta\)、\(R_a=a^{-\kappa}\)、\(\lambda=a^{-2}\delta^{-1}\) 和 \(s=\tau/\delta\)。下卷把实际 \(F_1^{a,\delta}\)、同一制备的 \(f^\delta\) 和宏观提升 \(G^\delta\) 放在同一粒子窗中，用两层误差及截尾合成。中心化尾界下，两层未加权 \(L^\infty_s L^1_{x,v}\) 误差满足 \(D_{\rm BG}+D_{\rm kin}=o(\delta)\) 即足以闭合。上卷保留误差范数、时间换算及粒子数尺度，再回读 \(L^\infty([0,T];L_x^1)\) 中密度与速度矩的收敛。\href{../../GAlgebraPlus/parts/targets.texinc\#L228}{原尺度及量词} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L261}{三层比较} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L366}{联合误差合成 \lean{thm:kinetic-joint-budget}}
+
+Maxwell 平衡纤维的三层态精确对齐为
+
+\[
+F_1^{a,\delta}=A_aM,\qquad f^\delta=G^\delta=M,\qquad
+A_a=\frac{\mathbb E[N]}{\lambda},\qquad
+1-A_a=\tfrac{4\pi}{3}a^{1-\beta}(1+o(1)).
+\]
+
+同一份证据给出截断动量恒为零、\(\mathbb E[N]a^2\sim\delta^{-1}\) 及归一密度偏差 \(-\tfrac{4\pi}{3}a^{1-2\beta}(1+o(1))\)。对任意固定 \(T,\kappa>0\)，\textbf{平衡纤维上的原联合极限恰在 \(0<\beta<1/2\) 回读证毕}。临界值的非零偏差也由同一次计算给出。正式稿还对所列一般制备证明了活动度质量亏损及初始时刻读数。所引 Deng、Hani、Ma 的定理提供满足其制备条件的另一组误差证据，其联合参数窗按双对数条件登记。\href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L11}{制备与质量亏损} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L438}{平衡纤维的完整回读 \lean{prop:kinetic-equilibrium-joint}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/internal_basis.texinc\#L196}{尺度对照}
+
+八族版本另证明了零宏观场下的非平衡子域。令 \(f^\delta_{\rm in}=M(1+h_\delta)\)，保持原制备的归一化，并要求 \(\lVert h_\delta\rVert_\infty=o(\delta)\)，可允许空间非均匀。此时对每个固定 \(T,\kappa>0\)，在原范围 \(0<\beta<1\) 内，联合极限仍恰在 \(\beta<1/2\) 成立。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-kinetic-entropy}{非平衡制备的定理与核验范围 \lean{thm:research-kinetic-entropy}}
+
+\subsubsection{环面硬球玻尔兹曼任意幅度的经典适定性}
+\label{sec:proof-obligation-audit-2-13}
+
+上卷保留每个光滑、非负、速度快速衰减且具有有限质量和能量的初值，以及同一经典解类。下卷到局部解、重启状态、相容重叠与有限端点范数的纤维。给定局部唯一性、合法重启及统一正重启寿命，母体证明重叠段一致。给定有限最大端点前的范数控制，从距端点小于重启寿命的位置续接，即跨过该端点。上卷携带同一初值与同一解类的续接证据，正向回读得到全局存在、非负及唯一性。条件延拓推导已证，任意幅度的覆盖依实际解族的端点和重启证据登记。\href{../../GAlgebraPlus/parts/targets.texinc\#L246}{初值量词} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L596}{有限端点条件回读}
+
+\subsubsection{三维周期无外力 Navier--Stokes 全局光滑性}
+\label{sec:proof-obligation-audit-2-14}
+
+上卷保留每个 \(\nu>0\)、每个光滑周期无散初值、无外力约束及压力规范。下卷到 \(p+q=k\) 的有序带符号三模纤维。已证 \(\tau(-p,k,q)=-\tau(p,q,k)\)，故带内相互作用成对消去。上卷保留跨带通量的符号、方向因子和关系重数，得到分块上界。同一轨迹具备延拓范数的有限端点控制与相应合法重启寿命时，已证拼接推导直接回读全局光滑速度和空间均值零的压力。通量恒等式、分块估计及条件延拓均已证，全局回读的覆盖依实际提交的端点证据登记。\href{../../GAlgebraPlus/parts/targets.texinc\#L249}{原输入与黏性量词} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L467}{带符号通量与分块界 \lean{prop:lattice-ns-flux}} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L596}{续接回读}
+
+\subsection{八个研究族的四十四项母题}
+\label{sec:proof-obligation-audit-3}
+
+下表以正式稿的唯一主归属为序。每行第一个链接指向母题的验收记录，末栏各定理均可追溯到原 TeX 陈述、证明及对应 Lean 声明。主表的“指定域已证”表明该行给出了特定输入上的定理或实际见证。同一母题另有全域充要判据时，取得该判据的实际前件即可继续正向回读。例如，第 24 项对每个固定簇给出共同次数的充要判据，并另外列出已经取得代表的簇族。\href{../../GAlgebraPlus/proof-index.md\#proof-prop-research-partition}{八族覆盖命题} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-24}{Hodge 的回读记录}
+
+\Needspace{14\baselineskip}
+\subsubsection{数论族（含算术几何）}
+\label{sec:proof-obligation-audit-3-1}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-07}{7 超越数} &
+  原问已答 &
+  固定复代数数 \(a,b\)，其中 \(a\ne0,1\)、\(b\notin\mathbb Q\)，取满足 \(e^u=a\) 的任一复对数 \(u\)。若 \(e^{bu}\) 也是代数数，两个对数的线性关系便与所引 Baker 定理矛盾。 &
+  覆盖每个满足 \(e^u=a\) 的分支，因而回答原问的全部幂值。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-transcendence}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-08}{8 素数分布与黎曼型零点} &
+  指定域已证 &
+  每个充分大的二倍尺度上，有正比例的偶数和平方窗取得素数计数见证。对每个 Dirichlet 特征，\(L\) 函数在 \(\Re s=1\) 的正则点无零点。本原特征的完备函数在 \(\Re s=0,1\) 的正则点均无零点。已证全秩矩判据把开临界带内的零点结论与全称局部化矩不等式联系起来。 &
+  \textbf{全秩黎曼路线的内部未闭合义务}是从原题算术数据证得每个合法秩、每个实际自守纤维对所有实多项式的局部化矩不等式。取得全称见证即按已证判据回读全秩结论。各加性素数问题的正性、无界性或渐近见第 2 节。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-prime-density}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-dirichlet-edge}{全部高度的无零边界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-08}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-09}{9 一般互反律} &
+  原问已答 &
+  对数域的有限阿贝尔扩张，局部符号、范数核与未分歧 Frobenius 确定全局 Artin 互反映射。二次实例另有整点计数。 &
+  所列阿贝尔互反律覆盖全部数域及其有限阿贝尔扩张。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-reciprocity}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-11}{11 数域上的二次型} &
+  原问已答 &
+  分离二次型的根基，对非退化部分核对所有地方的数据。局部到整体定理给出等距分类，并回读处处局部表示的非零标量。 &
+  结论在数域上成立。整格上的整等距另需格数据。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-quadratic-forms}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-12}{12 阿贝尔扩张的显式生成} &
+  指定域已证 &
+  有理域和虚二次域有特殊值生成元。数域含 \(n\) 次单位根时，对给定有限分歧集外不分歧、指数整除 \(n\) 的最大阿贝尔扩张有有限根式表。全实域有 Brumer--Stark 单位及符号平方根的生成结果。给定解析值和 Artin 作用后，共同稳定子平凡等价于生成整个扩张。 &
+  对一般数域，仍须取得所需解析值的代数性与作用公式。全实域的显式积分表达保留所引定理的单位根约定。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-cyclotomic}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-kummer-radicals}{有界指数的根式表} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-artin-separation}{解析值分离全部 Artin 作用} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-12}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-27}{27 BSD 猜想} &
+  指定域已证 &
+  对同一有理椭圆曲线，典范高度点数的增长读出算术秩，\(L\) 函数趋近中心时的消失阶给出解析秩。合成尺度商 \(Q(B)\) 在一列无界尺度上满足 \(1/2<Q(B)<2\)，当且仅当两秩相等。解析秩零、一的全族及导子 5077 的秩三曲线已有见证。 &
+  其余高秩曲线须取得相应实际尺度见证或独立的秩和消失阶。强 BSD 的首项公式另有其算术因子。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-bsd}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-bsd-three}{导子 5077 的秩三见证} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-bsd-scale}{典范高度与中心函数值的尺度窗口} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-27}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-42}{42 Langlands 对应} &
+  指定域已证 &
+  数域的一维有限阶特征、有理椭圆曲线、所列素数次循环诱导，以及无复乘有理椭圆曲线的各阶对称幂，均有实际伙伴并匹配相应的未分歧局部因子。若同一有限候选集能通过每一批有限测试，可推出一个通过全部测试的伙伴。 &
+  一般群和一般非单项表示仍需相应伙伴、各处相容性及函子性证据。有限测试批次共用候选集是回读前提。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-langlands}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-monomial-langlands}{任意素数秩的循环诱导} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-global-partner}{保持全部指定测试的全局伙伴} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-42}{A 型事件} \\
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\subsubsection{动力学/PDE 族（含变分与统计力学）}
+\label{sec:proof-obligation-audit-3-2}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-19}{19 变分解的正则性} &
+  指定域已证 &
+  周期 Poisson 模型有唯一解析极小元。解析、一致椭圆的自治标量泛函，其局部极小元在内部实解析。一维退化 \(p\) 能量在 \(p>2\)、有界载荷和任意端值下有通量解，导数达到族上最优的 \(1/(p-1)\) 阶 H\"older 正则性。各紧含立方体的 Legendre 系数还有解析性判据。 &
+  其他高维退化、非自治、向量值或奇异系统须取得覆盖其原解的估计。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-elliptic}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-analytic-minimizer}{非线性极小元} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-degenerate-flux}{通量解与最优 H\"older 指数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-analytic-cubes}{原解解析性的统一系数判据} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-19}{AB 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-20}{20 边界值问题} &
+  指定域已证 &
+  给定 Hilbert 空间中的有界线性方程及有界线性边界算子，伴随估计判定可解性，最优常数读出最小解的范数。非线性版本在完备解空间中用闭约束和共同有限网回读原解。 &
+  具体边值问题须验证闭性、紧性控制及实际唯一性，或给出满足题面的反例。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-boundary}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-adjoint-range}{任意有界线性边界算子} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-metric-boundary}{非线性闭边值与原解唯一性} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-20}{AB 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-21}{21 指定单值群的线性微分方程} &
+  原问已答（反例） &
+  穿孔球面上的表示可在向量丛上由对数联络实现。若要求平凡丛且禁止增添奇点，三个奇点的四维单值群矩阵违反 Bolibrukh 的必要条件。 &
+  该反例回答强 Fuchs 题面。允许非平凡丛时的存在性以及可同时对角化情形的构造分别成立。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-monodromy}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-fuchs-obstruction}{强形式反例} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-23}{23 变分法} &
+  指定域已证 &
+  在 Banach 空间的非空闭凸集上，有下界且下半连续的强中点凸作用量有唯一极小元。有下界的度量约束作用量具有下半连续松弛和恢复列。闭约束与各近极小子水平通过共同有限网时，可判定原可行域达到给定极小值。 &
+  指定作用量还要给出所需紧性和无松弛间隙的证据，边界或奇点处的估计随题面核验。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-variational}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-relaxation}{约束松弛与实际恢复列} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-metric-variation}{原可行域的极小元与回读} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-23}{AB 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-26}{26 Navier--Stokes 全局正则性} &
+  指定域已证 &
+  对每个光滑周期无散初值，各整数时间窗上存在通过严格预算的有理多项式近似，当且仅当有全局光滑解。沿一个坐标平移不变的初值、去均值后的 \(\dot H^{1/2}\) 范数小于 \(\nu/C\) 的初值，以及任意振幅 Beltrami 场的指定开邻域，均已取得全局见证。 &
+  对任意三维大初值还需取得上述残差或端点控制。第 2.2 节带紧支外力的爆破有独立的整周期非零解前提。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-shear}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-planar-flow}{平移不变初值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-critical-ns}{真正三维的临界小初值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-ns-residual}{三维流有限残差与任意时间正则性} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-26}{AB 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-35}{35 微观可逆与宏观不可逆} &
+  指定域已证 &
+  在可逆保测系统中，两次观测对所有有限熵密度给出熵单调的充要条件是运输后的观测包含。面包师变换给出可计算的熵增和距离为一的观测投影变化。 &
+  用于另一物理系统时，须指定保测动力、两端观测和超阈变化的实际见证。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-entropy}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-entropy-observers}{两次观测与精确熵增} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-observer-gap}{整体观测漂移的单向向量见证} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-35}{B 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-36}{36 多体动力学与微扰失效} &
+  指定域已证 &
+  有限维块或核、值域有闭补的有界算子可借核参数重建全部解。Curie--Weiss 模型越过临界点时，磁化量的极限分布由单点质量变为两点质量。给定压缩谱测度，可精确恢复全部有界谱观测及其最小生成动力学。 &
+  给定系统须产生实际的压缩谱测度。恢复的动力学覆盖观测生成的子空间。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-schur}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-singular-schur}{含奇异块的全部解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-curie-weiss}{强耦合的磁化量极限} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-compressed-spectrum}{强耦合动力的全谱观测读数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-36}{B 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-38}{38 各态历经破缺} &
+  指定域已证 &
+  不变投影等于常量投影恰对应单一遍历分量。在指定双阱 Hamilton 流中，低正则能壳有两个等权分支，高正则能壳有一个，共同符号观测给出投影距离一。 &
+  其他系统的可达空间、测度、观测运输及严格阈值须在该系统上取得。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-ergodic}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-well-components}{双阱能壳分支} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-component-gap}{不变分量与严格阈值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-38}{B 型事件} \\
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\subsubsection{代数、几何与函数论族}
+\label{sec:proof-obligation-audit-3-3}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-03}{3 多面体等分解} &
+  原问已答（反例） &
+  同体积的立方体与正四面体有不同 Dehn 不变量。每次有限合法剪拼都保持这个量，故两者不能等分解。 &
+  一对合法多面体即否定同体积必能有限等分解的普遍断言。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-dissection}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-04}{4 距离几何} &
+  原问已答 &
+  对实凸射影图中直线段最短的连续距离，以满足 Hamel 条件的光滑数据作非退化局部一致逼近，得到恢复距离和跨图运输的判据。 &
+  覆盖所声明的连续实射影距离，严格三角性质与闭球紧性各按相应条件读取。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-continuous-projective}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-projective-distance}{分离半空间测度} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-hamel}{Hamel 判据} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-05}{5 拓扑群的 Lie 结构} &
+  原问已答 &
+  Hausdorff 局部欧氏拓扑群由小邻域定理取得局部 Lie 结构，再用群平移拼成唯一相容光滑群图册。 &
+  覆盖所列局部欧氏群。要求全群第二可数的流形约定还须考察分量数，条件恰为分量至多可数。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-lie-group}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-13}{13 高次方程的函数表达} &
+  指定域已证 &
+  允许有限半代数选图及图内低元连续复合时，固定次数复多项式的全部根可连同重数回读。全局连续选有序平方根有反例。七次方程的低参数代数塔另有全纤维等价判据。 &
+  连续图册已取得。若限制为至多两个参数的多值代数函数，仍须取得相应的一般分裂塔。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-superposition}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-root-atlas}{含重根的全分支图册} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-root-specialization}{一般代数塔与全部根纤维} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-13}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-14}{14 不变量有限生成} &
+  原问已答（反例） &
+  五元多项式环上的加法群作用给出中间域与原环的交。商中的独立坐标出现于任意高次，推出该不变环非有限生成。 &
+  这个实际域交环反驳原普遍有限生成断言。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-invariants}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-15}{15 Schubert 枚举几何} &
+  原问已答 &
+  精化交类同时处理横截相交、适当交的重数和过量交，给出所列形变下交数守恒。五个一般复圆锥有 3264 条公切圆锥。 &
+  已建立规定 Schubert 范畴的枚举基础。每个具体枚举数仍须给出相应的几何输入。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-refined-intersection}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-schubert}{一般位置的 Schubert 计数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-five-conics}{五个一般圆锥的 3264 条公切圆锥} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-16}{16 代数曲线与曲面拓扑} &
+  指定域已证 &
+  固定次数时，实射影平面曲线和射影三维空间中的实曲面均有覆盖全部系数的有限拓扑图册。平面多项式流至少有 \(k\) 条不同极限环，等价于存在 \(k\) 个两两不交、通过隔离检验的实首次返回管，管的位置记录所选环的嵌套。 &
+  曲面图册可有重复代表。固定次数下任意平面多项式向量场的极限环最大数目与相对位置仍待全域见证。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-limit-cycles}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-topology-atlas}{实曲线和曲面的全参数图册} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-return-tubes}{极限环的实首次返回管} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-16}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-17}{17 有理函数平方和表示} &
+  原问已答 &
+  借实闭域的序与平方和判据，在原实有理函数域中给出有限平方和表示。多项式和在定义域上处处非负的有理函数均适用。 &
+  覆盖任意有限个实变元。分母的零点按原函数定义域处理。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-squares}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-18}{18 空间铺砌与最优配置} &
+  指定域已证 &
+  固定有非空内部的紧凸体及紧的容许朝向集后，容器界和不变装填测度给出最优密度的双侧判据，并有达到最优大球密度的实际装填。正文另给出铺砌和三维等球的结论。 &
+  给定形体的精确数值与全部最优构型须另有上下界或分类见证，包含正四面体等实例。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-tiling}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-packing-containers}{任意凸实体的最优密度界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-packing-dual}{不变装填测度与密度对偶} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-18}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-22}{22 解析关系单值化} &
+  原问已答 &
+  连通、第二可数 Riemann 曲面的万有覆盖为球面、平面或圆盘。能沿全部路径延拓的芽在上方单值，再按覆盖变换的不变性判定是否下降。 &
+  覆盖按正规化 Riemann 曲面表述的单复变量解析关系。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-uniformization}{主定理} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-24}{24 Hodge 猜想} &
+  指定域已证 &
+  固定光滑复射影簇、嵌入及余维。每个有理 Hodge 类在原上同调中有代数代表，等价于存在一个对该纤维所有类共用的有限次数上界，使循环类矩阵满行秩。除子、曲线类、维数至多三的簇、射影空间的有限乘积，以及判别式一的 Weil 型阿贝尔四维簇及其各次幂已有见证。 &
+  对一般簇和余维须取得满秩循环矩阵。另一条等价路线要求给出所有偶数复维簇中间本原有理类的代数代表。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-hodge}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-hodge-primitive}{全族等价于偶维中间本原类} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-hodge-chow}{共同 Chow 次数与 Gram 满秩} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-24}{A 型事件} \\
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\subsubsection{数理逻辑、可计算性与算法信息族}
+\label{sec:proof-obligation-audit-3-4}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-01}{1 连续统假设} &
+  相对独立性已证 &
+  由 ZFC 相容性、G\"odel 与 Cohen 的相对相容性定理及一阶完备性，取得对连续统假设取相反真值的模型。可靠性排除两个可证方向。 &
+  这是相对于 ZFC 相容性的独立性结论。Lean 核验从模型与可靠性到不可证性的推导。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-continuum}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-01}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-02}{2 算术相容性} &
+  相容性界限已证 &
+  元理论用标准自然数解释和带参数归纳证明 PA 相对相容。对满足标准可导性条件和对角引理的相容理论，L\"ob 推导给出内部相容性陈述的不可证性。 &
+  标准模型使用元理论中的归纳。原有穷主义纲领允许的基础须按其自身要求另作判断。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-consistency}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-02}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-10}{10 丢番图方程可判定性} &
+  不可判定性已证 &
+  用 MRDP 将自输入停机集表示为多项式有自然数根，再以四平方和编码成整数根。全域整数根判定器将给出停机判定器，产生矛盾。 &
+  否定答案覆盖任意有限元数、整数系数多项式。单个方程可用实际根或同余障碍验算。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-diophantine}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-10}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-28}{28 G\"odel 不完备性解耦} &
+  不可证性已证 &
+  在含 Robinson 算术的一致、有效公理化经典理论中，以逐数可核验的证明码和 Rosser 对角句排除正反两方向的证明。标准 G\"odel 句的真值另在可靠解释中读取。 &
+  语法表示和对角引理为前提。有限证明搜索的超时只说明已搜索的前缀。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-incompleteness}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-28}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-29}{29 图灵停机问题} &
+  不可判定性已证 &
+  用可执行的布尔分支、自应用和循环构造对角程序。对一台确定机器，无限避开停止集等价于存在包含初态且保持安全的闭合不变域。 &
+  不存在全域总停机判定器。单机可达集给出数学见证，其可判定性须另证。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-halting}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-29}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-37}{37 Kolmogorov--Chaitin 算法信息边界} &
+  描述长度界已证 &
+  短于 \(n\) 位的程序至多有 \(2^n-1\) 个输出，故每个长度均有不可压缩字。对可有效枚举证明且对复杂度下界可靠的理论 \(T\)，存在依赖 \(T\) 和描述机 \(U\) 的常数 \(c\)，使 \(T\) 无法对任何具体字 \(x\) 证明 \(K_U(x)>c\)。 &
+  存在性覆盖每个字长。上界限于给定描述机和证明系统，实际最短程序的求取另需信息。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-complexity}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-37}{A 型事件} \\
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\subsubsection{物理基础与量子理论族}
+\label{sec:proof-obligation-audit-3-5}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-06}{6 物理学公理化} &
+  双向等价已证 &
+  接口两端观测相同、动作后的状态属于同一商类，当且仅当各扇区拼出唯一共同定律，并保持每个有限实验串的读数。两扇区同步变号给出实例。 &
+  现实理论的扇区、观测尺度和接口须在具体物理系统中验证。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-physics-sectors}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-06}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-25}{25 Yang--Mills 存在性与质量缺口} &
+  双向等价已证 &
+  固定已识别的连续理论、正阈值与真空正交补的稠密源。逐测试收敛下，隙内无谱等价于所有隙内非负测试在任意精度、任意起始尺度后都有足够小的读数。反射正核重建另列假设，对角模型给出精确谱隙。 &
+  \textbf{四维原题尚未纳入本项登记陈述的结论}是对每个紧单规范群 \(G\)，在 \(\mathbb R^4\) 上存在符合原题公理的非平凡 Yang--Mills 理论，且该理论有某个正谱隙 \(m_G>0\)。沿本判据证明时，该理论的全部隙内测试共用这个 \(m_G\)。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-physics-yang-mills}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-physics-reconstruction}{反射正核的连续时间重建} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-25}{AB 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-30}{30 量子引力与测量} &
+  精确读数已证 &
+  对角概率为 \(p,1-p\)、相干元为 \(c+id\) 的双能级态经二值 L\"uders 测量，几何指针按结果报告 \(g,g+h\)。在同一制备上只切换测量开关，指针均值为 \(g+(1-p)h\)，平方损伤为 \(2(c^2+d^2)\)，第二次操作保持终态。 &
+  精确读数覆盖该模型的合法态。向实际量子引力系统迁移须给出态、几何、动力学和可观测量的对应。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-physics-measurement}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-30}{C 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-31}{31 黑洞信息} &
+  双向等价已证 &
+  固定有限等距编码、可访问的辐射基和校正相位。校正后的环境 Gram 元逐对为一，当且仅当可恢复全部编码态及任意参考系。交换编码和内部保留正交标签分别给出恢复与相位丢失实例。 &
+  实际黑洞形成与蒸发还需提供引力演化、辐射代数、物理内积和该编码的对应。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-physics-radiation}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-31}{AB 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-39}{39 Wigner 数学有效性问题} &
+  双向等价已证 &
+  共同行为正规型等价于全部有限实验的预测一致。二维线性特例固定矩阵和传感器，候选序列服从同一迹与行列式确定的二阶递推时，前两次采样就判定全时间预测。 &
+  新的经验对象须核验动力学、物理标定及观测误差。两样本结论依赖所列递推。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-physics-wigner}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-39}{A 型事件} \\
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\subsubsection{生命与复杂系统族}
+\label{sec:proof-obligation-audit-3-6}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-33}{33 蛋白质折叠的组合爆炸} &
+  双向等价已证 &
+  在各可达点最小路径代价均能达到的构象图中，路径最优等价于存在边上可行、端点取等的势。另给非负停止势和统一正漂移，可界定平均首次到达时间。 &
+  图和链中有显式见证。迁移到某一蛋白须确定其合法构象、能量、转移速率和实验终态。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-landscape}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-33}{AB 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-40}{40 复杂涌现} &
+  双向等价已证 &
+  给定有限 Markov 核及满射宏观变量。同纤维各代表向每个宏观块的一步转移质量相等，当且仅当存在保持所有时刻预测的唯一宏观核。双位翻转模型给出三个宏观态的转移。 &
+  实际系统的宏观变量与转移核须经标定。Lean 对有理观测核验交换式，有限实概率核由正文处理。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-emergence}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-40}{B 型事件} \\
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\subsubsection{信息、语义与认知族}
+\label{sec:proof-obligation-audit-3-7}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-32}{32 符号接地} &
+  双向等价已证 &
+  在已核实来源的合法世界集上，探针分开每一对目标各异的世界，当且仅当实际观测包上有唯一正确解码。双位例中，补入约定位即可区分异目标。 &
+  唯一性覆盖实际取得的观测包。外部指称及来源真实性须在输入处标定。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-grounding}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-32}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-34}{34 Shannon 信息的语义盲区} &
+  双向等价已证 &
+  在有限联合分布中，条件熵为零、正支撑内无异标签碰撞、存在零错误解码三者等价。消息边际相同却标签相反的例子给出只观测消息熵时的界限。 &
+  熵等价使用归一化的实概率。Lean 的支持判据允许非负有理权及零质量行。语义标签须由问题指定。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-semantic-entropy}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-34}{A 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-44}{44 意识硬问题} &
+  双向等价已证 &
+  在固定确定性动作与报告函数下，全部有限动作串不可区分等价于全部良基自适应实验不可区分。显式两态报告相同而潜在位相反。四态回写例用终态和一位预存档恢复前态。 &
+  上述可辨识性针对指定报告协议。将模型变量识别为实际现象体验仍需独立对应证据。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-report}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-44}{C 型事件} \\
+\end{longtable}
+\endgroup
+
+\Needspace{14\baselineskip}
+\subsubsection{社会选择与约束治理族}
+\label{sec:proof-obligation-audit-3-8}
+
+\begingroup
+\footnotesize
+\tablelayout{8}
+\begin{longtable}{@{}P{0.13\columnbudget}P{0.12\columnbudget}P{0.36\columnbudget}P{0.27\columnbudget}P{0.12\columnbudget}@{}}
+\toprule
+\textbf{母题} &
+  \textbf{登记结论} &
+  \textbf{从输入或见证到结论} &
+  \textbf{原问覆盖与剩余见证} &
+  \textbf{证明依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{../../GAlgebraPlus/proof-index.md\#fos-41}{41 Arrow 社会选择不可能性} &
+  不可能性已证 &
+  在有限非空选民、至少三个候选、严格个人排序不限剖面的条件下，社会弱序满足一致优先与成对独立即有固定独裁者。证据链由决胜联盟的分割及有序对扩张给出。 &
+  不可能性覆盖所列静态公理。主动发布结果会改变偏好的两人实验另按其干预协议验收。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-arrow}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-41}{C 型事件} \\
+\addlinespace[.38em]
+\href{../../GAlgebraPlus/proof-index.md\#fos-43}{43 高阶符号演化的约束相容性} &
+  双向等价已证 &
+  在指定硬约束、合法动作和扰动下，最大可行域满足不动点等式，并可回读对全部扰动安全的策略。有限状态还能给出失败层数。 &
+  治理事件按版本与观测时序登记。直接给定、被动反求和主动修订各有独立事件键，中间快照须有独立来源。 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-viability}{主定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-43}{B、AB、C 型事件} \\
+\end{longtable}
+\endgroup
+
+\subsection{分型事件与有限证书}
+\label{sec:proof-obligation-audit-4}
+
+每个事件在同一输入和观测窗上依次核对反求的必要性、整体观测的超阈漂移，以及由求解动作引发且可归因的反身作用。三个坐标各取零或一，A、B、AB、C 分别对应 \((1,0,0)\)、\((0,1,0)\)、\((1,1,0)\)、\((1,1,1)\)。每个零位也须有实测的否定凭据。\href{../../GAlgebraPlus/proof-index.md\#proof-prop-research-event-readback}{三坐标判据与协议}
+
+35 条事件中有 18 条 A、5 条 B、8 条 AB、4 条 C。表内 33 个母题中的 32 个各有一个事件，第 43 项的键 0、1、2 分别对应 B、AB、C。按母题统计原对象的回读结果，则有 22 项双向等价、3 项精确读数、1 项沿用已有回读、1 项相对独立性、1 项相容性界限、2 项不可判定性、1 项不可证性、1 项描述长度界及 1 项不可能性。\href{../../GAlgebraPlus/proof-index.md\#\%E4\%B8\%89\%E5\%8D\%81\%E4\%B8\%89\%E9\%A1\%B9\%E5\%86\%85\%E8\%95\%B4\%E5\%9B\%9E\%E8\%AF\%BB\%E9\%AA\%8C\%E6\%94\%B6}{按母题列出的前提、结论与原稿定位}
+
+\begingroup
+\small
+\tablelayout{4}
+\begin{longtable}{@{}P{0.22\columnbudget}P{0.09\columnbudget}P{0.69\columnbudget}@{}}
+\toprule
+\textbf{事件证据} &
+  \textbf{数量} &
+  \textbf{可重放的输入与结论} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+动力学四态模型 &
+  3 &
+  第 35、36、38 项各从实际矩阵和测试向量构造完整回执。\href{../../GAlgebraPlus/lean/GAlgebra/ResearchFamilies.lean\#L230}{四态漂移证明} \\
+\addlinespace[.38em]
+物理模型 &
+  5 &
+  第 6、25、30、31、39 项分别核对原制备、观测、控制和反事实读数，五项均有正负对照。\href{../../GAlgebraPlus/proof-index.md\#proof-prop-research-physics-events}{物理事件定理} \\
+\addlinespace[.38em]
+逻辑、生命、信息与治理模型 &
+  15 &
+  13 个母题的有限事件均有完整回执，第 43 项有三份。主动反馈模型另验可区分前态在回写后合并，以及独立存档一位后的恢复。\href{../../GAlgebraPlus/proof-index.md\#proof-prop-research-remaining-events}{十五份回执及检验范围} \\
+\addlinespace[.38em]
+使用通用事件定理的登记 &
+  12 &
+  第 8、12、13、16、18、19、20、23、24、26、27、42 项。给定同一事件窗的协议、逐叶实测断言、来源及父依赖，方可重算该次分型。\href{../../GAlgebraPlus/proof-index.md\#proof-prop-research-event-readback}{通用回执的充要条件} \\
+\end{longtable}
+\endgroup
+
+前三行合计 23 份模型回执。以第 25 项为例，单方格模型的转移矩阵可以精确回放。四维原题的母体见证还要覆盖该规范群连续理论的全体隙内测试。第 41 项则由有限选民与社会排序公理直接推出不可能性，两人反馈实验另外验证干预的因果作用。\href{../../GAlgebraPlus/proof-index.md\#fos-25}{第 25 项} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#fos-41}{第 41 项}
+
+可执行求解器还从有限原始输入构造图册和端点证明。独立核验对八份 JSON 输入重放裁决，并由内核检查九份导出的 Lean 证明。例如，极向旋度实例在 \(1\le X\le2\) 上由权 \((56,80,96)\) 读出下界 56。将首项改为 55 后，核验拒绝该证书。这里验证的是各次输入和区间的端点命题，原题的全域提升仍采用第 1 节的回读规则。\href{../../GAlgebraPlus/README.md\#\%E7\%BA\%AF-lean-\%E6\%B1\%82\%E8\%A7\%A3\%E4\%B8\%8E\%E7\%90\%86\%E8\%AE\%BA\%E5\%AF\%B9\%E7\%85\%A7}{纯 Lean 对照与实例} \textperiodcentered{} \href{../../LEAN_BUILD_REPORT.md\#\%E7\%BC\%96\%E8\%AF\%91\%E6\%91\%98\%E8\%A6\%81}{导出证明和负对照}
+
+\subsection{独立复核与历史基线}
+\label{sec:proof-obligation-audit-5}
+
+\subsubsection{现行证明与机器核验范围}
+\label{sec:proof-obligation-audit-5-1}
+
+按映射文件逐条计数，44 条基础障碍谱主记录、38 条归属这些母题的补充记录和 387 条其余记录，合计 469 条。下表列出这 387 条映射的来源，其中 \(P=NP\) 占一条母命题登记和 183 条所属推导。\href{../../GAlgebraPlus/proof-index.md\#\%E5\%AE\%9A\%E7\%90\%86\%E6\%9E\%84\%E9\%80\%A0\%E4\%B8\%8E\%E6\%A0\%B8\%E9\%AA\%8C\%E8\%8C\%83\%E5\%9B\%B4}{完整逐条映射} \textperiodcentered{} \href{../../GAlgebraPlus/proof-map.json}{机器可读映射}
+
+\begingroup
+\footnotesize
+\tablelayout{4}
+\begin{longtable}{@{}P{0.23\columnbudget}P{0.08\columnbudget}P{0.69\columnbudget}@{}}
+\toprule
+\textbf{其余映射的来源} &
+  \textbf{条数} &
+  \textbf{审计对象与定位} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+证明指引、法对象、链、覆盖、修复、目标、G 母体 PDE 及内化基础 &
+  57 &
+  任务商、测试、运输、前提消去与各内核的共同结构。\href{../../GAlgebraPlus/parts/law.texinc}{共同法对象} \textperiodcentered{} \href{../../GAlgebraPlus/parts/g_pde_chain.texinc}{分型与运输} \\
+\addlinespace[.38em]
+G-PDE 求解能力边界 &
+  7 &
+  观测误差半直径、协变截面、局部反例、长期读数不可计算性、终值歧义和两种仪器协议的紧界。\href{../../GAlgebraPlus/parts/solver_boundary.texinc}{七项定理与证明} \\
+\addlinespace[.38em]
+同一报告下的整场回读 &
+  4 &
+  最优平方误差、共同原态数的紧常数、报告协议和一维 Poisson 物理实现。\href{../../GAlgebraPlus/parts/joint_readback.texinc}{四项定理} \\
+\addlinespace[.38em]
+总能量噪声与最优仪器 &
+  6 &
+  全尺度最优稳定常数、分段误差、最佳采集数、等能探针及全谱分解。\href{../../GAlgebraPlus/parts/energy_readback.texinc}{理论与精确求值} \\
+\addlinespace[.38em]
+原态替换与源库对观测谱的依赖 &
+  4 &
+  全部上下文的两表替换、严格和近似的误差谱、相同外部行的压缩、两类源先验的等谱对照。\href{../../GAlgebraPlus/parts/mode_order.texinc}{原态替换的边界} \\
+\addlinespace[.38em]
+解析、谱矩、全秩自守与素数 &
+  41 &
+  实际算术预解式、全称矩、秩一限制与加性计数。\href{../../GAlgebraPlus/parts/spectral_moments.texinc}{谱矩} \textperiodcentered{} \href{../../GAlgebraPlus/parts/prime_poisson.texinc}{素数回读} \\
+\addlinespace[.38em]
+流体内核、周期流、动理学极限及非平衡补充 &
+  64 &
+  周期尾方程、外力回读、硬球接触、共同尺度与实际零场子域。\href{../../GAlgebraPlus/parts/flow_periodic.texinc}{周期流} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-kinetic-entropy}{非平衡制备} \\
+\addlinespace[.38em]
+Plus 求解与回放 &
+  7 &
+  类型化图册、动作搜索、验收及数学端点的对照。\href{../../GAlgebraPlus/parts/plus_engine.texinc}{求解器证明} \\
+\addlinespace[.38em]
+八族覆盖及跨母题事件验收 &
+  4 &
+  编号分拆、通用回执、物理五项与其余十五份回放。\href{../../GAlgebraPlus/parts/research_families.texinc}{八族覆盖与逐事件证明} \\
+\addlinespace[.38em]
+有限算术附录 &
+  9 &
+  有理包围、轮廓计数及有限高度窗口，算术主线的导入闭包独立核验。\href{../../GAlgebraPlus/parts/arithmetic_enclosures.texinc}{有理包围} \textperiodcentered{} \href{../../GAlgebraPlus/parts/zeta_window.texinc}{有限零点窗} \\
+\addlinespace[.38em]
+\(P=NP\) 母命题的题面与正向回读 &
+  2 &
+  以有限控制位机定义两个语言类，已证确定性包含。全输入统一见证一经取得，即按同一回读完成原命题。\href{../../GAlgebraPlus/proof-index.md\#pnp}{原题登记} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-p-equals-np-inclusion}{包含与回读} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的三阶表及单格归约 &
+  3 &
+  三阶表确定全部模型。一次单位更新中，能在多项式时间内提供除一格外的所有数据。指定格精确等价于原始可满足位。在四个模型可逐坐标合成的子域，已有多项式更新。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-signature}{三阶表} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-one-cell}{单格归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-four-faces}{四面更新} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中指定格的仿射消元与模型拼接 &
+  2 &
+  原始子公式可解码，同一组变量上的奇偶方程可精确消元。两侧可在实际算出的共同线性读数上拼接。交维数至多对数时，指定格已有多项式判定。正文给出任意次序的显式表下界。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-join}{求值定理} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-pnp-join-width}{表示下界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的函数位回算、Horn 判定及合成后的未决域 &
+  3 &
+  四个开关的六门扩展使任意元数的逐坐标一致运算只能选取同一份输入。程序可从实际子句消去函数型辅助位，在可翻转为 Horn 的核心上求最小模型并复原原赋值。已给出覆盖任意源公式的未决域归约。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gate-projection}{投影约束} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-wire-repair}{完整修复} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-wire-residual}{未决域} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的 3-SAT 判定、容量回读与候选方法 &
+  6 &
+  正交消元和换位代表精确，容量回执结清不交正行与负团分量域。固定有限程序族有零残差判据。影点奇环给出精确程序的成本下界。任意 3-SAT 可归约至每个固定预算候选的超预算域。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-walsh-readback}{消元} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-orbit-readback}{换位} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-capacity-matching}{容量} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-method-compactness}{方法量词} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-sat-shadow-residual}{影点反例} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-residual-complete}{剩余域完全性} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的剩余域唯一解 G-PDE &
+  4 &
+  已求出差分与静态障碍方程的唯一解。逐点多项式时间求出该解等价于原题。蕴含子域可由整数最小割求解，同号文字的覆盖给出一般位界。奇环和顶点覆盖例刻画这一算法的范围。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-eikonal-unique}{唯一解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-eikonal-uniform}{双向等价} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-sat-eikonal-cut}{割求解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-sat-eikonal-boundary}{剩余难度} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的固定程序与模型编码 &
+  3 &
+  固定机器的预算方程给出可满足位的回读判据。每个可满足三文字公式都有长度受控的模型编码。直接编码的长度下界可达，同一族另有常数长度的程序。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-witness-clock}{预算与原题} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-model-code}{模型编码界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-pnp-witness-limit}{直接编码下界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的汉明球覆盖与正交方向选择 &
+  3 &
+  块覆盖求解器判定全部输入。变量复制后，若能一致地选出一行与某一模型有足够多的一致位，即可回读原命题。以违反子句最少选择的具体规则有 NP-完全的误判语言。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-hamming-cover}{汉明球} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-direction-choice}{选择的量词} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-pnp-direction-score}{失败域} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的原模型计数与奇偶环 &
+  4 &
+  带钉位的仿射相交数精确回读原模型。固定阶截断有数量界。任意输入可归约到全部固定阶符号检验未决的公式。奇偶环给出低阶矩相同、可满足性相反的显式对照。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-face-count}{计数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-bonferroni-limit}{数量界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-pnp-free-cubic}{归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cycle-moments}{奇偶环} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的局部仿射闭合与投影求值 &
+  3 &
+  六变量窗口从任意简单符号图的隐藏原式读出奇偶方程。精确计数可按剩余子句的可见维数分支。局部匹配证明固定宽度未决域保留任意源公式，并给出当前完整程序的指数节点下界。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-window-hull}{窗口} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-observed-rank}{投影求值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-window-obstruction}{未决域与下界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的全局校验方程及适用范围 &
+  4 &
+  双位非零约束精确回读原式。子空间合并与四点评价可消去一部分校验成本。原子句程序的指数求和域和任意固定大小局部投影皆满的校验码各有全源归约。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-syndrome-spectrum}{唯一解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-syndrome-fusion}{两项压缩} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-syndrome-raw-domain}{原式的未决域} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-syndrome-code-distance}{局部自由的校验码} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的判定位与父公式求值 &
+  5 &
+  同一原输入上的正性可由标签奇偶匹配或自旋基态回读。张成批次给出全部目标的正性证书，互补门写回后可直接匹配恰选一的边名。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-parity-matching}{奇偶匹配} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-parity-graphic}{图表示} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-parity-spin}{自旋基态} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-parity-support}{正性} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-parity-parent}{父公式} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的带权最小割与原变量写回 &
+  5 &
+  可翻转的次模损失由最小割判定，全部模型可写回二文字子句。固定翻转下可求最大可用支集。部分赋值可直接保留有解性，联合修复后的规范匹配仍有精确自由位下界。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cut-energy}{带权零损失与最小割} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cut-projection}{最大支集及二文字投影} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cut-majority}{多数投影的覆盖下界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cut-fixing}{部分赋值与匹配剥离} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cut-residual}{联合修复的剩余域} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的边界延拓与自足赋值 &
+  5 &
+  局部表保留每份外部赋值的延拓，给定范围内可求最大修复支集。有一类双连通归约像迫使每份非空修复都覆盖全部名字。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-boundary-table}{边界表的逐赋值回读} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-boundary-blocks}{割点分解与位成本} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-boundary-cube}{整立方体的延拓} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-scoped-fixing}{局部最大支集} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-fixing-support}{非空修复的全支集归约} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的原子句代换与共同平移群 &
+  6 &
+  从实际符号表求完整共同平移群，恢复在每一份源模型纤维内允许任意双位指定的一类三文字编码。联合程序的零平移剩余域仍为 NP 完全。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-implication-quotient}{二文字代换} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-private-resolution}{私有变量消元} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-translation-quotient}{共同平移群} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-pair-fibre}{同纤维双位延拓} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-share-inverse}{无标签份额商} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-rigid-parity}{零平移剩余域} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的仿射纤维与父法联合回代 &
+  6 &
+  求出唯一最小的最大亏数子族，消去零平移环中的附加行。三角选择可对多个末端子句同时回代，并从最小单项式读出非零赋值。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-fibre}{仿射投影与钉位} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-transversal}{独立代表及最小核心} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-ring}{环编码的原式恢复} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-cascade}{三角选择的回代} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-boolean-pullback}{多子句联合回代} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-witness-span}{满秩核心的模型数} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的六个分型场与方向求解 &
+  10 &
+  六个等价分型场各有原公式的双向回读。一、二、三甲、四甲已有统一多项式求值，三乙与四乙在未决域上互补。自动找到使每条违反面的纤维余维至多一的共同方向后，可用高斯消元区分两端。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-six-field}{六个分型方程} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-cor-pnp-six-one}{一型} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-cor-pnp-six-two}{二型} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-cor-pnp-six-three-a}{三甲} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-cor-pnp-six-three-b}{三乙} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-cor-pnp-six-four-a}{四甲} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-cor-pnp-six-four-b}{四乙} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-six-separator}{乙型与原命题} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-six-directions}{共同方向的自动求解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-pnp-six-directions-limit}{整族判定与维数边界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的共同坐标、固定秩剩余场与二次能量 &
+  6 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-period}{逐纤维平移商} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-frame}{共同坐标的完整识别} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-source}{在原式上解两乙型} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-port}{大围长等值端口} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-girth}{固定观测秩的阈值等价} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-energy}{整体能量与写回} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的端口延拓与割多面体零面 &
+  6 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-fibre}{双端边界与六行写回} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-woven}{三点连通等式网} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-cutface}{割多面体零面} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-wave}{高围长有理二阶矩} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-degree}{九度双端归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-residual}{严格正定的未决域} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的私有投影、四端奇偶与直和求值 &
+  4 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-factors}{投影与最细直和} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-parity}{四端奇偶与平方和} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-girth}{正定矩承诺内的可解族} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-limit}{任意边界的秩下界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的四点分隔、全九度恢复与归结边界 &
+  4 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-evaluation}{五块求值与原字拼接} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-regular}{全九度高围长的可解族} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-width}{普通归结的宽度与长度下界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-limit}{五块求值后的实际剩余域} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的已付固定与重新求图 &
+  2 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-return-field}{删行后重算法空间边界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-return-connected}{五点连通未决域的两端回读} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的割代价与侧大小 &
+  4 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-field}{基数与割代价的场根} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-evaluate}{低代价割与森林的统一求值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-steiner}{仿射三元系中的两乙根} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-limit}{近常权割的全域边界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的两位最低值与多数纤维 &
+  4 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-fold-envelope}{两位最优关系的整数判据} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-majority-round}{多数纤维与缺行的精确界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-majority-latin}{无共同截面的两乙原根} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-fold-limit}{九位与十位的局部边界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的共同下降、外部场与唯一一错字 &
+  5 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-joint-settle}{共同下降与联合翻转} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-exterior-transfer}{外部场的精确续接} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-exterior-strip}{高围长条带的两端} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-exterior-limit}{任意次序的外部场下界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-isolated-word}{唯一一错原字与判定} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的短路径三次场与截面秩 &
+  6 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-source}{五点路径三次相位} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-transfer}{带符号场的截面秩} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-sections}{仿射降次的最小余维} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-grid}{连通相位的全域边界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-support}{非零场与原模型投影} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-parity-grid}{任一次序的非零场障碍与奇偶修复} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的二次约束、域乘法与迹判定 &
+  6 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-source}{保计数的二次约束与公共平移} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-characters}{字符计数与秩阈值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-field}{有限域乘法恢复} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-trace}{固定余维的稀疏迹判定} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-parameter}{不限余维的二次迹计数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-sharp}{余维一的正反端} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的极化中心、平方零层与有符号观测 &
+  7 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-centroid}{极化的中心代数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-field-product}{域乘积的奇数原像} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-dual-layer}{平方零层的联合写回} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-dual-universal}{平方零乘法的全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-observation-closure}{有限秩奇偶约束} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-observation-matching}{两次观测的匹配判定} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-three-occurrences}{三次观测的全域归约} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的整数格、单位盒与单个越界坐标修复 &
+  7 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-source}{原模型与整数单位盒} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-lattice}{整数格的精确坐标像} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-rational}{有理盒的多项式位判定} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-equimodular}{等模列基与定数删列} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-pair-barrier}{二坐标投影的界限} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-one-defect}{单个越界坐标的归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-residue}{三倍重数的原式证书} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的私有选择、整格热转移与有限群区分 &
+  7 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-blocks}{私有选择的宽三投影} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-inverse}{无标记的首真观测} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-replay}{原行传播证书} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-energy}{整格最低能量} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-heat}{单温度的热转移} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-quotient}{目标余类的稀疏求解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-collision}{有限群的区分界} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的互补割、整格最低点与超基障碍 &
+  7 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-source}{原式与整格的二次能量} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-face}{互补割的整张最小面} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-gap}{持续钉位与割差预算} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-wires}{长复制链的两种端点} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-deficit}{线性割差的全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-voronoi}{钝角格的最低点} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-obstruction}{正对角度量的超基障碍} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的三色相位、双坐标边界与匹配归约 &
+  6 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-source}{三色位点的运输与钉位} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-shadow}{影点覆盖的相位下降} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-union}{二文字并的精确识别} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-bags}{共享双坐标的袋求值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-matching}{两侧匹配的全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-shared}{无界相位的连通原式} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的三位整表、共同自旋消元与奇偶回读 &
+  6 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-three}{三位边值的全部关系} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-elimination}{任意宽不全等消元} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-cosets}{同法向排除余类} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-switch}{始终可行的三位格} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-parity}{无界奇偶接口} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-clock}{紧行数时钟与原式回放} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的二维回读、三维整核、平衡匹配与最少违行 &
+  5 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-plane}{二维相反对回读} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-wire}{六方向相等线} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-universal}{三维整核全域等价} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-matching}{四面识别与匹配} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-minimum}{整数最少违行} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的六型上卷、区间场谱与无环图界限 &
+  7 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-roll}{六型上卷与写回} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-spectrum}{区间场的精确谱} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-paths}{双路径完全判据} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-avoid}{避路与最大可行集} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-frontier}{反链合并与超额行数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-universal}{两种无环全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-half}{共同半整数内点} \\
+\addlinespace[.38em]
+\(P=NP\) 证明过程中的距离场等值、端口复合与整数权界限 &
+  6 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-projection}{四点距离场的变分等值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-parity}{近远边的精确半径} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-glue}{两端口的最短路复合} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-seven}{七状态锐间隔} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-hyper}{对径整数权不等式} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-proper}{真度量随附的全域归约} \\
+\addlinespace[.38em]
+\(P=NP\) 作为整场回读位成本的推论 &
+  2 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-joint-poisson}{两档精确误差} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-joint-budget}{带预算的原表消元及写回} \\
+\addlinespace[.38em]
+\(P=NP\) 作为总能量精确档位的推论 &
+  2 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-energy-window}{可扰动的标定窗口} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-energy-return}{稠密分量上的两端回放} \\
+\addlinespace[.38em]
+\(P=NP\) 作为推论时的互补行写回 &
+  1 &
+  \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-ordered-return}{原行合并、总成本与两端归档} \\
+\end{longtable}
+\endgroup
+
+\subsubsection{经典母命题 P=NP 的证明过程与验收}
+\label{sec:proof-obligation-audit-5-2}
+
+\textbf{本项按一个母命题计数，状态为待证。} 本项在数理逻辑、可计算性与算法信息族登记为 PNP。经 3-SAT 归约建立二型 G-PDE、求解及回读的 183 条中间推导都以 \texttt{proof\_for: "PNP"} 归入同一条母命题记录。验收所需的是在全部合法 3-SAT 输入上由同一台确定性机器正确判定、且位成本由同一多项式控制的见证。\href{../../GAlgebraPlus/proof-index.md\#pnp}{母命题与正向回读}
+
+在 \(P=NP\) 的 3-SAT 归约步骤中，容量不足的回执可排除原公式的每个赋值，容量充足时程序把构造的赋值送回原公式逐条核验。固定预算候选在超预算域默认判否，所误判的可满足输入构成 NP-完全语言。Lean 已证保留原量词的双向赋值变换，位成本及所有归约像进入该域由正式稿证明。尚缺覆盖整个剩余域的统一确定性多项式判定方法，取得后即由同一回读验收 \(P=NP\)。\href{../../GAlgebraPlus/lean/GAlgebra/SatLift.lean}{公式归约} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_readback.texinc}{正式论证}
+
+同一证明过程的唯一解步骤将原公式在给定赋值上的真假位作为初值。Lean 证明了全体方向的解场唯一、精确阈值及终端与可满足性同值。正式稿在原位模型中给出反向构造，通过多项式个计数门和对数次阈值查询，可从剩余域判定器算出任意点值。缺少的内部见证是对整个剩余域和全部合法查询共用的一台多项式时间求值器。整数割已求得原程序在剩余域内漏判的路径实例，已实现的覆盖分支在奇环上有指数成本。\href{../../GAlgebraPlus/lean/GAlgebra/SatEikonal.lean}{纯 Lean 唯一解} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_eikonal.texinc}{精确求值与适用域}
+
+原显式拼接表的三部下界族已由 Horn 推理在多项式时间内覆盖。对新合成程序，任意合法源都能加上可回读的出现位复制和两个已知可满足的独立块，再编码为实际指定格。任一固定多项式预算下，这一格必返回未决，其真实读数仍等于源公式的可满足位。肯定与否定两端都在该归约内。所缺的是能覆盖整个未决域的一台统一多项式位机器。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-wire-residual}{任意源的回读}
+
+还可对每个原公式固定同一个搜索程序。程序只返回从原子句验证过的赋值，预算方程的唯一解在根处读出能否命中。已证每个有 \(n\) 个实际变量的可满足三文字公式都能用 \(2n\log_2\rho+O(\log(N+2))\) 位直接描述，其中 \(\rho^3=\rho+1\) 且 \(\rho>1\)。直接编码的线性主项在独立变量对族上可达，而一段固定程序对同一族的每一位均能一步作答。对所有可满足公式，仍待证明描述长度与运行时间的联合费用 \(2^{|u|}t\) 有关于原位长 \(N\) 的统一多项式界。一旦取得该界，否定输入由原公式核验排除，根值判定两端，经同一回读即证 \(P=NP\)。\href{../../GAlgebraPlus/lean/GAlgebra/SatWitnessClock.lean}{固定程序的内核证明} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_witness_clock.texinc}{编码界与精确边界}
+
+对同一预算方程，另一段固定程序借汉明球覆盖把所有肯定输入的联合费用界降至 \((N+2)^{O(1)}(3/2)^{n+o(n)}\)。Lean 核验球搜索与模型的双向回读，正文给出时间估计。在变量复制后的每个模型上，正交能量恒等式保证多项式长度的表中至少有一行取得足够优势。若同一多项式时间机器能从原子句选出这种行，逐次钉位和末端验证就给出原题的母体见证。实际尝试的最少违反子句规则可在任意源公式的归约像上被迫选错。方向的存在性、选择规则的反例和仍待取得的统一选择器均记在同一母命题下。\href{../../GAlgebraPlus/lean/GAlgebra/SatHamming.lean}{球搜索的内核证明} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatDirection.lean}{方向放大与钉位} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_directions.texinc}{原式的时间界与归约}
+
+设消元后仍可违反的原子句数为 \(s\)。把各子句的违反集与原变量的仿射空间相交，按容斥计数，所得 \(Q(F,p)\) 精确等于钉位 \(p\) 的原模型数。对 \(s\le c\log_2(N+2)\) 的全部输入，程序能在多项式位时间内判定并在肯定时恢复原模型。奇偶环给出更具体的边界。两份各有 \(13L\) 个变量、\(20L\) 个子句的公式，前 \(L-1\) 阶违反数矩相同，一份恰有 \(2^{2L+1}\) 个模型，另一份无解。原式中的奇偶关系能判定两端。把 \(Q(F,p)>0\) 推广为全输入的统一多项式时间判定，就取得母命题见证。\href{../../GAlgebraPlus/parts/sat_affine_counts.texinc}{正文与位成本} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatAffineCount.lean}{原模型数与选位} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatMomentCycle.lean}{原环与奇偶判读}
+
+进一步从原子句的共享支撑识别窗口，以原式局部真值表和当前全局仿射投影求新的奇偶方程。框架隐藏的任意简单符号图可直接判定，且无需预先给出图的顶点、边或框架名称。设 \(r\) 为剩余子句坐标在带钉位仿射空间上的投影维数。按固定宽度先收紧，再取容斥与投影两种成本中的较小值，得到 \(2^{\min(s,r)}\operatorname{poly}(N+|p|)\)。对 31 变量的 139 个互异三元支撑，Lean 内核核实一组符号使原式无解，所有六变量窗口却都保留整仿射空间。正文对无穷输入族证明，即使允许线性大小的窗口，该程序也可在任何固定坐标次序下实际访问指数多个节点。\href{../../GAlgebraPlus/parts/sat_window_hulls.texinc}{全域成本与反例证明} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatWindowHull.lean}{局部到全局的回读} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatWindowCount.lean}{精确计数程序} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatWindowObstruction.lean}{有限反证}
+
+现有一条覆盖全部原始输入的校验方程。其唯一整数解的终值 \(Z_q(b)\) 计数满足全部校验的非零双位词，内核从 \(Z_q(b)>0\) 回读原式有解。已有 \(2^k\operatorname{poly}(N)\) 的精确位界，\(k\) 为独立校验数。四十个依次相交的平面可合并到只缺一个校验值，四点评价可消去隐藏的辅助斜率。对三元原式中每个变量都至少出现三次的输入，该合成程序实际保留 \(k=3m-n\)。高圈长四色端口还将任意源读数编码到局部投影全满的校验码。两类剩余域均保留肯否两端，目前原题等待覆盖全输入的多项式正性求值。\href{../../GAlgebraPlus/lean/GAlgebra/SatSyndromeFourier.lean}{终值与原式} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatSyndromeRepair.lean}{四点修复} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_syndrome.texinc}{原域与校验码的证明}
+
+终值正性现在也可从完美匹配读取。给定多项式时间生成的标签表示，仅对 \(d\) 个自由奇偶位求值，成本为 \(2^d\operatorname{poly}(N)\)。对任意原赋值，精确最小自旋能量为 \(2m\) 加两倍违反的原子句数，\(m\) 为规范三文字行数。由输入取得可定向胞腔嵌入后，亏格 \(g\) 给出 \(4^g\operatorname{poly}(N)\) 位界。互补门的同时写回已覆盖一族此前需要指数展开的肯定与否定原式。全输入上仍须控制相应求值的位成本。\href{../../GAlgebraPlus/lean/GAlgebra/SatParitySolve.lean}{原式匹配} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatParitySpin.lean}{精确能量} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatParityGate.lean}{父公式回读}
+
+对加权原子句，若经逐位翻转后二阶差分都非正，原赋值的零损失可由整数最小割判定。两个块即使共享名字，也能各自投影后合取。若只需判定是否有解，部分赋值还可以一次满足它碰到的全部子句并复原任意外部模型。反过来，任意合法 3-SAT 都可等可满足地写成每对名字至多同现一行、各点同时落在全正和全负行的公式。联合修复对这些像仍留下与变量数相等的自由奇偶位。两份实测输入均为 1,224 行、465 个名字。否定例的 \(2^{465}\) 个叶由维数定理推出。\href{../../GAlgebraPlus/lean/GAlgebra/SatCutEnergy.lean}{逐点等式} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatCutObstruction.lean}{任意源公式的回读} \textperiodcentered{} \href{../../GAlgebraPlus/parts/sat_cut_parents.texinc}{位成本证明}
+
+精确边界表使 1,224 行的两份原式得到相反的正确判定位。增加环形跨块行后，闭邻域中的原变量部分赋值又使两份 1,255 行的原式在预算内完成判定。另一项归约从任意 3-SAT 输入产生链式单元，每份合法的非空修复都携带完整的源模型。前置程序的剩余域仍可编码全部输入上的可满足性。\href{../../GAlgebraPlus/parts/sat_boundary_fixings.texinc}{边界与位成本} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatFixingSupport.lean}{有限修复回读}
+
+两轮二文字代换把两份 93 变量链式编码都缩为 31 个源名字。另在两份 53,469 变量的原式中，私有变量消元与 62 个独立平移精确恢复了各自的 139 个源子句。一般源式还可嵌入无任何非零共同平移的双连通原式，使同一前置程序完整保留全部物理位。\href{../../GAlgebraPlus/parts/sat_translation_quotients.texinc}{推导与成本} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatRigidParity.lean}{剩余域的源模型回读}
+
+仿射独立代表进一步修复了此前的 124 变量剩余域，并在每个外部赋值上核验。对三角选择，逐层回代只需保留当前测试张成空间的一组基。正反两个 192 步实例各有 \(2^{96}\) 个不同末端点，判定过程中最大基秩均为一。满秩核上的乘积表秩恰为投影模型数。连通门控族的精确秩为 \(2^n+2\)，可另以一个原文字恢复源式。多个末端子句的联合回代按实际单项式数和秩计费，全部输入的同一多项式上界仍待证。\href{../../GAlgebraPlus/lean/GAlgebra/SatAffineFibre.lean}{逐纤维回读} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/SatBooleanPullback.lean}{联合回代与限额}
+
+原公式的仿射候选、被排除候选与原模型给出三份边界初值。六个根值分别等价于一、二、三甲、三乙、四甲、四乙，每份输入恰有一项取一。三甲、三乙分别保留排除见证和满足见证的独立赋值位置。在两种乙型的共同未决域，求出其中任一根就能读出另一个；在同一多项式预算内求出整个域的根值即回读经典原题。由原行法向自动发现共同方向的程序在其对数维域内判清两端。对一般图的正二元子句，最小方向数恰等于最小顶点覆盖数。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-six-field}{六个分型方程} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-six-separator}{乙型与原命题} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-six-directions}{共同方向的自动求解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-prop-pnp-six-directions-limit}{整族判定与维数边界}
+
+共同仿射坐标能否把每个秩至多三的局部表准确还原为二元约束，已有完整的多项式识别。对没有共同坐标基的三元不全等分量，整体二次能量可以判否，缺边检验还可以写回等式并恢复原模型。任意固定秩的逐行观测即使全部仿射张满，剩余阈值仍与判定任意原始 3-SAT 等价。 两份均含 246 个原名、490 个原子句的实际未决输入，经第一种方法分别判为三乙与四乙。三份删线 Fano 端口所成的 144 行原式经三次能量写回恢复模型，将一份端口补合后的 152 行原式经正定下界判否。进一步的原输入归约保证，每个分量具有超过指定增强行数的实核维数。固定阶补行的正定判据在该域全部失效。112 行与 120 行的两个实测原式在这些方法后仍分别有解和无解。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-source}{在原式上解两乙型} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-girth}{固定观测秩的阈值等价} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-median-energy}{整体能量与写回}
+
+六行等式写回和至多两点的共享边界已判清上轮的 112、120 行原式，并覆盖规模增长的三点连通等式网。割多面体零面给出两种乙型的精确根。在九度高围长的实际未决域，严格正定的二阶矩和所有相容的三位边缘仍可与任意原问题并存。 36 阶正定有理矩阵在 288 行的正反两端均逐行可行，无解端另有从原式重放的 107 步反证。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-woven}{三点连通等式网} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-wave}{高围长有理二阶矩} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-port-residual}{严格正定的未决域}
+
+私有投影在同一边界上取交，可恢复单个三位观测读不到的四位奇偶约束。两个 4096 子句的环面输入均从原式回放。任意固定的高围长及九度正定矩承诺内也有可解的两种乙型。另有无解族使任意小表边界选择都留下高秩的非线性分量。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-factors}{投影与最细直和} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-parity}{四端奇偶与平方和} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-girth}{正定矩承诺内的可解族} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-affine-port-limit}{任意边界的秩下界}
+
+从原子句检索四点分隔再合并边界，可在所有母名均为九度的高围长输入上恢复两种乙型。部分无解输入的普通归结反证需要指数长度，奇偶父方程仍可在多项式位时间内求解。加入该程序后的剩余域仍接受任意 3-SAT 的归约。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-evaluation}{五块求值与原字拼接} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-regular}{全九度高围长的可解族} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-width}{普通归结的宽度与长度下界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-separator-limit}{五块求值后的实际剩余域}
+
+对单个超限五块，固定自满足部分字后重新检索原名图，可读出第一次分袋时尚不能取得的奇偶父方程。全九度、任意固定高围长和五点连通同时成立时也有两端可解族，剩余域仍承载任意 3-SAT。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-return-field}{删行后重算法空间边界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-return-connected}{五点连通未决域的两端回读}
+
+对同一原式按割的侧大小保留最小代价，可在低代价割数受限、或能付费化为森林的输入上求出两端。仿射三元系给出此前未决的有解与无解族。每点只有十个例外的近常权割阈值仍可承载任意 3-SAT。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-field}{基数与割代价的场根} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-evaluate}{低代价割与森林的统一求值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-steiner}{仿射三元系中的两乙根} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-balanced-limit}{近常权割的全域边界}
+
+对同一外部字保留成对自旋的最低值，可用整数递推精确检验。即使所有两位合并都失败，一组共享符号的多数位仍可把原式回读到二十七个坐标。三组等大且每对至多出现一次时，正文给出保证多数回读的精确缺行界，以及高围长九度原式上的局部边界。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-fold-envelope}{两位最优关系的整数判据} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-majority-round}{多数纤维与缺行的精确界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-majority-latin}{无共同截面的两乙原根} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-fold-limit}{九位与十位的局部边界}
+
+统一本地平手偏好后，可以同时删字并按原位长控制步数。向剩余名字传递的整数场可在高围长九正则条带上求出两端，在扩张图上任意次序仍会遇到指数多个场。全零是唯一一错字、其他低能字两两相对距离接近一半时，判零仍与一般 3-SAT 等价。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-joint-settle}{共同下降与联合翻转} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-exterior-transfer}{外部场的精确续接} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-exterior-strip}{高围长条带的两端} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-exterior-limit}{任意次序的外部场下界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-isolated-word}{唯一一错原字与判定}
+
+任意原式的模型数可读为三次布尔相位的带符号根值。此前两份超限的 1296 子句原式现分别得到两个与零个模型。三次项支撑互不相交，二次耦合只需五点以内的路径。在连通、所有名字正反均出现的输入上，逐外部字的截面秩对每种行分解都可超多项式；已有相消与删行可在部分原式上直接取得根值。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-source}{五点路径三次相位} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-transfer}{带符号场的截面秩} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-sections}{仿射降次的最小余维} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-grid}{连通相位的全域边界} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-support}{非零场与原模型投影} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-cubic-parity-grid}{任一次序的非零场障碍与奇偶修复}
+
+每份原公式都有保计数的二次约束表示。消去公共平移后，可从交叉系数恢复有限域乘法。在固定余维的 Frobenius 二项式族上，稀疏迹判据统一读出肯否两端。若倒数项的迹可消去，在所证线性化右端上还可通过一个二次字符在任意余维精确计数。余维一时，每个非零组合的极化秩均为 \(2r-2\)，依然同时容许 \(2^r\) 与零个原模型。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-source}{保计数的二次约束与公共平移} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-characters}{字符计数与秩阈值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-field}{有限域乘法恢复} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-trace}{固定余维的稀疏迹判定} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-parameter}{不限余维的二次迹计数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-quadratic-sharp}{余维一的正反端}
+
+极化的中心代数给出域乘法与平方零分量。域乘积允许任意跨分量仿射耦合，每个目标都有奇数个约化原像。平方零分量可以同时给出肯否两端。有符号颜色至多出现两次时可用完美匹配统一判定，放宽至三次即足以表示任意原式。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-centroid}{极化的中心代数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-field-product}{域乘积的奇数原像} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-dual-layer}{平方零层的联合写回} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-dual-universal}{平方零乘法的全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-observation-closure}{有限秩奇偶约束} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-observation-matching}{两次观测的匹配判定} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-polar-three-occurrences}{三次观测的全域归约}
+
+整数格与单位盒的交保留每个原模型。等模列基及删去固定数目坐标后等模的系统可统一判定。对一般原式，所有二坐标投影都相容，或每个原字都只差一个坐标越界，仍足以表示全部 3-SAT。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-source}{原模型与整数单位盒} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-lattice}{整数格的精确坐标像} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-rational}{有理盒的多项式位判定} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-equimodular}{等模列基与定数删列} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-pair-barrier}{二坐标投影的界限} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-one-defect}{单个越界坐标的归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-box-residue}{三倍重数的原式证书}
+
+三个私有选择可投影为外部宽三子句，首真观测经改名与取补仍可恢复原式。整格的单温度热读数以常数误差分出原模型为空或非空。目标余类稀疏时可用素数筛判清；另一族原式用 \(O(d)\) 个子句比较两个 \(d\) 位字，每个阶小于 \(2^d\) 的有限加法群都留下虚假的肯定读数。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-blocks}{私有选择的宽三投影} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-inverse}{无标记的首真观测} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-replay}{原行传播证书} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-energy}{整格最低能量} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-heat}{单温度的热转移} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-quotient}{目标余类的稀疏求解} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-choice-collision}{有限群的区分界}
+
+互补文字的最小割给出原二次能量的下界，隐含的整张最小割面可用二文字蕴含检验。初始双倍割差为 \(g\) 时，至多用 \(O((d+1)2^g)\) 次割计算判定；所有输入仍可编码到割差线性的族。另从已核验的钝角超基求得整格最低点，并以九个原位证明任意正对角度量下都可能不存在这种基。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-source}{原式与整格的二次能量} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-face}{互补割的整张最小面} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-gap}{持续钉位与割差预算} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-wires}{长复制链的两种端点} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-deficit}{线性割差的全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-voronoi}{钝角格的最低点} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-roof-obstruction}{正对角度量的超基障碍}
+
+三色位点在影点覆盖下可逐连通分量化为两份二文字系统的并。检验这个并的精确二文字外包后，允许在至多两个共享坐标上回传完整端口表，按每袋的未消相位支付位成本。即使顶点两侧均为匹配，剩余情形仍可编码任意 3-SAT。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-source}{三色位点的运输与钉位} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-shadow}{影点覆盖的相位下降} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-union}{二文字并的精确识别} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-bags}{共享双坐标的袋求值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-matching}{两侧匹配的全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-palette-shared}{无界相位的连通原式}
+
+始终有解且每个二位投影都满的三位子域，单个同色边值仍能编码任意 3-SAT。单自旋消元可恢复任意宽排除行，四端奇偶门可在无界公共接口上统一写回。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-three}{三位边值的全部关系} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-elimination}{任意宽不全等消元} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-cosets}{同法向排除余类} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-switch}{始终可行的三位格} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-parity}{无界奇偶接口} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interface-clock}{紧行数时钟与原式回放}
+
+给定逐行二维场可直接回读原模型。三维六方向即能为任意原式提供精确的逐行向量场，布尔整核仍保留母命题难度。低重数平衡行与整数能隙证书给出两端的确定性求解域。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-plane}{二维相反对回读} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-wire}{六方向相等线} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-universal}{三维整核全域等价} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-matching}{四面识别与匹配} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-gram-minimum}{整数最少违行}
+
+四个已证型上卷为肯否入口，三乙与四乙上卷为可识别余域。区间场的最优残差具有精确离散谱。无环单规则头可用两条不交路径判清，反链合并还覆盖固定超额行数，单个多规则头在一般情形仍能编码任意原式。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-roll}{六型上卷与写回} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-spectrum}{区间场的精确谱} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-paths}{双路径完全判据} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-avoid}{避路与最大可行集} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-frontier}{反链合并与超额行数} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-universal}{两种无环全域归约} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-half}{共同半整数内点}
+
+两锚的四点距离场与原区间根精确等值。近远边奇偶及两端口最短路可求含环图的精确残差。即使随附真度量具有一致正间隔、原行距离恰相加且满足全部整数权 hypermetric 不等式，统一的布尔端点求解仍与母命题等价。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-projection}{四点距离场的变分等值} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-parity}{近远边的精确半径} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-glue}{两端口的最短路复合} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-seven}{七状态锐间隔} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-hyper}{对径整数权不等式} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-metric-proper}{真度量随附的全域归约}
+
+现行独立构建记录了 281 个 Lake 作业和 1371 个不同受审声明，数学源码含 1361 个公开定理。映射可一行对应多个声明，同一声明也可供多行使用。逐个声明的类型和传递公理依赖见原始日志。连续分析、谱定理、外部经典定理以及 Lean 所核验的推理步骤分别列在对应定理的覆盖栏。\href{../../LEAN_BUILD_REPORT.md}{现行构建与公理核验} \textperiodcentered{} \href{../../LEAN_BUILD_EVIDENCE.txt}{原始归档} \textperiodcentered{} \href{../../GAlgebraPlus/README.md\#\%E5\%A4\%8D\%E6\%A0\%B8}{复核命令}
+
+\subsubsection{原十四项的历史复核}
+\label{sec:proof-obligation-audit-5-3}
+
+下表是 2026-11-28 的独立构建记录。Git 基线为 \lean{v3.1.0}（\lean{173b973188af7306d07423385679491c3bae0fc6}）。当日归档 51 项输入的 SHA-256，配套正式稿为 173 页。本次纳入原态替换的精确与近似误差谱、等谱仪器的先验边界及两份原式的独立回放，构建归档 277 项输入，配套正式稿为 383 页。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt\#L3}{11 月 28 日输入集合} \textperiodcentered{} \href{../../LEAN_BUILD_REPORT.md}{现行构建与核验报告} \textperiodcentered{} \href{../../GAlgebraPlus/README.md\#\%E5\%A4\%8D\%E6\%A0\%B8}{复核方法}
+
+\begingroup
+\small
+\tablelayout{2}
+\begin{longtable}{@{}P{0.26\columnbudget}P{0.74\columnbudget}@{}}
+\toprule
+\textbf{核验项目} &
+  \textbf{实测结果与覆盖域} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+固定工具链构建 &
+  Lean 4.36.0，48 个 Lake 作业通过，构建无警告 \\
+\addlinespace[.38em]
+内核与公理审计 &
+  \lean{GAlgebra}、\lean{Audit} 的内核复核和 \texttt{lake env lean Audit.lean} 均通过。434 个不同声明中，113 个无传递公理依赖，其余依赖限于 \lean{propext}、\lean{Classical.choice}、\lean{Quot.sound} \\
+\addlinespace[.38em]
+TeX 与 Lean 映射 &
+  全稿 170 条映射，源码索引含 410 个 Lean 定理。按 11 月 28 日版第 1、2 节直接链接到的带标签陈述及其证明去重，50 个标签对应 139 个不同声明，均在 \lean{Audit} 输出中定位 \\
+\addlinespace[.38em]
+输入指纹 &
+  27 项 Lean 工程输入与独立副本逐一吻合，24 项文稿、映射与验收输入逐一复算 \\
+\addlinespace[.38em]
+附录有限算术抽样 &
+  当日实测中高度 \(192\) 的水平证书返回计数 \(74\)、弦数 \(84\)，其后首个变号区间核验通过 \\
+\end{longtable}
+\endgroup
+
+全仓义务验收脚本在原十四项中对经典条目核对定理 7.40 的秩一限制及定理 7.12 的正向回读。全稿映射另行核对定理 7.35 的 Gram 估计及其 Lean 范围。\href{../../audit/check_obligations.py}{全仓义务验收脚本} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2213}{独立窗口估计}
+
+导子 \(1\) 的主特征与对偶特征在每个正整数上均为 \(1\)。Lean 证明每个算术近似的矩精确加倍，且平凡纤维的矩趋于 \(2x\) 当且仅当经典矩趋于 \(x\)。对正文给出的实际完备函数系数实现，Lean 再以极限唯一性识别双因子，证明常数项非零、Cauchy 乘积的求导律和级数商的倍数关系。对每个实多项式得到的等式直接提供原有回读定理的两个前提。\href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L341}{算术矩极限} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L418}{全部多项式的矩恒等式} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L429}{秩一限制与回读}
+
+Lean 按声明的实际类型核验。\lean{GAlgebra.flow_mother_readback} 施用给定合法非零见证的回读，控制右逆与脉冲拼接由正式稿证明。谱型的 \lean{GAlgebra.xi_tph_haar_split} 和 \lean{GAlgebra.xi_tph_orthogonal_path} 分别核验加权二分和复合收缩。初始分布、唯一热演化及高阶块的覆盖率由正式稿证明。第 2.13、2.14 项共用正文的有限端点延拓论证，各自保留原解类和重启前提。\href{../../GAlgebraPlus/lean/GAlgebra/Targets.lean\#L44}{流体回读声明} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-xi-tph-orthogonal-solve}{谱型求解的声明与正文分工} \textperiodcentered{} \href{../../GAlgebraPlus/parts/kinetic_limit.texinc\#L596}{两项延拓的正文论证}
+
+附录 B.8 用轮廓计数与变号饱和证明 \(0<\Im\rho\le1270\) 内恰有 \(871\) 个非平凡零点，均为临界线单零点。附录 B.9 从同一窗口推出 \(99<p/q\le715716\) 的半径下界 \(\operatorname{rad}S_{p,q}\ge M_{p,q}^{-1}\)。11 月 28 日的独立抽样针对高度 \(192\) 和其后首个区间。主证明对有限零点核验的依赖数为 0。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt\#L2119}{当日抽样实录} \textperiodcentered{} \href{../../GAlgebraPlus/parts/zeta_window.texinc\#L284}{完整有限窗口} \textperiodcentered{} \href{../../GAlgebraPlus/parts/zeta_window.texinc\#L315}{窗口所覆盖的方向}
+
+\subsection{结论与适用范围}
+\label{sec:proof-obligation-audit-6}
+
+八族 44 个母题各有一项主验收记录。按主记录计，15 项取得指定域结论，8 项肯定回答所列原问，3 项以反例回答所列原问，10 项证明双向等价，1 项给出精确读数。其余 7 项分别为相对独立性、相容性界限、两项不可判定性、不可证性、描述长度界和社会选择不可能性。每个结果的具体对象与前提见第 3 节同编号行。原十四项按具体命题计的 \(7+6+1\) 次结项及 35 条事件按窗计的验收各自有相应证据。\href{../../GAlgebraPlus/proof-index.md\#\%E5\%85\%AB\%E6\%97\%8F\%E9\%80\%90\%E9\%A1\%B9\%E9\%AA\%8C\%E6\%94\%B6}{八族逐项验收} \textperiodcentered{} \href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{原十四项进度}
+
+面向经典或实际系统的结论，验收落在原题要求的量词上。全秩矩见证可限制到秩一平凡纤维并回读经典黎曼猜想。对固定的簇、嵌入及余维，满秩循环矩阵可回读该纤维的全部有理 Hodge 类。硬球联合极限已经在指定的平衡及零场小扰动子域取得原量词所需的实际估计。每次复用保留原输入、同一观测和见证覆盖域。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-grh-family-readback}{秩一回读} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-hodge-chow}{有界次数循环判据} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-kinetic-entropy}{非平衡硬球联合极限}
+
+收尾时已确认两个层次的边界。观测与目标的有理距离表、固定替换链数、受限的梯度测量分别给出可构造的精确误差。一般有限源库的精确阈值已含 NP 完全问题，固定可数输运还可有稳定而全域不可计算的长期读数。三乙、四乙在同一能量窗口内的双向回读及已完成的分型写回已登记，余域的统一多项式位算法仍待证。\href{../../README.md\#g-pde-\%E6\%B1\%82\%E8\%A7\%A3\%E8\%83\%BD\%E5\%8A\%9B\%E8\%BE\%B9\%E7\%95\%8C\%E6\%94\%B6\%E5\%B0\%BE}{主线收尾验收表} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-interval-roll}{六型上卷定理}
+
+\subsubsection*{2026-12-07 修订：分层状态与负对照口径}
+
+本审计的证据链按七个独立层级登记：内蕴证明、回读定理、原命题状态、开放逻辑义务、已解除前提、Lean 范围与交叉验证。四十五项对象的前提和证据引用登记在 \href{../../GAlgebraPlus/proof-map.json}{机器映射} 的 \lean{layered_status} 字段；正文标签、Lean 类型与公理输出见\href{../../GAlgebraPlus/proof-index.md\#\%E7\%A0\%94\%E7\%A9\%B6\%E5\%AF\%B9\%E8\%B1\%A1\%E8\%AF\%81\%E6\%8D\%AE\%E7\%B4\%A2\%E5\%BC\%95}{研究对象证据索引}。文档审计只检查登记一致性与证据关联，不判定任意数学证明的真实性。负对照口径固定为：已证等价定理不因缺少实例回执而降级；有限算例不冒充全称证明；开放义务不因改名而删除；PNP 局部成果不升级唯一母命题；正文证明不无依据登记为完整 Lean 形式化。
+
+\Needspace{19\baselineskip}
+\subsection{文献依据}
+\label{sec:proof-obligation-audit-7}
+\begingroup
+\small
+\setlist[enumerate]{itemsep=0.18em,before=\raggedright}
+
+\begin{enumerate}
+\item GaoZheng（高政），《GAlgebraPlus 研究族的法空间证明与回读》，2026-12-05。共同链按 \lean{thm:task}、\lean{thm:pde-rate-quotient}、\lean{thm:pde-operator-transport} 和 \lean{thm:proof} 定位。各分型以正文使用的稳定标签及声明核对。\href{../../GAlgebraPlus_lawspace_proofs.tex}{正式稿入口} \textperiodcentered{} \href{../../GAlgebraPlus/parts/proof_guide.texinc}{证明指引} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md}{TeX--Lean 证明索引} \textperiodcentered{} \href{../../GAlgebraPlus/proof-map.json}{证明映射}
+\item GAlgebra 构建与核验记录，2026-11-28。实测命令、退出码、声明类型、传递公理集合及输入指纹均见归档。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_REPORT.md}{构建报告} \textperiodcentered{} \href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt\#L2124}{Lean 输入 SHA-256} \textperiodcentered{} \href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt\#L2153}{映射输入 SHA-256}
+\item Jesse Thorner 与 Asif Zaman，\emph{An unconditional GL(n) large sieve}，2021。使用第 2.1 节核对自守标准 \(L\) 函数的 Euler 乘积、无穷位因子和完备化。\href{https://arxiv.org/pdf/1906.07717v6\#page=4}{论文第 2.1 节}
+\item Yu Deng、Zaher Hani 与 Xiao Ma，\emph{Hilbert's sixth problem: derivation of fluid equations via Boltzmann's kinetic theory}，2025。使用定理 2 的制备与参数条件核对与本文幂律纤维的尺度关系。\href{https://arxiv.org/html/2503.01800v1\#S1.SS3.SSS1}{定理 2}
+\item GAlgebraPlus 八族的主归属、逐项验收、补充见证与原对象的边界。第 3 节各行分别链接其主证明及全部已登记补充。\href{../../GAlgebraPlus/proof-index.md\#\%E5\%85\%AB\%E4\%B8\%AA\%E7\%A0\%94\%E7\%A9\%B6\%E6\%97\%8F\%E4\%B8\%8E\%E5\%9B\%9B\%E5\%8D\%81\%E5\%9B\%9B\%E4\%B8\%AA\%E6\%AF\%8D\%E9\%A2\%98}{八族总表与逐项记录} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#\%E4\%B8\%89\%E5\%8D\%81\%E4\%B8\%89\%E9\%A1\%B9\%E5\%86\%85\%E8\%95\%B4\%E5\%9B\%9E\%E8\%AF\%BB\%E9\%AA\%8C\%E6\%94\%B6}{分型验收}
+\item GAlgebraPlus 现行构建、声明审计和逐项复核记录。三份汇编的摘要与实际引用行段由来源映射登记。\href{../../LEAN_BUILD_REPORT.md}{现行核验报告} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#plus-\%E5\%86\%85\%E5\%8C\%96\%E6\%9E\%84\%E9\%80\%A0\%E7\%9A\%84\%E5\%8E\%9F\%E7\%A8\%BF\%E5\%AE\%9A\%E4\%BD\%8D}{汇编使用位置} \textperiodcentered{} \href{../../GAlgebraPlus/sources.json}{来源登记}
+\end{enumerate}
+
+\endgroup

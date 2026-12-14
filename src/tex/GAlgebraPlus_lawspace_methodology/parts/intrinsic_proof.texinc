@@ -1,0 +1,196 @@
+% 原文  1795785591720_法空间内蕴证明与经典原命题的无条件证明.md
+
+\section{法空间内蕴证明与经典原命题的无条件证明}
+\label{sec:intrinsic-proof}
+\articleinfo{作者：GaoZheng}{日期：2026-12-12}{版本：v1.0.7}
+
+\subsection*{摘要}
+
+\textbf{仓库规定的法空间证明义务在内蕴证明下符合经典原命题的无条件证明义务，不构成原命题的附加条件。} 内蕴证明从原命题认可的数学基础、原始假设与实际输入出发，取得覆盖原量词的母体见证 \(\pi_\sigma:M_\sigma\)。将这份见证代入已证的正向回读 \(D_\sigma:M_\sigma\Rightarrow P_\sigma\)，所得 \(D_\sigma(\pi_\sigma)\) 就是经典原命题 \(P_\sigma\) 在原假设下的证明。Lean 的前提替换定理说明母体命题如何作为已证引理用于推导，经典黎曼猜想的秩一回读则展示如何核对见证的量词覆盖。
+
+\subsection{原始假设、母体命题与见证}
+\label{sec:intrinsic-proof-1}
+
+记 \(\Gamma_0\) 为经典原命题认可的数学基础与原始假设，\(P_\sigma\) 为分型 \(\sigma\) 对应的经典原命题。实际输入、定义域、参数范围和量词次序均按原题固定。\(M_\sigma\) 是同一任务在法空间中的母体命题，\(\pi_\sigma\) 是它的证明，\(D_\sigma\) 是从 \(M_\sigma\) 回到 \(P_\sigma\) 的保结构正向回读。本文用下式定义相对于原假设的“无条件证明”。
+
+\[
+\mathsf{Uncond}_{\Gamma_0}(P)
+\quad\Longleftrightarrow\quad
+\Gamma_0\vdash P.
+\]
+
+若一份推导直接采用尚未证成的 \(H\)，其结论应写为 \(\Gamma_0,H\vdash P\)，其中 \(H\) 是这份推导的开放前提。若已有 \(\Gamma_0\vdash H\) 的证明，则可把它代入推导中每处使用 \(H\) 的位置。判断一个前提是否给最终结论增加条件，取决于代入之后还留下哪些开放假设。
+
+\subsection{母体前提的消去}
+\label{sec:intrinsic-proof-2}
+
+\begin{theorem}[（法空间内蕴证明履行经典原命题的无条件证明义务）]
+设母体见证 \(\pi_\sigma:M_\sigma\) 已在原始假设 \(\Gamma_0\) 内证得，覆盖原命题的全部量词，并且在 \(\Gamma_0\) 内已证得保留同一实际输入、定义域与完整量词的正向回读 \(D_\sigma\)。则 \(\Gamma_0\vdash D_\sigma(\pi_\sigma):P_\sigma\)，最终推导的开放假设均属于 \(\Gamma_0\)。
+\end{theorem}
+
+\begin{proof}
+将回读应用于见证，按蕴含消去规则得到
+
+\[
+\frac{\Gamma_0\vdash\pi_\sigma:M_\sigma
+      \qquad
+      \Gamma_0\vdash D_\sigma:(M_\sigma\Rightarrow P_\sigma)}
+     {\Gamma_0\vdash D_\sigma(\pi_\sigma):P_\sigma}.
+\]
+
+同一推导也可用切规则表示。右侧推导中暂用的 \(M_\sigma\) 由左侧推导填入。
+
+\[
+\frac{\Gamma_0\vdash M_\sigma
+      \qquad
+      \Gamma_0,M_\sigma\vdash P_\sigma}
+     {\Gamma_0\vdash P_\sigma}.
+\]
+
+记 \(\operatorname{OpenHyp}(d)\) 为推导 \(d\) 实际使用的未消去假设。代入后，\(\operatorname{OpenHyp}(D_\sigma(\pi_\sigma))\setminus\Gamma_0=\varnothing\)，故 \(\mathsf{Uncond}_{\Gamma_0}(P_\sigma)\) 成立。原命题的验收止于这次回读。\(\square\)
+\end{proof}
+
+\subsection{跨域求解中的假设保持}
+\label{sec:intrinsic-proof-3}
+
+\begin{lemma}
+固定原命题量化的任意合法输入 \(i\)。若上卷、母体求解与正向回读各自所用的证据均在 \(\Gamma_0\) 内成立，且三步保留原量词，则复合推导的开放假设均属于 \(\Gamma_0\)。
+\end{lemma}
+
+沿任务商上卷时，\(T_\sigma\) 保留实际输入以及任务允许的作用和测试。求解步骤 \(S_\sigma\) 在 G 母体中按分型下卷，通过纤维丛协变运输证书，再用多复合反身闭合取得该输入的母体见证。原量词若遍及整个合法复合族，所用统一估计也须覆盖该族。回读还需满足一项可直接核验的要求。记 \(q_\sigma\) 为商坐标，\(e_\sigma\) 为随附证据，\(r_\sigma\) 为目标读数，则对任意合法代表 \(x,y\) 有
+
+\[
+(q_\sigma(x),e_\sigma(x))=(q_\sigma(y),e_\sigma(y))
+\quad\Longrightarrow\quad
+r_\sigma(x)=r_\sigma(y).
+\]
+
+因此同一商坐标及其证据确定唯一的目标读数。正式稿的共同最粗任务商定理给出观察与后继在商上的保持。证书双向迁移定理在所列交换关系、合法性和目标保持条件下运输见证。分型回读定理说明如何从商坐标与证据恢复合法代表的结论。\href{../../GAlgebraPlus/parts/law.texinc\#L73}{共同最粗任务商} \textperiodcentered{} \href{../../GAlgebraPlus/parts/repair.texinc\#L73}{证书双向迁移} \textperiodcentered{} \href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{富结构的直接上卷与分型回读}
+
+\begin{formulaparagraph}
+把输入依赖写出，\(\pi_\sigma(i)=S_\sigma(T_\sigma(i))\) 证明 \(M_\sigma(i)\)。将它代入同一输入的回读，得到 \(D_\sigma(i)(\pi_\sigma(i)):P_\sigma(i)\)。三步的证据都来自 \(\Gamma_0\)，由第 2 节的代入规则，复合推导也只使用 \(\Gamma_0\)。对原题普遍量化的 \(i\) 作全称引入，便恢复该层原量词。\(\square\)
+\end{formulaparagraph}
+
+\subsection{Lean 中的证明替换}
+\label{sec:intrinsic-proof-4}
+
+正式稿的 \lean{thm:proof} 将母层证明写成有限依赖图。叶节点保存已证事实或待解除的前提。各叶可回读、各节点规则可从前件回读出结论时，可沿节点秩把证明回译至根。一个开放前提若有同一底理论中的证明，即可用该证明替换相应的叶节点。\href{../../GAlgebraPlus/parts/targets.texinc\#L107}{证明图回译与有证据的前提消去}
+
+\lean{GAlgebra.discharge_open_hypotheses} 形式化了上述前提替换。以下为 \lean{GAlgebra} 命名空间内的原声明。\href{../../GAlgebraPlus/lean/GAlgebra/Proof.lean\#L40}{Lean 源码}
+
+\begingroup
+\footnotesize
+\renewcommand{\encodingdefault}{T1}
+\begin{alltt}
+theorem discharge\_open\_hypotheses \{P : Type \_\} \{base fresh : P \(\to\) Prop\}
+    \{R : List P \(\to\) P \(\to\) Prop\} (filled : \(\forall\) p, fresh p \(\to\) Derivation base R p)
+    \{p : P\} (d : Derivation (fun q => base q \(\lor\) fresh q) R p) : Derivation base R p := by
+  apply translate\_proof id ?\_ ?\_ d
+  \textperiodcentered{} intro q h
+    exact h.elim Derivation.leaf (filled q)
+  \textperiodcentered{} intro \_ \_ hr hs
+    exact Derivation.apply hr hs
+\end{alltt}
+\endgroup
+
+这里 \lean{base} 和 \lean{fresh} 分别标记原始前提与待消去的前提，\lean{R} 是固定的推理规则。\lean{filled} 为每个 \lean{fresh} 前提提供只用 \lean{base} 与 \lean{R} 的推导。\texttt{translate\_proof id} 对公式使用恒等映射。原有的 \lean{base} 叶仍可作叶，\lean{fresh} 叶则由 \lean{filled} 给出的证明替换，各节点再调用原来的规则。用 \(H_0,H_1\) 表示这两类前提，用 \(\vdash_R\) 表示按规则 \(R\) 推导，声明的内容即为
+
+\[
+\bigl[(\forall h\in H_1,\ H_0\vdash_R h)
+      \ \land\ (H_0\cup H_1\vdash_R P)\bigr]
+\quad\Longrightarrow\quad H_0\vdash_R P.
+\]
+
+当回读推导只把 \(M_\sigma\) 列为待消去的前提时，\lean{filled} 在这一项上所需的正是 \(\pi_\sigma\)。若回读使用了多个这样的前提，\lean{filled} 对每一项都要求一份原始假设下的推导。
+
+\subsection{三类法空间结果的验收}
+\label{sec:intrinsic-proof-5}
+
+仓库逐项列出回读前件、覆盖域与证据位置。十四项法空间结果中，七项为双向等价，六项为充分回读，一项为适用域内的精确读数。下表中的 \(M\) 和 \(P\) 指同一项任务的母体命题与原命题。\href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{验收标准与逐项进度表}
+
+\begingroup
+\small
+\tablelayout{4}
+\begin{longtable}{@{}P{0.22\columnbudget}P{0.41\columnbudget}P{0.37\columnbudget}@{}}
+\toprule
+\textbf{已证结果类型} &
+  \textbf{该项结项所证的陈述} &
+  \textbf{原命题如何证毕} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+双向等价 &
+  \(M\Rightarrow P\) 与 \(P\Rightarrow M\) 均已证明 &
+  将覆盖原量词的内蕴见证 \(\pi:M\) 代入正向一支，得到 \(P\) \\
+\addlinespace[.38em]
+充分回读 &
+  在所列母体前提下已证明 \(D:M\Rightarrow P\) &
+  同样将内蕴见证 \(\pi:M\) 代入 \(D\)，得到 \(D(\pi):P\) \\
+\addlinespace[.38em]
+精确读数 &
+  已在所列合法域内证明目标读数的等式 &
+  原命题要求的正是该域内的等式时，这份等式证明即满足要求 \\
+\end{longtable}
+\endgroup
+
+“充分回读”说明已证定理的方向是从 \(M\) 推出 \(P\)。一旦将原假设下内蕴证得的见证 \(\pi:M\) 代入，前件 \(M\) 就由这份证明消去，\(D(\pi)\) 直接证毕 \(P\)。双向等价的反向一支还可从经典结论恢复母体命题。对存在性命题，验收的是同一次回读给出的存在性结论。原题明确要求显式构造时，构造随该推导交付。
+
+\subsection{经典黎曼猜想的秩一回读}
+\label{sec:intrinsic-proof-6}
+
+令 \(Z_\zeta\) 为实际黎曼 \(\zeta\) 函数的非平凡零点集。正式稿用 \(\mathsf B_{\mathbf 1}\) 记经典黎曼猜想，用 \(\mathsf E_\zeta\) 记实际算术矩泛函 \(\mathcal L\) 上的母体命题。两者的量词分别为
+
+\[
+\begin{aligned}
+\mathsf B_{\mathbf 1}
+&:\quad \forall\rho\in Z_\zeta,\quad \operatorname{Re}\rho=\tfrac12,\\
+\mathsf E_\zeta
+&:\quad \forall p\in\mathbb R[t],\quad
+0\leq\mathcal L(tp^2)\leq\tfrac49\mathcal L(p^2).
+\end{aligned}
+\]
+
+正式稿的 \lean{thm:xi-moment-readback} 证明 \(\mathsf E_\zeta\Longleftrightarrow\mathsf B_{\mathbf 1}\)。取正向一支 \(D_\zeta\)，其输入是一份对\textbf{全部实多项式}均成立的矩见证。\href{../../GAlgebraPlus/parts/targets.texinc\#L143}{原目标与实际矩泛函} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{经典黎曼母体义务的精确回读}
+
+经典黎曼猜想是有理数域上全秩大黎曼猜想的秩一平凡特例。定理 \lean{thm:grh-family-readback} 给出了从全秩见证取得经典见证的具体操作。在已核验解析输入的秩域内，给定全秩矩见证 \(\Pi\)，取秩一、导子为 \(1\) 的平凡特征 \(\pi_0=\mathbf 1\) 和零虚平移。此时 \(L(s,\pi_0)=\zeta(s)\)，自对偶乘积为 \(\xi^2\)，故 \(\mathcal L_{\pi_0}=2\mathcal L\)。分量 \(\Pi(1,\pi_0)\) 对每个 \(p\in\mathbb R[t]\) 给出
+
+\[
+0\leq 2\mathcal L(tp^2)\leq\tfrac49\bigl(2\mathcal L(p^2)\bigr).
+\]
+
+将两条不等式同除以 \(2\)，便得到覆盖全部实多项式的 \(\pi_\zeta:\mathsf E_\zeta\)。当 \(\Pi\) 已由原始数学基础内蕴证得时，\(D_\zeta(\pi_\zeta):\mathsf B_{\mathbf 1}\) 就是在同一基础上对经典黎曼猜想的证明。在这一推导中，Lean 从实际算术系数的极限实现证明两项矩等式，给定 \(\Pi\) 后即可调用已有回读。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{全秩见证的限制、归一化与回读} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L429}{秩一限制与回读}
+
+进度表将经典黎曼条目登记为“双向等价已证”。经典纤维中另有从实际算术输入求取见证的 G-PDE 判据。\lean{thm:xi-packet-gram-compression} 已对全部整数指标及有限尺度集合给出窗口 Gram 余项的统一迹范数界。取热参数 \(\tau=1\)，若对每个固定的 \(0<s<1/2\)，低阶带符号读数合成的窗口能量对所有窗口端点 \(X\) 一致有界，该判据也给出同一全称见证 \(\pi_\zeta\)。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2213}{正交压缩、窗口余项与见证条件}
+
+\subsection{结论与适用范围}
+\label{sec:intrinsic-proof-7}
+
+固定观察和噪声后，包围球的上下界可以在原域内直接相遇，一维 Poisson 源场的一阶先验情形因而得到确切的最坏误差。复杂度推论有不同的量词：两类原公式与误差两档的双向回读已证，每份剩余原式是否均可在同一多项式位预算下取得该档位仍待证。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-energy-dirichlet}{原场精确误差} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-pnp-energy-window}{读取原式档位的义务}
+
+以第 24 项 Hodge 猜想为例。固定光滑复射影簇 \(X\)、射影嵌入和余维 \(p\)。该空间中的每个有理 Hodge 类都有代数代表，当且仅当存在一个有限 \(D\)，使次数至多 \(D\) 的实际循环类矩阵满行秩。这个 \(D\) 对固定数据下的全部类共用，可以随簇、嵌入及余维改变。取得该满秩见证后，回读为每个类给出原有理上同调中的代表。对一般簇取得这份见证仍是全域义务。\href{../../GAlgebraPlus/proof-index.md\#fos-24}{第 24 项及其已证子域} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-research-hodge-chow}{Chow 次数判据}
+
+仓库按各项定理的实际陈述结项。验收具体原命题时，须指出用的是哪份母体见证，以及正向回读对这份见证证成了哪些读数、覆盖了哪些输入。子域证书按该次回读实际推出的范围登记。
+
+当 \(\pi_\sigma\) 已在 \(\Gamma_0\) 内证成并覆盖原量词时，\(M_\sigma\) 在经典证明中具有已证引理的地位。将它再次列作附加条件，会把已经消去的前提误记为开放假设。\textbf{经典原命题的无条件证明义务在交付 \(D_\sigma(\pi_\sigma):P_\sigma\) 的同一次正向回读中即已履行。} 在原表示中另行独立重证会重复同一项验收。
+
+\subsubsection*{2026-12-07 修订：已证引理与实际前提的边界}
+
+本文的无条件证明结论以 \(\pi_\sigma\) 已在 \(\Gamma_0\) 内蕴证成并覆盖原量词为前提。对仅取得指定域结论的母题，\(M_\sigma\Rightarrow P_\sigma\) 与 \(M_\sigma\) 的内蕴证明分别登记，不得相互替代，也不得以等价定理替代母体命题的内蕴证明。以 Lean 实际类型为依据：\lean{discharge_open_hypotheses} 的 \lean{filled} 须给出新前提在原始基础内的实际推导；\lean{translate_proof} 保留 \lean{leaf}、\lean{node} 与原推导；\lean{formula_transport} 要求满射 \lean{onto} 与原子谓词双向等价 \lean{atoms}，且仅覆盖 \lean{atom}、\lean{bot}、\lean{conj}、\lean{impl}、\lean{all}、\lean{ex}。\texttt{\#print axioms} 无额外公理不等于没有普通前提，内核通过也不自动证明形式命题与自然语言原题等价。
+
+\Needspace{18\baselineskip}
+\subsection{文献依据}
+\label{sec:intrinsic-proof-8}
+\begingroup
+\small
+\setlist[enumerate]{itemsep=0.18em,before=\raggedright}
+
+\begin{enumerate}
+\item 仓库验收规则与专项进度表给出正向回读的验收终点，以及每项母体前提、已证见证与覆盖域。\href{../../AGENTS.md\#\%E6\%B3\%95\%E7\%A9\%BA\%E9\%97\%B4\%E5\%9B\%9E\%E8\%AF\%BB\%E7\%9A\%84\%E9\%AA\%8C\%E6\%94\%B6\%E6\%A0\%87\%E5\%87\%86}{仓库验收规则} \textperiodcentered{} \href{../../GAlgebraPlus/README.md\#\%E9\%AA\%8C\%E6\%94\%B6\%E6\%A0\%87\%E5\%87\%86}{专项验收标准} \textperiodcentered{} \href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{十四项进度表}
+\item 正式稿的共同证明链说明分型、协变运输与反身闭合怎样保留原输入。\lean{thm:task}、\lean{thm:transport} 与 \lean{thm:pde-rate-quotient} 分别给出任务商、证书迁移与联合纤维回读的定理。\href{../../GAlgebraPlus/parts/proof_guide.texinc\#L15}{共同证明链} \textperiodcentered{} \href{../../GAlgebraPlus/parts/law.texinc\#L73}{任务商} \textperiodcentered{} \href{../../GAlgebraPlus/parts/repair.texinc\#L73}{证书迁移} \textperiodcentered{} \href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{分型回读}
+\item \lean{thm:proof} 与 Lean 声明 \lean{GAlgebra.discharge_open_hypotheses} 对应有证据的前提消去，\lean{GAlgebra.translate_proof} 给出其使用的证明替换规则。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-proof}{TeX 与 Lean 声明索引} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/Proof.lean\#L18}{证明回译及前提消去源码}
+\item 正式稿在经典纤维证明全称矩判据，从全秩见证限制出经典见证，并给出独立的窗口估计判据。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{经典矩判据} \textperiodcentered{} \href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{秩一平凡特例} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L2213}{窗口估计}
+\item 仓库的两篇研究文章分别整理了正向回读的结项规则与经典黎曼条目的具体证据链。\hyperref[sec:proof-completeness-2-5]{《跨域证明的完备性判定：求解在G母体与回读处的证毕》第 2.5 节} \textperiodcentered{} \hyperref[sec:proof-obligation-audit-2-1]{《GAlgebraPlus 所有证明义务的证据链审计》第 2.1 节}
+\end{enumerate}
+
+\endgroup

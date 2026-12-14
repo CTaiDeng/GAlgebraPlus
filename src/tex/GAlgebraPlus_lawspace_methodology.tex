@@ -1,0 +1,169 @@
+% !TeX program = pdflatex
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=20mm,right=20mm]{geometry}
+\usepackage{array,booktabs,longtable,tocloft,xcolor}
+\usepackage{enumitem,needspace,alltt}
+\usepackage[T1,OT1]{fontenc}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\makeatletter
+\ifdefined\pdfnobuiltintounicode
+  \let\galgebraCJKaddcmap\CJK@addcmap
+  \def\CJK@addcmap#1{%
+    \ifx\f@encoding\CJK@enc
+      \galgebraCJKaddcmap{#1}%
+      \pdfnobuiltintounicode\font@name
+    \fi}
+\fi
+\makeatother
+\AddToHook{file/c70gkai.fd/after}{%
+  \DeclareFontShape{C70}{gkai}{m}{it}{<->CJK*gkaiu}{\CJKnormal}%
+  \DeclareFontShape{C70}{gkai}{bx}{it}{<->CJKb*gkaiu}{\CJKbold}%
+}
+\Urlmuskip=0mu plus 4mu
+\setlength{\emergencystretch}{5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+
+% 章内沿用原文节号和定理编号。跨章链接以章名和节号定位。
+\renewcommand{\thesection}{第\arabic{section}章}
+\renewcommand{\thesubsection}{\arabic{subsection}}
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{2}
+\setlength{\cftsecnumwidth}{4.3em}
+\setlength{\cftsubsecindent}{4.3em}
+\setlength{\cftsubsecnumwidth}{2.3em}
+\setlength{\cftbeforesecskip}{0.65em}
+\setlength{\cftbeforesubsecskip}{0.08em}
+\raggedbottom
+\clubpenalty=6000
+\widowpenalty=6000
+\displaywidowpenalty=6000
+\setlist{leftmargin=2.4em,topsep=0.3em,itemsep=0.3em,parsep=0pt}
+% 保持短段落的自然字距，也允许长公式前适度提前换行。
+\newenvironment{formulaparagraph}{\par\rightskip=0pt plus 1.5em\relax}{\par}
+\newcommand{\articleinfo}[3]{%
+  \par\nobreak{\small #1\qquad #2\qquad #3\par}\nobreak
+  \smallskip\hrule\smallskip}
+\newtheoremstyle{original}{.6em}{.5em}{\normalfont}{}{\bfseries}{。}{.5em}%
+  {\thmname{#1}\thmnote{#3}}
+\theoremstyle{original}
+\newtheorem*{theorem}{定理}
+\newtheorem*{lemma}{引理}
+\newtheorem*{proposition}{命题}
+\newtheorem*{corollary}{推论}
+\newtheorem*{definition}{定义}
+\newtheorem*{certificate}{证书}
+\newtheorem*{counterexample}{反例}
+\newtheorem*{statement}{陈述}
+% 原文的证毕语、证书与证明合题均照录。
+\renewenvironment{proof}[1][\proofname]
+  {\par\noindent\textbf{#1。}\enspace\ignorespaces}{\par}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+% 这两个许可文件没有扩展名。直接写入相对 URI，避免自动追加 .pdf。
+\makeatletter
+\newcommand{\licenselink}[2]{\hyper@linkurl{#2}{#1}}
+\makeatother
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newlength{\columnbudget}
+\newcommand{\tablelayout}[1]{%
+  \setlength{\tabcolsep}{4pt}%
+  \setlength{\columnbudget}{\dimexpr\linewidth-#1\tabcolsep\relax}%
+  \renewcommand{\arraystretch}{1.22}}
+\begin{document}
+\begin{CJK*}{UTF8}{gkai}
+\hypersetup{pdftitle={GAlgebraPlus 法空间内蕴证明的理论基础与方法论},
+  pdfauthor={高政 (GaoZheng)},
+  pdfsubject={跨域证明、统一凸包络、证据链审计与跨学科应用}}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\title{GAlgebraPlus 法空间内蕴证明的理论基础与方法论\\[.25em]
+\large 跨域证明、统一凸包络、证据链审计与跨学科应用}
+\author{高政（GaoZheng）}
+\date{2026-12-14}
+\maketitle
+
+\begin{abstract}
+将一个问题移到 G 母体中求解，什么条件能保证所得结论回答了原题？
+本集以同一输入上的见证与回读为线索，考察从任务商到原命题的推导。
+在原始假设 \(\Gamma_0\) 中，若已取得覆盖原量词的母体见证
+\(\pi_\sigma:M_\sigma\)，并已证明保持输入、定义域及量词的正向回读
+\(D_\sigma:M_\sigma\Rightarrow P_\sigma\)，则 \(D_\sigma(\pi_\sigma)\)
+给出 \(P_\sigma\) 在原假设下的证明。
+据此，文集逐项核对原十四项法空间结果，追踪八族四十四个母题和另列的
+\(\mathrm P=\mathrm{NP}\) 所用的见证、回读方向及尚待证明的前件。
+数论与动力学的联合应用展示同一估计如何用于不同读数。
+末章在两侧共同认证的面集上计算矩形任务复形的同调，说明指定几何读数相同时，
+哪些路径差仍可由观测区分。
+\end{abstract}
+
+\section*{前言}
+\addcontentsline{toc}{section}{前言}
+以经典黎曼猜想为例，给定有理数域上的全秩矩见证，取导子为 \(1\)、
+虚平移为零的秩一平凡分量，再把两条矩不等式同除以 \(2\)，便得到经典纤维的见证。
+这里可以分开核对两个问题。限制与归一化为何对每个实多项式成立？
+全秩见证又须在哪些实际纤维上取得？前者确定回读的效力，后者确定还须覆盖的范围。
+
+\ref{sec:proof-completeness}与\ref{sec:logical-domain}说明跨域推导怎样保留题面，
+\ref{sec:proof-obligation-audit}逐项列出证据，
+\ref{sec:intrinsic-proof}给出消去母体前提的推导。
+\ref{sec:certified-chaos-control}与\ref{sec:riemann-unification}考察共同结构在数论和动力学中的用途。
+\ref{sec:convex-envelope-architecture}至\ref{sec:proof-presentation}讨论结构职责、无穷递归与证明呈示的成本。
+\ref{sec:generalized-saddle-geometry}把比较推进到带有几何运输的任务链复形。
+
+各章保留原文日期、版本、节号、定理编号和文献依据。章内的节号按本章读取，
+引自正式稿的定理号与构建数据按各章所列版本查阅。蓝色链接指向本集相应位置、仓库材料或外部文献。
+
+\clearpage
+\begingroup
+\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\input{GAlgebraPlus_lawspace_methodology/parts/proof_completeness.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/logical_domain.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/proof_obligation_audit.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/intrinsic_proof.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/certified_chaos_control.texinc}
+\clearpage
+\addtocontents{toc}{\protect\newpage}
+\input{GAlgebraPlus_lawspace_methodology/parts/riemann_unification.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/convex_envelope_architecture.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/original_space_witness.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/proof_presentation.texinc}
+\clearpage
+\input{GAlgebraPlus_lawspace_methodology/parts/generalized_saddle_geometry.texinc}
+
+\clearpage
+\section*{许可声明}
+\addcontentsline{toc}{section}{许可声明}
+Copyright (C) 2026 GaoZheng（高政）
+
+本集十篇文章的原创文字、数学论证、图表及所引正式稿 TeX 分节中的原创研究内容，
+采用\href{https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-Hans}{知识共享署名—非商业性使用—禁止演绎 4.0 国际许可协议（CC BY-NC-ND 4.0）}。
+
+文中所引仓库 Lean 代码及声明沿用\licenselink{../../LICENSE}{Apache License 2.0}。
+引用内容、第三方材料及另有许可声明的内容遵循各自的权利与许可声明。
+
+\href{../../README.md\#\%E8\%AE\%B8\%E5\%8F\%AF}{仓库许可范围}
+\quad\licenselink{../../LICENSE-IP}{文稿许可}
+
+\end{CJK*}
+\end{document}

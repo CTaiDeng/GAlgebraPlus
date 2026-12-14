@@ -1,0 +1,516 @@
+% 原文  1795693012000_跨集合论的逻辑域：GAlgebra的证明世界观与方法论.md
+
+\section[跨集合论的逻辑域：GAlgebra的证明世界观与方法论]{跨集合论的逻辑域：\\GAlgebra的证明世界观与方法论}
+\label{sec:logical-domain}
+\articleinfo{作者：GaoZheng}{日期：2026-12-07}{版本：v1.9.10}
+
+\subsection*{摘要}
+
+本文从富结构、分型求解和跨域回读三个方面说明 GAlgebra 的证明方法。富结构在同一对象中登记作用、相容条件、测试与证据。有界性或收敛性的统一估计负责覆盖约定的复合族。分型求解在实际输入上给出相应的母体见证，保结构的正向回读把它送回原命题所在的投影域。本文用广义集合的自指与余归纳解释可嵌套的承载方式。正式稿中的论证依赖逐项给出的方程、估计与回读定理。以经典黎曼猜想为例，给定有理数域上的全秩矩见证，其秩一平凡分量经归一化便给出覆盖全部实多项式的 \(\pi_\zeta\)。经典命题在 \(D_\zeta(\pi_\zeta)\) 处证毕。Lean 对声明的类型和证明项作核验，连续分析与实际覆盖域可逐项对照正文。
+
+\subsection{问题：证明的承载物}
+\label{sec:logical-domain-1}
+
+GAlgebraPlus 按研究对象把 44 个母题归入八族。本文讨论各族共用的法对象和回读方法，所用黎曼例子在数论族第 8 项。研究族标明原题研究什么，A、B、AB、C 型描述一次具体求解事件的反求、整体漂移及反身作用。第 43 项的同一约束对象可经历直接给定、被动反求和主动修订三个快照，分别以 B、AB、C 验收，每个快照各有独立证书。\href{../../GAlgebraPlus/proof-index.md\#\%E5\%85\%AB\%E4\%B8\%AA\%E7\%A0\%94\%E7\%A9\%B6\%E6\%97\%8F\%E4\%B8\%8E\%E5\%9B\%9B\%E5\%8D\%81\%E5\%9B\%9B\%E4\%B8\%AA\%E6\%AF\%8D\%E9\%A2\%98}{八族母题总表} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#event-43}{第 43 项的三个分型事件}
+
+\subsubsection{主流的推进方向}
+\label{sec:logical-domain-1-1}
+
+自动化与交互式证明的主流推进方向，是在同一个逻辑域内把搜索做得更好：更强的策略语言、更大的引理库、更精细的剪枝与索引、更可靠的核验器。这一路线的成效显著，其共同前提却始终未变------命题的语义空间固定，改变的只是到达该空间的路径效率。
+
+GAlgebra 还改变命题的承载方式。量词涉及任意复合深度时，同一估计须对整个合法复合族成立。有限层的逐项计算只能说明所检验各层的性质。
+
+\subsubsection{两种世界观的对照}
+\label{sec:logical-domain-1-2}
+
+\begingroup
+\small
+\tablelayout{4}
+\begin{longtable}{@{}P{0.16\columnbudget}P{0.38\columnbudget}P{0.46\columnbudget}@{}}
+\toprule
+\textbf{层次} &
+  \textbf{本文选取的同域表述} &
+  \textbf{本文讨论的 GAlgebra 路线} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+命题的承载物 &
+  判定式，取值真或假 &
+  富结构中的成员，携带律、相容数据、可容许域、观察与证书 \\
+\addlinespace[.38em]
+证明的产物 &
+  一棵有限的推导树 &
+  一个解，其自身即证书 \\
+\addlinespace[.38em]
+递归的处理 &
+  可以用归纳或一致收敛论证覆盖全族 &
+  分型方程连同一个对全部合法复合成立的估计 \\
+\addlinespace[.38em]
+跨域关系 &
+  沿给定表示核对语义 &
+  上卷保结构，回读施用于覆盖原量词的母体见证 \\
+\addlinespace[.38em]
+域的基础 &
+  本文取良基集合为同域示例 &
+  可用容许 \(x\in x\) 的广义集合解释嵌套证书 \\
+\end{longtable}
+\endgroup
+
+第 2 节给出承载、求解与回读的数学依据，第 3 节讨论各环节所需的证据，第 4 节说明 Lean 的核验范围，第 5 节比较方法的适用边界。
+
+\subsection{三个机制各自的不可替代性}
+\label{sec:logical-domain-2}
+
+\subsubsection{基于富结构的 G 代数：承载复合深度无界}
+\label{sec:logical-domain-2-1}
+
+定义 \lean{def:law} 给出的法对象是七项结构数据共同构成的富律对象。总承载取分离和
+
+\[
+X=\coprod_{\ell\in L}X_\ell .
+\]
+
+分离和把每个状态连同其规律指标一并承载，下卷由此保有返回路径。在此基础上，对象可同时登记系数、约束、关系、相容数据与证书，形成
+
+\[
+\mathfrak X_G=(X,L,\Phi,\mathsf{Coh},\mathsf{Adm},o,\operatorname{Cert}).
+\]
+
+这一签名中的每一项都是对象的\textbf{成员}。这一点在同一底集上两种群结构的对照中已经显式：四元集合既可承载循环群 \(C_4\)，也可承载 Klein 群 \(C_2\times C_2\)，二者在同构意义下不同，故"底集与指定结构须在对象定义中分别登记"（\lean{law.texinc} 第 43 行）。结构以成员的形式写入对象，底集与指定结构的并列登记由此成为对象定义的一部分。
+
+把一份带证据的法对象再纳入另一法对象的证书，是本文对自嵌套的解释。用套娃作承载方式的类比，可把嵌套关系写成
+
+\[
+\mathfrak X_G\in\mathsf{Cert}(\mathfrak X_G'),\qquad \mathfrak X_G'\in\mathsf{Cert}(\mathfrak X_G''),\qquad\ldots
+\]
+
+任意有限深度均可登记。要把这一性质用于全称命题，还须证明相容性和估计覆盖全部合法复合。下文用有序二次复合和真实的谱型分支说明这一点。
+
+\subsubsection{G-PDE 证明转求解：解即证书}
+\label{sec:logical-domain-2-2}
+
+把证明义务写成方程，是 G-PDE 转求解的全部内容。三类被使用的方程形态在正文中均可定位：
+
+\textbf{（一）二次尾方程。} 引理 \lean{lem:ordered-quadratic-composite} 处理的是
+
+\[
+w_x=h_x+\mathcal{B}_x(w_x,w_x),
+\]
+
+在 \(\|h_x\|\le s\)、\(\|\mathcal{B}_x\|\le M\)、\(4Ms<1\) 下，全部有序满二叉树的复合之和满足该方程，且
+
+\[
+\|w_x\|\le R=\frac{2s}{1+\sqrt{1-4Ms}},\qquad \|w_x-h_x\|\le R-s,
+\]
+
+解在半径 \(R\) 内唯一。
+
+\textbf{（二）算子不等式。} 定理 \lean{thm:spectral-positive-operator} 的全称式
+
+\[
+0\le\mathcal L(tp^2)\le c\,\mathcal L(p^2)\qquad(p\in\mathbb{R}[t])
+\]
+
+这两条不等式对所有实多项式成立，当且仅当全部谱参数落在半轴 \([a,\infty)\)。此时乘法算子延伸为有界自伴算子并表示同一预解式。定理 7.28 从实际 \(R\) 构造 G-PDE 初值 \(W\) 和热图册。谱态的每个系数可由热态的留数读回，热半群与预解算子随谱动作运输，测试上的交换子 \([\partial_t,M_t]=I\) 也随之保持。这给出了同一法空间内的性变态射与异构演化。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1263}{算术初值与固定截断} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1359}{实际 G-PDE 与图册运输}
+
+同阶二分单元共用同一正交变换，系数和测试一同运输，这给出协变的广度复用。沿 TPH 树，按嵌套的先后次序合成正交增量，可以恢复末级投影，这给出多复合反身递归的深度复用。任务商保留这些复合的后继读数。\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L1832}{同阶运输与有序重构} \textperiodcentered{} \hyperref[sec:proof-obligation-audit-2-1]{实际见证的覆盖域}
+
+\textbf{（三）符号读数。} 定理 \lean{thm:flow-period-composite} 的门禁是一个内积的正面读数，
+
+\[
+\inf_{|x|_2=1}\langle x,g(x)\rangle>\delta,
+\]
+
+配合球面映射的度为一论证，直接迫使球内存在零点。
+
+三类求解各自交付所证方程上的见证。二次尾方程在共同小量条件下给出合法尾解，球面余量在相应图册内给出相位零点。带外力爆破的回读取单位黏性下完整周期方程的合法非零解为前提。谱型回读取实际 \(\xi\) 的全称矩见证为前提。只有当所得见证具有正向回读要求的类型与覆盖域时，原命题才由该次取值得证。\href{../../GAlgebraPlus/parts/proof_guide.texinc\#L48}{分型回读的前提与结论}
+
+证书随同一法对象保存实际输入、解的性质及定义域。需要把同一解用于另一个读数时，可按该读数逐项核对这些数据。
+
+\subsubsection{"一次得证"是解的取值}
+\label{sec:logical-domain-2-3}
+
+\(R=\dfrac{2s}{1+\sqrt{1-4Ms}}\) 常被误读为迭代的极限值。实际关系相反：它是生成函数方程
+
+\[
+C(z)=1+zC(z)^2
+\]
+
+在 \(0\le z<1/4\) 上的较小分支在 \(z=Ms\) 处的取值，满足 \(sC(Ms)=R\) 及 \(R=s+MR^2\)（\lean{lem:ordered-quadratic-composite} 证明）。也就是说，
+
+\begin{itemize}
+\item 逐阶迭代：\(w^{(0)}=h\)，\(w^{(n+1)}=h+\mathcal{B}(w^{(n)},w^{(n)})\)，再证 \(\{w^{(n)}\}\) 收敛于某个极限并验证极限满足方程------三步工作，且第三步须单独处理；
+\item 富结构求解：直接取全部有序满二叉树复合之和 \(w_x=\sum_T T_x\)，由 \(c_n\le4^n\) 与几何控制证明该和绝对一致收敛，再按根合并得 \(B(w,w)\)，即得精确解，同时给出统一半径 \(R\) 与唯一性。
+\end{itemize}
+
+树的统一级数估计同时覆盖所有合法深度。谱型中的相应问题是重复次数 \(k\) 的取值范围，每个固定方向的上界须对所有 \(k\ge1\) 有效。\href{../../GAlgebraPlus/parts/proof_guide.texinc\#L48}{两类统一估计}
+
+相应的线性预算在 \(0\le M<1\) 时给出 \(R_{\mathrm{lin}}=s/(1-M)\)。二次预算使用上式的较小分支，收敛域和半径由实际方程给定。
+
+\subsubsection{跨集合论的逻辑域：上卷、下卷与回读}
+\label{sec:logical-domain-2-4}
+
+\paragraph{两种承载的解释}
+\label{sec:logical-domain-2-4-1}
+
+\begingroup
+\small
+\tablelayout{4}
+\begin{longtable}{@{}P{0.18\columnbudget}P{0.37\columnbudget}P{0.45\columnbudget}@{}}
+\toprule
+\textbf{项目} &
+  \textbf{良基集合的一种表述} &
+  \textbf{广义集合视角下的 G 法对象} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+属于关系 &
+  满足良基性 &
+  在非良基解释中可容许 \(x\in x\) \\
+\addlinespace[.38em]
+结构的位置 &
+  载体之上的外部标注 &
+  对象内部的成员 \\
+\addlinespace[.38em]
+递归的解法 &
+  归纳或满足收敛条件的极限 &
+  方程及覆盖合法复合族的统一估计 \\
+\addlinespace[.38em]
+证人的位置 &
+  对象之外的推导 &
+  对象之内的证书 \(\operatorname{Cert}\) \\
+\addlinespace[.38em]
+等式的含义 &
+  外延相等 &
+  携带相容数据的相等 \(\mathsf{Coh}\) \\
+\end{longtable}
+\endgroup
+
+本表说明本文选用的两种解释。正式稿从“投影域尚未构造出见证”这一情形出发，给出可核验的跨域证明路线。每项实际使用的假设登记在分型定理中。例如第 1 项先以 ZFC 的相容性和两个经典相对相容性定理取得两端模型，再由可靠性排除对连续统假设的两个证明方向。\href{../../GAlgebraPlus/proof-index.md\#fos-01}{第 1 项的前提与结论} \textperiodcentered{} \href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{任务商与分型定理}
+
+\paragraph{五段链}
+\label{sec:logical-domain-2-4-2}
+
+\[
+\boxed{\begin{gathered}
+  \text{固定原命题、实际输入和完整量词}\ \longrightarrow\ \text{沿任务商保结构上卷}\\
+  \longrightarrow\ \text{在 G 母体分型下卷求解}\ \longrightarrow\ \text{纤维丛协变与多复合反身统一闭合}\\
+  \longrightarrow\ \text{将见证回读到投影域}
+\end{gathered}}
+\]
+
+五段各自的职责在正文中均可定位：
+
+\begingroup
+\small
+\tablelayout{4}
+\begin{longtable}{@{}P{0.16\columnbudget}P{0.41\columnbudget}P{0.43\columnbudget}@{}}
+\toprule
+\textbf{环节} &
+  \textbf{承担的问题} &
+  \textbf{依据} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+上卷 &
+  将原输入、合法域与完整量词保存在分型纤维中 &
+  \lean{thm:pde-rate-quotient} \\
+\addlinespace[.38em]
+商 &
+  取最粗共同像，使可区分信息不丢失 &
+  \lean{thm:task}、\lean{lem:word}、\lean{prop:refinement} \\
+\addlinespace[.38em]
+分型下卷 &
+  各型使用各自的合法工具求解 &
+  \lean{thm:pde-rate-quotient} 四型列表 \\
+\addlinespace[.38em]
+反身闭合 &
+  一个统一估计覆盖整个复合族 &
+  \lean{lem:ordered-quadratic-composite}、\lean{thm:flow-period-composite} \\
+\addlinespace[.38em]
+回读 &
+  已证的正向蕴含把母体解送回原域 &
+  \lean{thm:transport}、\lean{thm:writeback} \\
+\end{longtable}
+\endgroup
+
+\textbf{分离和：层来源的保留。} 总承载取 \(\coprod_{\ell\in L}X_\ell\)，各层来源被保留，投影 \(p\) 有返回路径（\lean{g_pde_chain.texinc} 第 62 行："总承载是这些纤维的分离和，投影返回 \(b\)"）。改用并集时，层来源随之销毁，回读失去目标坐标。
+
+\textbf{商取最粗共同像。} 定理 \lean{thm:task} 证明：对任意满射精确表示 \(p:X\to Y\)，存在唯一映射 \(r:Y\twoheadrightarrow Q\) 满足 \(rp=q\)，且 \(r\) 精确保持任务；若 \(p\) 的各纤维恰为行为类，\(r\) 为双射。引理 \lean{lem:word} 进一步给出必要性：若某词 \(w\) 使 \(x,y\) 的读数不同，则任一精确表示必满足 \(p(x)\ne p(y)\)。合起来即：取更粗的商会丢失可分辨信息，取更细的商则会引入非任务信息。最粗共同像是唯一恰当的选择，其唯一性由定理给出，与偏好无关。
+
+\textbf{回读是已证的正向蕴含。} 定理 \lean{thm:transport} 在
+
+\[
+B'E_U=E_VB,\quad BP_U=P_VB',\quad E_U(K)\subseteq K',\quad P_U(K')\subseteq K,\quad E_V\omega=\omega',\quad P_V\omega'=\omega
+\]
+
+之下给出 \(\omega\in\mathrm{Reach}(B,K)\iff\omega'\in\mathrm{Reach}(B',K')\)。定理 \lean{thm:writeback} 给出从商上解回写合法见证的显式公式
+
+\[
+r=\omega-Bu,\qquad u^*=u+hr,\qquad Bu^*=\omega .
+\]
+
+在同一商坐标与随附证据下，各合法代表给出同一目标读数，回读因而良定义。给定覆盖原量词的母体见证，原命题在以下蕴含消去处证毕。\href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L32}{回读的良定义}
+
+\[
+\frac{\pi_\sigma(i):M_\sigma(i)\qquad D_\sigma(i):M_\sigma(i)\Longrightarrow P_\sigma(i)}{D_\sigma(i)(\pi_\sigma(i)):P_\sigma(i)}
+\]
+
+\paragraph{为什么这不构成循环}
+\label{sec:logical-domain-2-4-3}
+
+判定这条推导是否循环，要同时核对两项前提各自的证明依据。
+
+\begin{itemize}
+\item \(\pi_\sigma(i):M_\sigma(i)\) 给出实际输入上、所需覆盖域内的母体证明。其构造可使用已建立的输入恒等式和合法复合估计。
+\item \(D_\sigma(i):M_\sigma(i)\Longrightarrow P_\sigma(i)\) 给出可独立核对的正向回读。其依据包括商纤维上的读数一致性与该型定理所列的解析或代数论证。
+\end{itemize}
+
+已证双向等价时，向原域交付证明只使用其中的正向一支。用原结论反推母体前提再回读，仍以原结论为假设。
+
+经典黎曼猜想展示了全称见证怎样在法空间内复用。对给定的全秩矩见证 \(\Pi\)，选取秩一、导子 \(1\) 的平凡特征 \(\pi_0=\mathbf1\) 与零虚平移。这时 \(L(s,\pi_0)=\zeta(s)\)，自对偶乘积为 \(\xi^2\)，故 \(\mathcal L_{\pi_0}=2\mathcal L\)。将 \(\Pi(1,\pi_0)\) 对每个实多项式给出的两条不等式同除以 \(2\)，得到 \(\pi_\zeta\)。定理 7.40 给出的见证至此覆盖全部测试。定理 7.12 的正向回读给出 \(D_\zeta(\pi_\zeta):\mathsf B_{\mathbf1}\)，经典命题在该次回读处证毕。算术近似逐项决定各个实现，同一矩等式可直接在两种测试多项式上使用。\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{全秩见证的秩一限制} \textperiodcentered{} \href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{经典正向回读} \textperiodcentered{} \href{../../GAlgebraPlus/lean/GAlgebra/TrivialFiber.lean\#L418}{全部多项式的矩恒等式}
+
+\subsection{承载、求解与回读的分工}
+\label{sec:logical-domain-3}
+
+沿本文的证明路线，承载确定可以运输哪些数据，分型求解给出证书，正向回读确定这份证书推出的结论。
+
+\textbf{富结构与分型求解。} 法对象记录输入、作用、相容条件及所需证书的类型。以整周期的二次尾方程为例，在该定理的共同小量条件 \(4Ms<1\) 等假设下，有序树的统一估计覆盖所有复合深度，给出所列尾方程的解。
+
+\textbf{分型求解与原命题。} 带外力爆破的正向回读取单位黏性下完整周期方程的合法非零解为输入，推出每个正黏性下的爆破存在性。这条蕴含已经按充分回读结项。\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4950}{周期回读定理}
+
+\textbf{跨域运输与富结构。} 商映射携带分型、作用次序、许可域与随附证据。协变在同阶纤维间运输这些数据，多复合反身递归使合法末态可用于后继作用。同一商坐标与随附证据确定同一目标读数时，回读良定义。
+
+给定覆盖原量词的母体见证，施用已证正向回读即完成原命题的证明。\href{../../AGENTS.md\#\%E6\%B3\%95\%E7\%A9\%BA\%E9\%97\%B4\%E5\%9B\%9E\%E8\%AF\%BB\%E7\%9A\%84\%E9\%AA\%8C\%E6\%94\%B6\%E6\%A0\%87\%E5\%87\%86}{回读验收标准}
+
+\subsection{Lean 在链条中的位置}
+\label{sec:logical-domain-4}
+
+Lean 形式化在这套框架中承担承重职责，把"可核验"从修辞变成可机械复核的事实。具体地，它承担四件事，每一件都对应链上的一个环节。
+
+\subsubsection{固定富结构对象的签名}
+\label{sec:logical-domain-4-1}
+
+\lean{Law.lean} 定义了任务、空转移的吸收、纤维上的右作用与协变运输，并把共同最粗商作为定理给出：
+
+\begin{itemize}
+\item \lean{failure_absorbs}：拒绝状态吸收全部后继；
+\item \lean{fiber_transport_equivariant} 与 \lean{fiber_transport_comp}：边运输对右作用协变，可接续边的运输由左乘复合给出；
+\item \lean{coarsest_task_quotient}：存在唯一的 \(r:Y\to Q\) 使 \(r\circ p=q\)，\(r\) 精确保持任务，且满足该条件的映射唯一；
+\item \lean{reduced_exact_is_bijective}：纤维恰为行为类时 \(r\) 为双射；
+\item \lean{law_information_necessary}：任何被某词区分的两点在精确表示下必须分离。
+\end{itemize}
+
+商的最粗性由此成为被内核接受的存在唯一性定理。
+
+\subsubsection{把反身闭合交给组合核验}
+\label{sec:logical-domain-4-2}
+
+\lean{FlowGluing.lean} 用归纳类型 \lean{OrderedTailTree} 表示有序满二叉树，把"深度无界"实现为归纳类型本身的性质，深度由此成为类型层面的结构事实：
+
+\begin{itemize}
+\item \lean{OrderedTailTree.eval_le}：\(n\) 个分叉的树值范数受 \(s(Ms)^n\) 控制；
+\item \lean{OrderedTailTree.eval_transport}：保叶与运算的运输保持整个复合；
+\item \lean{QuadraticTailLaw.eval_legal}：在 \lean{seedBound}、\lean{combineBound}、\lean{room} 三条字段下，任一有序树的求值都在合法半径内；
+\item \lean{periodic_tree_radius} 在 \(s\ge0\)、\(\eta>0\)、\(4Ms+\eta^2\le1\) 和 \(R(1+\eta)=2s\) 下推出 \(MR^2\le R-s\) 及 \(2MR<1\)。
+\item \lean{periodic_joint_radial_gate}：由余量比较推出符号读数严格为正。
+\end{itemize}
+
+\lean{QuadraticTailLaw} 是一个结构体，其字段即"律"的内容：种子界、二次界、可行半径、余量不等式、回读谓词。这正是 \lean{def:law} 在 Lean 中的落形------律在代码中作为数据被登记，其含义由字段本身固定。
+
+\subsubsection{把回读的蕴含方向钉死}
+\label{sec:logical-domain-4-3}
+
+\lean{Repair.lean} 给出证书运输的函子式表述：
+
+\begingroup
+\footnotesize
+\renewcommand{\encodingdefault}{T1}
+\begin{alltt}
+structure RepairMorphism \{U V U' V' : Type \_\} (B : U \(\to\) V) (K : U \(\to\) Prop)
+    (B' : U' \(\to\) V') (K' : U' \(\to\) Prop) where
+  onInput : U \(\to\) U'
+  onTarget : V \(\to\) V'
+  square : \(\forall\) u, B' (onInput u) = onTarget (B u)
+  legal : \(\forall\) u, K u \(\to\) K' (onInput u)
+\end{alltt}
+\endgroup
+
+\lean{RepairMorphism.transport} 给出单向迁移，\lean{repair_transport_iff} 在正反两个态射同时给出时给出双向等价，\lean{repair_transport_family} 把结论逐参数化。\lean{Chain.lean} 的 \lean{quotient_solution_writeback} 与 \lean{legal_quotient_solution_writeback} 给出 \lean{thm:writeback} 的显式回写公式与合法性继承。
+
+这里的形式化价值在于：单向与双向被严格区分。\lean{transport} 只在有正向态射时成立；要得到双向，必须同时给出反向态射。这正是"充分回读"与"双向等价"在证明论上不同这一点在代码层面的落实。
+
+\subsubsection{固定逻辑骨架与域边界}
+\label{sec:logical-domain-4-4}
+
+\lean{Proof.lean} 把推导、公式翻译与前提消去做成归纳定义与归纳定理：
+
+\begin{itemize}
+\item \lean{derivation_sound}：若叶成立且每条规则保真，则推导结论成立；
+\item \lean{translate_proof}：给定逐叶与逐节点的回译，整棵推导可回译；
+\item \lean{discharge_open_hypotheses}：把开放前提替换为其证明，依赖账本中删除该叶；
+\item \lean{frozen_domain_cannot_be_widened}：冻结量词域时，原域上的全称结论只在该域内成立，扩大后的域须另行提交证书。
+\end{itemize}
+
+最后一条尤其重要：它以反例形式固定了"扩大域须重新提交覆盖新元素的证书"这一纪律，使 \lean{thm:proof} 中那句话成为可核验的命题。
+
+\lean{HomotopyAlgebra.lean} 的 \lean{threeDim_jacobi_nonzero} 给出一个非零 Jacobi 缺陷的具体见证，说明 \(L_\infty\) 填补须取非零值------高阶相容数据在这一构造中是必需项。
+
+\subsubsection{可核验的规模与边界}
+\label{sec:logical-domain-4-5}
+
+\begingroup
+\small
+\tablelayout{2}
+\begin{longtable}{@{}P{0.38\columnbudget}P{0.62\columnbudget}@{}}
+\toprule
+\textbf{检查} &
+  \textbf{结果} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+清洁构建 &
+  48 个 Lake 作业，21.578 秒，构建警告为 0 \\
+\addlinespace[.38em]
+内核复核 &
+  \lean{GAlgebra} 与 \lean{Audit} 两个入口均通过 \lean{leanchecker} \\
+\addlinespace[.38em]
+映射声明 &
+  434 个不同声明逐一通过类型检查与传递公理核查 \\
+\addlinespace[.38em]
+TeX--Lean 映射 &
+  170 条映射，源码索引含 410 个 Lean 定理 \\
+\addlinespace[.38em]
+公理依赖 &
+  限于 \lean{Classical.choice}、\lean{Quot.sound}、\lean{propext} \\
+\addlinespace[.38em]
+基础模块 &
+  直接导入仅 \lean{Init}，Lake 外部包数为 0 \\
+\addlinespace[.38em]
+主线对有限零点核验的依赖 &
+  0 \\
+\addlinespace[.38em]
+\lean{sorry} &
+  0 \\
+\end{longtable}
+\endgroup
+
+本表记录 2026-11-28 以 \lean{173b973} 为基线的工作树，当日归档 51 项输入指纹。八族版本的构建输入和声明范围在现行报告中逐项登记。Lean 检查已映射声明的类型和证明项。实复分析、Hilbert 空间完备化与连续 PDE 按对应正文推导核验。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt}{11 月 28 日输入与命令} \textperiodcentered{} \href{../../LEAN_BUILD_REPORT.md\#\%E7\%BC\%96\%E8\%AF\%91\%E6\%91\%98\%E8\%A6\%81}{现行构建报告} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#\%E5\%AE\%9A\%E7\%90\%86\%E6\%9E\%84\%E9\%80\%A0\%E4\%B8\%8E\%E6\%A0\%B8\%E9\%AA\%8C\%E8\%8C\%83\%E5\%9B\%B4}{定理与核验范围}
+
+例如 \lean{GAlgebra.xi_heat_chart_actions} 核验带逆图册中合法动作的有序复合，\lean{GAlgebra.xi_tph_orthogonal_path} 核验给定覆盖量时任意长路径的收缩。谱态的留数逆和实际热解在高阶块上的覆盖量由正文给出。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-xi-law-heat-evolution}{图册运输的 TeX--Lean 映射} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-xi-tph-orthogonal-solve}{TPH 递归的 TeX--Lean 映射}
+
+\subsection{与既有方法的边界}
+\label{sec:logical-domain-5}
+
+\subsubsection{与同域内搜索式证明}
+\label{sec:logical-domain-5-1}
+
+同域内可以用归纳或一致估计处理无界深度。GAlgebra 组织这类任务时，以可复合的法对象保存同一实际输入和证据，并对整个合法复合族给出估计。
+
+\subsubsection{与纯形式化验证}
+\label{sec:logical-domain-5-2}
+
+Lean 工程核验跨域映射的方向、商的最粗性及法对象的字段。每个声明的类型给出机器核验覆盖的假设和结论。
+
+正文承担的连续分析与相应 Lean 声明可在证明索引中逐项对照。定理按其所证陈述结项。\href{../../GAlgebraPlus/proof-index.md}{TeX 与 Lean 声明索引}
+
+\subsubsection{与跨域翻译式证明}
+\label{sec:logical-domain-5-3}
+
+跨域翻译式证明已有先例：Fermat 的无穷递降在整数之外建立下降机制，代数基本定理借复数域完成实数域上的断言，四色定理转入放电构型空间，模形式方法把 Fermat 大定理翻译为椭圆曲线与自守形式的语言。这些先例已经说明："在 A 域陈述、在 B 域完成"是证明规范之内的标准形态。
+
+GAlgebra 与这些先例的差别在两点：
+
+\begin{itemize}
+\item \textbf{系统性}：翻译是由五段链给出的可复用流程，回读方向被形式化为已证的正向蕴含；
+\item \textbf{承载的选择。} 本文用广义集合说明可嵌套的结构。正式稿逐项验证任务商保持观察与后继、分型求解保留量词、回读在联合纤维上一致。
+\end{itemize}
+
+构造这条路线需要核对运输方程、适用域与回读恒定性。所得判据的范围由这些已证性质确定。
+
+\subsubsection{存在性与显式构造的验收}
+\label{sec:logical-domain-5-4}
+
+原题要求存在性时，\(D_\sigma(\pi_\sigma)\) 所得的存在性结论即完成证明。原题明确要求显式构造时，相应对象随同一次回读交付。在线性回写定理列出的前提下，\(u^*=u+hr\) 给出了这样的显式公式。\href{../../AGENTS.md\#\%E6\%B3\%95\%E7\%A9\%BA\%E9\%97\%B4\%E5\%9B\%9E\%E8\%AF\%BB\%E7\%9A\%84\%E9\%AA\%8C\%E6\%94\%B6\%E6\%A0\%87\%E5\%87\%86}{仓库验收标准} \textperiodcentered{} \href{../../GAlgebraPlus/parts/repair.texinc\#L89}{显式回写定理}
+
+\subsection{结论}
+\label{sec:logical-domain-6}
+
+任务商须保留实际许可的原态和目标。两份来自同一 Poisson 方程的仪器，在欧氏源球上有相同的最佳回读误差；将源约束改为有限组正交单位模态时，它们的全部奇异值及每个模态的对角矩仍相同，但指定阶的最坏误差已分离。两张带原态身份的距离表则可判定每个上下文的合法替换。\href{../../GAlgebraPlus/proof-index.md\#proof-thm-mode-isospectral}{源先验与完整奇异谱} \textperiodcentered{} \href{../../GAlgebraPlus/proof-index.md\#proof-thm-mode-exchange}{替换判据}
+
+承载、求解与跨域回读分别确定所用数据、所得见证和可推出的结论。
+
+\textbf{承载。} 富结构使律、相容数据、可容许域、观察与证书成为对象的成员。涉及无界复合深度时，统一估计的假设和覆盖域由相应分型定理给出。
+
+\textbf{求解。} 分型内核给出尾方程的解、矩不等式的见证或相位零点。验收时核对该解的方程、合法域与完整量词，确认其覆盖正向回读所列的母体命题。
+
+\textbf{跨域。} 正向回读保持原假设、定义域与完整量词。取得覆盖这些量词的母体证明后，交付 \(D_\sigma(\pi_\sigma)\) 就完成原命题的证明。
+
+Lean 核验商的最粗性、统一半径所用的代数不等式、证书运输方向和冻结域的逻辑边界。索引逐条标出正文承担的分析论证。
+
+仓库进度表按各项实际证明的等价、充分回读或适用域内等式登记结果。十四项法空间结果均按各自陈述证毕。\href{../../GAlgebraPlus/README.md\#\%E5\%8E\%9F\%E5\%8D\%81\%E5\%9B\%9B\%E9\%A1\%B9\%E8\%AF\%81\%E6\%98\%8E\%E4\%B9\%89\%E5\%8A\%A1\%E8\%BF\%9B\%E5\%BA\%A6\%E8\%A1\%A8}{专项进度表}
+
+\subsubsection*{2026-12-07 修订：职责分离与无穷域原则}
+
+GAlgebra 凸包络的价值在于共同母体与保结构回读所实现的复用，而非外部专项证明与实例数量的累积。母空间承担逻辑证明，原空间交叉验证承担一致性检验；理论物理与实验物理的职责类比仅说明分工，物理模型的经验真实性仍须接受经验检验。无穷全称命题按归纳、统一估计与极限交换等有限结构机制验收，不以已计算到的最大阶数确定状态，也不附加逐实例枚举义务。严格区分 \(\forall n\,\exists C_n\) 与 \(\exists C\,\forall n\)。已证充分回读或双向等价不因尚未施用于全部实例而降级，参数化回读定理的内核通过也不自动证明其实质前件已解除。
+
+\subsection{文献依据}
+\label{sec:logical-domain-7}
+\begingroup
+\footnotesize
+\setlist[enumerate]{itemsep=0.18em,before=\raggedright}
+
+仓库内定位。标签均可在对应文件中检索。
+
+\begin{enumerate}
+\item 富结构与分离和承载，\lean{def:law}，\href{../../GAlgebraPlus/parts/law.texinc\#L5}{law.texinc}。
+\item 同一底集上 \(C_4\) 与 \(C_2\times C_2\) 的对照，\href{../../GAlgebraPlus/parts/law.texinc\#L43}{law.texinc}。
+\item 有限执行保持与任务法信息的必要性，\lean{lem:word}，\href{../../GAlgebraPlus/parts/law.texinc\#L54}{law.texinc}。
+\item 共同最粗任务商，\lean{thm:task}，\href{../../GAlgebraPlus/parts/law.texinc\#L73}{law.texinc}。
+\item 有限分区的演化饱和，\lean{prop:refinement}，\href{../../GAlgebraPlus/parts/law.texinc\#L90}{law.texinc}。
+\item 富结构的直接上卷与分型回读，\lean{thm:pde-rate-quotient}，\href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L4}{g\_pde\_chain.texinc}；纤维分离和与投影的说明见同文件第 62 行。
+\item 纤维总算子的协变与组合缺陷，\lean{thm:pde-operator-transport}，\href{../../GAlgebraPlus/parts/g_pde_chain.texinc\#L68}{g\_pde\_chain.texinc}。
+\item 证书双向迁移，\lean{thm:transport}，\href{../../GAlgebraPlus/parts/repair.texinc\#L73}{repair.texinc}。
+\item 从商上的解回写合法见证，\lean{thm:writeback}，\href{../../GAlgebraPlus/parts/repair.texinc\#L89}{repair.texinc}。
+\item 有序二叉复合的绝对收敛与精确回读，\lean{lem:ordered-quadratic-composite}，\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L6}{flow\_periodic.texinc}。
+\item 有序树多复合与联合球面周期证书，\lean{thm:flow-period-composite}，\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L216}{flow\_periodic.texinc}。
+\item 从同一精确周期回读零入口与紧支外力，\lean{thm:flow-period-pulse-readback}，\href{../../GAlgebraPlus/parts/flow_periodic.texinc\#L4950}{flow\_periodic.texinc}。
+\item 局部化矩泛函的正算子闭合与极点回读，\lean{thm:spectral-positive-operator}，\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L76}{spectral\_moments.texinc}。
+\item 经典黎曼母体义务的精确回读，\lean{thm:xi-moment-readback}，\href{../../GAlgebraPlus/parts/spectral_moments.texinc\#L155}{spectral\_moments.texinc}。
+\item 秩域矩见证的回读与经典秩一特例，\lean{thm:grh-family-readback}，\href{../../GAlgebraPlus/parts/grand_riemann.texinc\#L231}{grand\_riemann.texinc}。
+\item 五项分型的统一回读与素数元组继承，\lean{thm:arithmetic-family-readback}，\href{../../GAlgebraPlus/parts/prime_poisson.texinc\#L186}{prime\_poisson.texinc}。
+\item 证明图回译与有证据的前提消去，\lean{thm:proof}，\href{../../GAlgebraPlus/parts/targets.texinc\#L107}{targets.texinc}；冻结域与扩大域的纪律见同文件第 114 行。
+\item 原目标与共同结构的核验条件，\lean{def:goals}，\href{../../GAlgebraPlus/parts/targets.texinc\#L143}{targets.texinc}。
+\item 大黎曼猜想的秩域与证明义务，\lean{def:grh-obligation}，\href{../../GAlgebraPlus/parts/targets.texinc\#L182}{targets.texinc}。
+\item 五段证明链与回读验收，\href{../../GAlgebraPlus/parts/proof_guide.texinc\#L6}{proof\_guide.texinc}；协变运输与多复合反身的说明见同文件第 22 行。
+\item 逐级满射实现、核与共同链模型，\lean{thm:kernelchain}，\href{../../GAlgebraPlus/parts/chains.texinc\#L51}{chains.texinc}。
+\item 两项同伦代数的全元数相容，\lean{thm:two-term}，\href{../../GAlgebraPlus/parts/targets.texinc\#L28}{targets.texinc}。
+\item 自守完备化的输入范围与周期分支的量词，\href{../../GAlgebraPlus/parts/internal_basis.texinc\#L172}{internal\_basis.texinc}。
+\end{enumerate}
+
+Lean 声明。
+
+\begin{enumerate}[start=24]
+\item 任务、空转移吸收、纤维作用与共同最粗商：\lean{GAlgebra.failure_absorbs}、\lean{fiber_transport_equivariant}、\lean{fiber_transport_comp}、\lean{law_information_necessary}、\lean{coarsest_task_quotient}、\lean{reduced_exact_is_bijective}，\href{../../GAlgebraPlus/lean/GAlgebra/Law.lean}{Law.lean}。
+\item 有序树与二次尾律：\lean{OrderedTailTree.eval_le}、\lean{eval_transport}、\lean{QuadraticTailLaw.eval_legal}、\lean{periodic_tree_radius}、\lean{periodic_joint_radial_gate}、\lean{periodic_chart_caps}，\href{../../GAlgebraPlus/lean/GAlgebra/FlowGluing.lean}{FlowGluing.lean}。
+\item 证书运输与商上回写：\lean{RepairMorphism.transport}、\lean{repair_transport_iff}、\lean{repair_transport_family}、\lean{quotient_solution_writeback}、\lean{legal_quotient_solution_writeback}，\href{../../GAlgebraPlus/lean/GAlgebra/Repair.lean}{Repair.lean}、\href{../../GAlgebraPlus/lean/GAlgebra/Chain.lean}{Chain.lean}。
+\item 推导骨架与域边界：\lean{derivation_sound}、\lean{translate_proof}、\lean{discharge_open_hypotheses}、\lean{frozen_domain_cannot_be_widened}，\href{../../GAlgebraPlus/lean/GAlgebra/Proof.lean}{Proof.lean}。
+\item 非零 Jacobi 缺陷见证：\lean{threeDim_jacobi_nonzero}，\href{../../GAlgebraPlus/lean/GAlgebra/HomotopyAlgebra.lean}{HomotopyAlgebra.lean}。
+\item 2026-11-28 的独立构建与传递公理审计。\href{../../audit/baselines/2026-11-28/LEAN_BUILD_REPORT.md}{当日构建报告} \textperiodcentered{} \href{../../audit/baselines/2026-11-28/LEAN_BUILD_EVIDENCE.txt}{当日原始记录}
+\item 专项进度表、验收标准与复核步骤，\href{../../GAlgebraPlus/README.md\#\%E5\%A4\%8D\%E6\%A0\%B8}{GAlgebraPlus/README.md}。
+\end{enumerate}
+
+方法论背景。
+
+\begin{enumerate}[start=31]
+\item Aczel, P. \emph{Non-Well-Founded Sets}, CSLI Lecture Notes 14, 1988。反基础公理与最终余代数定理，为"\(x\in x\) 合法"的集合论提供标准来源。
+\item Barwise, J., Moss, L. \emph{Vicious Circles: On the Mathematics of Non-Well-Founded Phenomena}, CSLI, 1996。非良基集合与余归纳的系统叙述。
+\item Fefferman, C. L. "Existence and smoothness of the Navier--Stokes equation." Clay Mathematics Institute Millennium Prize Problem description。题面 B、C、D 的量词对照见 \lean{internal_basis.texinc} 第 181 行。
+\item Lean 官方文档《命题与证明》，\href{https://lean-lang.org/theorem_proving_in_lean4/Propositions-and-Proofs/}{Theorem Proving in Lean 4}。
+\end{enumerate}
+
+\endgroup

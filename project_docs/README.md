@@ -85,3 +85,13 @@ Gao, Z. (2026). Meta-Mathematical Theory based on Pan-Logic Analysis and Pan-Ite
 #### Citation
 
 Gao, Z. (2026). G 代数法空间富结构下的统一数学证明框架与 G-PDE 求解能力边界:八族障碍谱、分型求解、协变运输、证书化回读与 Lean 形式化(A Unified Mathematical Proof Framework and the Limits of G-PDE Solving Capability in Rich G-Algebra Law Spaces: Obstruction Spectra across Eight Research Families, Type-Specific Solution Methods, Covariant Transport, Certified Readback, and Lean Formalization) (Version v4.2). Zenodo. [https://doi.org/10.5281/zenodo.25142287](https://doi.org/10.5281/zenodo.25142287)
+
+### GAlgebraPlus v4.3
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25177775.svg)](https://doi.org/10.5281/zenodo.25177775)
+
+- [正式稿 PDF](../GAlgebraPlus_lawspace_proofs.pdf) · [方法论文集 PDF](../src/tex/GAlgebraPlus_lawspace_methodology.pdf) · [v4.3.0 源码](https://github.com/CTaiDeng/GAlgebraPlus/tree/v4.3.0) · [Zenodo 记录 25177775](https://zenodo.org/records/25177775)
+
+#### Citation
+
+Gao, Z. (2026). G 代数法空间富结构下的统一数学证明框架与 G-PDE 求解能力边界:八族障碍谱、分型求解、协变运输、证书化回读与 Lean 形式化(A Unified Mathematical Proof Framework and the Limits of G-PDE Solving Capability in Rich G-Algebra Law Spaces: Obstruction Spectra across Eight Research Families, Type-Specific Solution Methods, Covariant Transport, Certified Readback, and Lean Formalization) (Version v4.3). Zenodo. [https://doi.org/10.5281/zenodo.25177775](https://doi.org/10.5281/zenodo.25177775)

@@ -73,13 +73,13 @@ python -B audit/check_documentation.py --check-archive
 
 ## 理论来源与作者
 
-正式稿的公开版本可按 Git 标签查阅。[GAlgebraPlus v4.2.0 源码](https://github.com/CTaiDeng/GAlgebraPlus/tree/v4.2.0) · [理论文献与各版 DOI](project_docs/README.md)
+正式稿的公开版本可按 Git 标签查阅。[GAlgebraPlus v4.3.0 源码](https://github.com/CTaiDeng/GAlgebraPlus/tree/v4.3.0) · [理论文献与各版 DOI](project_docs/README.md)
 
-GAlgebraPlus v4.2 的推荐引用如下。
+GAlgebraPlus v4.3 的推荐引用如下。
 
-> Gao, Z. (2026). G 代数法空间富结构下的统一数学证明框架与 G-PDE 求解能力边界:八族障碍谱、分型求解、协变运输、证书化回读与 Lean 形式化(A Unified Mathematical Proof Framework and the Limits of G-PDE Solving Capability in Rich G-Algebra Law Spaces: Obstruction Spectra across Eight Research Families, Type-Specific Solution Methods, Covariant Transport, Certified Readback, and Lean Formalization) (Version v4.2). Zenodo. <https://doi.org/10.5281/zenodo.25142287>
+> Gao, Z. (2026). G 代数法空间富结构下的统一数学证明框架与 G-PDE 求解能力边界:八族障碍谱、分型求解、协变运输、证书化回读与 Lean 形式化(A Unified Mathematical Proof Framework and the Limits of G-PDE Solving Capability in Rich G-Algebra Law Spaces: Obstruction Spectra across Eight Research Families, Type-Specific Solution Methods, Covariant Transport, Certified Readback, and Lean Formalization) (Version v4.3). Zenodo. <https://doi.org/10.5281/zenodo.25177775>
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142287.svg)](https://doi.org/10.5281/zenodo.25142287)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25177775.svg)](https://doi.org/10.5281/zenodo.25177775)
 
 下列 DOI 对应继承的 GAlgebra v3.2 基线。
 
